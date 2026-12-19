@@ -655,7 +655,11 @@ fn verify_c09_combined(c09: &Value) -> Result<Value> {
 }
 
 pub fn validate_with_mode(root: &Path, p: &Value, require_approved: bool) -> Result<Value> {
-    let auth_path = root.join(crate::qim_plan::AUTHORITY);
+    validate_at(root,p,require_approved,crate::qim_plan::AUTHORITY)
+}
+
+pub(crate) fn validate_at(root: &Path, p: &Value, require_approved: bool, authority: &str) -> Result<Value> {
+    let auth_path=root.join(authority);
     check_no_host_path(&auth_path)?;
     require(
         read_strict_json(&auth_path)? == *p,

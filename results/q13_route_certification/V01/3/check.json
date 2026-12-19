@@ -1,0 +1,16 @@
+{
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "claim": "Isolated locked build after V02 raw fix. source contains tested commit and tree.",
+  "command": "git research cargo test --release --workspace --locked --offline --no-fail-fast -j4; git research cargo test --release --offline --locked -j3 -p metroflow-rust --features native-cli --lib atlas_fabric_prod; bash lean.sh; bash results/q13_route_certification/C09/1/frontend.sh BIN installed; bash package.sh BIN OUT C09_CAPTURE; bash install.sh OUT NEW_DIR TREE candidate",
+  "exit": 0,
+  "expected": "Zero mandatory failures or omissions, no old CLI or model dependencies, exact scenario and HTML digests",
+  "measured": "1361 passes, 0 failures, 22 opt-in ignores unchanged. Atlas 13/13, Lean three modules, frontend 44/44, installation and 400582 pairs passed. CI see ci.json.",
+  "wall_s": 72.93,
+  "peak_rss_kib": 3828008,
+  "units": "Workspace seconds and KiB, package hashes SHA256",
+  "before": "V01/2 invalidated by derived free time handling, see C02/3.",
+  "unresolved": [
+    "Trial assets only. Final target and remote download are checked separately."
+  ],
+  "logs": "Local raw q13/V01/3. See logs.sha256, installed.sha256."
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C05",
+  "attempt": 1,
+  "source": "40bfd2fe8a41548f6d55f834610318c425330ce0",
+  "executed_at": "2026-12-19T14:12:54+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "139a6c80c64e41f6c463925f74225643b5724e2e7899cc826dac03f8c97de261",
+  "status": "VERIFIED",
+  "claim": "4096 directed four-cell topologies without self loops, 12288 budget checks, zero false Exact, false unreachable or missed optima. 285318 envelope and 3366 complete chain checks. Also git research cargo test --locked -j4 -p metroflow-rust --test q10_event_skip --test q10_systematic_counts (exit 0, sim.log); bash lean.sh Lean 4.36.0 exit 0, leanchecker x3 and 40+6 declarations, only propext/Classical.choice/Quot.sound.",
+  "before": "v1.5.1 B01 excludes minimum, R06 budget-10 missed 4 of 2001 optima. First Lean build rejected reserved identifier prefix; renamed prefix_cost.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_oracle --test q13_bounds --test q13_budget --test metroflow_boundary --test q10_route_oracle --test q10_route_solver --test q10_theory_suite -- --nocapture",
+  "exit": 0,
+  "expected": "No failed tests or excluded optima",
+  "measured": "status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.54s\nwall_s=3.71 rss_kib=214156",
+  "unresolved": [
+    "Conditional order lemmas do not formalize IEEE operations. Finite Rust checks do not establish universal correctness."
+  ]
+}

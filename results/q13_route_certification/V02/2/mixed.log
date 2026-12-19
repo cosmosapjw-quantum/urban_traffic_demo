@@ -1,0 +1,6 @@
+bin/metroflow-q13-release-gate: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+Error: "invalid plan or approval missing"
+Error: "usage: metroflow-q13-release-gate --root DIR [--require-approved]"
+metroflow [--bin-dir DIR] capabilities
+metroflow plan validate|validate-repo|next|render [--root REPO]

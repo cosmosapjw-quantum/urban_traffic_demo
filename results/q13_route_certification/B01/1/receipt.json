@@ -1,0 +1,53 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "B01",
+ "attempt": 1,
+ "title": "54초 반례",
+ "status": "VERIFIED",
+ "purpose": "reproduce the wrong Exact certificate of v1.5.1 on the frozen witness; the witness test file is placed untracked and is not committed in B01",
+ "executed_at": "2026-12-15T15:36:40+09:00",
+ "source": {
+  "head": "b2b64c10ce9baf5ca52c3bc835cb83dfd2f962ad",
+  "head_tree": "bf0cd79479a357a548cd15682f991c1b4d00c7c6",
+  "crates_identical_to": "7fc4e451556d13196a7656bb42f787ccfc0db650 (v1.5.1); git diff HEAD -- crates/ empty",
+  "q10_tdsp_blob": "790911e71c23ad08f787bd9c7fc508f38f30f1f3"
+ },
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)", "runner": "git research cargo test --locked (shared target)"},
+ "inputs": [
+  {"path": "docs/qim/q13_route_certification_20261215/metroflow_boundary.rs", "sha256": "1fb6182f1f7e4a2cc58c6dba7bad175f79042e6377355027f22dc44f82e7964b", "copied_to": "crates/metroflow-control/tests/metroflow_boundary.rs (untracked, cmp identical)"}
+ ],
+ "prior_receipts": [{"path": "results/q13_route_certification/B00/1/receipt.json", "commit": "b2b64c10ce9baf5ca52c3bc835cb83dfd2f962ad"}],
+ "witness": {
+  "cells": 108, "turns": 109, "loops_or_closures": 0,
+  "free_s": "cells 0..5 = 1,1,2,1,1,2; cells 6..105 = 0.1 (100 times); cell 106 = 59.5; cell 107 = 1.0",
+  "binary_choices": 2,
+  "delays": {"bin 658, cell 106": "PENALTY = 2 + 6*(next_up(39600) - 39600) = 2.0000000000436557", "bin 660, cell 107": 54.0},
+  "t0_bits": 4675665019499708430, "t0": 39524.5000000001
+ },
+ "command": "git research cargo test --locked -p metroflow-control --test metroflow_boundary -- --nocapture",
+ "exit": 101,
+ "time": {"wall_s": 23.25, "user_s": 38.10, "sys_s": 9.41, "max_rss_kb": 766556, "includes": "test build and run"},
+ "results": {
+  "replay_matches_independent_four_path_enumeration": "ok",
+  "batch_certificate_must_contain_the_feasible_minimum": "FAILED: invalid lower/upper certificate (metroflow_boundary.rs:70)",
+  "paths": [
+   {"choices": "(1,4)", "target_entry": "39600.00000000000000000", "cost_s": "130.49999999989813659"},
+   {"choices": "(1,5)", "target_entry": "39601.00000000000000000", "cost_s": "131.49999999989813659"},
+   {"choices": "(2,4)", "target_entry": "39601.00000000000000000", "cost_s": "131.49999999989813659"},
+   {"choices": "(2,5)", "target_entry": "39599.99999999995634425", "target_entry_bits": 4675675396140695546, "cost_s": "76.49999999985448085", "cost_bits": 4635083625866450944}
+  ],
+  "returned": {"status": "Exact", "lower_s": "130.49999999989814", "upper_s": "130.49999999989814", "upper_bits": 4638795577121829376},
+  "feasible_minimum_s": "76.49999999985448",
+  "error_s": 54.00000000004366,
+  "boundary": "the optimal entry is 6 ulps (2^-37 each) below 39600, i.e. bin 659; 39600 bits = 4675675396140695552"
+ },
+ "expected": "first test passes, second test fails with exit 101, Exact 130.49999999989814 against the 76.49999999985448 minimum",
+ "measured_matches_expected": true,
+ "classification": "implementation/numerical: the solver certificate excludes the feasible sequential-f64 minimum; this is a reproduction, not a compile or environment error",
+ "raw_files": {
+  "test_stdout.txt": "bb709bded4d9a90c9017518266756ec7f09aa10e4f060572638589fc0fceedd5",
+  "test_stderr.txt": "ae5e030e19dcdc747cc1af6f6f2cea32fe7ad7d27ad564149dd88a9ef7b5223c",
+  "time.txt": "time output", "exit.txt": "boundary exit=101", "b01_run.log": "driver log"
+ },
+ "unresolved": ["the regression test is registered and turned green only in C01-C02; B01 does not commit it"]
+}

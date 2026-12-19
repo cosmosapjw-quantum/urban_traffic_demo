@@ -1,0 +1,46 @@
+C07 CFL river_weekday_s17 dt=10 end=28800 wall=64.12s OK
+C07 CFL fabric_compact_river_s11 dt=5 end=28800 wall=89.46s OK
+C07 CFL fabric_compact_river_s11 dt=10 end=28800 wall=89.87s OK
+C07 CFL coastal_weekend_s41 dt=2.5 end=43200 wall=101.88s OK
+C07 CFL valley_weekday_s7 dt=10 end=28800 wall=31.45s OK
+C07 CFL river_weekday_s17 dt=5 end=28800 wall=71.85s OK
+C07 CFL valley_weekday_s7 dt=5 end=28800 wall=37.03s OK
+C07 CFL valley_weekday_s7 dt=5 end=86400 wall=181.90s OK
+C07 CFL coastal_weekend_s41 dt=5 end=43200 wall=121.43s OK
+C07 CFL valley_weekday_s7 dt=2.5 end=28800 wall=46.47s OK
+C07 CFL coastal_weekend_s41 dt=10 end=86400 wall=245.94s OK
+C07 CFL valley_weekday_s7 dt=1.25 end=28800 wall=41.75s OK
+C07 CFL river_weekday_s17 dt=2.5 end=28800 wall=117.89s OK
+C07 CFL coastal_weekend_s41 dt=1.25 end=86400 wall=288.70s OK
+C07 CFL coastal_weekend_s41 dt=2.5 end=86400 wall=265.59s OK
+C07 CFL river_weekday_s17 dt=1.25 end=28800 wall=105.68s OK
+C07 CFL fabric_compact_river_s11 dt=2.5 end=28800 wall=140.01s OK
+C07 CFL coastal_weekend_s41 dt=1.25 end=43200 wall=129.55s OK
+C07 CFL coastal_weekend_s41 dt=10 end=43200 wall=122.32s OK
+C07 CFL coastal_weekend_s41 dt=5 end=86400 wall=244.51s OK
+C07 CFL fabric_compact_river_s11 dt=1.25 end=28800 wall=89.12s OK
+C07 CFL river_weekday_s17 dt=5 end=86400 wall=360.37s OK
+C07 CFL fabric_compact_river_s11 dt=5 end=86400 wall=587.60s OK
+C07 PART 1 (15/15 CFL) VERIFIED
+C07 ROUTE fixed/coarse wall=1127.61s locked_end=0 on_road=0 OK
+C07 ROUTE fixed/ufine wall=1229.01s locked_end=0 on_road=0 OK
+C07 ROUTE spillback_enroute_on/coarse wall=1662.18s locked_end=0 on_road=0 OK
+C07 ROUTE spillback_enroute_off/fine wall=1833.26s locked_end=0 on_road=0 OK
+C07 ROUTE spillback_enroute_off/coarse wall=1890.57s locked_end=0 on_road=0 OK
+C07 ROUTE spillback_enroute_on/ufine wall=1930.48s locked_end=0 on_road=0 OK
+C07 ROUTE spillback_enroute_on/fine wall=1985.65s locked_end=0 on_road=0 OK
+C07 ROUTE spillback_enroute_off/ufine wall=2024.89s locked_end=0 on_road=0 OK
+C07 ROUTE fixed/fine wall=945.03s locked_end=0 on_road=0 OK
+C07 PART 2 (3-grid routing) VERIFIED
+C07 SERVICE mixed_noclosure/coarse wall=302.60s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE dedicated_noclosure/coarse wall=306.67s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE mixed_noclosure/fine wall=308.00s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE dedicated_noclosure/fine wall=343.98s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE dedicated_closure/fine wall=854.80s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE dedicated_closure/coarse wall=889.32s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE dedicated_closed_closure/fine wall=766.38s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE mixed_closure/coarse wall=1185.45s locked_end=11102 transit_comp=4813/30020 OK
+C07 SERVICE dedicated_closed_closure/coarse wall=919.31s locked_end=0 transit_comp=30020/30020 OK
+C07 SERVICE mixed_closure/fine wall=1302.15s locked_end=11102 transit_comp=4813/30020 OK
+C07 PART 3 (2x2 service factorial) VERIFIED
+C07 COMPLETE -> WORK/matrix.json

@@ -1,0 +1,4 @@
+r07 trip_interval samples=2000000 exact_regret_outside=0
+r07 mean_interval samples=400 exact_mean_outside=0 order_changed_bounds=200/200 (containment is what must hold)
+r07 censored_example offer=80000 capped_cost=6400 true_cost=11250 reported=[5399.999999999999,5500.000000000001] true_regret_range=[10250,10350] upper_violated=true
+exit=0

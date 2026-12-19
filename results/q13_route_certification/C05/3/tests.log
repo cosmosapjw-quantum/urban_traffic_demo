@@ -1,0 +1,53 @@
+test replay_matches_independent_four_path_enumeration ... ok
+status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448
+test batch_certificate_must_contain_the_feasible_minimum ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test c01_oracle_59_60_merge_defeats_single_label ... ok
+test c01_oracle_walk_strictly_beats_simple_path_via_cycle_revisit ... ok
+test c01_oracle_same_start_target_overlapping_closures_and_disconnected ... ok
+test c01_oracle_fifo_control_matches_single_label ... ok
+test c01_oracle_reduced_trip13_and_cell2750_independent_replay ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test c02_solver_matches_c01_59_60_merge_exact_61s ... ok
+test c02_solver_entry_closure_crossing_bin_with_delay_drop_stays_sound ... ok
+test c02_solver_same_start_target_35_overlaps_and_unreachable_never_zero ... ok
+test c02_solver_matches_c01_walk_beats_simple_via_revisit_cycle ... ok
+test c02_solver_rejects_negative_t0_and_never_promotes_budget_stop_to_exact ... ok
+test c02_solver_tiny_budgets_emit_sound_brackets_containing_exact_opt ... ok
+test c02_solver_fifo_control_uses_fifo_fast_path ... ok
+test c02_solver_reduced_trip13_fixture_beats_627s_and_deterministic_batch ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test r01_bin_boundaries_and_cost_separation ... ok
+test r01_closure_35_overlapping_windows_exceeds_legacy_32_cap ... ok
+test r04_regret_intervals_overlapping_inconclusive_and_no_zero_coercion ... ok
+test r01_simple_cell_vs_walk_domain_and_entry_exit_closure ... ok
+test r05_exact_dyadic_systematic_threshold_subnormal_and_overflow ... ok
+test r06_strict_no_sink_regimes_and_closed_endpoint_rejection ... ok
+test r07_strict_performance_budget_rejects_equality_nan_and_bounds_scratch ... ok
+test r08_dyadic_cfl_identical_internal_step_blocks_pde_order_inference ... ok
+test r03_reverse_h_free_and_fifo_lower_envelope_soundness ... ok
+test r09_estimand_ci_binding_rejects_q09_mislabel_and_seed_permutation_invariant ... ok
+test r02_minimal_59_60_merge_and_fifo_vs_non_fifo_detection ... ok
+test r10_verification_contract_binds_all_theory_receipts_and_witnesses ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test inverse_uses_last_feasible_representable_entry ... ok
+test target_relaxation_covers_every_chain_suffix ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test budgets_and_fresh_restart ... ok
+test restart_discards_old_bounds_and_threads_preserve_rows ... ok
+test operational_time_stop_keeps_optimum ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test invalid_raw_delays_and_turns_must_not_be_silently_dropped ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test dyadic_diagnostic_does_not_select_the_replay_bin ... ok
+test continuous_closure_chain_and_stalled_walk ... ok
+test inversion_merge_and_cycle ... ok
+test stale_reverse_table_cannot_prove_unreachability ... ok
+test reject_nonfinite_cost_and_invalid_batch_identity ... ok
+test all_four_boundary_paths ... ok
+topologies=4096 reachable=3072 checks=12288
+test every_four_cell_topology_with_non_fifo_merge ... ok
+minute envelope checks=285318 full route checks=3366
+test minute_boundary_sweep_with_overlapping_closures ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.49s
+wall_s=3.11 rss_kib=213224

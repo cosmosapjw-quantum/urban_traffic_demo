@@ -1,0 +1,9 @@
+coarse fixed {"censored_count":0,"exact_count":26096,"mean_regret_lb_s":4698.739337297528,"mean_regret_ub_s":4737.618667945725,"n":28613,"unreachable_count":0,"unresolved_count":2517}
+coarse spillback_enroute_off {"censored_count":0,"exact_count":26089,"mean_regret_lb_s":4684.042924182982,"mean_regret_ub_s":4722.3368942408515,"n":28613,"unreachable_count":0,"unresolved_count":2524}
+coarse spillback_enroute_on {"censored_count":0,"exact_count":26089,"mean_regret_lb_s":4684.042924182982,"mean_regret_ub_s":4722.3368942408515,"n":28613,"unreachable_count":0,"unresolved_count":2524}
+fine fixed {"censored_count":0,"exact_count":26096,"mean_regret_lb_s":4698.739337297528,"mean_regret_ub_s":4737.618667945725,"n":28613,"unreachable_count":0,"unresolved_count":2517}
+fine spillback_enroute_off {"censored_count":0,"exact_count":26089,"mean_regret_lb_s":4684.042924182982,"mean_regret_ub_s":4722.3368942408515,"n":28613,"unreachable_count":0,"unresolved_count":2524}
+fine spillback_enroute_on {"censored_count":0,"exact_count":26089,"mean_regret_lb_s":4684.042924182982,"mean_regret_ub_s":4722.3368942408515,"n":28613,"unreachable_count":0,"unresolved_count":2524}
+ufine fixed {"censored_count":0,"exact_count":26096,"mean_regret_lb_s":4698.739337297528,"mean_regret_ub_s":4737.618667945725,"n":28613,"unreachable_count":0,"unresolved_count":2517}
+ufine spillback_enroute_off {"censored_count":0,"exact_count":26089,"mean_regret_lb_s":4684.042924182982,"mean_regret_ub_s":4722.3368942408515,"n":28613,"unreachable_count":0,"unresolved_count":2524}
+ufine spillback_enroute_on {"censored_count":0,"exact_count":26089,"mean_regret_lb_s":4684.042924182982,"mean_regret_ub_s":4722.3368942408515,"n":28613,"unreachable_count":0,"unresolved_count":2524}

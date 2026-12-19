@@ -1,0 +1,29 @@
+2026-12-15T15:28:57+09:00
+/dev/nvme0n1p2  982293172224  758725017600  173594873856  82% /
+/dev/sda2      4000650883072 2495906656256 1504744226816  63% /mnt/extdrive
+refs: 548 archive: 210
+bundle=/mnt/extdrive/metroflow_q13_route_certification_20261215/backup/urban_traffic_demo_q13_b00_7fc4e451556d_0dfbe197f8d1.bundle
+bundle wall=14.29 rss_kb=719404
+ry.
+The bundle uses this hash algorithm: sha1
+0d8847cd1d6bf9cb4822710d6f98c7d5bdc8a93929ae135133bc7e6684f497d6  /mnt/extdrive/metroflow_q13_route_certification_20261215/backup/urban_traffic_demo_q13_b00_7fc4e451556d_0dfbe197f8d1.bundle
+restore fetch ok
+restore OK b5dc13b8bcd82a26770875d88783347d776e0df78b9951c41fe2bcac01a54780 AGENTS.md
+restore OK 59f5a367f39e20cd92943dfa41b1025b6b31701ecf2d23a06696d8f45af656e8 docs/qim/PLAN.json
+restore OK c70c9d3184c5bd01f3ec6a4516ebe428041e7c4a14f49eadeb9255db6265c447 docs/qim/RESEARCH_SSOT_KO.md
+restore OK 8d9f9ed3e5058c796f716ebb184c6c96229336fc4dd3bf8b2ee7b84dcb5c68c5 crates/metroflow-control/src/q10_tdsp.rs
+restore OK da178d11d760fd41bcfba181a8edd22151e04d8dd6f966ffc136272bec5e6858 results/q11_first_production_release_20261215/rc2/receipt.json
+restore witness 1fb6182f1f7e4a2cc58c6dba7bad175f79042e6377355027f22dc44f82e7964b
+refs/tags/v1.5.0 aefd9ffea3604259f47d0d2cedca5b231deab561 aefd9ffea3604259f47d0d2cedca5b231deab561
+refs/tags/v1.5.1 38b0b859d3767a6d7d440e4a97fc8c005cd5db49 38b0b859d3767a6d7d440e4a97fc8c005cd5db49
+refs/remotes/origin/main 7fc4e451556d13196a7656bb42f787ccfc0db650 7fc4e451556d13196a7656bb42f787ccfc0db650
+refs/remotes/origin/research/metroflow-perf-gpu-20261215 0dfbe197f8d1826ad68b3776ae9bbf64448adbc8 0dfbe197f8d1826ad68b3776ae9bbf64448adbc8
+refs/remotes/origin/research/city-generator-v2-20261207 66f9e0a47b538ec6ae73061ec838a9f5356ccc7e 66f9e0a47b538ec6ae73061ec838a9f5356ccc7e
+== coverage of older bundles
+urban_traffic_demo_q10_rc_523d4a6cb606.bundle heads=547 missing=0 sha256=178723cde203864213d63fd8a51c0231f8c71fc074e0436e8cffad4482e88d29
+urban_traffic_demo_q11_rc_4a44e0ba5919.bundle heads=2 missing=0 sha256=68855979b1205b5c239b49d5d1f4fb44aa33cfcccd39cf99bcdf7f4b05cc70e2
+urban_traffic_demo_q11_rc_66f9e0a47b53.bundle heads=2 missing=0 sha256=1d99db7010629acb243dab34cbd12299b14d4f1ce888b7b07f0c129a580ec0d7
+restore test repo removed
+2026-12-15T15:30:20+09:00
+/dev/nvme0n1p2  982293172224  758724849664  173595041792  82% /
+/dev/sda2      4000650883072 2496707788800 1503943094272  63% /mnt/extdrive

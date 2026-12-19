@@ -1,0 +1,11 @@
+{
+  "claim": "Interrupted parent covers ungenerated children, min with heap and incumbent; serialize query bits, previous budget, result and caller input identity. Discard visited arena and restart only that trip. Test before/after exhaustion, 0/1 limits, 1 ms stop, 1/8 thread fixed-budget equality and corrupt stale lower.",
+  "before": "q13_budget zero frontier expanded one root instead of zero, exit 101.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_budget --test q13_bounds --test metroflow_boundary --test q10_route_solver -- --nocapture",
+  "exit": 0,
+  "expected": "No failed tests or excluded optima",
+  "measured": "status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nwall_s=18.11 rss_kib=843504",
+  "unresolved": [
+    "Wall-clock stop is operational and timing-dependent. No cross-process live arena reuse."
+  ]
+}

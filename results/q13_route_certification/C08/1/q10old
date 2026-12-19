@@ -1,0 +1,49 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
+     Running tests/q10_morphology_loto.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/d36fce53316b3f74/out/q10_morphology_loto-d36fce53316b3f74)
+
+running 4 tests
+test c08_rejects_q09_mislabeled_elongation_ratio_with_log_w1_ci95 ... ok
+test c08_held_out_town_swap_and_leakage_injection_are_detected ... ok
+test c08_town_clustered_bootstrap_is_invariant_to_within_town_seed_permutation ... ok
+test c08_v20_generators_remain_byte_intact ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/q10_perf_reaggregation.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/1f88d1501a327ac1/out/q10_perf_reaggregation-1f88d1501a327ac1)
+
+running 12 tests
+test c05_neg_03_missing_row_rejected ... ok
+test c05_neg_02_duplicate_row_rejected ... ok
+test c05_neg_05_nan_and_inf_rejected ... ok
+test c05_neg_04_wrong_units_kib_and_ms_rejected ... ok
+test c05_neg_08_fast_active_false_on_b_fast_rejected ... ok
+test c05_neg_10_restart_43200s_hash_mismatch_rejected ... ok
+test c05_neg_06_exact_boundary_600s_and_4gib_rejected ... ok
+test c05_neg_01_b01_resealed_920s_fast_row_rejected ... ok
+test c05_clean_baseline_passes_independent_reaggregation ... ok
+test c05_neg_07_cross_input_sha_mismatch_rejected ... ok
+test c05_neg_09_false_summary_disagreeing_with_raw_rows_rejected ... ok
+test c05_neg_11_uncensored_trips_zero_rejected ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/q10_product_integration.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/b583b9d4af2f3c99/out/q10_product_integration-b583b9d4af2f3c99)
+
+running 3 tests
+test c09_spatial_accepts_resumed_dedicated_transit_row_receipt_metadata ... ok
+test c09_spatial_rejects_tampered_transit_row_metadata_and_busrow_conservation_breaks ... ok
+test c09_spatial_folds_transit_row_with_exact_conservation_and_frontend_parity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/q10_release_gate.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/5df0ad791482bee0/out/q10_release_gate-5df0ad791482bee0)
+
+running 2 tests
+test q10_v1_5_1_cleanroom_plan_and_gate_pass_and_enforce_approval_boundary ... ok
+test q10_v1_5_1_rejects_all_8_tamper_and_forgery_classes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+
+wall_s=2.73 rss_kib=214808

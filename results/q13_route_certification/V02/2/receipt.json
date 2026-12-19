@@ -1,0 +1,13 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "V02",
+  "attempt": 2,
+  "source": "b754caa516e61bdb1b2763155601a615e0ab49fa",
+  "candidate": "a02f332752cab743fe7de5eeb416398b5f44ec91281dff41904851c1ea868275",
+  "inputs_and_predecessors_sha256": "3e3a79e09a078ae65434e9fad9d7ad0b2dae7ec0bd5682b97d712d60a1909962",
+  "status": "FAILED",
+  "exit": 101,
+  "command": "cargo test --locked -p metroflow-control --test q13_input",
+  "before": "Independent review found nonfinite or zero derived free time accepted by reader. Reproduced at b754caa5. C02/3 fixes it.",
+  "review": "Mapping verified. Raw independent replay, 516 neighboring checks and mixed binary negatives passed. Reader failed one contract, see C02/3."
+}

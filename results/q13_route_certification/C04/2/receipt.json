@@ -1,0 +1,19 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C04",
+  "attempt": 2,
+  "status": "VERIFIED",
+  "source": "addf635325bee7391cd3b075e7392b2ba1e95ef5",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "executed_at": "2026-12-19T14:22:45+09:00",
+  "reason": "Changed pruning can change termination. Fresh checks of partial expansion, interruption, stale-input rejection and fixed-thread parity.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_budget --test q10_route_solver -- --nocapture",
+  "exit": 0,
+  "inputs_and_predecessors_sha256": "7e5c0cb768b03377b4f96524bfe631dbe3a0a0fa6c3db08da7072e42b96d1f57",
+  "expected": "no failed checks",
+  "measured": "tests.log (counts, seconds and KiB)",
+  "extra": null,
+  "unresolved": [
+    "C06 real-arm impact requires fresh comparison."
+  ]
+}

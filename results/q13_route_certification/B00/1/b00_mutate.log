@@ -1,0 +1,41 @@
+== preserve AGENTS.md worktree copy
+aef2c17f9b97091cda7424e6a9a6d859e15b6330396383a9dd7bd471b75fa74c  AGENTS.md
+aef2c17f9b97091cda7424e6a9a6d859e15b6330396383a9dd7bd471b75fa74c  /mnt/extdrive/metroflow_q13_route_certification_20261215/backup/AGENTS.md.worktree.c5d051b270d0dde2f2e5f3d384a17ee38081d427
+== switch
+Switched to a new branch 'research/metroflow-q13-route-certification'
+M	AGENTS.md
+## research/metroflow-q13-route-certification
+ M AGENTS.md
+AGENTS.md worktree change preserved (c5d051b270d0dde2f2e5f3d384a17ee38081d427)
+== restore plan folder
+a215f5bce689a724c6a41bda696f13f586b62562 a215f5bce689a724c6a41bda696f13f586b62562
+4c8338eca02108c31bb8eed90844261fdc1b7268 4c8338eca02108c31bb8eed90844261fdc1b7268
+227679d449a449d2be19f55d599e6c7eb3986052 227679d449a449d2be19f55d599e6c7eb3986052
+3f49f1f3500f670885912b608de38f0016eb4aae 3f49f1f3500f670885912b608de38f0016eb4aae
+44fe1fd0cab13a8a50c21c05d833a31fdd07a50f 44fe1fd0cab13a8a50c21c05d833a31fdd07a50f
+d0bf3858517c399cc08b8dcd90da046467711571 d0bf3858517c399cc08b8dcd90da046467711571
+1fb6182f1f7e4a2cc58c6dba7bad175f79042e6377355027f22dc44f82e7964b  docs/qim/q13_route_certification_20261215/metroflow_boundary.rs
+5c6b64893a9012e24111880735d2384aeb395bab8bef6b89375fe0c2058f4cf9  docs/qim/q13_route_certification_20261215/check.rs
+== structure checker
+test tests::start_and_resume ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+tests exit=0
+graph build ok
+PLAN_ONLY nodes=27 edges=30
+eligible after declared evidence check: ["B00"]
+PLAN_ONLY nodes=27 edges=30
+eligible after declared evidence check: ["R02", "R07"]
+PLAN_ONLY nodes=27 edges=30
+invalidate: C03 C04 C05 C06 C09 C10 V01 V02 V03 P01 P02
+== retire superseded bundles
+new bundle verifies
+retire 178723cde203864213d63fd8a51c0231f8c71fc074e0436e8cffad4482e88d29 800747753 /mnt/extdrive/metroflow_q10_recovery_20261214/backup/urban_traffic_demo_q10_rc_523d4a6cb606.bundle
+retire 68855979b1205b5c239b49d5d1f4fb44aa33cfcccd39cf99bcdf7f4b05cc70e2 797508473 /mnt/extdrive/metroflow_q11_release_20261215/backup/urban_traffic_demo_q11_rc_4a44e0ba5919.bundle
+retire 1d99db7010629acb243dab34cbd12299b14d4f1ce888b7b07f0c129a580ec0d7 797457229 /mnt/extdrive/metroflow_q11_release_20261215/backup/urban_traffic_demo_q11_rc_66f9e0a47b53.bundle
+/dev/nvme0n1p2  982293172224  758733971456  173585920000  82% /
+/dev/sda2      4000650883072 2494312091648 1506338791424  63% /mnt/extdrive
+7fc4e451 Merge pull request #42 from cosmosapjw-quantum/research/city-generator-v2-20261207
+7fc4e451556d13196a7656bb42f787ccfc0db650
+aaba6a40593d0fb5f1a25a850a608f52f12da6f1

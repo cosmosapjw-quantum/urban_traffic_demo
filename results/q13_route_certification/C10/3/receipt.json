@@ -1,0 +1,20 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C10",
+  "attempt": 3,
+  "source": "2ee7f17dfc6f310fcd7d35c9cb5bad45413538ec",
+  "executed_at": "2026-12-19T19:44:00+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "9798690670563cd4e0cdfa340b0bb796781d855acdad8abc274f5b20311e8c2a",
+  "status": "VERIFIED",
+  "exit": 0,
+  "units": "seconds, KiB, trips",
+  "expected": "No failures, no excluded optimum or changed valid result",
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "claim": "Pin derived cost checks and current reruns. Approval requires third C10, V01 and V02 attempts and V03.",
+  "command": "Repeat C10/1 gate, plan, negative and CLI tests, with new C02-C06 and C09 attempts.",
+  "measured": "20 passes. 400582 pairs. Candidate rejects --require-approved. See replay.time, replay.json, false-exact.log and tests.log.",
+  "unresolved": [
+    "Await isolated installation and third audit."
+  ]
+}

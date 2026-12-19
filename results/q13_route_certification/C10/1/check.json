@@ -1,0 +1,11 @@
+{
+"candidate":"459b78c27023a18b2c1560a8f1896204b142e532c6ed4690e4b61d2771b323ba",
+"claim":"Offline reconstruction of city route witnesses, intervals, policy comparisons, resource checks and product criteria. Approval is read separately.",
+"command":"git research cargo build --release --locked --offline -p metroflow-control --bin metroflow-q13-release-gate --bin metroflow; metroflow plan validate --root .; metroflow-q13-release-gate --root .; cargo test --locked -p metroflow-control --test q13_gate --test q10_release_gate --test q09_plan_v1_5_gate --test cli --bin metroflow-q13-release-gate; false-exact.sh B N",
+"exit":0,
+"expected":"400582 pairs, historical plans preserved, no fabricated approval, reject missing, duplicate, mismatched, inverted, relabelled or censored data, faster feasible path and 920s.",
+"measured":"20 tests passed. All paired rows replayed in 47.10 s with 297916 KiB peak RSS. Candidate --require-approved rejected. Raw capture content inventory in artifacts/q13_route_certification/raw/SHA256SUMS. The initial file/directory collision in scratch and an unrelated legacy symlink failure in the negative fixture were corrected and rerun.",
+"units":"Seconds, KiB, links and trips.",
+"before":"v1.5.1 had no Q13 gate. Retained PLAN_1_5_1.json byte for byte; Q10 gate checks the historical contract.",
+"unresolved":["Full V01, independent V02, approval and publication are separate. Replaying certificates does not independently prove every city lower bound."]
+}

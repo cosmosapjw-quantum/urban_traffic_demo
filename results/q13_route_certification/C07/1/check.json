@@ -1,0 +1,11 @@
+{
+  "claim": "Independent R10 branch. Rust-only Q12 queue reproduction on 9 original and 5 judge pulses plus zero capacity, zero duration and one million steps; per-step equality and conservation.",
+  "before": "Injected one-step delay error failed 3/3, exit 101. See negative.log.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_queue -- --nocapture",
+  "exit": 0,
+  "expected": "No failed tests or excluded optima",
+  "measured": "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s\nwall_s=0.82 rss_kib=207420",
+  "unresolved": [
+    "No Python AutoSim adoption. CPU and GPU selection remains C08."
+  ]
+}

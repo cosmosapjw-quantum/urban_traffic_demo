@@ -1,0 +1,11 @@
+{
+  "claim": "R03 prefix lower bound, replayed upper. Only globally FIFO maps qualify for single-label certification. Walk merges equal exit bits, no depth cutoff. Batch cache scoped to graph and target.",
+  "before": "R10/1/baseline.log: 54 s false Exact; overflow replay returned infinity and stale reverse table falsely disconnected a 3 s route (RED, exit 101 each).",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test metroflow_boundary --test q13_oracle --test q10_route_solver --test q10_route_oracle -- --nocapture",
+  "exit": 0,
+  "expected": "No failed tests or excluded optima",
+  "measured": "status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nwall_s=11.21 rss_kib=779748",
+  "unresolved": [
+    "No approximate inverse or reverse-distance pruning retained. C03 tests stronger bounds; C04 exercises limits."
+  ]
+}

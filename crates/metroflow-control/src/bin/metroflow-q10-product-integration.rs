@@ -316,6 +316,125 @@ fn run_or_reuse_sim(
     ))
 }
 
+// Reconstruct the displayed link stocks independently of the HTML renderer.
+// Compare every observed frame, including every folded dedicated bus cell.
+fn audit_frames(sp: &Value, day: &Value, folded: bool) -> Result<Value> {
+    let index = |v: &Value| {
+        v.as_u64()
+            .and_then(|x| usize::try_from(x).ok())
+            .ok_or("invalid link index")
+    };
+    let n = index(&sp["link_count"])?;
+    let parents = if folded {
+        let p = day["transit_row_parent_links"]
+            .as_array()
+            .ok_or("missing parents")?;
+        require(
+            !p.is_empty() && day["transit_row_orig_cells"] == n,
+            "invalid fold",
+        )?;
+        p.iter()
+            .map(index)
+            .collect::<std::result::Result<Vec<_>, _>>()?
+    } else {
+        require(
+            day.get("transit_row_parent_links").is_none(),
+            "unexpected fold",
+        )?;
+        vec![]
+    };
+    require(
+        n > 0 && parents.iter().all(|&p| p < n),
+        "invalid physical links",
+    )?;
+    let frames = sp["frames"].as_array().ok_or("missing frames")?;
+    require(
+        frames.len() == 95 && sp["unobserved_digest_times_s"] == json!([86400.0]),
+        "observation horizon",
+    )?;
+    let mut current = Vec::<[f64; 4]>::new();
+    let mut checks = json!({});
+    let number = |v: &Value| {
+        v.as_f64()
+            .filter(|x| x.is_finite() && *x >= 0.)
+            .ok_or("invalid stock")
+    };
+    let row = |v: &Value| -> Result<[f64; 4]> {
+        require(v.as_array().is_some_and(|a| a.len() == 5), "invalid row")?;
+        Ok([
+            number(&v[0])?,
+            number(&v[1])?,
+            number(&v[2])?,
+            number(&v[3])?,
+        ])
+    };
+    let minutes = day["series_per_minute"]
+        .as_array()
+        .ok_or("missing minutes")?;
+    for (i, frame) in frames.iter().enumerate() {
+        let time = 900. * (i + 1) as f64;
+        let raw = &day["state_digests"][i];
+        require(
+            frame["time_s"] == time && raw["time_s"] == time,
+            "wrong frame time",
+        )?;
+        let rows = frame["rows"].as_array().ok_or("missing rows")?;
+        match frame["encoding"].as_str() {
+            Some("dense") if rows.len() == n => {
+                current = rows.iter().map(row).collect::<Result<_>>()?
+            }
+            Some("delta") if current.len() == n => {
+                let mut seen = vec![false; n];
+                for entry in rows {
+                    let link = index(&entry[0])?;
+                    require(link < n && !seen[link], "duplicate or missing link")?;
+                    seen[link] = true;
+                    current[link] = row(&entry[1])?;
+                }
+            }
+            _ => return Err("invalid spatial encoding".into()),
+        }
+        let minute = minutes
+            .iter()
+            .find(|m| m[0].as_f64() == Some(time))
+            .ok_or("missing minute")?;
+        for (k, key) in ["mass", "pending", "entered", "exited"].iter().enumerate() {
+            let values = raw["cells"][key].as_array().ok_or("missing cells")?;
+            require(values.len() == n + parents.len(), "wrong cell count")?;
+            let mut expected = values[..n]
+                .iter()
+                .map(number)
+                .collect::<std::result::Result<Vec<_>, _>>()?;
+            for (j, &parent) in parents.iter().enumerate() {
+                expected[parent] += number(&values[n + j])?;
+            }
+            require(
+                current.iter().zip(&expected).all(|(r, &x)| r[k] == x),
+                &format!("frame {i} ledger mismatch {key}"),
+            )?;
+            if k < 2 {
+                let total = expected.iter().sum::<f64>();
+                require(
+                    number(&frame[["total_atoms", "total_pending"][k]])? == total
+                        && number(&minute[k + 1])? == total,
+                    "minute total mismatch",
+                )?;
+            }
+        }
+        if let Some(label) = match i {
+            0 => Some("first_900s"),
+            47 => Some("middle_43200s"),
+            94 => Some("last_85500s"),
+            _ => None,
+        } {
+            checks[label] = json!({"frame_index":i,"time_s":time,"total_atoms":frame["total_atoms"],"total_pending":frame["total_pending"],"links_checked":n,"nonempty_links":current.iter().filter(|r|r[0]>0.).count(),"raw_ledger_mismatches":0});
+        }
+    }
+    Ok(
+        json!({"checked_frames":checks,"ledger_frames_verified":frames.len(),"busrow_folded_count":parents.len()}),
+    )
+}
+
 fn run_spatial_replay_frontend_audit(
     root: &Path,
     metroflow_bin: &Path,
@@ -390,20 +509,15 @@ fn run_spatial_replay_frontend_audit(
     fs::write(&html_p, &html_stdout).map_err(|e| e.to_string())?;
     let html_sha = file_sha(&html_p)?;
 
-    // Independent Python stdlib (-S) verifier: compares embedded HTML `#native-data`
-    // decoded frames (first, middle=43200s, last observed) against raw `day.json`
-    // cell stocks & `series_per_minute`, checks censoring marker (`unobserved_digest_times_s`),
-    // checks viewport scaling at 1280x720, 1920x1080, 2560x1440 with zero truncation/omission,
-    // and checks zero scientific imports in `frontend/src`.
+    let ledger = audit_frames(&read_json(&sp_p)?, &read_json(day_p)?, expect_busrow_fold)?;
+    // Python checks only the frontend serialization, presentation and imports.
     let py_audit = r#"
 import ast, json, math, pathlib, re, sys
 
-html_path, sp_path, tm_path, day_path, fe_src, expect_fold = sys.argv[1:7]
-expect_fold = (expect_fold == "1")
+html_path, sp_path, tm_path, fe_src = sys.argv[1:5]
 html = pathlib.Path(html_path).read_text("utf-8")
 sp = json.loads(pathlib.Path(sp_path).read_text("utf-8"))
 tm = json.loads(pathlib.Path(tm_path).read_text("utf-8"))
-day = json.loads(pathlib.Path(day_path).read_text("utf-8"))
 
 assert "<iframe" not in html, "forbidden iframe in frontend HTML"
 m = re.search(r'<script id="native-data" type="application/json">(.*?)</script>', html, re.S)
@@ -419,66 +533,6 @@ assert sp["unobserved_digest_times_s"] == [86400.0], f"unexpected unobserved: {s
 assert "not observed" in html, "censoring/unobserved marker missing in HTML"
 
 n = sp["link_count"]
-parents = day.get("transit_row_parent_links")
-if expect_fold:
-    assert parents is not None and len(parents) > 0, "expected transit_row_parent_links"
-    assert day.get("transit_row_orig_cells") == n
-else:
-    assert parents is None, "unexpected transit_row_parent_links on non-trow arm"
-
-# Decode all 95 frames from dense/delta encoding
-cur = [[0, 0, 0, 0, 0.0] for _ in range(n)]
-decoded = {}
-for idx, f in enumerate(frames):
-    if f["encoding"] == "dense":
-        cur = [list(r) for r in f["rows"]]
-    else:
-        for li, row in f["rows"]:
-            cur[li] = list(row)
-    assert sum(r[0] for r in cur) == f["total_atoms"]
-    assert sum(r[1] for r in cur) == f["total_pending"]
-    if idx in (0, 47, 94):
-        decoded[idx] = (f["time_s"], f["total_atoms"], f["total_pending"], [list(r) for r in cur])
-
-# Cross-check first (0, 900s), middle (47, 43200s), last (94, 85500s) against raw day.json state_digests
-minute_map = {int(r[0]): (int(r[1]), int(r[2])) for r in day["series_per_minute"]}
-digests = day["state_digests"]
-checked_frames = {}
-for idx, label_f in ((0, "first_900s"), (47, "middle_43200s"), (94, "last_85500s")):
-    ts, tot_a, tot_p, rows = decoded[idx]
-    raw_d = digests[idx]
-    assert abs(raw_d["time_s"] - ts) < 1e-6
-    assert minute_map[int(round(ts))] == (tot_a, tot_p), f"minute mismatch at {ts}"
-    cells = raw_d["cells"]
-    exp_m = list(cells["mass"][:n])
-    exp_p = list(cells["pending"][:n])
-    exp_e = list(cells["entered"][:n])
-    exp_o = list(cells["exited"][:n])
-    if parents:
-        for k, pidx in enumerate(parents):
-            ri = n + k
-            exp_m[pidx] += cells["mass"][ri]
-            exp_p[pidx] += cells["pending"][ri]
-            exp_e[pidx] += cells["entered"][ri]
-            exp_o[pidx] += cells["exited"][ri]
-    mismatches = 0
-    nonempty = 0
-    for li in range(n):
-        if rows[li][0] != exp_m[li] or rows[li][1] != exp_p[li] or rows[li][2] != exp_e[li] or rows[li][3] != exp_o[li]:
-            mismatches += 1
-        if rows[li][0] > 0:
-            nonempty += 1
-    assert mismatches == 0, f"{label_f} raw ledger mismatches={mismatches}"
-    checked_frames[label_f] = {
-        "frame_index": idx,
-        "time_s": ts,
-        "total_atoms": tot_a,
-        "total_pending": tot_p,
-        "nonempty_links": nonempty,
-        "links_checked": n,
-        "raw_ledger_mismatches": mismatches,
-    }
-
 # Multi-resolution viewport bounds & zero truncation/omission audit
 vb = sp["view_box"]
 assert len(vb) == 4 and all(math.isfinite(x) for x in vb) and vb[2] > 0 and vb[3] > 0
@@ -529,8 +583,6 @@ print(json.dumps({
     "frames_observed": len(frames),
     "unobserved_digest_times_s": sp["unobserved_digest_times_s"],
     "link_count": n,
-    "busrow_folded_count": len(parents) if parents else 0,
-    "checked_frames": checked_frames,
     "viewport_resolutions": resolutions,
     "frontend_scientific_imports": len(sci_imports),
     "html_bytes": len(html.encode("utf-8")),
@@ -546,16 +598,18 @@ print(json.dumps({
             pstr(&html_p)?,
             pstr(&sp_p)?,
             pstr(&tm_p)?,
-            pstr(day_p)?,
             py_path,
-            if expect_busrow_fold { "1" } else { "0" }.into(),
         ],
         &[],
         &[],
         None,
     )?;
-    let audit_val: Value =
+    let mut audit_val: Value =
         serde_json::from_slice(&py_out).map_err(|e| format!("{label} parse py audit: {e}"))?;
+    audit_val
+        .as_object_mut()
+        .ok_or("frontend audit")?
+        .extend(ledger.as_object().ok_or("ledger audit")?.clone());
     Ok(json!({
         "spatial_wall_s": sp_wall,
         "replay_wall_s": tm_wall,
@@ -568,6 +622,22 @@ print(json.dumps({
 }
 
 fn main() -> Result<()> {
+    let opts: Vec<_> = std::env::args().skip(1).collect();
+    if opts.first().is_some_and(|x| x == "--audit-frames") {
+        require(
+            opts.len() == 4 && matches!(opts[3].as_str(), "folded" | "plain"),
+            "expected spatial day folded|plain",
+        )?;
+        println!(
+            "{}",
+            audit_frames(
+                &read_json(Path::new(&opts[1]))?,
+                &read_json(Path::new(&opts[2]))?,
+                opts[3] == "folded"
+            )?
+        );
+        return Ok(());
+    }
     let args: Vec<String> = std::env::args().collect();
     require(
         args.len() == 10,

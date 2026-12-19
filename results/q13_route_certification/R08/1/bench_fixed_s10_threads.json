@@ -1,0 +1,156 @@
+{
+  "all_fifo": false,
+  "arm_dir": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q09_prod.3k0VVuDW/n04_route/runs/fixed/coarse",
+  "budgets": {
+    "pass1": [
+      50000,
+      100000,
+      0
+    ],
+    "pass2": [
+      400000,
+      400000,
+      0
+    ]
+  },
+  "expost_load_s": 0.269157987,
+  "graph_build_s": 0.035084388,
+  "load_trips_s": 0.026163777,
+  "loadavg_at_end": "9.16 15.18 20.15 9/6242 936961",
+  "manifest": "/home/cosmosapjw/metroflow_city_morphology_raw_20261207/q09_prod.3k0VVuDW/input/connected/closure0.manifest.sparse.json",
+  "mode": "fixed",
+  "n_cells": 5432,
+  "n_queries": 2862,
+  "n_trips_total": 28613,
+  "non_fifo_cell_count": 3041,
+  "runs": [
+    {
+      "aggregate_s": 0.000090139,
+      "final_digest": "77b4a16e0c17f417",
+      "final_digest_with_expansions": "e7489229339085b9",
+      "final_status": {
+        "Exact": 2613,
+        "UnresolvedExpansionLimit": 249
+      },
+      "lower_above_replay": 0,
+      "mean_regret": [
+        4600.917850658041,
+        4641.003072965863,
+        0
+      ],
+      "pass1_digest_with_expansions": "bb07e70e7e4c64f2",
+      "pass1_expansions_max": 50000,
+      "pass1_expansions_total": 13327638,
+      "pass1_s": 7.053401934,
+      "pass1_status": {
+        "Exact": 2602,
+        "UnresolvedExpansionLimit": 260
+      },
+      "pass2_expansions_total": 100503721,
+      "pass2_s": 48.442464379,
+      "pass2_trips": 2862,
+      "replay_bit_mismatch": 0,
+      "replay_s": 0.008208487,
+      "threads": 1,
+      "vmhwm_kb_after_pass1": 166916,
+      "vmhwm_kb_after_pass2": 183860
+    },
+    {
+      "aggregate_s": 0.000123593,
+      "final_digest": "77b4a16e0c17f417",
+      "final_digest_with_expansions": "e7489229339085b9",
+      "final_status": {
+        "Exact": 2613,
+        "UnresolvedExpansionLimit": 249
+      },
+      "lower_above_replay": 0,
+      "mean_regret": [
+        4600.917850658041,
+        4641.003072965863,
+        0
+      ],
+      "pass1_digest_with_expansions": "bb07e70e7e4c64f2",
+      "pass1_expansions_max": 50000,
+      "pass1_expansions_total": 13327638,
+      "pass1_s": 1.27224642,
+      "pass1_status": {
+        "Exact": 2602,
+        "UnresolvedExpansionLimit": 260
+      },
+      "pass2_expansions_total": 100503721,
+      "pass2_s": 10.591402147,
+      "pass2_trips": 2862,
+      "replay_bit_mismatch": 0,
+      "replay_s": 0.008654445,
+      "threads": 6,
+      "vmhwm_kb_after_pass1": 217896,
+      "vmhwm_kb_after_pass2": 418476
+    },
+    {
+      "aggregate_s": 0.000095419,
+      "final_digest": "77b4a16e0c17f417",
+      "final_digest_with_expansions": "e7489229339085b9",
+      "final_status": {
+        "Exact": 2613,
+        "UnresolvedExpansionLimit": 249
+      },
+      "lower_above_replay": 0,
+      "mean_regret": [
+        4600.917850658041,
+        4641.003072965863,
+        0
+      ],
+      "pass1_digest_with_expansions": "bb07e70e7e4c64f2",
+      "pass1_expansions_max": 50000,
+      "pass1_expansions_total": 13327638,
+      "pass1_s": 0.824201433,
+      "pass1_status": {
+        "Exact": 2602,
+        "UnresolvedExpansionLimit": 260
+      },
+      "pass2_expansions_total": 100503721,
+      "pass2_s": 6.335760263,
+      "pass2_trips": 2862,
+      "replay_bit_mismatch": 0,
+      "replay_s": 0.005761249,
+      "threads": 12,
+      "vmhwm_kb_after_pass1": 418476,
+      "vmhwm_kb_after_pass2": 723328
+    },
+    {
+      "aggregate_s": 0.000106259,
+      "final_digest": "77b4a16e0c17f417",
+      "final_digest_with_expansions": "e7489229339085b9",
+      "final_status": {
+        "Exact": 2613,
+        "UnresolvedExpansionLimit": 249
+      },
+      "lower_above_replay": 0,
+      "mean_regret": [
+        4600.917850658041,
+        4641.003072965863,
+        0
+      ],
+      "pass1_digest_with_expansions": "bb07e70e7e4c64f2",
+      "pass1_expansions_max": 50000,
+      "pass1_expansions_total": 13327638,
+      "pass1_s": 0.696555439,
+      "pass1_status": {
+        "Exact": 2602,
+        "UnresolvedExpansionLimit": 260
+      },
+      "pass2_expansions_total": 100503721,
+      "pass2_s": 5.252944695,
+      "pass2_trips": 2862,
+      "replay_bit_mismatch": 0,
+      "replay_s": 0.0076931,
+      "threads": 24,
+      "vmhwm_kb_after_pass1": 723328,
+      "vmhwm_kb_after_pass2": 1228256
+    }
+  ],
+  "schema": "metroflow.q13.bench.v1",
+  "stride": 10,
+  "vmhwm_kb_after_expost": 166916,
+  "vmhwm_kb_after_graph": 166916
+}

@@ -1,0 +1,8 @@
+r03 witness: checks=424 viol_g=0 viol_v151_f_free=100 viol_v151_f_tgt=88 viol_r04=0
+r03 random instances=3000 prefix_checks=279899 viol_g=0 viol_v151_f_free=37540 viol_v151_f_tgt=92 viol_r04=0 zero_progress_steps=0
+r03 first_v151_f_tgt_violation t0=39524.50000000010186341 path=[0, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107] prefix_cell=5 f_tgt=130.49999999998541966 completion_cost=76.49999999985448085
+r03 stagnation t=100000 free=3.637978807091713e-12 fl(t+free)==t: true
+r03 label_at_cell106 path=(1,4) entry=39538.49999999995634425 final_exit=39655.00000000000000000
+r03 label_at_cell106 path=(2,5) entry=39540.49999999995634425 final_exit=39600.99999999995634425
+r03 overflow fl(MAX+MAX)=inf (rejected as non-finite by the contract)
+exit=0

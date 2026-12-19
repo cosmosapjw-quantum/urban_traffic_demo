@@ -1,0 +1,11 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/lib.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/release/build/metroflow-rust/9c665f315736df39/out/_metroflow_rust-9c665f315736df39)
+
+running 4 tests
+test fabric_eval::edt_empty_grid_has_no_sites ... ok
+test fabric_eval::edt_q12_tests::edt_matches_reference_on_street_like_lines ... ok
+test fabric_eval::edt_q12_tests::edt_matches_brute_force_on_small_grids ... ok
+test fabric_eval::edt_q12_tests::edt_matches_reference_on_random_and_edge_shapes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 588 filtered out; finished in 0.04s

@@ -1,0 +1,5 @@
+accepted [[0,0,-1]]
+test invalid_raw_delays_and_turns_must_not_be_silently_dropped ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Command exited with non-zero status 101
+wall_s=0.52 rss_kib=221636

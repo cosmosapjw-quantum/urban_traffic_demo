@@ -1,0 +1,6 @@
+.route.trip_id=1	Error: "row identity"
+.route.lower_s=(.route.upper_s+1)	Error: "invalid path or bound"
+.route.incumbent_path=[]	Error: "empty path"
+.censored=true	Error: "row identity"
+.regret_s[0]=-1	Error: "regret mismatch"
+.	Error: "short legacy"

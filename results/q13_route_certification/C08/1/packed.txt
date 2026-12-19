@@ -1,0 +1,2 @@
+0000000000842900   842e71:	66 0f 66 e5          	pcmpgtd %xmm5,%xmm4
+0000000000842900   842ecb:	66 0f 66 dc          	pcmpgtd %xmm4,%xmm3

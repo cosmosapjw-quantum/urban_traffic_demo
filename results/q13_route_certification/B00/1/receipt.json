@@ -1,0 +1,97 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "B00",
+ "attempt": 1,
+ "title": "기준선과 복구",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T15:24:17+09:00/2026-12-15T15:33:00+09:00",
+ "source": {
+  "repository": "cosmosapjw-quantum/urban_traffic_demo",
+  "patch_branch": "research/metroflow-q13-route-certification",
+  "patch_base_commit": "7fc4e451556d13196a7656bb42f787ccfc0db650",
+  "patch_base_tree": "aaba6a40593d0fb5f1a25a850a608f52f12da6f1",
+  "patch_base_is": "origin/main = peeled v1.5.1",
+  "plan_commit": "0dfbe197f8d1826ad68b3776ae9bbf64448adbc8",
+  "plan_source_branch": "research/metroflow-perf-gpu-20261215",
+  "plan_folder_restored_with": "git restore --source=0dfbe197f8d1826ad68b3776ae9bbf64448adbc8 --worktree -- docs/qim/q13_route_certification_20261215"
+ },
+ "tools": {
+  "rustc": "1.100.1 (20ddd0171 2026-11-25), rustup stable up to date",
+  "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+  "lean": "leanprover/lean4:v4.36.0 (elan)",
+  "git": "2.43.0",
+  "gh": "2.45.0",
+  "host": "x86_64 Linux, 24 hardware threads, 62 GiB RAM"
+ },
+ "inputs": [
+  {"path": "AGENTS.md", "committed_blob": "8226df710cbe42ad7933d714b31f623d99552c00", "committed_sha256": "b5dc13b8bcd82a26770875d88783347d776e0df78b9951c41fe2bcac01a54780", "worktree_blob": "c5d051b270d0dde2f2e5f3d384a17ee38081d427", "worktree_sha256": "aef2c17f9b97091cda7424e6a9a6d859e15b6330396383a9dd7bd471b75fa74c", "worktree_state": "uncommitted user change (+16 lines, local research storage defaults) preserved in place across the branch switch and copied to the external backup folder; not staged, stashed, reset or committed"},
+  {"path": "docs/qim/PLAN.json", "sha256": "59f5a367f39e20cd92943dfa41b1025b6b31701ecf2d23a06696d8f45af656e8", "expected_sha256": "59f5a367f39e20cd92943dfa41b1025b6b31701ecf2d23a06696d8f45af656e8"},
+  {"path": "docs/qim/RESEARCH_SSOT_KO.md", "sha256": "c70c9d3184c5bd01f3ec6a4516ebe428041e7c4a14f49eadeb9255db6265c447"},
+  {"path": "results/q11_first_production_release_20261215/rc2/receipt.json", "sha256": "da178d11d760fd41bcfba181a8edd22151e04d8dd6f966ffc136272bec5e6858"},
+  {"path": "docs/qim/q13_route_certification_20261215/metroflow_boundary.rs", "sha256": "1fb6182f1f7e4a2cc58c6dba7bad175f79042e6377355027f22dc44f82e7964b", "expected_sha256": "1fb6182f1f7e4a2cc58c6dba7bad175f79042e6377355027f22dc44f82e7964b"},
+  {"path": "docs/qim/q13_route_certification_20261215/check.rs", "sha256": "5c6b64893a9012e24111880735d2384aeb395bab8bef6b89375fe0c2058f4cf9"},
+  {"path": "crates/metroflow-control/src/q10_tdsp.rs", "blob": "790911e71c23ad08f787bd9c7fc508f38f30f1f3", "sha256": "8d9f9ed3e5058c796f716ebb184c6c96229336fc4dd3bf8b2ee7b84dcb5c68c5", "note": "same blob on origin/main and on the Q12 source branch"}
+ ],
+ "prior_receipts": [
+  {"path": "results/q11_first_production_release_20261215/rc2/receipt.json", "sha256": "da178d11d760fd41bcfba181a8edd22151e04d8dd6f966ffc136272bec5e6858"}
+ ],
+ "remote_state_at_start": {
+  "main": "7fc4e451556d13196a7656bb42f787ccfc0db650",
+  "research/metroflow-perf-gpu-20261215": "0dfbe197f8d1826ad68b3776ae9bbf64448adbc8",
+  "research/city-generator-v2-20261207": "66f9e0a47b538ec6ae73061ec838a9f5356ccc7e",
+  "tags": {"v1.5.0": ["aefd9ffea3604259f47d0d2cedca5b231deab561", "01c80b432344f94209daaa198bb1eb007839fc7f"], "v1.5.1": ["38b0b859d3767a6d7d440e4a97fc8c005cd5db49", "7fc4e451556d13196a7656bb42f787ccfc0db650"]},
+  "other_tags": 0,
+  "existing_q13_refs_or_receipts": 0,
+  "github_release_latest": "v1.5.1 (published 2026-12-15T05:15:43Z)"
+ },
+ "local_state_at_start": {
+  "worktree": "metroflow_city_morphology_20261207 on research/metroflow-perf-gpu-20261215 at 0dfbe197, only AGENTS.md modified",
+  "other_worktrees": ["metroflow_q05_replay_20261205 [research/adaptive-routing-rkte-execution-20261205], untouched"],
+  "processes_with_cwd_in_repo": 0,
+  "unrelated_host_load": "other projects running (12-thread campaign, 5 HDL simulations, a survey, a local llama-server on the GPU); recorded for later timing nodes"
+ },
+ "q12_separation": {
+  "q12_source_tip": "0dfbe197f8d1826ad68b3776ae9bbf64448adbc8",
+  "q12_crates_diff_vs_main": "7 files, +534/-4: metroflow-rust Cargo.toml, build.rs, src/fabric_eval.rs, src/gpu/edt.cu, src/gpu_edt.rs, src/lib.rs, src/v1_road.rs",
+  "decision": "not merged into the patch branch; C08 re-measures each Q12 change as an independent candidate"
+ },
+ "checks": [
+  {"claim": "patch branch starts at origin/main = v1.5.1 and the user's AGENTS.md edit survives", "command": "git switch -c research/metroflow-q13-route-certification --no-track origin/main", "exit": 0, "expected": "HEAD 7fc4e451, worktree AGENTS.md blob c5d051b2", "measured": "HEAD 7fc4e451, tree aaba6a40, AGENTS.md blob c5d051b2"},
+  {"claim": "plan folder restored byte-identically from the plan commit", "command": "git hash-object vs git rev-parse 0dfbe197:<file> for 6 files", "exit": 0, "expected": "6/6 equal", "measured": "6/6 equal"},
+  {"claim": "advisory structure checker", "command": "rustc --edition=2021 -D warnings --test check.rs; ./tests", "exit": 0, "expected": "all tests pass", "measured": "8 passed, 0 failed"},
+  {"claim": "checker ready/impact outputs match README", "command": "graph ready; graph ready B00 B01 R01; graph impact C03", "exit": 0, "expected": "[B00]; [R02, R07]; C03 and all later dependants", "measured": "[\"B00\"]; [\"R02\", \"R07\"]; C03 C04 C05 C06 C09 C10 V01 V02 V03 P01 P02 (27 nodes, 30 edges)"},
+  {"claim": "repository backup restorable", "command": "git bundle create --all; git bundle verify; fetch into a scratch bare repo; compare 5 key files, the witness and 5 refs", "exit": 0, "expected": "all equal", "measured": "548 refs (210 archive refs), 5/5 files, witness 1fb6182f, 5/5 refs equal; bundle wall 14.29 s, max RSS 719404 kB"}
+ ],
+ "backup": {
+  "bundle": "metroflow_q13_route_certification_20261215/backup/urban_traffic_demo_q13_b00_7fc4e451556d_0dfbe197f8d1.bundle (external drive)",
+  "bundle_sha256": "0d8847cd1d6bf9cb4822710d6f98c7d5bdc8a93929ae135133bc7e6684f497d6",
+  "bundle_bytes": 801070456,
+  "agents_md_worktree_copy": "metroflow_q13_route_certification_20261215/backup/AGENTS.md.worktree.c5d051b270d0dde2f2e5f3d384a17ee38081d427 (sha256 aef2c17f9b97091cda7424e6a9a6d859e15b6330396383a9dd7bd471b75fa74c)",
+  "restore_command": "git init --bare R.git && git -C R.git fetch <bundle> 'refs/*:refs/*'"
+ },
+ "retired_superseded_backups": [
+  {"file": "metroflow_q10_recovery_20261214/backup/urban_traffic_demo_q10_rc_523d4a6cb606.bundle", "sha256": "178723cde203864213d63fd8a51c0231f8c71fc074e0436e8cffad4482e88d29", "bytes": 800747753, "heads": 547, "heads_missing_in_new_bundle": 0},
+  {"file": "metroflow_q11_release_20261215/backup/urban_traffic_demo_q11_rc_4a44e0ba5919.bundle", "sha256": "68855979b1205b5c239b49d5d1f4fb44aa33cfcccd39cf99bcdf7f4b05cc70e2", "bytes": 797508473, "heads": 2, "heads_missing_in_new_bundle": 0},
+  {"file": "metroflow_q11_release_20261215/backup/urban_traffic_demo_q11_rc_66f9e0a47b53.bundle", "sha256": "1d99db7010629acb243dab34cbd12299b14d4f1ce888b7b07f0c129a580ec0d7", "bytes": 797457229, "heads": 2, "heads_missing_in_new_bundle": 0}
+ ],
+ "restore_list": {
+  "repository": "the B00 bundle above, or GitHub refs main/tags v1.5.0, v1.5.1/research branches",
+  "release_v1_5_1_assets": "GitHub Release v1.5.1 (5 assets) and the sealed copy metroflow_q11_release_20261215/release_evidence_rc2/dist_v1.5.1 on the external drive; publication readback metroflow_q11_release_20261215/publish/v1_5_1_publish_record.json",
+  "q12_evidence": "results/q12_perf_gpu_20261215/ at 0dfbe197 and the raw q12 folder beside the checkout",
+  "q10_policy_inputs": "results/q10_release_recovery/C06/1/policy.json and C06/2/policy.json in main",
+  "unique_failures": "metroflow_boundary.rs witness (plan folder); original exact V03 BLOCKED record in docs/qim/PLAN.json historical_exact; Q10 external evidence folder metroflow_q10_recovery_20261214"
+ },
+ "storage": {
+  "git_research_status": {"available_bytes": 173625303040, "level": "low", "shortfall_bytes": 76374696960},
+  "nvme_free_bytes_before": 173594873856,
+  "nvme_free_bytes_after": 173585920000,
+  "extdrive_free_bytes_before": 1504744226816,
+  "extdrive_free_bytes_after": 1506338791424,
+  "plan": "large batches go to shared targets, streamed outputs or the external drive after git research admit; timing runs stay on the NVMe"
+ },
+ "unresolved": [
+  "NVMe free space is below the 250 GB projection target; every large batch needs git research admit first",
+  "unrelated host load is high; C08 timing needs a recorded load and may need a quieter window"
+ ],
+ "raw_logs": ["b00_backup.log", "b00_mutate.log"]
+}

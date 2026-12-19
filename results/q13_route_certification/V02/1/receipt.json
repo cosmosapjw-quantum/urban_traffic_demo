@@ -1,0 +1,13 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "V02",
+  "attempt": 1,
+  "source": "f3ed7cf9b2b6040880b3a507d8f167c484787edb",
+  "candidate": "459b78c27023a18b2c1560a8f1896204b142e532c6ed4690e4b61d2771b323ba",
+  "inputs_and_predecessors_sha256": "34c5a07feb7106d8de0b8dbb9a9581c7e9386a0778ab4f0c9b3c2c9d48a44653",
+  "status": "FAILED",
+  "exit": 101,
+  "command": "cargo test --locked -p metroflow-control --test q13_input",
+  "before": "The loader dropped negative delays before validating the graph. One contract violation. C02/2 contains original RED and correction.",
+  "review": "Independent source reviewer found no solver blocker and requested a mapping to 64321fbb. The V01 evidence commit adds only listed files. git diff --exit-code 64321fbb f3ed7cf9 -- crates frontend Cargo.lock docs .github passed. Recheck final tree separately."
+}

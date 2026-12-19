@@ -1,0 +1,11 @@
+r05 inverse samples=808020 v151_below_exact_sup=0 max_shortfall_ulps=0
+r05 inverse_binade_edges samples=96000 v151_below_exact_sup=0 max_shortfall_ulps=0
+r05 cap samples=1000000 exact_cap_above_fl(t0+U)=8537 exact_cap_above_v151_cap=0
+r05 witness optimum_cut_by ["v151_f_tgt"]
+r05 survival term=v151_f_free instances_tested=2996 optimum_cut=0
+r05 survival term=v151_f_tgt instances_tested=2996 optimum_cut=1
+r05 survival term=v151_backward instances_tested=2996 optimum_cut=0
+r05 survival term=r04_bound instances_tested=2996 optimum_cut=0
+r05 survival term=exact_backward instances_tested=2996 optimum_cut=0
+r05 combinations=31 failing=16 safe_combinations=[["v151_f_free"], ["v151_backward"], ["v151_f_free", "v151_backward"], ["r04_bound"], ["v151_f_free", "r04_bound"], ["v151_backward", "r04_bound"], ["v151_f_free", "v151_backward", "r04_bound"], ["exact_backward"], ["v151_f_free", "exact_backward"], ["v151_backward", "exact_backward"], ["v151_f_free", "v151_backward", "exact_backward"], ["r04_bound", "exact_backward"], ["v151_f_free", "r04_bound", "exact_backward"], ["v151_backward", "r04_bound", "exact_backward"], ["v151_f_free", "v151_backward", "r04_bound", "exact_backward"]]
+exit=0

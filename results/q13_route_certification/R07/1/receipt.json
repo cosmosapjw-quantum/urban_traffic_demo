@@ -1,0 +1,24 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R07",
+ "attempt": 1,
+ "title": "후회와 검열",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T16:20:00+09:00",
+ "source": {"head_before_commit": "930005c195351d70e498fed473ec72b0ad6e399f", "product_formulas": ["q10_theory.rs trip_regret_interval", "q10_theory.rs outward_mean_regret", "q10_theory.rs OutwardCarTrip::road_cost_s and is_horizon_censored", "bin/metroflow-q10-policy-eval.rs certify_arm"]},
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)"},
+ "prior_receipts": [{"path": "results/q13_route_certification/R01/1/receipt.json", "commit": "43437fae120623075e9454e2219d44b2baa36a7a"}],
+ "inputs": [{"path": "results/q13_route_certification/lab/q13_lab.rs", "sha256": "42a0bf3a542ac860242447a3328dfd77391a2d74d2f644fcae901fd20e3aa139"}, {"path": "results/q10_release_recovery/C06/2/policy.json", "fields_read": "arms.*.horizon_censored_outward_trips, interval_dominance.*"}],
+ "command": "rustc --edition=2021 -O -D warnings lab/q13_lab.rs -o q13_lab && ./q13_lab r07",
+ "exit": 0,
+ "propositions": [
+  {"id": "R07.1", "claim": "L <= b* <= U implies [C-U]+ <= [C-b*]+ <= [C-L]+ and the 1-ulp outward step keeps it after rounding", "measured": "2,000,000 samples, 0 exact regrets outside"},
+  {"id": "R07.2", "claim": "the outward-rounded mean contains the exact mean in any summation order", "measured": "400 means (n 1..30,000), 0 outside; returned bounds changed with order in 200/200"},
+  {"id": "R07.3", "claim": "with a capped realized cost the regret upper bound is invalid", "measured": "example reported [5400,5500] vs true [10250,10350]"},
+  {"id": "R07.4", "claim": "a false Exact (L=U>b*) underestimates the regret upper bound by U-b*", "measured": "witness: 54.00000000004366 s"}
+ ],
+ "existing_record": {"file": "results/q10_release_recovery/C06/2/policy.json", "uncontrolled_censored_outward": {"frozen_q09": 24535, "fresh_q10_c04": 24535}, "other_arms_censored": 0, "uncontrolled_mean_upper_reported_s": [34705.32589218852, 34704.38157889781], "status_of_that_upper": "not an upper bound (24,535 censored rows)"},
+ "outputs": {"lab_r07.out": "687f5d173b740f84e4b3ab7f0dc175da17ce99036f6095f95c9f5f67f17f6ec4"},
+ "rules_for_C06": ["censored rows get regret upper +inf", "mean upper +inf when any censored row", "reduction verdicts use improved-arm upper and control lower only", "count rows changed by the C02 fix"],
+ "unresolved": ["the latest censored counts are compared in C06 after recomputation"]
+}

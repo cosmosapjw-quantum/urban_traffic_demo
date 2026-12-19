@@ -427,7 +427,7 @@ fn primary_qim_contract_and_historical_exact_are_distinct() {
     assert_eq!(rv["scope"], "committed_repo_artifacts_only");
     assert_eq!(rv["external_q04_raw_verified"], false);
     // The v1.5.x release line (v1.5.0, and v1.5.1 since the Q10 V03 promotion) is self-contained.
-    let release_line = rv["version"] == "1.5.0" || rv["version"] == "1.5.1";
+    let release_line = rv["version"] == "1.5.0" || rv["version"] == "1.5.1" || rv["version"] == "1.5.2";
     if release_line {
         assert!(
             (rv["production_release_status"] == "APPROVED" && rv["release_accepted"] == true)

@@ -1,0 +1,22 @@
+test qim_grid::tests::evaluate_external_grid ... ignored, set METROFLOW_Q08_GRID to a complete four-grid raw directory
+test qim_replay::benchmark::actual_input_bench ... ignored, explicit actual-input performance experiment
+test qim_replay::benchmark::simd_candidate_bench ... ignored, explicit SIMD candidate experiment; not production
+test qim_spatial::spatial_benchmark::actual_sparse_scan ... ignored, explicit actual-data benchmark
+test native_campaign_retains_negative_grid_result_and_recomputes_mfd ... ignored, set METROFLOW_Q08_ROOT to the native campaign directory containing grid/ and probe/
+test v1_engine::v1_qim_engine::native_stream::cost_benchmark::actual_qim_stream_cost ... ignored, explicit actual stream row cost benchmark
+test v1_engine::v1_qim_engine::snapshot::tests::qim_snapshot_matched_copy_benchmark ... ignored, isolated matched copy benchmark; --ignored --nocapture --test-threads=1
+test v1_engine::v1_qim_engine::tests::adaptive_a10_native_fixture ... ignored, run with a predeclared A10 case ID, arm and output directory
+test v1_road::exact_interval_sweep_tests::benchmark_original_naive_scan_vs_event_sweep_selection_only ... ignored
+test v1_road::lineage_shadow::shadow_storage_benchmark::benchmark_immutable_lineage_vs_eager_retained_rows ... ignored
+test v1_road::v1_qim_road::tests::qim_export_g5_cases ... ignored
+test v1_road::v1_qim_road::tests::qim_export_reference_cases ... ignored
+test v1_road::v1_served_view_bench::measured_served_view ... ignored, explicit bounded performance measurement
+test archived_validation::archived_folds ... ignored, needs the archived 109-town dataset
+test adaptive_growth::full_q04::audit::actual_capacity_controls::actual_valley_n1_capacity_valid_and_resealed_overload ... ignored, explicit C09 retained-data control; requires output path, launches no physics
+test adaptive_growth::physical_slots::tests::physical_slots_native_process_helper ... ignored, subprocess fixture, launched by physical_slots tests
+test fabric_city_and_109_town_calibration_match_python_oracle ... ignored, requires METROFLOW_Q06_RAW_DIR flagship and frozen reference JSON
+test parallel_k1_matches_sequential_on_flagship_manifest ... ignored, requires METROFLOW_Q06_RAW_DIR flagship corpus
+test flagship_3600s_matches_c07_bit_exact_state_digest_with_scratch_reuse ... ignored, requires METROFLOW_Q06_RAW_DIR flagship corpus
+test flagship_dynamic_routing_and_parallel_observers_are_bit_identical ... ignored, requires METROFLOW_Q06_RAW_DIR flagship corpus
+test flagship_qimstat5_threads_and_restart_match ... ignored, 24-hour external signalized city; use a release build
+test day_with_midlink_service_preserves_passengers_and_meets_transit_gates ... ignored, 24-hour external native network; run the release test under the simulation limits

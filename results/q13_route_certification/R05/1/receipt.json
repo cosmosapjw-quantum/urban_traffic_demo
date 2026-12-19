@@ -1,0 +1,31 @@
+{
+ "schema": "metroflow.q13.node_receipt.v1",
+ "node": "R05",
+ "attempt": 1,
+ "title": "역방향 제거 조건",
+ "status": "VERIFIED",
+ "executed_at": "2026-12-15T16:05:00+09:00",
+ "source": {"head_before_commit": "ab53ab125bb96587c8722f3d6b238e855f982cb5", "product_formulas": ["q10_tdsp.rs backward_latest_entry", "q10_tdsp.rs backward_prune (cap_hi = next_up(next_up(t0+U)))", "q10_tdsp.rs is_fifo_cell detection", "q10_tdsp.rs solve_trip_inner incumbents and early Exact"]},
+ "tools": {"rustc": "1.100.1 (20ddd0171 2026-11-25)"},
+ "prior_receipts": [{"path": "results/q13_route_certification/R04/1/receipt.json", "commit": "ab53ab125bb96587c8722f3d6b238e855f982cb5"}, {"path": "results/q13_route_certification/R02/1/receipt.json", "commit": "5fad19b58125d16dd3b15f22fcfd452b765df391"}],
+ "inputs": [{"path": "results/q13_route_certification/lab/q13_lab.rs", "sha256": "d5c79e18ea7cfc39ca5a064b5594f9f90e1e146c01d528db66f039329f601f86"}],
+ "command": "rustc --edition=2021 -O -D warnings lab/q13_lab.rs -o q13_lab && ./q13_lab r05 3000",
+ "exit": 0,
+ "measurements": {
+  "inverse_random": {"samples": 808020, "v151_below_exact_sup": 0},
+  "inverse_binade_edges": {"samples": 96000, "v151_below_exact_sup": 0},
+  "cost_cap": {"samples": 1000000, "exact_cap_above_fl_t0_plus_U": 8537, "exact_cap_above_v151_two_ulp_cap": 0},
+  "optimum_survival_runner_up_incumbent": {"instances_tested": 2996, "cut_by": {"v151_f_free": 0, "v151_f_tgt": 1, "v151_backward": 0, "r04_bound": 0, "exact_backward": 0}, "witness_cut_by": ["v151_f_tgt"]},
+  "combinations": {"total": 31, "failing": 16, "failing_rule": "every failing combination contains v151_f_tgt"}
+ },
+ "verdicts": {
+  "v151_f_free": "rejected (R03 violations; no proof)",
+  "v151_f_tgt": "rejected (cuts the witness optimum)",
+  "initial_incumbents": "kept (replayed real paths)",
+  "v151_backward_two_ulp": "not proven; replaced by exact per-bin bisection inverse and exact T_max",
+  "fifo_early_exit": "kept only on top of the exact backward corridor",
+  "early_exact": "kept only with proven bounds (g, f_R04)"
+ },
+ "outputs": {"lab_r05.out": "dac38e64421127b0b7925ce80907842c6b46ee8cd98aa5649462a72c8f73d2e7"},
+ "unresolved": ["no formal proof that the two-ulp inverse margin always suffices; not needed because the exact inverse replaces it"]
+}

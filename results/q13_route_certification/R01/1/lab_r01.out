@@ -1,0 +1,15 @@
+R01 cost definition checks
+witness (1,4) fl_entry=39600.00000000000000000 bin=660 fl_cost=130.49999999989813659 bits=4638795577121829376 matches_product=true | exact_entry=39600.00000000014551970739 bin=660 exact_cost=130.50000000004365630079
+witness (1,5) fl_entry=39601.00000000000000000 bin=660 fl_cost=131.49999999989813659 bits=4638830761493918208 matches_product=true | exact_entry=39601.00000000014551970739 bin=660 exact_cost=131.50000000004365630079
+witness (2,4) fl_entry=39601.00000000000000000 bin=660 fl_cost=131.49999999989813659 bits=4638830761493918208 matches_product=true | exact_entry=39601.00000000014551970739 bin=660 exact_cost=131.50000000004365630079
+witness (2,5) fl_entry=39599.99999999995634425 bin=659 fl_cost=76.49999999985448085 bits=4635083625866450944 matches_product=true | exact_entry=39600.00000000010186396171 bin=660 exact_cost=130.50000000000000055511
+witness_replica_matches_product_bits=true
+bin_exactness boundary_points=4000 mismatches=0 random_points=2000000 mismatches=0
+closure_formula_example t=3.96910831692986e3 (bits 4660946576566455988) closure_end=21358.59309145736551727 t+(x-t)=21358.59309145736187929 ulps_off=-1
+closure_formula_example t=3.086874748496305e4 (bits 4674214350654483363) closure_end=64761.04044500085728941 t+(x-t)=64761.04044500086456537 ulps_off=1
+closure_formula_example t=1.4240347243202505e4 (bits 4669054328017197890) closure_end=59346.75096770430536708 t+(x-t)=59346.75096770429809112 ulps_off=-1
+closure_formula_divergence samples=2000000 differing=54357
+edge nan_minus_t0_max0=0 inf_minus_inf_max0=0 (replay_path returns this as cost)
+edge start_eq_target cost=2 (through(start,t0)-t0, positive)
+edge post_horizon bin(90000)=1439 delay_used=5 cost=10
+edge adjacent_closures_merged entry_at_15 exit=31

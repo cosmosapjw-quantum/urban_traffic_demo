@@ -1,0 +1,17 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C05",
+  "attempt": 4,
+  "source": "0e93b8a6f3eec4365fbd6389776bbae779dc0d2b",
+  "executed_at": "2026-12-19T19:35:00+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "c8191d418542ecc999315edc6a19346f00d213e2f7dc3e66fe93d56511d83ef9",
+  "status": "VERIFIED",
+  "exit": 0,
+  "units": "seconds, KiB, trips",
+  "expected": "No failures, no excluded optimum or changed valid result",
+  "claim": "Repeat after V02 raw ingestion fix without changing the solve or any tolerance.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_input --test q13_oracle --test q13_bounds --test q13_budget --test metroflow_boundary --test q10_route_oracle --test q10_route_solver --test q10_theory_suite -- --nocapture",
+  "measured": "tests.log with time and RSS. C05 also repeats C05/2 Lean and simulator checks.",
+  "unresolved": []
+}

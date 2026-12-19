@@ -1,0 +1,1832 @@
+{
+  "admission": "whole-footprint",
+  "calendar_legs": 4,
+  "calendar_totals_fluid": [
+    11.11111111111111,
+    7.2,
+    0.0
+  ],
+  "car_travel_time_s": {
+    "outward_release_to_completion": {
+      "count": 4,
+      "max": 722.9,
+      "mean": 722.9,
+      "p50": 722.9,
+      "p95": 722.9
+    },
+    "return_release_to_completion": {
+      "count": 4,
+      "max": 17.89953473848891,
+      "mean": 17.89953473848891,
+      "p50": 17.89953473848891,
+      "p95": 17.89953473848891
+    },
+    "road_offer_to_exit": {
+      "count": 8,
+      "max": 722.9,
+      "mean": 370.39976736924444,
+      "p50": 722.9,
+      "p95": 722.9
+    }
+  },
+  "cargo_kg": {
+    "delivered": 0.0,
+    "requested": -0.0
+  },
+  "causal_event_audit": {
+    "bus_road_exit_lag": null,
+    "events": [
+      {
+        "count": 0,
+        "kind": 0,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "offer"
+      },
+      {
+        "count": 0,
+        "kind": 1,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "arrive"
+      },
+      {
+        "count": 0,
+        "kind": 2,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "internal"
+      },
+      {
+        "count": 0,
+        "kind": 3,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "bus_depart"
+      },
+      {
+        "count": 0,
+        "kind": 4,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "freight_release"
+      },
+      {
+        "count": 0,
+        "kind": 5,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "bus_group_arrive"
+      },
+      {
+        "count": 0,
+        "kind": 6,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_release"
+      },
+      {
+        "count": 0,
+        "kind": 7,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_at_stop"
+      },
+      {
+        "count": 0,
+        "kind": 8,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_done"
+      },
+      {
+        "count": 0,
+        "kind": 9,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_run_start"
+      },
+      {
+        "count": 0,
+        "kind": 10,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_bus_stop"
+      },
+      {
+        "count": 0,
+        "kind": 11,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_bus_depart"
+      },
+      {
+        "count": 0,
+        "kind": 12,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_check_doors"
+      },
+      {
+        "count": 0,
+        "kind": 13,
+        "lag_max_s": 0.0,
+        "lag_sum_s": 0.0,
+        "name": "mm_check_idle_doors"
+      }
+    ],
+    "scope": "whole run; strictly positive scheduled-time clamp lag, retained in checkpoint"
+  },
+  "clock_event_audit": {
+    "boundary_visits": 7218,
+    "prefix_replays": 10,
+    "preview_steps": 7218,
+    "scope": "whole run; actual event-driver work counters retained in checkpoint",
+    "zero_settlements": 14436
+  },
+  "executable_sha256": "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0",
+  "freight": {
+    "consignment_delivery_delay_s": {
+      "count": 0
+    },
+    "consignment_owners": 0,
+    "consignments": 0,
+    "consignments_delivered": 0,
+    "plan": {
+      "cargo_kg": -0.0,
+      "consignments": 0,
+      "consignments_with_cargo": 0,
+      "dispatch_waves": 0,
+      "extension_routes": 0,
+      "fluid_truck_equivalents": -0.0,
+      "legacy_per_source_trucks": 0,
+      "legs": 0,
+      "max_truck_load_kg": 0.0,
+      "planned_truck_path_m": -0.0,
+      "policy": "consolidated-depot-tours",
+      "stops": 0,
+      "tours_planned": 0,
+      "trucks": 0,
+      "unrouted_stop_to_stop_legs": 0
+    },
+    "truck_legs_on_road_or_pending": 0,
+    "trucks_completed": 0,
+    "trucks_dispatched": 0
+  },
+  "hourly": [
+    {
+      "admissions": 6.0,
+      "hour": 0,
+      "max_atoms_on_road": 6.0,
+      "max_node_iterations": 3.0,
+      "max_pending": 0.0,
+      "node_iterations": 86685.0,
+      "sinks": 6.0,
+      "transfers": 21.0,
+      "wall_s": 0.008839148000000028
+    },
+    {
+      "admissions": 4.0,
+      "hour": 1,
+      "max_atoms_on_road": 1.0,
+      "max_node_iterations": 2.0,
+      "max_pending": 0.0,
+      "node_iterations": 86596.0,
+      "sinks": 4.0,
+      "transfers": 0.0,
+      "wall_s": 0.0030830759999999993
+    }
+  ],
+  "integerization": {
+    "audit": {
+      "by_destination_cell": {
+        "bound_violations_abs_lt_runs": 0,
+        "groups": 1,
+        "groups_abs_ge_1": 0,
+        "groups_abs_ge_2": 0,
+        "groups_fluid_ge_100": 0,
+        "groups_fluid_ge_100_within_2_plus_3_sqrt": 0,
+        "max_abs": 0.4444444444444442,
+        "max_rel_where_fluid_ge_10": 0.0,
+        "max_runs": 1,
+        "mean_abs": 0.4444444444444442,
+        "median_abs": 0.4444444444444442,
+        "p95_abs": 0.4444444444444442
+      },
+      "by_leg": {
+        "bound_violations_abs_lt_runs": 0,
+        "groups": 1,
+        "groups_abs_ge_1": 0,
+        "groups_abs_ge_2": 0,
+        "groups_fluid_ge_100": 0,
+        "groups_fluid_ge_100_within_2_plus_3_sqrt": 0,
+        "max_abs": 0.4444444444444442,
+        "max_rel_where_fluid_ge_10": 0.0,
+        "max_runs": 1,
+        "mean_abs": 0.4444444444444442,
+        "median_abs": 0.4444444444444442,
+        "p95_abs": 0.4444444444444442
+      },
+      "by_link_volume": {
+        "bound_violations_abs_lt_runs": 0,
+        "groups": 6,
+        "groups_abs_ge_1": 0,
+        "groups_abs_ge_2": 0,
+        "groups_fluid_ge_100": 0,
+        "groups_fluid_ge_100_within_2_plus_3_sqrt": 0,
+        "max_abs": 0.4444444444444442,
+        "max_rel_where_fluid_ge_10": 0.0,
+        "max_runs": 1,
+        "mean_abs": 0.4444444444444442,
+        "median_abs": 0.4444444444444442,
+        "p95_abs": 0.4444444444444442
+      },
+      "by_origin_cell": {
+        "bound_violations_abs_lt_runs": 0,
+        "groups": 1,
+        "groups_abs_ge_1": 0,
+        "groups_abs_ge_2": 0,
+        "groups_fluid_ge_100": 0,
+        "groups_fluid_ge_100_within_2_plus_3_sqrt": 0,
+        "max_abs": 0.4444444444444442,
+        "max_rel_where_fluid_ge_10": 0.0,
+        "max_runs": 1,
+        "mean_abs": 0.4444444444444442,
+        "median_abs": 0.4444444444444442,
+        "p95_abs": 0.4444444444444442
+      },
+      "by_origin_destination": {
+        "bound_violations_abs_lt_runs": 0,
+        "groups": 1,
+        "groups_abs_ge_1": 0,
+        "groups_abs_ge_2": 0,
+        "groups_fluid_ge_100": 0,
+        "groups_fluid_ge_100_within_2_plus_3_sqrt": 0,
+        "max_abs": 0.4444444444444442,
+        "max_rel_where_fluid_ge_10": 0.0,
+        "max_runs": 1,
+        "mean_abs": 0.4444444444444442,
+        "median_abs": 0.4444444444444442,
+        "p95_abs": 0.4444444444444442
+      },
+      "by_release_hour": {
+        "max_abs": 0.4444444444444442,
+        "rows_hour_fluid_integer": [
+          [
+            0,
+            3.555555555555556,
+            4.0
+          ]
+        ]
+      },
+      "by_window_of_64_legs": {
+        "bound_violations_abs_lt_runs": 0,
+        "groups": 1,
+        "groups_abs_ge_1": 0,
+        "groups_abs_ge_2": 0,
+        "groups_fluid_ge_100": 0,
+        "groups_fluid_ge_100_within_2_plus_3_sqrt": 0,
+        "max_abs": 0.4444444444444442,
+        "max_rel_where_fluid_ge_10": 0.0,
+        "max_runs": 1,
+        "mean_abs": 0.4444444444444442,
+        "median_abs": 0.4444444444444442,
+        "p95_abs": 0.4444444444444442
+      },
+      "car_vehicles": {
+        "fluid": 3.555555555555556,
+        "integer": 4.0
+      },
+      "guaranteed": "one block of consecutive legs in sampling order: |error| < 1; a grouping with r blocks: |error| < r",
+      "sparse_legs_fluid_below_one": {
+        "fluid": -0.0,
+        "integer": -0.0,
+        "legs": 0,
+        "legs_with_0_1_2plus": [
+          0,
+          0,
+          0
+        ]
+      },
+      "unit": "vehicles x replica scale"
+    },
+    "bus_groups": 0,
+    "bus_persons_integer": 0,
+    "car_outward_legs": 1,
+    "car_person_mass_fluid": 4.444444444444445,
+    "car_persons_integer": 5,
+    "car_vehicle_mass_fluid": 3.555555555555556,
+    "car_vehicles_integer": 4,
+    "cargo_requested_kg": -0.0,
+    "freight": {
+      "cargo_kg": -0.0,
+      "consignments": 0,
+      "consignments_with_cargo": 0,
+      "dispatch_waves": 0,
+      "extension_routes": 0,
+      "fluid_truck_equivalents": -0.0,
+      "legacy_per_source_trucks": 0,
+      "legs": 0,
+      "max_truck_load_kg": 0.0,
+      "planned_truck_path_m": -0.0,
+      "policy": "consolidated-depot-tours",
+      "stops": 0,
+      "tours_planned": 0,
+      "trucks": 0,
+      "unrouted_stop_to_stop_legs": 0
+    },
+    "freight_sources": 0,
+    "internal_outward_legs": 0,
+    "internal_person_mass_fluid": -0.0,
+    "internal_persons_integer": 0,
+    "method": "hierarchical systematic sampling, offset 1/2, calendar leg order; golden/plastic/silver per-leg phases",
+    "replica_scale": 1,
+    "unsupported_outward_legs": 1,
+    "unsupported_person_mass_fluid": 1.1111111111111112,
+    "unsupported_persons_integer": 1
+  },
+  "manifest_sha256": "f4e7f07fb9654bc85ed909479880f190ba467607002c3d854c180109e44f1372",
+  "max_atoms_on_road": 6,
+  "max_node_iterations_per_step": 3,
+  "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+clock-events-v1+clock-anchors-v1+route-dyn-u60-r0.15-a60-m2-g300+adaptive-v1-routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal+spillback-causal-v1",
+  "multimodal": null,
+  "offer_entry_audit": {
+    "admission": "offer",
+    "rows": [
+      {
+        "entries_before_offer": 0.0,
+        "first_cell_entries": 8.0,
+        "max_lead_s": 0.0,
+        "mean_lead_s": 0.0,
+        "mode": "car",
+        "releases_after_offer": 0.0
+      },
+      {
+        "entries_before_offer": 0.0,
+        "first_cell_entries": 0.0,
+        "max_lead_s": 0.0,
+        "mean_lead_s": 0.0,
+        "mode": "freight",
+        "releases_after_offer": 0.0
+      },
+      {
+        "entries_before_offer": 0.0,
+        "first_cell_entries": 2.0,
+        "max_lead_s": 0.0,
+        "mean_lead_s": 0.0,
+        "mode": "bus_leg",
+        "releases_after_offer": 0.0
+      }
+    ],
+    "scope": "whole run (kept in the state)"
+  },
+  "original_identity": "native-whole-v1:rust-host-fixture-static:268435456:bounded_bytes_v1:retained_capacity_v3",
+  "peak_rss_bytes": 7544832,
+  "persons": {
+    "completed": [
+      10,
+      0,
+      0,
+      0
+    ],
+    "modes": [
+      "car",
+      "internal",
+      "bus",
+      "unsupported_outward_tree"
+    ],
+    "released": [
+      10,
+      0,
+      0,
+      0
+    ],
+    "requested": [
+      10,
+      0,
+      0,
+      2
+    ],
+    "unreachable": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "unsupported": [
+      0,
+      0,
+      0,
+      2
+    ]
+  },
+  "preview_workspace": {
+    "accepted": 7208,
+    "accounting": "owned backing capacities after route detachment; excludes one fixed process-wide empty route singleton, allocator metadata, fragmentation and active temporaries",
+    "copied_bytes": 27252212,
+    "copied_bytes_accounting": "cumulative semantic payload bytes copied across all snapshots (QimRoadState header, up_node, ledger, QimCell array, and live queue/pending/holes/adaptive_free elements; excludes shared extra_routes Arc refcount, unused VecDeque ring capacity, and allocator metadata)",
+    "deep_clones": 1,
+    "evictions": 0,
+    "max_candidate_backing_bytes": 6440,
+    "max_retained_backing_bytes": 6440,
+    "refreshes": 7217,
+    "rejected": 10,
+    "retained_backing_bytes": 6440,
+    "retention_cap_bytes": 67108864,
+    "scope": "execution since engine construction; private workspace excluded from checkpoint and model identity",
+    "snapshots": 7218,
+    "state_header_bytes": 264,
+    "storage": "reuse"
+  },
+  "product": {
+    "bus": {
+      "passenger_groups": 0,
+      "passengers_alighted": 0,
+      "passengers_boarded": 0,
+      "vehicle_runs_completed": 2,
+      "vehicle_runs_offered": 2
+    },
+    "note": "vehicle trips and person-legs are separate ledgers; bus vehicle runs are not passenger completions",
+    "person_legs": {
+      "completed": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "modes": [
+        "car",
+        "internal_no_road",
+        "bus",
+        "unsupported"
+      ],
+      "requested_supported": [
+        10,
+        0,
+        0
+      ],
+      "unsupported_requested": 2,
+      "unsupported_return_legs_seen": 0
+    },
+    "vehicle_trips": {
+      "classes": [
+        "car",
+        "freight_leg",
+        "bus_run"
+      ],
+      "completed": [
+        8,
+        0,
+        2
+      ],
+      "offered": [
+        8,
+        0,
+        2
+      ]
+    }
+  },
+  "python_runtime_dependency": "none",
+  "replica_scale": 1,
+  "road_law": "kinematic-wave-holes-finite-response",
+  "road_ledger_by_class": [
+    [
+      8.0,
+      8.0,
+      0.0,
+      0.0,
+      11.955581462514033
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0,
+      0.0,
+      2317.1,
+      0.40572103446106667
+    ]
+  ],
+  "road_totals": [
+    10.0,
+    10.0,
+    20521.934955049954,
+    26505.932628485127,
+    0.0,
+    12.3613024969751,
+    0.0
+  ],
+  "route_choice": {
+    "active": true,
+    "adaptive": {
+      "active_contexts": 0,
+      "information_support": "global causal released delays and cell storage occupancy with per-window detour headroom dispersion",
+      "keep_switch_policy_no_path_storage_clock": [
+        8,
+        4,
+        0,
+        0,
+        8
+      ],
+      "pending_snapshots": 1,
+      "seed_consumed": true,
+      "source_time_s": 7080.0,
+      "spillback_causal": true
+    },
+    "car_trips": 8,
+    "counters": {
+      "car_departures_seen": 4,
+      "cost_refreshes": 120,
+      "departure_evaluations": 4,
+      "departure_switches": 0,
+      "enroute_blocked_by_limits": 8,
+      "enroute_evaluations": 8,
+      "enroute_switches": 4,
+      "fifo_snapshot_violations": 5,
+      "routes_created": 1,
+      "settled_labels": 16,
+      "switches_rejected_storage": 0
+    },
+    "dynamic_routes": 1,
+    "fifo_snapshot_violations": 5,
+    "information": "costs from current and past road state, refreshed every update_s; announced closures waited out; no future state",
+    "max_fifo_snapshot_excess_s": 1098.55,
+    "movement_delays": [],
+    "od_rows": 0,
+    "od_snapshots": 0,
+    "spec": "routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal",
+    "switch_rate": 0.5,
+    "trips_switched": 4,
+    "trips_switched_at_departure": 0,
+    "trips_switched_en_route": 4
+  },
+  "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal",
+  "schema": "metroflow_qim_receipt_v1",
+  "series_per_minute": [
+    [
+      60.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      120.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      180.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      240.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      300.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      360.0,
+      5.0,
+      0.0,
+      2.0,
+      0.0,
+      0.0,
+      3.0
+    ],
+    [
+      420.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      480.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      540.0,
+      5.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      3.0
+    ],
+    [
+      600.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      660.0,
+      5.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      720.0,
+      5.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      3.0
+    ],
+    [
+      780.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      840.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      900.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      960.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1020.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1080.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1140.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1200.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1260.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1320.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1380.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1440.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1500.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1560.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1620.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1680.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1740.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1800.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1860.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1920.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      1980.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2040.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2100.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2160.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2220.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2280.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2340.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2400.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2460.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2520.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2580.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2640.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2700.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2760.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2820.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2880.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      2940.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3000.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3060.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3120.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3180.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3240.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3300.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3360.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3420.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3480.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3540.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3600.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3660.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3720.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3780.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3840.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3900.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      3960.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4020.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4080.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4140.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4200.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4260.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4320.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4380.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4440.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4500.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4560.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4620.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4680.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4740.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4800.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4860.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4920.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      4980.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5040.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5100.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5160.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5220.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5280.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5340.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5400.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5460.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5520.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5580.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5640.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5700.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5760.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5820.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5880.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      5940.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6000.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6060.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6120.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6180.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6240.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6300.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6360.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6420.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6480.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6540.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6600.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6660.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6720.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6780.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6840.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6900.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      6960.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      7020.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      7080.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      7140.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      7200.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "state_digests": [
+    {
+      "cells": {
+        "entered": [
+          5.0,
+          5.0,
+          1.0,
+          1.0,
+          1.0,
+          4.0,
+          4.0,
+          5.0,
+          1.0
+        ],
+        "exited": [
+          5.0,
+          5.0,
+          1.0,
+          1.0,
+          1.0,
+          4.0,
+          4.0,
+          5.0,
+          1.0
+        ],
+        "mass": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "jam_census": {
+        "atoms_in_stopped_cells": 0,
+        "cells_gap_below_min_gap": 0,
+        "largest_stopped": [],
+        "nonempty_cells": 0,
+        "stopped_cells": 0,
+        "stopped_cells_without_ready_head": 0,
+        "t": 3600.0
+      },
+      "ledger": [
+        [
+          4.0,
+          4.0,
+          0.0,
+          0.0,
+          11.955581462514033
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.0,
+          2.0,
+          0.0,
+          2317.1,
+          0.40572103446106667
+        ]
+      ],
+      "sha256": "514c83d3c5e3e75be2dc92aac34f467bab6b7e51a5137577e04a91f0783bde1e",
+      "state_bytes": 5603,
+      "stuck_census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [],
+        "t": 3600.0
+      },
+      "time_s": 3600.0,
+      "totals": [
+        6.0,
+        6.0,
+        174.72135954999578,
+        6087.120894031215,
+        0.0,
+        12.3613024969751,
+        0.0
+      ]
+    },
+    {
+      "jam_census": {
+        "atoms_in_stopped_cells": 0,
+        "cells_gap_below_min_gap": 0,
+        "largest_stopped": [],
+        "nonempty_cells": 0,
+        "stopped_cells": 0,
+        "stopped_cells_without_ready_head": 0,
+        "t": 7200.0
+      },
+      "sha256": "b71d5381ade8431ae8f426460325b24545a392b7092baa79dd33b96dc2b26a43",
+      "state_bytes": 6027,
+      "stuck_census": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [],
+        "t": 7200.0
+      },
+      "time_s": 7200.0
+    }
+  ],
+  "step_s": 1.0,
+  "steps": 7200,
+  "threads": 1,
+  "time_s": 7200.0,
+  "timing_s": {
+    "final_check_encode": 0.000027382,
+    "original_registry_build": 0.000318613,
+    "qim_integerize": 0.000145996,
+    "simulation": 0.011922223999999801
+  },
+  "unique_paths": 2,
+  "vehicles": {
+    "completed": [
+      8,
+      0,
+      2
+    ],
+    "modes": [
+      "car",
+      "freight",
+      "bus"
+    ],
+    "offered": [
+      8,
+      0,
+      2
+    ],
+    "on_road": 0,
+    "pending_entry": 0,
+    "trips_created": 10
+  },
+  "wall_s": 0.021697868,
+  "wave_speed_m_s": 5.0
+}

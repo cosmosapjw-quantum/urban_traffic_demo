@@ -1,0 +1,20 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C06",
+  "attempt": 3,
+  "source": "e557e274c835431a7140feb649402de167fed4b8",
+  "executed_at": "2026-12-19T19:42:08+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "127d0ff5211cbd485855383223ac3799ce4add3504e0c98a6351d3daea7d9e2b",
+  "status": "VERIFIED",
+  "exit": 0,
+  "units": "seconds, KiB, trips",
+  "expected": "No failures, no excluded optimum or changed valid result",
+  "claim": "All changed solver executions repeated on all Q09, Q10, fresh and control arms. Identical rows and policy intervals.",
+  "command": "Set W as C06/1, Y as new output, Q as results/q13_route_certification, B N OLD per C06/1 README. bash recompute.sh. Repeat C06/1 regret tests.",
+  "measured": "7 unique corrected solves, 28 named streams equal by cmp, 400582 pairs replayed, policy.json byte identical, six negatives caught. Fresh physics and legacy unchanged. timing.log and regret.log.",
+  "before": "After C02/3 derived free time validation. Recompute all affected solves from unchanged physics.",
+  "unresolved": [
+    "Budget intervals and censoring in C06/1 still apply."
+  ]
+}

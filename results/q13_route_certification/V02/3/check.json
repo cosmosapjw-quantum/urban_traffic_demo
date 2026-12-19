@@ -1,0 +1,11 @@
+{
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "claim": "Independent V02 round 3. A=0 B=0 required omissions=0.",
+  "command": "git research cargo run --locked --offline --release -p metroflow-control --example q13_independent; bash results/q13_route_certification/V02/2/neighbors.sh; check prior gate and mixed binaries against current plan and installed.sha256",
+  "measured": "Four binary64 path costs, 228904 raw path replays (4 arms x 2 versions x 28613) and exact integer sums using units of 2^-60 s fit the reported intervals for both strata. 129 adjacent starts x 4 budgets, bundled B01 tests, eight mutations, ingestion checks, old binary, mixed checksum and malformed help argument handled. See v3.time for checker build and run.",
+  "before": "Two reproduced input defects in V02/1 and V02/2 corrected at C02/2 and C02/3 with all affected reruns.",
+  "review": "Independent read-only reviewer at 893eeb9e confirmed derived-cost rejection before use, current attempts, source mapping and CI. Its only open prerequisite was this receipt. The tested SHA/tree in V01/3/source precede the evidence-only additions listed in added.txt.",
+  "unresolved": [
+    "Replay verifies feasible upper paths and interval arithmetic. Budget-limited lower bounds rely on the validated solver and proof assumptions."
+  ]
+}

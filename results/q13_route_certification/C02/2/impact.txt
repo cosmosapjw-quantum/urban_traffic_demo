@@ -1,0 +1,2 @@
+PLAN_ONLY nodes=27 edges=30
+invalidate: C02 C03 C04 C05 C06 C09 C10 V01 V02 V03 P01 P02
