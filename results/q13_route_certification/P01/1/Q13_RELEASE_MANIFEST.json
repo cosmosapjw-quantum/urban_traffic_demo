@@ -1,0 +1,141 @@
+{
+  "schema": "metroflow.q13.release.v1",
+  "version": "1.5.2",
+  "tag": "v1.5.2",
+  "commit": "811cdae3f2084e044aea8110673efd529a2d2de2",
+  "tree": "ac0cb38658e8dcfb572ec09b43ec7c9783de51b2",
+  "approved_candidate_commit": "13999708868fa20f42657e2198fa912834e9a4ac",
+  "repository": "cosmosapjw-quantum/urban_traffic_demo",
+  "pull_request": 43,
+  "plan_sha256": "3716cc3a0000babb2a0e1cd4cc8dd944be93ebda725800dbe197eaaa12b58a5e",
+  "approval_sha256": "760fcec8639b004f1f2619e3f981661600a07f52745e4b14edd772065c9e5534",
+  "approval": {
+    "version": "1.5.2",
+    "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+    "status": "APPROVED",
+    "receipts": {
+      "C10": "cd7501871888f590b4ed815b10cc22e57f37e644466fbcf2208a8550a586a240",
+      "V01": "eccbd831322b3fb5bce22e29bfac07cb890fb9ee0eec6c1fccf5211e5f22af4f",
+      "V02": "8db07cb92f2186d7599c98727fdfa7ba385dd38f0a808aeea3ead33451c999cf",
+      "V03": "cedc2e9698bbe130c76fa5bc4886fca455fd1d1213d36f04f78d2890022b3b12"
+    }
+  },
+  "gate": {
+    "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+    "comparisons": {
+      "all": {
+        "spillback_enroute_off_vs_fixed": {
+          "cost_only_separation": false,
+          "verdict": "Inconclusive"
+        },
+        "spillback_enroute_on_vs_fixed": {
+          "cost_only_separation": false,
+          "verdict": "Inconclusive"
+        },
+        "spillback_enroute_on_vs_uncontrolled_q08_enroute_on": {
+          "cost_only_separation": true,
+          "verdict": "ProvenReduction"
+        }
+      },
+      "peak": {
+        "spillback_enroute_off_vs_fixed": {
+          "cost_only_separation": false,
+          "verdict": "Inconclusive"
+        },
+        "spillback_enroute_on_vs_fixed": {
+          "cost_only_separation": false,
+          "verdict": "Inconclusive"
+        },
+        "spillback_enroute_on_vs_uncontrolled_q08_enroute_on": {
+          "cost_only_separation": true,
+          "verdict": "ProvenReduction"
+        }
+      }
+    },
+    "nodes": 25,
+    "paired_rows": 400582,
+    "release_accepted": true,
+    "status": "APPROVED",
+    "version": "1.5.2"
+  },
+  "ci": {
+    "conclusion": "success",
+    "headSha": "811cdae3f2084e044aea8110673efd529a2d2de2",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "rust workspace tests",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50480968226/job/155762736464"
+      },
+      {
+        "conclusion": "success",
+        "name": "python frontend tests",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50480968226/job/155762736700"
+      },
+      {
+        "conclusion": "success",
+        "name": "ci gate",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50480968226/job/155766940744"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50480968226"
+  },
+  "candidate_ci": {
+    "conclusion": "success",
+    "headSha": "13999708868fa20f42657e2198fa912834e9a4ac",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "rust workspace tests",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50479250350/job/155757618074"
+      },
+      {
+        "conclusion": "success",
+        "name": "python frontend tests",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50479250350/job/155757618278"
+      },
+      {
+        "conclusion": "success",
+        "name": "ci gate",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50479250350/job/155762507105"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50479250350"
+  },
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "platform": "Ubuntu 24.04 x86_64, CPython 3.12",
+  "package_sha256": "165b4f1f019d1b034f67089ff76bca2b51997507bd8f7e08a9c865c22a004fdb  installed.sha256\na00254ffa89a0b05f5f19a98221c8b362952f7d88f81a84ff0f5a555bba9e2e5  metroflow-v1.5.2-x86_64-linux-cli.tar.zst\ne321c0acd2343977fcb87e8772f6ff6691c8fab024da3da57621ceffde9d62c7  metroflow-v1.5.2-x86_64-linux-python-frontend.tar.zst",
+  "verification_logs_sha256": "89514e778bb16b28d21038e9b42533779b8acb0c84af6b552b040d50c92f297e  workspace.log\n4603a5078f83bd0c16ac25bccdf633d2774fa4e8ded201da86ac72db55fcfd63  frontend.log\n277f42e9b88e99ca952266029a7ee2f47cf08cc8b47b35b528feb4c78a76dd59  installed/gate.json\n5e4e4d5199b4cef2af862dc9837378af575128ef755b887dec2b46aaa6e70941  installed/view.html\n1c649755c2619dab3fb8960f2eb253e98965542dd7d7b3f073da9906808ee237  audit.log\n197b8fe20908e306989705b6b78d1a86617bc535eabe149e078b3cb4f5c2cc3a  neighbors.log",
+  "tests": {
+    "rust_workspace": 1361,
+    "optional_ignored": 22,
+    "atlas": 13,
+    "frontend": 44,
+    "lean_modules": 3,
+    "adjacent_cases": 516,
+    "independent_path_replays": 228904
+  },
+  "optimization": {
+    "adopted": "Rust CPU blocked EDT",
+    "retained": "baseline expansion sum",
+    "excluded": [
+      "CUDA",
+      "Python backend"
+    ]
+  },
+  "limits": [
+    "Unresolved trips retain bounds",
+    "Censored regret upper is infinite",
+    "No strict separation vs fixed",
+    "Mixed closure control still locks",
+    "Spatial frame at 86400 s not observed"
+  ],
+  "rollback": {
+    "tag": "v1.5.1",
+    "commit": "7fc4e451556d13196a7656bb42f787ccfc0db650",
+    "warning": "False Exact on the 54 s regression. Restore separately, preserve inputs, recertify with 1.5.2."
+  },
+  "publication_evidence_ref": "research/metroflow-q13-publication-evidence"
+}

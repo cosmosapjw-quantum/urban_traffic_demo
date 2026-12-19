@@ -1,0 +1,15 @@
+{
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "candidate_commit": "13999708868fa20f42657e2198fa912834e9a4ac",
+  "deploy": "811cdae3f2084e044aea8110673efd529a2d2de2",
+  "tree": "ac0cb38658e8dcfb572ec09b43ec7c9783de51b2",
+  "claim": "Publish approved v1.5.2 via PR 43 and annotated tag, identical tree",
+  "command": "Repeat release workspace and V01 package/install approved, V02 independent and neighbors on candidate. gh pr merge 43 --merge --match-head-commit RC; compare trees, build packages, repeat installation, check both CIs; git tag -a v1.5.2 DEP; git push origin refs/tags/v1.5.2; gh release create --verify-tag",
+  "exit": 0,
+  "expected": "Same tree, 25 receipts, two CIs, six published assets",
+  "measured": "1361 passes, 22 opt-in ignored; 44 frontend passes; independent output identical and neighbor tests passed. Install hashes, archives and gate identical on main. Main CI and all six remote SHA256 verified. Old refs unchanged.",
+  "units": "Seconds and KiB in workspace.time and install.time",
+  "unresolved": [
+    "P02 remote installation pending"
+  ]
+}
