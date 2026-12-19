@@ -1,0 +1,12 @@
+choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+test replay_matches_independent_four_path_enumeration ... ok
+status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448
+test batch_certificate_must_contain_the_feasible_minimum ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

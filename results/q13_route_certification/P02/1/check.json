@@ -1,0 +1,17 @@
+{
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "deploy": "811cdae3f2084e044aea8110673efd529a2d2de2",
+  "tree": "ac0cb38658e8dcfb572ec09b43ec7c9783de51b2",
+  "prior_publication_commit": "dabdb15f12b372139153d1278d4a13eed6074ec3",
+  "claim": "GitHub release v1.5.2 installed and verified from new downloads.",
+  "command": "gh release download v1.5.2; sha256sum -c SHA256SUMS and compare GitHub asset digests. Stream codeload tar.gz/refs/tags/v1.5.2 to empty source directory. Compare with deployment via temporary index. Run reinstall.sh NEW_DIR SOURCE with DOWN=download parent, M=P01, A and Q as artifact and result paths. git research cargo test --release --offline --locked -p metroflow-control --test metroflow_boundary -- --nocapture",
+  "exit": 0,
+  "expected": "main and peeled tag map to approved tree, all six assets and installed digests match, gate approved and two regressions pass",
+  "measured": "13762 tracked entries matched, no extras. Checked CI. Empty HOME and new venv pip --no-cache-dir, isolated imports, CLI, 400582 row pairs, 25 approved prepublication receipts, both scenarios with matching state and trip tables, exact HTML, tagged source 2/2. Existing Rust dependencies reused; source crate recompiled.",
+  "units": "seconds and KiB in test.time and install.time",
+  "before": "Previously returned 130.49999999989814 s, now 76.49999999985448 s.",
+  "unresolved": [
+    "Scientific limits in Q13_RELEASE_MANIFEST.json remain."
+  ],
+  "release_status": "RELEASED_VERIFIED"
+}
