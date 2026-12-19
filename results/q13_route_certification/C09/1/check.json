@@ -1,0 +1,10 @@
+{
+"claim":"Current CPU-only solver satisfies the Q10 coupled city integration contracts with Rust ledger reconstruction on every displayed frame.",
+"command":"Build release --locked --offline binaries listed in binaries.sha256 using git research cargo. From root execute bash results/q13_route_certification/C09/1/run.sh B RAW WORK matrix, morphology and product separately. Then frontend.sh B and cargo tests q13_frames and q10_product_integration.",
+"exit":0,
+"expected":"15 grid pairs, 3 routing grids, service 2x2, 50 and 218 morphology, 100k people 86400s, restart and threads, conservation, LUTI and display parity. Per applicable simulation 7200s and 8 GiB.",
+"measured":"All passed. See matrix.json, loto.json and combined.json from the versioned Q10 drivers. All three coarse route arms matched the C06 trips and link trajectories byte for byte. Product used five Q10 prepared inputs, cross-checked against regenerated matrix files. 63884 vehicles, dedicated service 30020/30020. Combined t1/t8 and restart identical. Three changed blocks and next-demand smoke. 95 observed frames checked in each of two views, three viewports, 4 Rust tests and 44 frontend tests passed.",
+"before":"The prior audit sampled 3 frames in Python. The CLI rejected --audit-frames. The Rust audit now rejects altered intermediate ledgers, repeated delta links and an absent censor marker. Initial 3 optional frontend skips resolved using actual committed C04 receipts and both native commands on the current build.",
+"units":"Seconds, bytes in JSON and KiB for external time. WORK is /mnt/extdrive/metroflow_q13_route_certification_20261215/work/C09/1 for raw.sha256. RAW is the morphology raw root.",
+"unresolved":["Mixed closure is a negative control with locked_end 11102 and 4813/30020 complete at both resolutions, matching Q10. No claim of absence of gridlock on that control.","The 86400 s spatial frame is unobserved. Frontend display tests use current native Q04 commands, not historical binary byte identity."]
+}

@@ -1,0 +1,19 @@
+service/prepared/platform_city.json: OK
+service/prepared/feeder_2160.coarse.manifest.json: OK
+service/prepared/feeder_2160.coarse.mm.json: OK
+cfl/river_weekday_s17/5/manifest.json: OK
+cfl/river_weekday_s17/5/mm.json: OK
+C09 SIM WORK/product/smoke_trow_off_3600s t=1 wall=4.45s OK
+C09 CHECK A (TransitRowMode::Off C04 bit-parity) VERIFIED
+C09 SIM WORK/product/river_luti_combined t=1 wall=468.18s OK
+C09 SIM WORK/product/individual_transit_row t=1 wall=2292.62s OK
+C09 SIM WORK/product/individual_cfl_dyadic t=1 wall=2607.12s OK
+C09 SIM WORK/product/default_product t=1 wall=3034.52s OK
+C09 SIM WORK/product/individual_route_spillback t=1 wall=3126.80s OK
+C09 SIM WORK/product/combined_t1 t=1 wall=3276.25s OK
+C09 SIM WORK/product/combined_t8 t=8 wall=1309.76s OK
+C09 COMBINED SAVE/RESUME save=545.75s resume=181.22s OK
+C09 SPATIAL + REPLAY + PYTHON3 -S FRONTEND AUDIT VERIFIED
+C09 SIM WORK/product/luti_next_demand_smoke_3600s t=1 wall=15.30s OK
+C09 CHECK C (ACCESSIBILITY -> LAGGED DEVELOPMENT -> NEXT DEMAND) VERIFIED
+C09 COMPLETE -> WORK/combined.json

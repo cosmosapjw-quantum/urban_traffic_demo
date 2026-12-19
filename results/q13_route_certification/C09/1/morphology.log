@@ -1,0 +1,4 @@
+C08 sweep-prod done in 85.65s
+C08 fabric-validate-prod (109x2=218) done in 1425.48s
+C08 flagship 24h done: r1=183.1s r2=186.8s save=95.4s resume=77.9s
+C08 COMPLETE -> WORK/loto.json

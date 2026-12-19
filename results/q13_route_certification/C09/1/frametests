@@ -1,0 +1,20 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.27s
+     Running tests/q10_product_integration.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/b583b9d4af2f3c99/out/q10_product_integration-b583b9d4af2f3c99)
+
+running 3 tests
+test c09_spatial_accepts_resumed_dedicated_transit_row_receipt_metadata ... ok
+test c09_spatial_rejects_tampered_transit_row_metadata_and_busrow_conservation_breaks ... ok
+test c09_spatial_folds_transit_row_with_exact_conservation_and_frontend_parity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running tests/q13_frames.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/7b8b0e3b00126a54/out/q13_frames-7b8b0e3b00126a54)
+
+running 1 test
+test replay_checks_every_frame_and_requires_censor_marker ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+wall_s=3.15 rss_kib=228888

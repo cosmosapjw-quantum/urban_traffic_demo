@@ -1,0 +1,621 @@
+{
+  "accessibility_development_next_demand_luti_coupling": {
+    "case": "river_weekday_s17",
+    "combined_day_arm": {
+      "conservation": {
+        "bus_completed": 24150,
+        "bus_requested": 30022,
+        "bus_stranded": 0,
+        "bus_unfinished": 0,
+        "bus_unreachable": 5872,
+        "cargo_delivered_kg": 999.850000000002,
+        "cargo_remaining_kg": 1.1368683772161603e-12,
+        "cargo_requested_kg": 999.8500000000031,
+        "persons_completed": 104994,
+        "persons_released": 112498,
+        "persons_requested": 120002,
+        "road_conservation_residual": 0,
+        "road_exited": 75068,
+        "road_offered": 75068,
+        "road_on_road": 0,
+        "road_pending_entry": 0,
+        "vehicles_completed": 75068,
+        "vehicles_offered": 75068,
+        "vehicles_on_road": 0,
+        "vehicles_pending_entry": 0,
+        "vehicles_residual": 0
+      },
+      "final_state_sha256": "f339dc48ffacdaaa5b21ba3243ae86badd163fcbfa900bbb12118dfffbb42328",
+      "peak_rss_bytes": 3345027072,
+      "physics_audit": {
+        "conservation_violations": 0,
+        "fifo_checks": 1125590,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 57054,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 57054,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 935491,
+        "enroute_evaluations": 96059,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 0,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;cfl=dyadic;transit_row=dedicated;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal;mm=6e27836023ec9fca4308274a0d2259c6dfaabcd437bc3bd1ee335fa81c9282f2",
+      "step_s": 5.0,
+      "threads": 1,
+      "time_s": 86400.0,
+      "transit_row_orig_cells": 3158,
+      "wall_s": 454.512303656,
+      "within_7200s_8gib_product_budget": true
+    },
+    "growth_state_sha256": "29fd8f00b1881bc6685ef22eaa4971aebd1475bbfbc58a8327aab4cff9465c28",
+    "luti_step_wall_s": 2.28931533,
+    "luti_summary": {
+      "accessibility_source_version": "47aba1add42545273652b4c08aebdc1b31cb45c8e2efc25cf783650d7655f38f",
+      "blocks_with_cost": 508,
+      "built_sites": 3,
+      "changed_blocks": [
+        {
+          "added_capacity": 17,
+          "block": "192",
+          "priority": 506,
+          "realized_cost_s": 1035.9911611266073,
+          "residents_after": 361,
+          "residents_before": 91
+        },
+        {
+          "added_capacity": 16,
+          "block": "222",
+          "priority": 507,
+          "realized_cost_s": 952.7018833274021,
+          "residents_after": 346,
+          "residents_before": 106
+        },
+        {
+          "added_capacity": 37,
+          "block": "240",
+          "priority": 505,
+          "realized_cost_s": 929.85517185321,
+          "residents_after": 750,
+          "residents_before": 260
+        }
+      ],
+      "city_identity": "faa8295ea1fdaaf5b7eddc1f39c9699e11b8440f1ff7651d806eb95364922073",
+      "eligible_blocks": 508,
+      "epoch_stamp_s": 86400.0,
+      "growth_model": "fe6ee3e38be89b25fb17e3870493256f7b17971ea556c977e06979144d6f835e",
+      "increment": 1000,
+      "max_access_s": 1800.0,
+      "next_city_identity": "960e32f9b39397e72ac09b550d6b7eeb1c3b875140297ed6243f5e9404be2bbf",
+      "next_manifest": {
+        "calendar_city_identity": "960e32f9b39397e72ac09b550d6b7eeb1c3b875140297ed6243f5e9404be2bbf",
+        "population": 101000.0,
+        "requested_workers": 50500.0,
+        "static_identity": "a8f5126f5f83d2a6eab90b9f2b74866ca0595f887a4358bd0a80b3423849f4c7"
+      },
+      "observations": 508,
+      "pending": 0,
+      "placed": 1000,
+      "sites": 508,
+      "slow_epoch_s": 604800.0,
+      "snapshot_time_s": 43200.0,
+      "status": "APPLIED"
+    },
+    "manifest_dt5_sha256": "62724c183fa2d6f78ca62e70ff02124b1bd4fb544697a82b0869170c76134410",
+    "mm_sha256": "98f96a36afa915c39d2f877af4f31c7ac3aaed506454d12067dd7c0354bbad80",
+    "next_city_snapshot_sha256": "8ffea6a191d8f48788531ff47e281552033ed5d272983f7335863708f4780efd",
+    "next_demand_3600s_smoke": {
+      "conservation": {
+        "bus_completed": 0,
+        "bus_requested": 0,
+        "bus_stranded": 0,
+        "bus_unfinished": 0,
+        "bus_unreachable": 0,
+        "cargo_delivered_kg": 0.0,
+        "cargo_remaining_kg": 999.8500000000031,
+        "cargo_requested_kg": 999.8500000000031,
+        "persons_completed": 0,
+        "persons_released": 196,
+        "persons_requested": 120402,
+        "road_conservation_residual": 0,
+        "road_exited": 0,
+        "road_offered": 0,
+        "road_on_road": 0,
+        "road_pending_entry": 0,
+        "vehicles_completed": 0,
+        "vehicles_offered": 0,
+        "vehicles_on_road": 0,
+        "vehicles_pending_entry": 0,
+        "vehicles_residual": 0
+      },
+      "final_state_sha256": "f24f1650a8ed74abda7cf1c3f0b28bb3c62ad1cf7fba14fc39ecbfe66a0126f7",
+      "physics_audit": {
+        "conservation_violations": 0,
+        "fifo_checks": 0,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0
+      },
+      "wall_s": 15.078687788
+    },
+    "next_manifest_dt5_sha256": "8e138fafb593e554b2b44e050f2f0694b306b4dd4a02b4d0a761d14e4fb41ea7"
+  },
+  "attempt": 2,
+  "budget_scope_note": "Product 100k 86,400s integration adheres to the 7,200 s / 8 GiB operational contract (distinct from C05's dedicated <600 s / <4 GiB event-fast design target).",
+  "diff_identifier": "C09-attempt2-resume-metadata-fullday-off-parity-and-c07-c08-rebind",
+  "executables": {
+    "metroflow_qim_luti_step_sha256": "bbca1f51a945a590b0f91d389ed5cf057e9e27a9d737ab610a0f4752a864d1a3",
+    "metroflow_qim_run_sha256": "af56620c0719b693222dd8e6f82bfbfa9d0eabd6d5e749a015720186e35168df",
+    "metroflow_sha256": "c7ec6160f8809fec3e6bb8678709d1e85b1f63bea1e4f13d94306847627502ad"
+  },
+  "gate_pass": true,
+  "input_commit": "9796a40ddd687a58a6e580c072d57bb5b786a6c0",
+  "node": "C09",
+  "product_mode_matrix_feeder_2160_100k_86400s": {
+    "combined_dyadic_causal_dedicated": {
+      "active_flags_verified": [
+        "cfl=dyadic",
+        "route_spillback=causal",
+        "transit_row=dedicated"
+      ],
+      "post_advance_transit_row_isolation_verified": true,
+      "restart_43200s_parity": {
+        "bit_identical": true,
+        "resume_86400s_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+        "resume_simulation_s": 168.12732838500065,
+        "resume_transit_row_metadata_verified": true,
+        "resume_transit_row_orig_cells": 5438,
+        "save_43200s_sha256": "3d42012203f452132c0c4338cd60563da0d6358cb4689a51951bd2fd7f453216",
+        "save_simulation_s": 533.1000214280007
+      },
+      "route_switches_total": 13,
+      "run_1t": {
+        "conservation": {
+          "bus_completed": 30020,
+          "bus_requested": 30020,
+          "bus_stranded": 0,
+          "bus_unfinished": 0,
+          "bus_unreachable": 0,
+          "cargo_delivered_kg": 999.0499999999998,
+          "cargo_remaining_kg": 4.547473508864641e-13,
+          "cargo_requested_kg": 999.0500000000003,
+          "persons_completed": 119998,
+          "persons_released": 119998,
+          "persons_requested": 119998,
+          "road_conservation_residual": 0,
+          "road_exited": 71910,
+          "road_offered": 71916,
+          "road_on_road": 6,
+          "road_pending_entry": 0,
+          "vehicles_completed": 71910,
+          "vehicles_offered": 71916,
+          "vehicles_on_road": 6,
+          "vehicles_pending_entry": 0,
+          "vehicles_residual": 0
+        },
+        "final_state_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+        "peak_rss_bytes": 1763323904,
+        "physics_audit": {
+          "conservation_violations": 0,
+          "fifo_checks": 1902861,
+          "fifo_violations": 0,
+          "negative_occupancy_cells": 0
+        },
+        "route_choice_counters": {
+          "car_departures_seen": 57058,
+          "cost_refreshes": 1440,
+          "departure_evaluations": 57058,
+          "departure_switches": 13,
+          "enroute_blocked_by_limits": 1625994,
+          "enroute_evaluations": 122085,
+          "enroute_switches": 0,
+          "fifo_snapshot_violations": 10450,
+          "routes_created": 13,
+          "settled_labels": 227157,
+          "switches_rejected_storage": 0
+        },
+        "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;cfl=dyadic;transit_row=dedicated;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal;mm=95fc9da57bdd07e9b45fb01c0b48ac866755bd7760920231d9341d29b11e8bc9",
+        "step_s": 1.25,
+        "threads": 1,
+        "time_s": 86400.0,
+        "transit_row_orig_cells": 5438,
+        "wall_s": 2686.764825838,
+        "within_7200s_8gib_product_budget": true
+      },
+      "threads_1_vs_8_parity": {
+        "bit_identical": true,
+        "t1_43200s_sha256": "3d42012203f452132c0c4338cd60563da0d6358cb4689a51951bd2fd7f453216",
+        "t1_86400s_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+        "t8_43200s_sha256": "3d42012203f452132c0c4338cd60563da0d6358cb4689a51951bd2fd7f453216",
+        "t8_86400s_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+        "t8_peak_rss_bytes": 1789767680,
+        "t8_wall_s": 1292.30245346
+      },
+      "transit_completion_pct": 100.0,
+      "transit_stranded_pct": 0.0
+    },
+    "controls_kept_strictly_separate": true,
+    "default_product": {
+      "conservation": {
+        "bus_completed": 4813,
+        "bus_requested": 30020,
+        "bus_stranded": 0,
+        "bus_unfinished": 25207,
+        "bus_unreachable": 0,
+        "cargo_delivered_kg": 17.755,
+        "cargo_remaining_kg": 981.2950000000003,
+        "cargo_requested_kg": 999.0500000000003,
+        "persons_completed": 51259,
+        "persons_released": 98956,
+        "persons_requested": 119998,
+        "road_conservation_residual": 0,
+        "road_exited": 26606,
+        "road_offered": 54635,
+        "road_on_road": 11102,
+        "road_pending_entry": 16927,
+        "vehicles_completed": 26606,
+        "vehicles_offered": 54635,
+        "vehicles_on_road": 11102,
+        "vehicles_pending_entry": 16927,
+        "vehicles_residual": 0
+      },
+      "final_state_sha256": "3afe958189af3b3c8d9af83b2e087f215d292b7e7d223f19504a53837b658b35",
+      "peak_rss_bytes": 1762263040,
+      "physics_audit": {
+        "conservation_violations": 0,
+        "fifo_checks": 730333,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 0,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 9005,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=95fc9da57bdd07e9b45fb01c0b48ac866755bd7760920231d9341d29b11e8bc9",
+      "step_s": 1.25,
+      "threads": 1,
+      "time_s": 86400.0,
+      "transit_row_orig_cells": null,
+      "wall_s": 2478.308879946,
+      "within_7200s_8gib_product_budget": true
+    },
+    "individual_cfl_dyadic": {
+      "conservation": {
+        "bus_completed": 4813,
+        "bus_requested": 30020,
+        "bus_stranded": 0,
+        "bus_unfinished": 25207,
+        "bus_unreachable": 0,
+        "cargo_delivered_kg": 17.755,
+        "cargo_remaining_kg": 981.2950000000003,
+        "cargo_requested_kg": 999.0500000000003,
+        "persons_completed": 51259,
+        "persons_released": 98956,
+        "persons_requested": 119998,
+        "road_conservation_residual": 0,
+        "road_exited": 26606,
+        "road_offered": 54635,
+        "road_on_road": 11102,
+        "road_pending_entry": 16927,
+        "vehicles_completed": 26606,
+        "vehicles_offered": 54635,
+        "vehicles_on_road": 11102,
+        "vehicles_pending_entry": 16927,
+        "vehicles_residual": 0
+      },
+      "final_state_sha256": "83d148e024d82dc8eae989b869d6989e1430824f9ba5bc439291944d4de6b0e6",
+      "peak_rss_bytes": 1761738752,
+      "physics_audit": {
+        "conservation_violations": 0,
+        "fifo_checks": 730333,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 0,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 9005,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;cfl=dyadic;mm=95fc9da57bdd07e9b45fb01c0b48ac866755bd7760920231d9341d29b11e8bc9",
+      "step_s": 1.25,
+      "threads": 1,
+      "time_s": 86400.0,
+      "transit_row_orig_cells": null,
+      "wall_s": 2588.076444742,
+      "within_7200s_8gib_product_budget": true
+    },
+    "individual_route_spillback": {
+      "conservation": {
+        "bus_completed": 4989,
+        "bus_requested": 30020,
+        "bus_stranded": 0,
+        "bus_unfinished": 25031,
+        "bus_unreachable": 0,
+        "cargo_delivered_kg": 17.755,
+        "cargo_remaining_kg": 981.2950000000003,
+        "cargo_requested_kg": 999.0500000000003,
+        "persons_completed": 51598,
+        "persons_released": 99315,
+        "persons_requested": 119998,
+        "road_conservation_residual": 0,
+        "road_exited": 26727,
+        "road_offered": 54775,
+        "road_on_road": 11079,
+        "road_pending_entry": 16969,
+        "vehicles_completed": 26727,
+        "vehicles_offered": 54775,
+        "vehicles_on_road": 11079,
+        "vehicles_pending_entry": 16969,
+        "vehicles_residual": 0
+      },
+      "final_state_sha256": "98457e30bb32e20bccf76b54c3b8833c3eae6fd706595b5e799187bb2e072402",
+      "peak_rss_bytes": 1762406400,
+      "physics_audit": {
+        "conservation_violations": 0,
+        "fifo_checks": 734634,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 48977,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 48977,
+        "departure_switches": 11,
+        "enroute_blocked_by_limits": 616732,
+        "enroute_evaluations": 75601,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 9153,
+        "routes_created": 11,
+        "settled_labels": 165913,
+        "switches_rejected_storage": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;routing=dynamic;route_update=60;route_rel=0.15;route_abs=60;route_max=2;route_gap=300;enroute=on;adaptive=finite;activity_tau=120;activity_kappa=1;info_latency=60;policy_seed=7;route_spillback=causal;mm=95fc9da57bdd07e9b45fb01c0b48ac866755bd7760920231d9341d29b11e8bc9",
+      "step_s": 1.25,
+      "threads": 1,
+      "time_s": 86400.0,
+      "transit_row_orig_cells": null,
+      "wall_s": 3107.973239858,
+      "within_7200s_8gib_product_budget": true
+    },
+    "individual_transit_row": {
+      "conservation": {
+        "bus_completed": 30020,
+        "bus_requested": 30020,
+        "bus_stranded": 0,
+        "bus_unfinished": 0,
+        "bus_unreachable": 0,
+        "cargo_delivered_kg": 999.0499999999998,
+        "cargo_remaining_kg": 4.547473508864641e-13,
+        "cargo_requested_kg": 999.0500000000003,
+        "persons_completed": 119998,
+        "persons_released": 119998,
+        "persons_requested": 119998,
+        "road_conservation_residual": 0,
+        "road_exited": 71910,
+        "road_offered": 71916,
+        "road_on_road": 6,
+        "road_pending_entry": 0,
+        "vehicles_completed": 71910,
+        "vehicles_offered": 71916,
+        "vehicles_on_road": 6,
+        "vehicles_pending_entry": 0,
+        "vehicles_residual": 0
+      },
+      "final_state_sha256": "aea0a17c78d500f32df44b78408099f3062127dae57664bc4740c459ee9ad184",
+      "peak_rss_bytes": 1763872768,
+      "physics_audit": {
+        "conservation_violations": 0,
+        "fifo_checks": 1902512,
+        "fifo_violations": 0,
+        "negative_occupancy_cells": 0
+      },
+      "route_choice_counters": {
+        "car_departures_seen": 0,
+        "cost_refreshes": 1440,
+        "departure_evaluations": 0,
+        "departure_switches": 0,
+        "enroute_blocked_by_limits": 0,
+        "enroute_evaluations": 0,
+        "enroute_switches": 0,
+        "fifo_snapshot_violations": 10446,
+        "routes_created": 0,
+        "settled_labels": 0,
+        "switches_rejected_storage": 0
+      },
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;transit_row=dedicated;mm=95fc9da57bdd07e9b45fb01c0b48ac866755bd7760920231d9341d29b11e8bc9",
+      "step_s": 1.25,
+      "threads": 1,
+      "time_s": 86400.0,
+      "transit_row_orig_cells": 5438,
+      "wall_s": 2270.374169592,
+      "within_7200s_8gib_product_budget": true
+    },
+    "manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+    "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+    "platform_city_sha256": "44ca662be5d03a5dbeff0c5f2d017ec0e9153c00d40d4f5abf1223fd39c83b98"
+  },
+  "schema": "metroflow.q10.node_receipt.v1",
+  "spatial_replay_and_python_frontend_audit": {
+    "combined_dyadic_causal_dedicated": {
+      "frontend_render_wall_s": 0.239542804,
+      "html_sha256": "5e4e4d5199b4cef2af862dc9837378af575128ef755b887dec2b46aaa6e70941",
+      "python_stdlib_audit": {
+        "busrow_folded_count": 412,
+        "checked_frames": {
+          "first_900s": {
+            "frame_index": 0,
+            "links_checked": 5438,
+            "nonempty_links": 0,
+            "raw_ledger_mismatches": 0,
+            "time_s": 900.0,
+            "total_atoms": 0,
+            "total_pending": 0
+          },
+          "last_85500s": {
+            "frame_index": 94,
+            "links_checked": 5438,
+            "nonempty_links": 6,
+            "raw_ledger_mismatches": 0,
+            "time_s": 85500.0,
+            "total_atoms": 6,
+            "total_pending": 0
+          },
+          "middle_43200s": {
+            "frame_index": 47,
+            "links_checked": 5438,
+            "nonempty_links": 167,
+            "raw_ledger_mismatches": 0,
+            "time_s": 43200.0,
+            "total_atoms": 437,
+            "total_pending": 376
+          }
+        },
+        "frames_observed": 95,
+        "frontend_scientific_imports": 0,
+        "html_bytes": 4479387,
+        "ledger_frames_verified": 95,
+        "link_count": 5438,
+        "unobserved_digest_times_s": [
+          86400.0
+        ],
+        "viewport_resolutions": {
+          "1280x720": {
+            "out_of_bounds_or_truncated": 0,
+            "points_checked": 34594,
+            "scale": 0.14611265058001394,
+            "sections_checked": 2719
+          },
+          "1920x1080": {
+            "out_of_bounds_or_truncated": 0,
+            "points_checked": 34594,
+            "scale": 0.21916897587002093,
+            "sections_checked": 2719
+          },
+          "2560x1440": {
+            "out_of_bounds_or_truncated": 0,
+            "points_checked": 34594,
+            "scale": 0.2922253011600279,
+            "sections_checked": 2719
+          }
+        }
+      },
+      "replay_wall_s": 0.127216485,
+      "spatial_json_sha256": "10f5d16b865de4660b354dfe66abb8aae22c2253a3ea51200219ecdd1e2deb9a",
+      "spatial_wall_s": 0.766319745,
+      "temporal_json_sha256": "e6116e9b3e575904b24408aa706a1e7e0258ee7bf16f4e7e6ff35d459ec13cbb"
+    },
+    "default_product": {
+      "frontend_render_wall_s": 0.208058164,
+      "html_sha256": "5661c308f7dfa180cee78bf1de06749f10a31904a3fd366bbc6330594ebe3ac3",
+      "python_stdlib_audit": {
+        "busrow_folded_count": 0,
+        "checked_frames": {
+          "first_900s": {
+            "frame_index": 0,
+            "links_checked": 5438,
+            "nonempty_links": 0,
+            "raw_ledger_mismatches": 0,
+            "time_s": 900.0,
+            "total_atoms": 0,
+            "total_pending": 0
+          },
+          "last_85500s": {
+            "frame_index": 94,
+            "links_checked": 5438,
+            "nonempty_links": 889,
+            "raw_ledger_mismatches": 0,
+            "time_s": 85500.0,
+            "total_atoms": 11100,
+            "total_pending": 16902
+          },
+          "middle_43200s": {
+            "frame_index": 47,
+            "links_checked": 5438,
+            "nonempty_links": 385,
+            "raw_ledger_mismatches": 0,
+            "time_s": 43200.0,
+            "total_atoms": 5036,
+            "total_pending": 3461
+          }
+        },
+        "frames_observed": 95,
+        "frontend_scientific_imports": 0,
+        "html_bytes": 3550578,
+        "ledger_frames_verified": 95,
+        "link_count": 5438,
+        "unobserved_digest_times_s": [
+          86400.0
+        ],
+        "viewport_resolutions": {
+          "1280x720": {
+            "out_of_bounds_or_truncated": 0,
+            "points_checked": 34594,
+            "scale": 0.14611265058001394,
+            "sections_checked": 2719
+          },
+          "1920x1080": {
+            "out_of_bounds_or_truncated": 0,
+            "points_checked": 34594,
+            "scale": 0.21916897587002093,
+            "sections_checked": 2719
+          },
+          "2560x1440": {
+            "out_of_bounds_or_truncated": 0,
+            "points_checked": 34594,
+            "scale": 0.2922253011600279,
+            "sections_checked": 2719
+          }
+        }
+      },
+      "replay_wall_s": 0.122036251,
+      "spatial_json_sha256": "bfc470824bcaa12cd65ae55fd513da299072824a72c68f25c61efd133f1bf666",
+      "spatial_wall_s": 0.766717011,
+      "temporal_json_sha256": "92bbdbd4bdfd74edb020abc306da9257cc3cbb6fae194ea6e5c08b55d84fa381"
+    }
+  },
+  "status": "VERIFIED",
+  "title": "제품 통합",
+  "transit_row_off_regression_check": {
+    "bit_identical_to_c04": true,
+    "expected_c04_sha256": "c2d44a2026a31bd49b6f54018508dd5e3c46d81f2ef79ce39527c01befd7d131",
+    "full_day_86400s_coarse_sha256": "db5109aae766642e20760c0c1eaf7e0f12727ad0c158fe736443cebc204b23ec",
+    "full_day_86400s_fine_sha256": "f4aabd6ee4dd8ec791c80a2c02339a9692149602e811d8dcdf04a82773d2e566",
+    "full_day_86400s_rustc_1_99_vs_1_100_1_bit_identical": true,
+    "full_day_parity_source": "results/q10_release_recovery/C05/3/timing.json",
+    "observed_sha256": "c2d44a2026a31bd49b6f54018508dd5e3c46d81f2ef79ce39527c01befd7d131",
+    "scenario": "river_weekday_s17_closure0_coarse_3600s",
+    "transit_row_fields_omitted_when_off": true
+  },
+  "upstream_receipts": {
+    "C07": {
+      "path": "results/q10_release_recovery/C07/2/matrix.json",
+      "sha256": "78e97c17ed6ec4f036a0fb42fe216e4108d7aaafbbba456b44756df0cd1be0a6"
+    },
+    "C08": {
+      "path": "results/q10_release_recovery/C08/2/loto.json",
+      "sha256": "7af72bd58b2efeaf45358785a637bc44d5f3f5b11f3863b0f80750a120c64550"
+    }
+  }
+}
