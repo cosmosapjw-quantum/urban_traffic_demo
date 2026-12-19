@@ -1,0 +1,20 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C08",
+  "attempt": 1,
+  "source": "0fb3adf032a591bfd188962a0b830822fd32ab8e",
+  "executed_at": "2026-12-19T17:05:24+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "a068a8678e5c9c1cbc22c23fe0eef62a2fd155d039f4d7b58fd5f8fd3712babc",
+  "status": "VERIFIED",
+  "claim": "Adopt the CPU-only blocked EDT. Keep the released expansion sum. Exclude CUDA and Python compute.",
+  "command": "README.md, sum.sh, RAYON_NUM_THREADS=1 and 8 git research cargo test --offline --release --locked -p metroflow-rust --lib edt_, git research cargo test --locked -p metroflow-control --test q10_perf_reaggregation --test q10_product_integration --test q10_morphology_loto --test q10_release_gate",
+  "exit": 0,
+  "expected": "ABBAAB, same physical results. Six QIM B slots each under 600 s and 4 GiB. Final CPU confirmation on both grids.",
+  "measured": "A/B medians coarse 297.68/291.93 s, fine 327.82/331.38 s. Candidate 289.86 to 344.29 s and at most 169103360 bytes. No consistent improvement. 6P 313.67 and 341.01 s. Four state digests and physical output identical per grid. Six competing runs retained outside medians. 13 maps x 6 exact outputs per lane, sum of medians in seconds 11.43/8.36 CPU EDT and 8.26/8.11 CUDA including transfers. CPU-only rebuild 26/26 identical. 4 EDT tests per thread setting. 2 million Q12 random sums plus fixed cases bitwise equal. 21 historical tests passed.",
+  "before": "Q12 historical coarse contention and incomplete fine evidence. Initial pair comparison included elapsed lock instrumentation, retained first-pair.log. Compare physical fields and preserve timer values separately.",
+  "units": "wall and CPU seconds, RSS bytes in JSON, KiB in rusage. CPU idle measured via proc/stat. Captures relative to RAW/q13/C08/1.",
+  "unresolved": [
+    "CUDA C++ excluded by scope. No universal speedup or standalone SIMD gain claimed. Historical binary and final CPU executable are distinguished."
+  ]
+}

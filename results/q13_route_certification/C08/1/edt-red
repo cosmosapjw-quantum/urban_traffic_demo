@@ -1,0 +1,10 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+   Compiling metroflow-rust v0.1.0 (/home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-rust)
+error[E0432]: unresolved import `super::exact_edt_sq_2d_reference`
+    --> crates/metroflow-rust/src/fabric_eval.rs:2553:34
+     |
+2553 |     use super::{exact_edt_sq_2d, exact_edt_sq_2d_reference};
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ no `exact_edt_sq_2d_reference` in `fabric_eval`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `metroflow-rust` (lib test) due to 1 previous error
