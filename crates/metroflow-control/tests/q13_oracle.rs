@@ -190,3 +190,131 @@ fn stale_reverse_table_cannot_prove_unreachability() {
         .unwrap();
     assert_eq!(r.upper_s, 3.);
 }
+
+#[test]
+fn every_four_cell_topology_with_non_fifo_merge() {
+    use metroflow_control::q10_tdsp::{SolveBudget, SolveStatus, TripQuery};
+    let domain = PathDomain::SimpleCell;
+    let q = TripQuery {
+        trip_id: 0,
+        start: 0,
+        target: 3,
+        t0: 57.,
+    };
+    let mut reachable = 0;
+    for mask in 0..4096u32 {
+        let mut bit = 1;
+        let mut succ = vec![vec![]; 4];
+        for (u, row) in succ.iter_mut().enumerate() {
+            for v in 0..4 {
+                if u != v {
+                    if mask & bit != 0 {
+                        row.push(v as u32);
+                    }
+                    bit <<= 1;
+                }
+            }
+        }
+        let mut raw = fixture(succ, vec![1., 1., 2., 1.]);
+        raw.bin_delays[0].insert(3, 100.);
+        let paths = enumerate(&raw, q.t0, domain, f64::INFINITY);
+        let best = paths.iter().map(|p| p.1).fold(f64::INFINITY, f64::min);
+        let g = CertifiedTdspGraph::from_expost(&raw).unwrap();
+        reachable += usize::from(best.is_finite());
+        for limit in [0, 1, 100] {
+            let budget = SolveBudget {
+                max_expansions: limit,
+                max_frontier: limit.max(1),
+                max_time_ms: 0,
+            };
+            let r = g.solve_batch(&[q], domain, budget).unwrap().remove(0);
+            assert_eq!(
+                r.status == SolveStatus::Unreachable,
+                paths.is_empty(),
+                "mask={mask}"
+            );
+            assert!(
+                r.lower_s <= best && best <= r.upper_s,
+                "mask={mask} limit={limit} {r:?}"
+            );
+            if r.status.is_exact() || (limit == 100 && !paths.is_empty()) {
+                assert!(
+                    r.status.is_exact() && r.lower_s == best && r.upper_s == best,
+                    "mask={mask} {r:?}"
+                );
+            }
+        }
+    }
+    println!("topologies=4096 reachable={reachable} checks=12288");
+}
+
+#[test]
+fn minute_boundary_sweep_with_overlapping_closures() {
+    use metroflow_control::q10_tdsp::{SolveBudget, TripQuery};
+    let mut count = 0;
+    for n in [1usize, 2, 31, 32, 100, 256] {
+        for free in [0.1f64.next_down(), 0.1, 0.1f64.next_up()] {
+            let mut g = fixture(
+                (0..=n)
+                    .map(|i| if i == n { vec![] } else { vec![i as u32 + 1] })
+                    .collect(),
+                vec![free; n + 1],
+            );
+            g.windows[n] = vec![(59., 60., 0.), (59.5, 60.25, 0.), (86399., 86400., 0.)];
+            for b in (0..1440).step_by(2) {
+                g.bin_delays[b].insert(n as u32, 100.);
+            }
+            let graph = CertifiedTdspGraph::from_expost(&g).unwrap();
+            let mut queries = vec![];
+            for k in 0..=1440 {
+                let boundary = k as f64 * 60.;
+                for d in [0i64, -1, 1, -2, 2, -4, 4, -8, 8, -16, 16] {
+                    let t = f64::from_bits(boundary.to_bits().saturating_add_signed(d));
+                    let t0 = (t - n as f64 * free).max(0.);
+                    let mut entry = t0;
+                    for _ in 0..n {
+                        entry += free;
+                    }
+                    let best = exit(&g, n, entry) - t0;
+                    let lower = graph.through_env(n, t);
+                    assert!(
+                        lower >= t
+                            && lower <= exit(&g, n, t)
+                            && lower <= graph.through_env(n, t.next_up()),
+                        "k={k} d={d} n={n} free={free:?}"
+                    );
+                    if k % 120 == 0 || [1, 659, 660, 1439].contains(&k) {
+                        queries.push((
+                            TripQuery {
+                                trip_id: queries.len(),
+                                start: 0,
+                                target: n,
+                                t0,
+                            },
+                            best,
+                        ));
+                    }
+                    count += 1;
+                }
+            }
+            let qs: Vec<_> = queries.iter().map(|p| p.0).collect();
+            let rows = graph
+                .solve_batch(
+                    &qs,
+                    PathDomain::SimpleCell,
+                    SolveBudget {
+                        max_time_ms: 0,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            for (r, (q, best)) in rows.iter().zip(queries) {
+                assert!(
+                    r.status.is_exact() && r.lower_s == best && r.upper_s == best,
+                    "n={n} free={free:?} {q:?} best={best:?} {r:?}"
+                );
+            }
+        }
+    }
+    println!("minute envelope checks={count} full route checks=3366");
+}
