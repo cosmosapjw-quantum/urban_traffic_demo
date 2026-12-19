@@ -4,9 +4,8 @@
 //! - Contiguous CSR forward & reverse graphs + dense delay tables for delayed cells
 //! - Exact fixed-point closure wait over merged disjoint half-open windows (`>= 33` overlaps safe)
 //! - Proven-FIFO fast path (single-label Dijkstra ONLY when all active cells are verified FIFO)
-//! - Sound global lower bound via pointwise FIFO lower envelope (`+-1 ULP` boundary guard)
-//! - Lossless backward supremum pruning `psi_w(T)`
-//! - Exact multi-label A* branch-and-bound for both `SimpleCell` and `Walk` domains
+//! - Prefix-cost branch and bound; free-flow distances only guide candidate construction.
+//! - Walk states merge only for identical cell and binary64 exit time.
 //! - Sound anytime `[L, U]` brackets under step/frontier/time budgets (`Unresolved` never coerced to `Exact`)
 //! - Destination-grouped `h_free` cache + Rayon thread-local reusable scratch + deterministic `trip_id` merge.
 
@@ -99,7 +98,6 @@ struct LabelNode {
     cell: u32,
     parent: u32,
     t_exit: f64,
-    depth: u32,
 }
 
 /// Reusable per-thread scratch workspace (zero cross-trip heap reallocation on hot paths).
@@ -108,10 +106,6 @@ pub struct TdspScratch {
     pred: Vec<u32>,
     seen: Vec<u32>,
     sid: u32,
-    latest: Vec<f64>,
-    latest_seen: Vec<u32>,
-    lsid: u32,
-    bheap: BinaryHeap<(u64, u32)>,
     fheap: BinaryHeap<Reverse<(u64, u32)>>,
     aheap: BinaryHeap<Reverse<(u64, u64, u32)>>,
     arena: Vec<LabelNode>,
@@ -124,10 +118,6 @@ impl TdspScratch {
             pred: vec![u32::MAX; n_cells],
             seen: vec![0; n_cells],
             sid: 0,
-            latest: vec![0.0; n_cells],
-            latest_seen: vec![0; n_cells],
-            lsid: 0,
-            bheap: BinaryHeap::new(),
             fheap: BinaryHeap::new(),
             aheap: BinaryHeap::new(),
             arena: Vec::with_capacity(4096),
@@ -141,15 +131,6 @@ impl TdspScratch {
             self.sid = 1;
         }
         self.sid
-    }
-
-    fn next_lsid(&mut self) -> u32 {
-        self.lsid = self.lsid.wrapping_add(1);
-        if self.lsid == 0 {
-            self.latest_seen.fill(0);
-            self.lsid = 1;
-        }
-        self.lsid
     }
 }
 
@@ -224,6 +205,14 @@ impl CertifiedTdspGraph {
     pub fn from_expost(g: &ExPostGraph) -> Result<Self> {
         let n = g.n_cells;
         require(n > 0, "empty graph")?;
+        require(n < u32::MAX as usize && g.car_free.len() == n && g.windows.len() == n
+            && g.succ.len() == n && g.bin_delays.len() == N_BINS, "invalid graph dimensions")?;
+        require(g.succ.iter().map(Vec::len).sum::<usize>() <= u32::MAX as usize
+            && g.succ.iter().flatten().all(|&v| (v as usize) < n), "invalid turn")?;
+        require(g.bin_delays.iter().flatten().all(|(&c, &d)|
+            (c as usize) < n && d.is_finite() && d >= 0.0), "invalid delay")?;
+        require(g.windows.iter().flatten().all(|&(a,b,k)|
+            a.is_finite() && b.is_finite() && a < b && k.is_finite()), "invalid window")?;
         let mut min_free_s = f64::INFINITY;
         for &f in &g.car_free {
             require(f.is_finite() && f > 0.0, "all cells must have finite positive free time")?;
@@ -236,6 +225,7 @@ impl CertifiedTdspGraph {
         fwd_offsets.push(0);
         for row in &g.succ {
             fwd_edges.extend_from_slice(row);
+            fwd_edges[fwd_offsets.last().copied().unwrap() as usize..].sort_unstable();
             fwd_offsets.push(fwd_edges.len() as u32);
         }
 
@@ -445,52 +435,10 @@ impl CertifiedTdspGraph {
         next_down_pos(lb)
     }
 
-    /// Conservative sound upper bound on `psi_w(T) = sup { tau : through(w, tau) <= T }`,
-    /// factored through `t_in = open_exact(w, tau) >= tau` so entry closures crossing
-    /// bin boundaries never cause unsound pruning.
-    #[inline]
-    pub fn backward_latest_entry(&self, w: usize, t_cap: f64, t_min: f64) -> f64 {
-        if !t_cap.is_finite() {
-            return f64::INFINITY;
-        }
-        let free = self.car_free[w];
-        let max_possible = t_cap - free;
-        let t_in_min = self.open_exact(w, t_min);
-        if max_possible < t_in_min {
-            return f64::NEG_INFINITY;
-        }
-        let b_top = bin_index_clamped(max_possible);
-        let b_min = bin_index_clamped(t_in_min);
-        if self.delay_row_idx[w] == u32::MAX {
-            if self.through_from_tin(w, t_in_min) > t_cap {
-                return f64::NEG_INFINITY;
-            }
-            return next_up_nonneg(next_up_nonneg(max_possible));
-        }
-        // `through_from_tin(w, u)` is unconditionally monotone on every bin `[60*b, 60*(b+1))`.
-        let mut b = b_top;
-        loop {
-            let b_start = (b as f64) * BIN_WIDTH_S;
-            let probe = b_start.max(t_in_min);
-            if self.through_from_tin(w, probe) <= t_cap {
-                let d = self.delay_bin(w, b);
-                let raw_hi = t_cap - free - d;
-                let bin_upper = if b + 1 < N_BINS {
-                    ((b + 1) as f64) * BIN_WIDTH_S
-                } else {
-                    f64::INFINITY
-                };
-                let hi = raw_hi.min(bin_upper);
-                if hi >= t_in_min {
-                    return next_up_nonneg(next_up_nonneg(hi));
-                }
-            }
-            if b == b_min {
-                break;
-            }
-            b -= 1;
-        }
-        f64::NEG_INFINITY
+    /// Conservative fallback: nonnegative traversal cannot enter later than the cap.
+    /// No inverse rounding estimate is used for pruning.
+    pub fn backward_latest_entry(&self, _w: usize, t_cap: f64, _t_min: f64) -> f64 {
+        t_cap
     }
 
     pub fn replay_path(
@@ -502,6 +450,8 @@ impl CertifiedTdspGraph {
         domain: PathDomain,
     ) -> Result<f64> {
         require(!path.is_empty(), "empty path")?;
+        require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
+        require(path.iter().all(|&c| c < self.n_cells), "cell out of bounds")?;
         require(path[0] == start, "path start mismatch")?;
         require(*path.last().unwrap() == target, "path target mismatch")?;
         if domain == PathDomain::SimpleCell {
@@ -518,8 +468,8 @@ impl CertifiedTdspGraph {
         }
         let mut t = t0;
         for &c in path {
-            require(c < self.n_cells, "cell out of bounds")?;
             t = self.through(c, t);
+            require(t.is_finite(), "non-finite route time")?;
         }
         Ok((t - t0).max(0.0))
     }
@@ -538,7 +488,7 @@ impl CertifiedTdspGraph {
             if dv > h[v] {
                 continue;
             }
-            let step = self.car_free[v] + dv;
+            let step = (self.car_free[v] + dv).min(f64::MAX); // infinity reserved for disconnected
             for &u_u32 in self.rev_neighbors(v) {
                 let u = u_u32 as usize;
                 if step < h[u] {
@@ -688,7 +638,7 @@ impl CertifiedTdspGraph {
                 t = self.through(c, t);
             }
             let cost = (t - q.t0).max(0.0);
-            if cost + 1e-12 < *best_u {
+            if cost < *best_u {
                 let mut full = Vec::with_capacity(pref.len() + suf.len());
                 full.extend_from_slice(&pref);
                 full.extend_from_slice(&suf);
@@ -762,58 +712,6 @@ impl CertifiedTdspGraph {
         None
     }
 
-    /// Computes lossless backward latest-exit table `latest[u]` for arrival cap `t_cap = next_up(t0 + U)`.
-    /// Also returns whether EVERY cell in the pruned active subgraph is verified FIFO.
-    fn backward_prune(
-        &self,
-        target: usize,
-        t_cap: f64,
-        t_min: f64,
-        h_free: &[f64],
-        scratch: &mut TdspScratch,
-    ) -> (u32, bool) {
-        let lsid = scratch.next_lsid();
-        scratch.bheap.clear();
-        let cap_hi = next_up_nonneg(next_up_nonneg(t_cap));
-        let lat_tgt = self.backward_latest_entry(target, cap_hi, t_min);
-        if !lat_tgt.is_finite() || lat_tgt < t_min {
-            return (lsid, false);
-        }
-        // `latest[v]` stores the latest EXIT time from `v` that can still reach `target` at <= `cap_hi`.
-        // For `target` itself, exit is `<= cap_hi`; for predecessors `u -> v`, `exit(u) <= latest_entry(v)`.
-        scratch.latest[target] = cap_hi;
-        scratch.latest_seen[target] = lsid;
-        scratch.bheap.push((cap_hi.to_bits(), target as u32));
-        let mut active_all_fifo = self.is_fifo_cell[target];
-
-        while let Some((bits, v_u32)) = scratch.bheap.pop() {
-            let v = v_u32 as usize;
-            let lv = f64::from_bits(bits);
-            if lv < scratch.latest[v] {
-                continue;
-            }
-            if !self.is_fifo_cell[v] {
-                active_all_fifo = false;
-            }
-            let entry_v = self.backward_latest_entry(v, lv, t_min);
-            if !entry_v.is_finite() || entry_v < t_min {
-                continue;
-            }
-            for &u_u32 in self.rev_neighbors(v) {
-                let u = u_u32 as usize;
-                if !h_free[u].is_finite() {
-                    continue;
-                }
-                if scratch.latest_seen[u] != lsid || entry_v > scratch.latest[u] {
-                    scratch.latest_seen[u] = lsid;
-                    scratch.latest[u] = entry_v;
-                    scratch.bheap.push((entry_v.to_bits(), u_u32));
-                }
-            }
-        }
-        (lsid, active_all_fifo)
-    }
-
     fn reconstruct_arena_path(arena: &[LabelNode], mut idx: usize) -> Vec<usize> {
         let mut path = Vec::new();
         while idx != u32::MAX as usize {
@@ -841,21 +739,27 @@ impl CertifiedTdspGraph {
         &self,
         q: TripQuery,
         domain: PathDomain,
-        h_free: &[f64],
+        _h_free: &[f64],
         budget: SolveBudget,
         scratch: &mut TdspScratch,
     ) -> Result<TripSolveResult> {
-        self.solve_trip_inner(q, domain, h_free, None, budget, scratch)
+        // A caller-provided table carries no graph or target identity. Only batch-local
+        // tables may be reused for reachability across queries.
+        require(q.target < self.n_cells, "invalid target")?;
+        let h = self.reverse_h_free(q.target);
+        self.solve_trip_inner(q, domain, &h, None, budget, scratch)
     }
 
     pub fn solve_trip_with_hfree(
         &self,
         q: TripQuery,
         domain: PathDomain,
-        h: &ReverseHFree,
+        _h: &ReverseHFree,
         budget: SolveBudget,
         scratch: &mut TdspScratch,
     ) -> Result<TripSolveResult> {
+        require(q.target < self.n_cells, "invalid target")?;
+        let h = self.reverse_h_free_with_next(q.target);
         self.solve_trip_inner(q, domain, &h.dist, Some(&h.next), budget, scratch)
     }
 
@@ -869,9 +773,10 @@ impl CertifiedTdspGraph {
         scratch: &mut TdspScratch,
     ) -> Result<TripSolveResult> {
         require(q.start < self.n_cells && q.target < self.n_cells, "cell index out of range")?;
+        require(scratch.dist.len() >= self.n_cells && h_free.len() == self.n_cells, "invalid scratch or distance dimensions")?;
         require(q.t0.is_finite() && q.t0 >= 0.0, "TripQuery t0 must be finite and >= 0")?;
 
-        // 0. Trivial start == target: unique optimum under both SimpleCell and Walk (since delta > 0).
+        // 0. Trivial start == target: unique optimum under both SimpleCell and Walk (since time cannot decrease).
         if q.start == q.target {
             let cost = self.replay_path(&[q.start], q.start, q.target, q.t0, domain)?;
             return Ok(TripSolveResult {
@@ -927,11 +832,11 @@ impl CertifiedTdspGraph {
             });
         }
 
-        // 3. Stage 2a: Sound global lower bound via FIFO lower envelope + incumbent upper bound U.
-        let (env_lb_raw, env_path) = self
+        // 3. Stage 2a: Start-cell lower bound + incumbent upper bound U.
+        let (_, env_path) = self
             .forward_single_label(q.start, q.target, q.t0, h_free, true, scratch)
             .ok_or("reachable trip failed envelope Dijkstra")?;
-        let env_lb = next_down_pos(env_lb_raw.max(0.0));
+        let env_lb = self.through(q.start, q.t0) - q.t0;
         let mut best_path = env_path;
         let mut best_u = self.replay_path(&best_path, q.start, q.target, q.t0, domain)?;
 
@@ -948,7 +853,7 @@ impl CertifiedTdspGraph {
         }
 
         // Quick 1-hop splice polish on `base_path` using the single-label tree currently in `scratch`
-        // (strictly verified by `replay_path`, tightens `U` before backward pruning!).
+        // (strictly verified by `replay_path`, tightens `U` before enumeration!).
         let cur_sid = scratch.sid;
         let base_path = best_path.clone();
         for j in 1..base_path.len() {
@@ -964,7 +869,7 @@ impl CertifiedTdspGraph {
                     cand_t = self.through(c, cand_t);
                 }
                 let cand_cost = (cand_t - q.t0).max(0.0);
-                if cand_cost + 1e-12 < best_u {
+                if cand_cost < best_u {
                     // Reconstruct prefix ending at `i`.
                     let mut pref = vec![i];
                     let mut cur = i;
@@ -1016,105 +921,21 @@ impl CertifiedTdspGraph {
             }
         }
 
-        // 4. Stage 2b: Lossless backward supremum pruning for arrival cap `q.t0 + best_u`.
+        // Every legal extension has nondecreasing exit times, including rounded
+        // zero-progress steps. Subtract the same offer in the same precision.
         let a0 = self.through(q.start, q.t0);
-        let (lsid, active_all_fifo) =
-            self.backward_prune(q.target, q.t0 + best_u, q.t0, h_free, scratch);
-
-        // If every cell in the pruned active corridor is verified FIFO, single-label Dijkstra
-        // restricted to the corridor is 100% proven Exact!
-        if active_all_fifo {
-            let sid = scratch.next_sid();
-            scratch.fheap.clear();
-            scratch.dist[q.start] = a0;
-            scratch.seen[q.start] = sid;
-            scratch.pred[q.start] = u32::MAX;
-            scratch.fheap.push(Reverse((a0.to_bits(), q.start as u32)));
-            while let Some(Reverse((bits, u_u32))) = scratch.fheap.pop() {
-                let u = u_u32 as usize;
-                let du = f64::from_bits(bits);
-                if du > scratch.dist[u] {
-                    continue;
-                }
-                if u == q.target {
-                    let mut p = vec![q.target];
-                    let mut cur = q.target;
-                    while cur != q.start {
-                        let pr = scratch.pred[cur] as usize;
-                        p.push(pr);
-                        cur = pr;
-                    }
-                    p.reverse();
-                    if let Ok(c) = self.replay_path(&p, q.start, q.target, q.t0, domain) {
-                        if c <= best_u {
-                            best_u = c;
-                            best_path = p;
-                        }
-                    }
-                    break;
-                }
-                for &v_u32 in self.fwd_neighbors(u) {
-                    let v = v_u32 as usize;
-                    if scratch.latest_seen[v] != lsid {
-                        continue;
-                    }
-                    let av = self.through(v, du);
-                    if av > scratch.latest[v] {
-                        continue;
-                    }
-                    if scratch.seen[v] != sid || av < scratch.dist[v] {
-                        scratch.seen[v] = sid;
-                        scratch.dist[v] = av;
-                        scratch.pred[v] = u_u32;
-                        scratch.fheap.push(Reverse((av.to_bits(), v_u32)));
-                    }
-                }
-            }
-            return Ok(TripSolveResult {
-                trip_id: q.trip_id,
-                domain,
-                status: SolveStatus::Exact,
-                lower_s: best_u,
-                upper_s: best_u,
-                env_lower_s: env_lb.min(best_u),
-                frontier_min_s: best_u,
-                incumbent_path: best_path,
-                replay_cost_s: best_u,
-                expansions: 1,
-                used_fifo_fast_path: true,
-            });
-        }
-
-        // 5. Stage 2c: Exact Multi-Label A* Branch-and-Bound with Sound Anytime Bounds.
-        // Admissible O(1) target-envelope heuristic: any path exiting `u != target` at `t_u`
-        // enters `target` at >= `t_u + (h_free[u] - car_free[target])`, and therefore exits `target`
-        // at >= `through_env(target, t_in_lb)` because `through_env` is monotone and <= `through`.
-        let tgt_free = self.car_free[q.target];
-        let admissible_f = |u: usize, t_u: f64| -> f64 {
-            let g = (t_u - q.t0).max(0.0);
-            let f_free = next_down_pos(g + h_free[u]);
-            if u == q.target {
-                return g;
-            }
-            let pre_tgt = (h_free[u] - tgt_free).max(0.0);
-            let t_in_lb = next_down_pos(t_u + pre_tgt);
-            let exit_lb = self.through_env(q.target, t_in_lb);
-            let f_tgt = next_down_pos((exit_lb - q.t0).max(0.0));
-            f_free.max(f_tgt)
-        };
-
+        let admissible_f = |_: usize, t: f64| t - q.t0;
         let started = Instant::now();
         scratch.arena.clear();
         scratch.aheap.clear();
         let mut walk_seen: HashSet<(u32, u64)> = HashSet::new();
 
         let f0 = admissible_f(q.start, a0);
-        if f0 < best_u && scratch.latest_seen[q.start] == lsid && a0 <= scratch.latest[q.start] {
+        if f0 < best_u {
             scratch.arena.push(LabelNode {
                 cell: q.start as u32,
                 parent: u32::MAX,
                 t_exit: a0,
-                depth: 1,
             });
             scratch.aheap.push(Reverse((f0.to_bits(), a0.to_bits(), 0)));
             if domain == PathDomain::Walk {
@@ -1127,7 +948,7 @@ impl CertifiedTdspGraph {
 
         while let Some(Reverse((f_bits, _g_bits, node_idx))) = scratch.aheap.pop() {
             let f_val = f64::from_bits(f_bits);
-            // Because min-heap pops smallest admissible f = g + h_free, once f_val >= best_u,
+            // Because min-heap pops smallest admissible bound, once f_val >= best_u,
             // NO remaining branch in the frontier can strictly improve `best_u`!
             if f_val >= best_u {
                 scratch.aheap.clear();
@@ -1149,9 +970,6 @@ impl CertifiedTdspGraph {
             let node = scratch.arena[node_idx as usize];
             let u = node.cell as usize;
             let t_u = node.t_exit;
-            if scratch.latest_seen[u] != lsid || t_u > scratch.latest[u] {
-                continue;
-            }
 
             if u == q.target {
                 let path = Self::reconstruct_arena_path(&scratch.arena, node_idx as usize);
@@ -1163,27 +981,15 @@ impl CertifiedTdspGraph {
                 continue;
             }
 
-            let walk_depth_cap = ((best_u / self.min_free_s).floor() as u32).saturating_add(1);
 
             for &v_u32 in self.fwd_neighbors(u) {
                 let v = v_u32 as usize;
-                if scratch.latest_seen[v] != lsid {
+                if domain == PathDomain::SimpleCell
+                    && Self::path_contains_cell(&scratch.arena, node_idx as usize, v_u32) {
                     continue;
                 }
-                match domain {
-                    PathDomain::SimpleCell => {
-                        if Self::path_contains_cell(&scratch.arena, node_idx as usize, v_u32) {
-                            continue;
-                        }
-                    }
-                    PathDomain::Walk => {
-                        if node.depth >= walk_depth_cap {
-                            continue;
-                        }
-                    }
-                }
                 let tv = self.through(v, t_u);
-                if tv > scratch.latest[v] {
+                if !tv.is_finite() {
                     continue;
                 }
                 let fv = admissible_f(v, tv);
@@ -1193,7 +999,7 @@ impl CertifiedTdspGraph {
                 if domain == PathDomain::Walk && !walk_seen.insert((v_u32, tv.to_bits())) {
                     continue;
                 }
-                if scratch.aheap.len() >= budget.max_frontier {
+                if scratch.aheap.len() >= budget.max_frontier || scratch.arena.len() >= u32::MAX as usize {
                     // Soundness: this unpushed child has admissible lower bound `fv`, and any
                     // remaining heap top has `top_f`, so `min(f_val, fv, top_f)` covers ALL unexplored branches!
                     let top_f = scratch
@@ -1210,7 +1016,6 @@ impl CertifiedTdspGraph {
                     cell: v_u32,
                     parent: node_idx,
                     t_exit: tv,
-                    depth: node.depth + 1,
                 });
                 scratch.aheap.push(Reverse((fv.to_bits(), tv.to_bits(), child_idx)));
             }
@@ -1266,7 +1071,10 @@ impl CertifiedTdspGraph {
         budget: SolveBudget,
     ) -> Result<Vec<TripSolveResult>> {
         let mut by_target: HashMap<usize, Vec<TripQuery>> = HashMap::new();
+        let mut ids = HashSet::with_capacity(queries.len());
         for &q in queries {
+            require(q.target < self.n_cells && q.start < self.n_cells, "invalid batch endpoint")?;
+            require(ids.insert(q.trip_id), "duplicate trip ID")?;
             by_target.entry(q.target).or_default().push(q);
         }
         let mut groups: Vec<(usize, Vec<TripQuery>)> = by_target.into_iter().collect();
@@ -1281,7 +1089,7 @@ impl CertifiedTdspGraph {
                     let h = self.reverse_h_free_with_next(*target);
                     let mut out = Vec::with_capacity(qs.len());
                     for &q in qs {
-                        out.push(self.solve_trip_with_hfree(q, domain, &h, budget, scratch)?);
+                        out.push(self.solve_trip_inner(q, domain, &h.dist, Some(&h.next), budget, scratch)?);
                     }
                     Ok(out)
                 },

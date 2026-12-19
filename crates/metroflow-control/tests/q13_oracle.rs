@@ -144,3 +144,49 @@ fn all_four_boundary_paths() {
         4635083625866450944
     );
 }
+
+#[test]
+fn reject_nonfinite_cost_and_invalid_batch_identity() {
+    use metroflow_control::q10_tdsp::{SolveBudget, TripQuery};
+    let mut g = fixture(vec![vec![1], vec![]], vec![f64::MAX; 2]);
+    let graph = CertifiedTdspGraph::from_expost(&g).unwrap();
+    assert!(graph
+        .replay_path(&[0, 1], 0, 1, 0., PathDomain::SimpleCell)
+        .is_err());
+    g.car_free.fill(1.);
+    let graph = CertifiedTdspGraph::from_expost(&g).unwrap();
+    let q = TripQuery {
+        trip_id: 1,
+        start: 0,
+        target: 1,
+        t0: 0.,
+    };
+    assert!(graph
+        .solve_batch(&[q, q], PathDomain::SimpleCell, SolveBudget::default())
+        .is_err());
+    g.bin_delays[0].insert(0, -1.);
+    assert!(CertifiedTdspGraph::from_expost(&g).is_err());
+}
+
+#[test]
+fn stale_reverse_table_cannot_prove_unreachability() {
+    use metroflow_control::q10_tdsp::{SolveBudget, TdspScratch, TripQuery};
+    let g = fixture(vec![vec![1], vec![]], vec![1., 2.]);
+    let graph = CertifiedTdspGraph::from_expost(&g).unwrap();
+    let q = TripQuery {
+        trip_id: 0,
+        start: 0,
+        target: 1,
+        t0: 0.,
+    };
+    let r = graph
+        .solve_trip(
+            q,
+            PathDomain::SimpleCell,
+            &[f64::INFINITY, 0.],
+            SolveBudget::default(),
+            &mut TdspScratch::new(2),
+        )
+        .unwrap();
+    assert_eq!(r.upper_s, 3.);
+}
