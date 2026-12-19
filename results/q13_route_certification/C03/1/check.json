@@ -1,0 +1,11 @@
+{
+  "claim": "R04 conservative dyadic distances and target suffix envelope in batch; reference single-trip uses R03. Check 422 suffixes of six chains against independent replay at budget zero and full. R08 full fixed-arm pass 2 dominates; target nested search CPU cost by sharing one distance table per destination. Any excluded optimum rejects acceleration.",
+  "before": "q13_bounds exit 101 at zero expansions: only 0.0999999999985448 s with mandatory 1 s target.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_bounds --test metroflow_boundary --test q13_oracle --test q10_route_solver -- --nocapture",
+  "exit": 0,
+  "expected": "No failed tests or excluded optima",
+  "measured": "status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s\ntest result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\nwall_s=20.01 rss_kib=747220",
+  "unresolved": [
+    "No inverse pruning. Performance selection awaits policy and crossover measurements; no speed claim from chain tests."
+  ]
+}

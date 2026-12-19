@@ -170,14 +170,6 @@ fn next_down_pos(x: f64) -> f64 {
     }
 }
 
-#[inline]
-fn next_up_nonneg(x: f64) -> f64 {
-    if x.is_finite() && x >= 0.0 {
-        f64::from_bits(x.to_bits() + 1)
-    } else {
-        x
-    }
-}
 
 /// Compiled CSR + dense-delay + FIFO-envelope TDSP graph.
 pub struct CertifiedTdspGraph {
@@ -412,7 +404,7 @@ impl CertifiedTdspGraph {
     }
 
     /// Sound monotone pointwise FIFO lower envelope `E_c(t) <= through(c, t)` factored
-    /// through `t_in = open_exact(c, t)` with `+-1 ULP` boundary guard across `60*k`.
+    /// through `t_in = open_exact(c, t)` and all subsequent bin starts.
     #[inline]
     pub fn through_env(&self, c: usize, t: f64) -> f64 {
         let t_in = self.open_exact(c, t);
@@ -423,16 +415,11 @@ impl CertifiedTdspGraph {
         }
         let suf = &self.env_rows[ei as usize];
         let b_lo = bin_index_clamped(t_in);
-        let t_hi = next_up_nonneg(t_in);
-        let b_hi = bin_index_clamped(t_hi);
-        let mut lb = cur;
         if b_lo + 1 < N_BINS {
-            lb = lb.min(suf[b_lo + 1]);
+            cur.min(suf[b_lo + 1])
+        } else {
+            cur
         }
-        if b_hi < N_BINS && b_hi > b_lo {
-            lb = lb.min(suf[b_hi]);
-        }
-        next_down_pos(lb)
     }
 
     /// Conservative fallback: nonnegative traversal cannot enter later than the cap.
@@ -735,6 +722,38 @@ impl CertifiedTdspGraph {
     }
 
     /// Certified non-FIFO solver for one trip under `domain` (`SimpleCell` or `Walk`).
+    /// Lower bounds to target ENTRY. Each tick is 2^-28 s. Below 2^20 s the
+    /// rounding loss on an addition is at most 2^-33 s, so dropping a whole
+    /// tick from each floored free time covers even a stalled addition.
+    /// For later arrivals we clip the computed entry to 2^20 s. This is a
+    /// bound on the calculation only, never a limit on legal travel time.
+    fn entry_potential(&self, target: usize) -> Vec<f64> {
+        const SCALE: f64 = (1u64 << 28) as f64;
+        const CAP: u64 = 1 << 48;
+        let mut ticks = vec![u64::MAX; self.n_cells];
+        ticks[target] = 0;
+        let mut queue = BinaryHeap::from([Reverse((0u64, target))]);
+        while let Some(Reverse((d, v))) = queue.pop() {
+            if d != ticks[v] {
+                continue;
+            }
+            let cost = if v == target {
+                0
+            } else {
+                ((self.car_free[v] * SCALE) as u64).saturating_sub(1).min(CAP)
+            };
+            let next = (d + cost).min(CAP);
+            for &u in self.rev_neighbors(v) {
+                let u = u as usize;
+                if next < ticks[u] {
+                    ticks[u] = next;
+                    queue.push(Reverse((next, u)));
+                }
+            }
+        }
+        ticks.into_iter().map(|d| d.min(CAP) as f64 / SCALE).collect()
+    }
+
     pub fn solve_trip(
         &self,
         q: TripQuery,
@@ -747,7 +766,7 @@ impl CertifiedTdspGraph {
         // tables may be reused for reachability across queries.
         require(q.target < self.n_cells, "invalid target")?;
         let h = self.reverse_h_free(q.target);
-        self.solve_trip_inner(q, domain, &h, None, budget, scratch)
+        self.solve_trip_inner(q, domain, &h, None, None, budget, scratch)
     }
 
     pub fn solve_trip_with_hfree(
@@ -760,7 +779,7 @@ impl CertifiedTdspGraph {
     ) -> Result<TripSolveResult> {
         require(q.target < self.n_cells, "invalid target")?;
         let h = self.reverse_h_free_with_next(q.target);
-        self.solve_trip_inner(q, domain, &h.dist, Some(&h.next), budget, scratch)
+        self.solve_trip_inner(q, domain, &h.dist, Some(&h.next), None, budget, scratch)
     }
 
     fn solve_trip_inner(
@@ -769,6 +788,7 @@ impl CertifiedTdspGraph {
         domain: PathDomain,
         h_free: &[f64],
         h_next: Option<&[u32]>,
+        potential: Option<&[f64]>,
         budget: SolveBudget,
         scratch: &mut TdspScratch,
     ) -> Result<TripSolveResult> {
@@ -833,10 +853,12 @@ impl CertifiedTdspGraph {
         }
 
         // 3. Stage 2a: Start-cell lower bound + incumbent upper bound U.
-        let (_, env_path) = self
+        let (relaxed_cost, env_path) = self
             .forward_single_label(q.start, q.target, q.t0, h_free, true, scratch)
             .ok_or("reachable trip failed envelope Dijkstra")?;
-        let env_lb = self.through(q.start, q.t0) - q.t0;
+        // Each relaxed cell is nondecreasing and never exits before entry.
+        // Relaxed Dijkstra thus bounds every actual path by forward induction.
+        let env_lb = if potential.is_some() { relaxed_cost } else { self.through(q.start, q.t0) - q.t0 };
         let mut best_path = env_path;
         let mut best_u = self.replay_path(&best_path, q.start, q.target, q.t0, domain)?;
 
@@ -924,7 +946,16 @@ impl CertifiedTdspGraph {
         // Every legal extension has nondecreasing exit times, including rounded
         // zero-progress steps. Subtract the same offer in the same precision.
         let a0 = self.through(q.start, q.t0);
-        let admissible_f = |_: usize, t: f64| t - q.t0;
+        let admissible_f = |u: usize, t: f64| {
+            let prefix = t - q.t0;
+            let Some(p) = potential else { return prefix };
+            if u == q.target || t >= 1_048_576.0 {
+                return prefix;
+            }
+            // Directed final addition of the exact dyadic lower distance.
+            let entry = next_down_pos(t + p[u]).min(1_048_576.0).max(t);
+            prefix.max(self.through_env(q.target, entry) - q.t0)
+        };
         let started = Instant::now();
         scratch.arena.clear();
         scratch.aheap.clear();
@@ -1087,9 +1118,12 @@ impl CertifiedTdspGraph {
                 || TdspScratch::new(n_cells),
                 |scratch, (target, qs)| {
                     let h = self.reverse_h_free_with_next(*target);
+                    let potential = self.entry_potential(*target);
                     let mut out = Vec::with_capacity(qs.len());
                     for &q in qs {
-                        out.push(self.solve_trip_inner(q, domain, &h.dist, Some(&h.next), budget, scratch)?);
+                        out.push(self.solve_trip_inner(
+                            q, domain, &h.dist, Some(&h.next), Some(&potential), budget, scratch,
+                        )?);
                     }
                     Ok(out)
                 },
