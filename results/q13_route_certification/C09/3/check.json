@@ -1,0 +1,9 @@
+{
+  "claim": "Rerun every C09 caller of corrected graph loader on the original grids and verify retained physics, LUTI and morphology.",
+  "command": "Use C09/2 replay9.sh and repeat all C09/2 checks after C02/3.",
+  "measured": "9/9 exact driver JSON equal, all 540 archived hashes and C09/1 inputs match, 20 Rust tests plus 44 frontend passes. Matrix.time in seconds and KiB.",
+  "before": "Only quick_tdsp_regret reads this graph. C08 production simulation, queue, EDT and GPU paths independent of ExPostGraph::load. Reused unchanged C09 simulation state and C08 timed results.",
+  "unresolved": [
+    "Historical mixed closure negative and missing final spatial frame unchanged."
+  ]
+}
