@@ -1,0 +1,11 @@
+test c04_negative_premises_ulp_guard_and_observer_fault_injection ... ok
+test c04_positive_strict_elision_branch_is_exercised_and_sound ... ok
+test c04_engine_cli_plain_fast_threads_and_43200s_resume_parity ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.75s
+test c03_long_mixed_scales_and_subnormal_precision ... ok
+test c03_zero_half_integers_and_one_ulp_boundaries ... ok
+test c03_u32_boundary_and_fail_closed_rejections ... ok
+test c03_zero_mass_deletion_invariance ... ok
+test c03_matches_independent_integer_ref_and_strict_block_bound ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+wall_s=15.96 rss_kib=29612
