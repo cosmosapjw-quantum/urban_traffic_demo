@@ -1,0 +1,10 @@
+test replay_matches_independent_four_path_enumeration ... ok
+test batch_certificate_must_contain_the_feasible_minimum ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test adjacent_times ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test approval_is_read_only ... ok
+test missing_duplicate_mixed_and_resealed_inputs_fail ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test invalid_raw_delays_and_turns_must_not_be_silently_dropped ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

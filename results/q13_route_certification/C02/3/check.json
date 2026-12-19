@@ -1,0 +1,9 @@
+{
+  "claim": "V02 round 2 exposed overflow and underflow from positive finite operands in ExPostGraph::load. Apply the existing solver precondition also at ingestion.",
+  "before": "b754caa5 accepted a derived infinity. See red.log. Conversion to the certified solver already rejected it.",
+  "command": "git research cargo test --locked -p metroflow-control --test q13_input --test metroflow_boundary --test q13_oracle --test q10_route_solver --test q10_route_oracle -- --nocapture",
+  "measured": "tests.log, red.log. Solver and simulation unchanged.",
+  "unresolved": [
+    "Prior C10 and V01 stale pending replay."
+  ]
+}

@@ -175,6 +175,8 @@ impl ExPostGraph {
                 if v > 0.0 { g[0] / v } else { 0.0 }
             })
             .collect();
+        require(car_free.iter().all(|t| t.is_finite() && *t > 0.0),
+            "invalid derived free time")?;
         let mut windows = vec![Vec::new(); n];
         let mut n_windows = 0usize;
         for (c, a, b, f) in wins {

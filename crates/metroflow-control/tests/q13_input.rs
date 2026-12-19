@@ -24,5 +24,10 @@ fn invalid_raw_delays_and_turns_must_not_be_silently_dropped() {
     assert_eq!(ExPostGraph::load(&m, &t).unwrap().delay_at(0, 86400.), 1.);
     fs::write(&m, manifest.replacen("[]", r#"[["x","y"]]"#, 1)).unwrap();
     assert!(ExPostGraph::load(&m, &t).is_err());
+    for group in ["[1e308,1e-300]", "[1e-300,1e300]"] {
+        let invalid = manifest.replace("[1,1]", group).replace("[[1]]", "[[1e300]]");
+        fs::write(&m, invalid).unwrap();
+        assert!(ExPostGraph::load(&m, &t).is_err(), "accepted {group}");
+    }
     fs::remove_dir_all(dir).unwrap();
 }
