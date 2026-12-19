@@ -1,0 +1,14 @@
+test c02_solver_matches_c01_59_60_merge_exact_61s ... ok
+test c02_solver_entry_closure_crossing_bin_with_delay_drop_stays_sound ... ok
+test c02_solver_matches_c01_walk_beats_simple_via_revisit_cycle ... ok
+test c02_solver_same_start_target_35_overlaps_and_unreachable_never_zero ... ok
+test c02_solver_rejects_negative_t0_and_never_promotes_budget_stop_to_exact ... ok
+test c02_solver_tiny_budgets_emit_sound_brackets_containing_exact_opt ... ok
+test c02_solver_fifo_control_uses_fifo_fast_path ... ok
+test c02_solver_reduced_trip13_fixture_beats_627s_and_deterministic_batch ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test budgets_and_fresh_restart ... ok
+test restart_discards_old_bounds_and_threads_preserve_rows ... ok
+test operational_time_stop_keeps_optimum ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+wall_s=0.32 rss_kib=215504
