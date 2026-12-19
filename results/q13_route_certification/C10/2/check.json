@@ -1,0 +1,9 @@
+{
+  "candidate": "a02f332752cab743fe7de5eeb416398b5f44ec91281dff41904851c1ea868275",
+  "claim": "Gate pins the corrected graph consumer, current attempts and approval input inventories.",
+  "command": "Repeat C10/1 gate, plan, negative and CLI tests, with new C02-C06 and C09 attempts.",
+  "measured": "20 passes. 400582 pairs. Candidate rejects --require-approved. See replay.time, replay.json, false-exact.log and tests.log.",
+  "unresolved": [
+    "Await isolated installation and second audit."
+  ]
+}

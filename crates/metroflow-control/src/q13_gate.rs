@@ -10,7 +10,7 @@ pub const A: &str = "artifacts/q13_route_certification";
 pub const Q: &str = "results/q13_route_certification";
 const PRIOR: &str = "artifacts/q13_route_certification/PLAN_1_5_1.json";
 const PREVIOUS: &str = "59f5a367f39e20cd92943dfa41b1025b6b31701ecf2d23a06696d8f45af656e8";
-pub const PIN: &str = "459b78c27023a18b2c1560a8f1896204b142e532c6ed4690e4b61d2771b323ba";
+pub const PIN: &str = "a02f332752cab743fe7de5eeb416398b5f44ec91281dff41904851c1ea868275";
 
 pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
     let s = fs::read_to_string(path).map_err(|e| e.to_string())?;
@@ -67,15 +67,22 @@ pub fn validate(root: &Path, p: &Value, approved: bool) -> Result<usize> {
             "wrong approval",
         )?;
         for node in ["C10", "V01", "V02", "V03"] {
-            let path = root.join(Q).join(node).join("1/receipt.json");
+            let attempt = if node == "V03" { 1 } else { 2 };
+            let dir = root.join(Q).join(node).join(attempt.to_string());
+            let path = dir.join("receipt.json");
+            let inputs = dir.join("inputs.sha256");
             let r = read_strict_json(&path)?;
             require(
                 approval["receipts"][node] == file_sha(&path)?
+                    && r["attempt"] == attempt
+                    && r["inputs_and_predecessors_sha256"] == file_sha(&inputs)?
+                    && r["exit"] == 0
                     && r["node"] == node
                     && r["status"] == "VERIFIED"
                     && r["candidate"] == PIN,
                 "incomplete release validation",
             )?;
+            inventory(root, &inputs)?;
             count += 1;
         }
     }
@@ -93,10 +100,10 @@ pub fn validate(root: &Path, p: &Value, approved: bool) -> Result<usize> {
         .take(21)
     {
         let id = line.split('\t').next().ok_or("DAG")?;
-        let attempt = if matches!(id, "C03" | "C04" | "C05") {
-            2
-        } else {
-            1
+        let attempt = match id {
+            "C02" | "C06" | "C09" => 2,
+            "C03" | "C04" | "C05" => 3,
+            _ => 1,
         };
         let r = read_strict_json(&root.join(format!("{Q}/{id}/{attempt}/receipt.json")))?;
         require(
