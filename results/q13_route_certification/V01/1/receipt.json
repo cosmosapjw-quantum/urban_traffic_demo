@@ -1,0 +1,24 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "V01",
+  "attempt": 1,
+  "source": "64321fbb1559fc21b289e20aa2dbbfddbd835195",
+  "executed_at": "2026-12-19T19:00:37+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "f7fe7971107363ed9c59e143432bf8dcaf69eb83016faf94f3476a0dafbb30a5",
+  "status": "VERIFIED",
+  "candidate": "459b78c27023a18b2c1560a8f1896204b142e532c6ed4690e4b61d2771b323ba",
+  "claim": "Isolated release build from C10 and Linux x86_64 installation",
+  "command": "git research cargo test --release --workspace --locked --offline --no-fail-fast -j4; git research cargo test --release --offline --locked -j3 -p metroflow-rust --features native-cli --lib atlas_fabric_prod; bash lean.sh; bash results/q13_route_certification/C09/1/frontend.sh BIN installed; bash package.sh BIN OUT C09_CAPTURE; bash install.sh OUT NEW_DIR TREE candidate",
+  "exit": 0,
+  "expected": "Zero mandatory failures or omissions, no old CLI or model dependencies, exact scenario and HTML digests",
+  "measured": "1360 release workspace passes, 22 opt-in ignores listed separately, zero failed or filtered; 13 production atlas passes; three checked Lean modules with axiom reports; installed CPython 3.12 frontend 44/44 including Q04. Empty HOME, isolated import, raw replay 400582 pairs, diamond ON/OFF and HTML matched. GitHub Actions 50472616522.",
+  "wall_s": 245.06,
+  "peak_rss_kib": 3944628,
+  "units": "Workspace seconds and KiB, package hashes SHA256",
+  "before": "The installed digest rejects the downloaded v1.5.1 CLI.",
+  "unresolved": [
+    "Trial assets only. Final target and remote download are checked separately."
+  ],
+  "logs": "q13/V01/1 under the local raw root; packages.sha256 and logs.txt identify this run."
+}
