@@ -85,6 +85,7 @@ fn mirror_repo_for_v1_5_1(tag: &str) -> TempRepo {
     ] {
         copy_tree(&root.join(dir), &dst.join(dir));
     }
+    fs::copy(root.join("artifacts/q13_route_certification/PLAN_1_5_1.json"),dst.join("docs/qim/PLAN.json")).unwrap();
     TempRepo(dst)
 }
 

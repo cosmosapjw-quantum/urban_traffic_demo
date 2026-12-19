@@ -39,6 +39,11 @@ fn mean(rows: &[RegretInterval]) -> Result<Value> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    println!("{}", evaluate(&args)?);
+    Ok(())
+}
+
+pub fn evaluate(args: &[String]) -> Result<Value> {
     require(
         args.len() == 6,
         "usage: metroflow-q13-compare MANIFEST ARM FIXED_TRIPS LEGACY_JSONL CANDIDATE_JSONL Q09_FIXED",
@@ -164,6 +169,5 @@ fn main() -> Result<()> {
         "od_changes_from_q09":od_from_q09,"od_changes_from_fixed":od_changes,"outward_enroute_switches":enroute_switches,
         "status":counts,"changed":changed,"faster_legal_ids":improved,"disjoint_ids":contradicted,
         "refuted_prior_exact_ids":false_exact});
-    println!("{result}");
-    Ok(())
+    Ok(result)
 }

@@ -27,6 +27,11 @@ fn bounds(summary: &Value) -> Result<(f64, f64)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    println!("{}", evaluate(&args)?);
+    Ok(())
+}
+
+pub fn evaluate(args: &[String]) -> Result<Value> {
     require(
         args.len() == 2,
         "usage: metroflow-q13-policy WORK_DIR Q10_POLICY",
@@ -121,6 +126,6 @@ fn main() -> Result<()> {
     accepted &= switches(&a)? == 0 && switches(&b)? > 0 && cost(&b)? < cost(&a)?;
     report["witness"] = json!({"off":[switches(&a)?,cost(&a)?],"on":[switches(&b)?,cost(&b)?]});
     report["criteria_met"] = json!(accepted);
-    println!("{report}");
-    require(accepted, "policy requirement failed")
+    require(accepted, "policy requirement failed")?;
+    Ok(report)
 }

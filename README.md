@@ -3,14 +3,13 @@
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
 active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
 
-**현재 실행 권위 (QIM-KW Primary v1.5.1): Rust backend, Python frontend only.**
-[과학 정본](docs/qim/RESEARCH_SSOT_KO.md), [활성 수용 계획](docs/qim/PLAN.json), [Q10 릴리스 게이트](artifacts/q10_release_recovery_20261214/Q10_RELEASE_GATE.json), [Q10 릴리스 명세](artifacts/q10_release_recovery_20261214/Q10_RELEASE_MANIFEST.json)을 따른다.
-v1.5.1 승인 검증은 `metroflow-q10-release-gate --root . --require-approved` 및 `metroflow plan validate --root .`로 수행한다. 기존 `v1.5.0` 태그(`PLAN_1_5_0.json`)와 `v1.4.0`(`PLAN_1_4.json`) 및 초기 `FAILED`/`VERIFIED_SCOPED` 기록은 그대로 보존한다.
+**MetroFlow QIM-KW v1.5.2 · Rust 계산 엔진과 Python 화면**
+[과학 정본](docs/qim/RESEARCH_SSOT_KO.md)과 [실행 계획](docs/qim/PLAN.json)을 따른다. `metroflow plan validate --root .`로 계획을 확인하고 `metroflow-q13-release-gate --root .`로 통행별 경로·후회값과 통합 결과를 다시 검산한다. `--require-approved`는 이미 기록된 승인만 확인한다. 실제 발행 여부는 [GitHub 릴리스](https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases)에서 확인한다.
+v1.5.1에는 76.5초인 합법 경로를 제외하고 130.5초를 최적이라고 인증한 결함이 있다. 기존 결과를 해석할 때 [수정 내역](results/q13_route_certification/C06/1/README.md)과 [이전 계획](artifacts/q13_route_certification/PLAN_1_5_1.json)을 함께 참조한다.
 원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은
 변경 없이 유지한다. QIM-KW는 100,000명 세 도시 실제 24h replay 기반의 개발 엔진이다.
 새 후보 수용과 제품 release는 별도 판정한다.
-v1.5.1 후보 정비 기록(Q11)은 [과학 정본 Q11](docs/qim/RESEARCH_SSOT_KO.md)과 [형태 기록 §10.19](docs/research/CITY_MORPHOLOGY_20261207.md)에 있다. 생산 생성기 v2.1(`fabric-prod-*`)의 블록은 held-out 도시보다 크며, 사전 등록한 v2.2 교정은 기준 미달로 철회했다. 기존 `v1.5.0` 태그는 Q09 코드가 없는 `01c80b43`을 가리키고, Q09 릴리스 상태는 `46287c81`이다.
-정정: 위 "블록이 held-out 도시보다 크다"는 기록이 뒷받침하지 않아 철회한다. v2.1은 v2.0보다 도시의 블록 면적 분포에서 멀다(부호 없는 거리 비). 블록 크기의 대소는 기록에 없다.
+v1.5.1 후보 정비 기록(Q11)은 [과학 정본 Q11](docs/qim/RESEARCH_SSOT_KO.md)과 [형태 기록 §10.19](docs/research/CITY_MORPHOLOGY_20261207.md)에 있다. 생산 생성기 v2.1의 블록 면적 분포는 v2.0보다 참조 도시 분포에서 멀어졌고, 사전 등록한 v2.2 교정은 기준 미달로 철회했다. 기존 `v1.5.0` 태그는 Q09 코드가 없는 `01c80b43`을 가리키고, Q09 릴리스 상태는 `46287c81`이다.
 
 [교통 물리와 경로 선택 실험](docs/research/Q08_TRAFFIC_PHYSICS_KO.md) · [실험 결과](results/q08_release_candidate_20261209/s3/)
 

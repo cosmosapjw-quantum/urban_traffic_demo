@@ -84,7 +84,7 @@ fn write_text(path: &Path, text: &str) -> Result<()> {
 fn run_archive(bins: &Path, backup_dir: &Path, out_dir: &Path) -> Result<()> {
     let root = std::env::current_dir().map_err(|e| e.to_string())?;
     let plan_val = read_json(&root.join("docs/qim/PLAN.json"))?;
-    let plan_pin_path = if matches!(plan_val["version"].as_str(), Some("1.5.0" | "1.5.1")) {
+    let plan_pin_path = if matches!(plan_val["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2")) {
         root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
     } else {
         root.join("docs/qim/PLAN.json")
@@ -115,7 +115,7 @@ fn run_archive(bins: &Path, backup_dir: &Path, out_dir: &Path) -> Result<()> {
     require(
         repo_json["status"] == "REPO_ARTIFACTS_VALIDATED"
             && repo_json["acceptance_status"] == "FAILED"
-            && (matches!(repo_json["version"].as_str(), Some("1.5.0" | "1.5.1")) || repo_json["release_accepted"] == false)
+            && (matches!(repo_json["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2")) || repo_json["release_accepted"] == false)
             && repo_json["external_q04_raw_verified"] == false,
         "unexpected validate-repo payload",
     )?;

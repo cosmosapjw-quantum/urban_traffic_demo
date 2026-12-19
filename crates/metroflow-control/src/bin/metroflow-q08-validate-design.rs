@@ -227,7 +227,7 @@ fn invariants(root: &Path, tax: &Value) -> Result<()> {
     let inv = &tax["protected_invariants"];
     let raw = bytes(&root.join(text(&inv["plan_json_path"])?))?;
     let active_plan = strict(&raw)?;
-    let plan = if matches!(active_plan["version"].as_str(), Some("1.5.0" | "1.5.1")) {
+    let plan = if matches!(active_plan["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2")) {
         require(
             active_plan["acceptance_status"] == "FAILED"
                 && active_plan["q09_prior_plan"]
