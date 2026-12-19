@@ -1,0 +1,29 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running tests/q13_regret.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/c75e8000e5ab3f22/out/q13_regret-c75e8000e5ab3f22)
+
+running 2 tests
+
+thread 'censored_completion_has_no_finite_upper' (3604164) panicked at crates/metroflow-control/tests/q13_regret.rs:9:5:
+assertion `left == right` failed
+  left: 5500.000000000001
+ right: inf
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'one_ulp_inversion_is_invalid' (3604165) panicked at crates/metroflow-control/tests/q13_regret.rs:29:5:
+assertion failed: trip_regret_interval(1, 10., 10., 1f64.next_up(), 1., false, false).is_err()
+test one_ulp_inversion_is_invalid ... FAILED
+test censored_completion_has_no_finite_upper ... FAILED
+
+failures:
+
+failures:
+    censored_completion_has_no_finite_upper
+    one_ulp_inversion_is_invalid
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --test q13_regret`
+Command exited with non-zero status 101
+wall_s=0.23 rss_kib=209500

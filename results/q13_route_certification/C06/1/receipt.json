@@ -1,0 +1,20 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C06",
+  "attempt": 1,
+  "source": "5bce730518528639f70c6c9e31dd556c832cc133",
+  "executed_at": "2026-12-19T14:52:30+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "8ab9dee6d90e63c45e7956bb71870dcafdd6e09ee7a01bf48fc487e35b22d54f",
+  "status": "VERIFIED",
+  "claim": "Replayed old and corrected paths on 4 frozen arms, 5 C04 arms and 5 fresh arms, with spillback ON vs uncontrolled ON strictly separated for outward and peak.",
+  "command": "README.md reproduction plus git research cargo test --locked -p metroflow-control --test q13_regret --test q10_route_solver --test q10_theory_suite",
+  "exit": 0,
+  "expected": "28613 outward and 8433 peak IDs each, legal uppers, no known feasible cost below a candidate lower, strict reduction in both strata vs uncontrolled ON.",
+  "measured": "policy.json, simulation.tsv and solve.tsv. 22 tests passed. Six bad inputs rejected. 400582 paired records. Zero faster upper, disjoint or refuted historical Exact rows observed in fixed-budget reconstruction. 24535 censored uncontrolled ON. Active uncontrolled ON 5402 switches, OFF 0. All four state digests match per fresh arm against C04. Changed OD vs Q09 at 16321. No ON/OFF difference on spillback.",
+  "units": "seconds, KiB for RSS, counts of trips, 8 solver threads and 1 simulation thread per arm. Concurrent simulations are not low-load benchmarks.",
+  "before": "2 RED failures including a finite bound on censored completion. First corrected fixed Q09 trial had 12022 open rows. C03/2 restored coverage to 2436 open rows. See before_inverse.json and regret-red.log.",
+  "unresolved": [
+    "Both spillback arms overlap fixed. Unresolved budgets remain intervals. No exhaustive optimality claim for the city. The original Q10 per-row paths were not retained, so old paths were reconstructed without a timer."
+  ]
+}

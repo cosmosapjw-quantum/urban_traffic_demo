@@ -670,7 +670,7 @@ pub fn trip_regret_interval(
     exact: bool,
     censored: bool,
 ) -> Result<RegretInterval> {
-    require(c_lo.is_finite() && c_hi.is_finite() && c_lo <= c_hi, "invalid realized cost interval")?;
+    require(c_lo.is_finite() && c_lo >= 0.0 && c_hi.is_finite() && c_lo <= c_hi, "invalid realized cost interval")?;
     if !best_l.is_finite() || !best_u.is_finite() {
         return Ok(RegretInterval {
             trip_id,
@@ -681,12 +681,12 @@ pub fn trip_regret_interval(
             censored,
         });
     }
-    require(best_l <= best_u + 1e-12, "inverted best-response bound L > U")?;
+    require(best_l >= 0.0 && best_l <= best_u, "inverted best-response bound L > U")?;
     let lo_raw = (c_lo - best_u).max(0.0);
     let hi_raw = (c_hi - best_l).max(0.0);
     // Outward 1-ULP step on positive values to absorb subtraction rounding.
     let lower_s = if lo_raw > 0.0 { f64::from_bits(lo_raw.to_bits() - 1) } else { 0.0 };
-    let upper_s = if hi_raw > 0.0 { f64::from_bits(hi_raw.to_bits() + 1) } else { 0.0 };
+    let upper_s = if censored { f64::INFINITY } else if hi_raw > 0.0 { f64::from_bits(hi_raw.to_bits() + 1) } else { 0.0 };
     Ok(RegretInterval {
         trip_id,
         lower_s,
@@ -709,29 +709,28 @@ pub fn outward_mean_regret(rows: &[RegretInterval], expected_ids: &[usize]) -> R
     for (r, &eid) in rows.iter().zip(expected_ids.iter()) {
         require(r.trip_id == eid, "trip ID order/identity mismatch")?;
         require(seen.insert(r.trip_id), "duplicate trip ID")?;
-        require(r.reachable && r.lower_s.is_finite() && r.upper_s.is_finite(), "unreachable or non-finite trip cannot be coerced to 0")?;
+        require(r.reachable && r.lower_s.is_finite() && r.lower_s >= 0.0 && r.lower_s <= r.upper_s
+            && (if r.censored { r.upper_s == f64::INFINITY } else { r.upper_s.is_finite() }),
+            "unreachable, inverted or invalid censored interval")?;
         if r.censored {
             censored_n += 1;
         }
-        sum_lo += r.lower_s;
+        // Direct each addition outward. Do not advance exact zero or turn
+        // positive infinity into NaN by manipulating its bit pattern.
+        sum_lo = (sum_lo + r.lower_s).next_down().max(0.0);
         sum_hi += r.upper_s;
+        if sum_hi > 0.0 { sum_hi = sum_hi.next_up(); }
     }
     let n = rows.len() as f64;
-    // Conservative outward rounding margin covering N-term accumulation (`N * eps_mach`).
-    let margin_lo = (sum_lo * (n * f64::EPSILON)).max(0.0);
-    let margin_hi = (sum_hi * (n * f64::EPSILON)).max(0.0);
-    let mean_lo = ((sum_lo - margin_lo) / n).max(0.0);
-    let mean_hi = (sum_hi + margin_hi) / n;
-    let mean_lo = if mean_lo > 0.0 { f64::from_bits(mean_lo.to_bits() - 1) } else { 0.0 };
-    let mean_hi = if mean_hi > 0.0 { f64::from_bits(mean_hi.to_bits() + 1) } else { 0.0 };
+    let mean_lo = (sum_lo / n).next_down().max(0.0);
+    let mean_hi = if sum_hi == 0.0 { 0.0 } else { (sum_hi / n).next_up() };
     Ok((mean_lo, mean_hi, censored_n))
 }
 
 /// Strict policy comparison decision rule (`R04`): requires `U_imp < L_ctrl` for proven reduction.
 pub fn compare_policy_intervals(imp: (f64, f64), ctrl: (f64, f64)) -> PolicyDominanceVerdict {
-    if !imp.0.is_finite() || !imp.1.is_finite() || !ctrl.0.is_finite() || !ctrl.1.is_finite()
-        || imp.0 > imp.1 || ctrl.0 > ctrl.1
-    {
+    let valid = |(lo, hi): (f64, f64)| lo.is_finite() && lo >= 0.0 && lo <= hi;
+    if !valid(imp) || !valid(ctrl) {
         return PolicyDominanceVerdict::InvalidOrIncomplete;
     }
     if imp.1 < ctrl.0 {

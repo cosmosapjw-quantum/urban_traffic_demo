@@ -1,0 +1,5 @@
+fixed	exit=0 wall_s=639.47 rss_kib=384712
+spillback_enroute_off	exit=0 wall_s=1081.77 rss_kib=401972
+spillback_enroute_on	exit=0 wall_s=1111.84 rss_kib=402088
+uncontrolled_q08_enroute_off	exit=0 wall_s=2120.05 rss_kib=484336
+uncontrolled_q08_enroute_on	exit=0 wall_s=2206.76 rss_kib=528444

@@ -1,0 +1,44 @@
+/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2 pins 0
+   Compiling metroflow-control v0.1.0 (/home/cosmosapjw/metroflow_city_morphology_20261207/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.68s
+     Running tests/q10_route_solver.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/4bc6d3c0c648d7f9/out/q10_route_solver-4bc6d3c0c648d7f9)
+
+running 8 tests
+test c02_solver_matches_c01_59_60_merge_exact_61s ... ok
+test c02_solver_rejects_negative_t0_and_never_promotes_budget_stop_to_exact ... ok
+test c02_solver_matches_c01_walk_beats_simple_via_revisit_cycle ... ok
+test c02_solver_same_start_target_35_overlaps_and_unreachable_never_zero ... ok
+test c02_solver_entry_closure_crossing_bin_with_delay_drop_stays_sound ... ok
+test c02_solver_tiny_budgets_emit_sound_brackets_containing_exact_opt ... ok
+test c02_solver_fifo_control_uses_fifo_fast_path ... ok
+test c02_solver_reduced_trip13_fixture_beats_627s_and_deterministic_batch ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/q10_theory_suite.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/fc36284276b2ce53/out/q10_theory_suite-fc36284276b2ce53)
+
+running 12 tests
+test r01_bin_boundaries_and_cost_separation ... ok
+test r01_closure_35_overlapping_windows_exceeds_legacy_32_cap ... ok
+test r01_simple_cell_vs_walk_domain_and_entry_exit_closure ... ok
+test r04_regret_intervals_overlapping_inconclusive_and_no_zero_coercion ... ok
+test r05_exact_dyadic_systematic_threshold_subnormal_and_overflow ... ok
+test r06_strict_no_sink_regimes_and_closed_endpoint_rejection ... ok
+test r07_strict_performance_budget_rejects_equality_nan_and_bounds_scratch ... ok
+test r08_dyadic_cfl_identical_internal_step_blocks_pde_order_inference ... ok
+test r03_reverse_h_free_and_fifo_lower_envelope_soundness ... ok
+test r09_estimand_ci_binding_rejects_q09_mislabel_and_seed_permutation_invariant ... ok
+test r02_minimal_59_60_merge_and_fifo_vs_non_fifo_detection ... ok
+test r10_verification_contract_binds_all_theory_receipts_and_witnesses ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/q13_regret.rs (/home/cosmosapjw/.cache/research-build/ff4dd4c964886d32/9aca62777dbe34b2/debug/build/metroflow-control/c75e8000e5ab3f22/out/q13_regret-c75e8000e5ab3f22)
+
+running 2 tests
+test censored_completion_has_no_finite_upper ... ok
+test one_ulp_inversion_is_invalid ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+wall_s=11.09 rss_kib=787340
