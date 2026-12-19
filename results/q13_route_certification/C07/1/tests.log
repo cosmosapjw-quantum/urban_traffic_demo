@@ -1,0 +1,6 @@
+running 3 tests
+test original_nine_pulses ... ok
+test five_independent_judge_cases ... ok
+test zero_capacity_empty_and_long_drain ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+wall_s=0.82 rss_kib=207420
