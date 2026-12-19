@@ -76,3 +76,36 @@ fn target_relaxation_covers_every_chain_suffix() {
         }
     }
 }
+
+#[test]
+fn inverse_uses_last_feasible_representable_entry() {
+    let mut delays = vec![HashMap::new(); 1440];
+    delays[0].insert(0, 100.);
+    delays[2].insert(0, 100.);
+    let g = CertifiedTdspGraph::from_expost(&ExPostGraph {
+        n_cells: 1,
+        succ: vec![vec![]],
+        car_free: vec![0.1],
+        bin_delays: delays,
+        windows: vec![vec![(80., 90., 0.)]],
+        v_car: 10.,
+        n_turns: 0,
+        n_windows: 1,
+        n_delay_entries: 2,
+    })
+    .unwrap();
+    for cap in [
+        0., 59., 60., 60.1, 80., 85., 90., 119., 120., 130., 180., 39600., 86400., 1e20,
+    ] {
+        let latest = g.backward_latest_entry(0, cap, 0.);
+        if latest.is_finite() {
+            assert!(
+                g.through_from_tin(0, latest) <= cap,
+                "cap={cap} latest={latest}"
+            );
+            assert!(g.through_from_tin(0, latest.next_up()) > cap);
+        } else {
+            assert!(cap < 60.1);
+        }
+    }
+}

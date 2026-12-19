@@ -146,6 +146,33 @@ pub struct TdspScratch {
     fheap: BinaryHeap<Reverse<(u64, u32)>>,
     aheap: BinaryHeap<Reverse<(u64, u64, u32)>>,
     arena: Vec<LabelNode>,
+    latest: Vec<f64>,
+    reverse: BinaryHeap<(u64, usize)>,
+}
+
+/// Binary search on the ordered encodings of finite nonnegative times.
+/// The caller establishes that lo passes and the predicate is monotone.
+fn last_true(lo: f64, hi: f64, probe: f64, passes: impl Fn(f64) -> bool) -> f64 {
+    let mut a = lo.abs().to_bits();
+    let mut b = hi.abs().to_bits();
+    let p = probe.abs().to_bits();
+    if passes(probe) {
+        if p == b || !passes(f64::from_bits(p + 1)) {
+            return probe.abs();
+        }
+        a = p + 1;
+    } else {
+        b = p - 1;
+    }
+    while a < b {
+        let m = a + (b - a).div_ceil(2);
+        if passes(f64::from_bits(m)) {
+            a = m;
+        } else {
+            b = m - 1;
+        }
+    }
+    f64::from_bits(a)
 }
 
 impl TdspScratch {
@@ -158,6 +185,8 @@ impl TdspScratch {
             fheap: BinaryHeap::new(),
             aheap: BinaryHeap::new(),
             arena: Vec::with_capacity(4096),
+            latest: vec![f64::NEG_INFINITY; n_cells],
+            reverse: BinaryHeap::new(),
         }
     }
 
@@ -459,11 +488,55 @@ impl CertifiedTdspGraph {
         }
     }
 
-    /// Conservative fallback: nonnegative traversal cannot enter later than the cap.
-    /// No inverse rounding estimate is used for pruning.
-    pub fn backward_latest_entry(&self, _w: usize, t_cap: f64, _t_min: f64) -> f64 {
-        t_cap
+    /// Last feasible post-wait entry. Ignoring whether an entry is open
+    /// enlarges the preimage. Every actual request is <= its post-wait entry.
+    pub fn backward_latest_entry(&self, w: usize, cap: f64, min: f64) -> f64 {
+        if cap < min || !cap.is_finite() {
+            return if cap < min { f64::NEG_INFINITY } else { cap };
+        }
+        let first = bin_index_clamped(min);
+        let mut hi = cap;
+        for bin in (first..=bin_index_clamped(cap)).rev() {
+            let start = bin as f64 * BIN_WIDTH_S;
+            let lo = min.max(start);
+            let feasible = |t| self.through_from_tin(w, t) <= cap;
+            if feasible(lo) {
+                // A subtractive estimate is only a probe; both the point
+                // and its successor must pass the exact boundary check.
+                let guess = ((cap - self.delay_bin(w, bin)) - self.car_free[w]).clamp(lo, hi);
+                return last_true(lo, hi, guess, feasible);
+            }
+            hi = start.next_down();
+        }
+        f64::NEG_INFINITY
     }
+
+    /// A max-heap propagates latest exit times. Each inverse is nondecreasing
+    /// in the cap and never increases it, so cycles cannot improve a settled
+    /// label. This relaxes SimpleCell to walks and ignores entry closures.
+    fn latest_exits(&self, q: TripQuery, upper: f64, scratch: &mut TdspScratch) {
+        let cap = last_true(q.t0, f64::MAX, (q.t0 + upper).min(f64::MAX),
+            |t| t - q.t0 <= upper);
+        scratch.latest.fill(f64::NEG_INFINITY);
+        scratch.latest[q.target] = cap;
+        scratch.reverse.clear();
+        scratch.reverse.push((cap.to_bits(), q.target));
+        while let Some((bits, v)) = scratch.reverse.pop() {
+            let limit = f64::from_bits(bits);
+            if limit < scratch.latest[v] {
+                continue;
+            }
+            let entry = self.backward_latest_entry(v, limit, q.t0);
+            for &u in self.rev_neighbors(v) {
+                let u = u as usize;
+                if entry > scratch.latest[u] {
+                    scratch.latest[u] = entry;
+                    scratch.reverse.push((entry.to_bits(), u));
+                }
+            }
+        }
+    }
+
 
     pub fn replay_path(
         &self,
@@ -998,12 +1071,16 @@ impl CertifiedTdspGraph {
         scratch.aheap.clear();
         let mut walk_seen: HashSet<(u32, u64)> = HashSet::new();
 
-        let f0 = admissible_f(q.start, a0);
+        let reverse = potential.is_some() && env_lb < best_u;
+        if reverse {
+            self.latest_exits(q, best_u, scratch);
+        }
+        let f0 = admissible_f(q.start, a0).max(env_lb);
         let mut stop_reason = None;
         if f0 < best_u && budget.max_frontier == 0 {
             stop_reason = Some((SolveStatus::UnresolvedFrontierLimit, f0));
         }
-        else if f0 < best_u {
+        else if f0 < best_u && (!reverse || a0 <= scratch.latest[q.start]) {
             scratch.arena.push(LabelNode {
                 cell: q.start as u32,
                 parent: u32::MAX,
@@ -1060,7 +1137,7 @@ impl CertifiedTdspGraph {
                     continue;
                 }
                 let tv = self.through(v, t_u);
-                if !tv.is_finite() {
+                if !tv.is_finite() || (reverse && tv > scratch.latest[v]) {
                     continue;
                 }
                 let fv = admissible_f(v, tv);
