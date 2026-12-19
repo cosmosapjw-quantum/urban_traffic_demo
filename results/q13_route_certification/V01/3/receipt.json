@@ -1,0 +1,24 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "V01",
+  "attempt": 3,
+  "source": "45692b14d755dabbf899d454ef9ef9d58f3d28c8",
+  "executed_at": "2026-12-19T19:58:46+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "85d01722f27e65fbe7572473da8885ede1e97fd97effded8ca7d4b73cd92b3b0",
+  "status": "VERIFIED",
+  "exit": 0,
+  "units": "Workspace seconds and KiB, package hashes SHA256",
+  "expected": "Zero mandatory failures or omissions, no old CLI or model dependencies, exact scenario and HTML digests",
+  "candidate": "0e8423a50528e19e27a4820d70ebabb43cf8544db0a7f00f8c71041ba604de03",
+  "claim": "Isolated locked build after V02 raw fix. source contains tested commit and tree.",
+  "command": "git research cargo test --release --workspace --locked --offline --no-fail-fast -j4; git research cargo test --release --offline --locked -j3 -p metroflow-rust --features native-cli --lib atlas_fabric_prod; bash lean.sh; bash results/q13_route_certification/C09/1/frontend.sh BIN installed; bash package.sh BIN OUT C09_CAPTURE; bash install.sh OUT NEW_DIR TREE candidate",
+  "measured": "1361 passes, 0 failures, 22 opt-in ignores unchanged. Atlas 13/13, Lean three modules, frontend 44/44, installation and 400582 pairs passed. CI see ci.json.",
+  "wall_s": 72.93,
+  "peak_rss_kib": 3828008,
+  "before": "V01/2 invalidated by derived free time handling, see C02/3.",
+  "unresolved": [
+    "Trial assets only. Final target and remote download are checked separately."
+  ],
+  "logs": "Local raw q13/V01/3. See logs.sha256, installed.sha256."
+}
