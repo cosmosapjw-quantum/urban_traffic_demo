@@ -1,0 +1,17 @@
+{
+  "schema": "metroflow.q13.node_receipt.v1",
+  "node": "C04",
+  "attempt": 3,
+  "source": "3e7304cacabfef4fc6533c20d13823df3ad25067",
+  "executed_at": "2026-12-19T19:03:35+09:00",
+  "tools": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inputs_and_predecessors_sha256": "6cee2174dbeee59d7f85e4ea5359732553abe9c73bf3c831a11869c528d6da98",
+  "status": "VERIFIED",
+  "exit": 0,
+  "units": "seconds, KiB, trips",
+  "expected": "No failures, no excluded optimum or changed valid result",
+  "claim": "Repeat after V02 raw ingestion fix without changing the solve or any tolerance.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_budget --test q10_route_solver -- --nocapture",
+  "measured": "tests.log with time and RSS. C05 also repeats C05/2 Lean and simulator checks.",
+  "unresolved": []
+}

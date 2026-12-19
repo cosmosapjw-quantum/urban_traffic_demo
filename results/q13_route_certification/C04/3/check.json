@@ -1,0 +1,6 @@
+{
+  "claim": "Repeat after V02 raw ingestion fix without changing the solve or any tolerance.",
+  "command": "git research cargo test --locked -j6 -p metroflow-control --test q13_budget --test q10_route_solver -- --nocapture",
+  "measured": "tests.log with time and RSS. C05 also repeats C05/2 Lean and simulator checks.",
+  "unresolved": []
+}
