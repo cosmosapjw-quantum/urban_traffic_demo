@@ -1,0 +1,10 @@
+{
+  "version": "1.5.3",
+  "candidate": "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38",
+  "status": "APPROVED",
+  "reports": {
+    "C10": "f9bc7c09837706488ca5a80318511e5d73c39a20b769ff2e3de823bc51d5f7fd",
+    "V01": "d8241d186930eeca204957ef39653358681fe879a641ff5f35e2fe7e47d513bc",
+    "V02": "539573d7f05211105a7ba794c57485445e0f65ba85d49dcb1b2892cd6c0f247a"
+  }
+}
