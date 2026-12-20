@@ -3015,6 +3015,26 @@ fn verify_transit_row_isolation(q: &QimEngine<'_>, orig_n: Option<usize>) -> Cor
     Ok(())
 }
 
+fn observe_state_digest(q: &QimEngine<'_>, bytes: &[u8], sha: String) -> serde_json::Value {
+    let rs = &q.road_state;
+    serde_json::json!({
+        "time_s": rs.t,
+        "state_bytes": bytes.len(),
+        "sha256": sha,
+        "jam_census": q.road.qim_jam_census(rs),
+        "stuck_census": q.road.qim_stuck_census(rs),
+        "cells": {
+            "mass": rs.cells.iter().map(|x| x.queue.len()).collect::<Vec<_>>(),
+            "entered": rs.cells.iter().map(|x| x.counters[0]).collect::<Vec<_>>(),
+            "exited": rs.cells.iter().map(|x| x.counters[1]).collect::<Vec<_>>(),
+            "speed": rs.cells.iter().map(|x| x.speed).collect::<Vec<_>>(),
+            "pending": rs.cells.iter().map(|x| x.pending.len()).collect::<Vec<_>>()
+        },
+        "totals": rs.totals,
+        "ledger": rs.ledger
+    })
+}
+
 fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
     mut observer: Option<&mut native_stream::StreamObserver<'_>>, intermediate: Option<(f64,&str)>) -> CoreResult<serde_json::Value> {
     let include_car_clusters = match std::env::var("METROFLOW_QIM_ACCESS_CAR_CLUSTERS") {
@@ -3137,7 +3157,10 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
         o.header(&q,&cfg)?;
         if cfg.routing.is_some() { q.enable_route_probes()?; }
     }
-    for &c in checkpoints.iter().filter(|&&c| c > 0. && c < end_s) {
+    let mut mid_checkpoints: Vec<f64> = checkpoints.iter().copied().filter(|&c| c > 0. && c < end_s).collect();
+    mid_checkpoints.sort_by(f64::total_cmp);
+    mid_checkpoints.dedup_by(|a, b| a.to_bits() == b.to_bits());
+    for c in mid_checkpoints {
         if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,c,&mut wall)?;}
         else {q.advance(c, &mut wall)?;}
         q.check()?;
@@ -3147,16 +3170,8 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
             let mut file=std::fs::OpenOptions::new().create_new(true).write(true).open(path).map_err(|e|bad(e.to_string()))?;
             file.write_all(&bytes).and_then(|_|file.sync_all()).map_err(|e|bad(e.to_string()))?;
         }
-        let rs = &q.road_state;
-        digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
-            "jam_census": q.road.qim_jam_census(rs),
-            "stuck_census": q.road.qim_stuck_census(rs),
-            "cells": {"mass": rs.cells.iter().map(|x| x.queue.len()).collect::<Vec<_>>(),
-                "entered": rs.cells.iter().map(|x| x.counters[0]).collect::<Vec<_>>(),
-                "exited": rs.cells.iter().map(|x| x.counters[1]).collect::<Vec<_>>(),
-                "speed": rs.cells.iter().map(|x| x.speed).collect::<Vec<_>>(),
-                "pending": rs.cells.iter().map(|x| x.pending.len()).collect::<Vec<_>>()},
-            "totals": rs.totals, "ledger": rs.ledger}));
+        let sha = sha256_hex(&bytes);
+        digests.push(observe_state_digest(&q, &bytes, sha));
     }
     if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,end_s,&mut wall)?;}
     else {q.advance(end_s, &mut wall)?;}
@@ -3166,8 +3181,7 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     let bytes = q.encode();
     let encode_check_s = check_started.elapsed().as_secs_f64();
     let final_sha=sha256_hex(&bytes);
-    digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": final_sha,
-        "jam_census": q.road.qim_jam_census(&q.road_state), "stuck_census": q.road.qim_stuck_census(&q.road_state)}));
+    digests.push(observe_state_digest(&q, &bytes, final_sha.clone()));
     let mut report = q.report();
     if let Some(o)=observer.as_deref_mut(){o.finish(&mut report,&bytes,&final_sha)?;}
     drop(bytes);
@@ -3393,7 +3407,7 @@ pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64,
         report["transit_row_orig_cells"] = serde_json::json!(orig_n);
         report["transit_row_parent_links"] = serde_json::json!(parents);
     }
-    report["state_digests"] = serde_json::json!([{"time_s": q.road_state.t, "state_bytes": out.len(), "sha256": sha256_hex(&out)}]);
+    report["state_digests"] = serde_json::json!([observe_state_digest(&q, &out, sha256_hex(&out))]);
     report["timing_s"] = serde_json::json!({"simulation": wall});
     Ok(report)
 }

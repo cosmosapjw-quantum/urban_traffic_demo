@@ -110,3 +110,29 @@ class SpatialViewTests(unittest.TestCase):
             out=self.cli(path,"--html")
             self.assertEqual(out.returncode,2)
             self.assertIn("link metrics",out.stderr)
+
+    def test_96_frame_terminal_and_invalid_time_or_hash_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=self.fixture()
+            p["time_s"]=86400.0
+            p["unobserved_digest_times_s"]=[]
+            p["frames"]=[
+                {"time_s":float(900*(i+1)),"encoding":"dense" if i==0 else "delta",
+                 "rows":[[0,0,0,0,0.0],[1,0,1,0,0.0]] if i==0 else [],
+                 "total_atoms":1,"total_pending":0,"max_atoms":1,"nonempty_links":1,
+                 "state_sha256":f"{i+1:064x}"}
+                for i in range(96)
+            ]
+            path=Path(d)/"ok96.json";path.write_text(json.dumps(p))
+            out=self.cli(path,"--html")
+            self.assertEqual(out.returncode,0,out.stderr)
+            self.assertIn("All listed observation times contain spatial arrays.",out.stdout)
+            p_dup=json.loads(json.dumps(p));p_dup["frames"][95]["time_s"]=85500.0
+            path.write_text(json.dumps(p_dup))
+            self.assertEqual(self.cli(path,"--html").returncode,2)
+            p_overlap=json.loads(json.dumps(p));p_overlap["unobserved_digest_times_s"]=[86400.0]
+            path.write_text(json.dumps(p_overlap))
+            self.assertEqual(self.cli(path,"--html").returncode,2)
+            p_sha=json.loads(json.dumps(p));p_sha["frames"][95]["state_sha256"]="bad"
+            path.write_text(json.dumps(p_sha))
+            self.assertEqual(self.cli(path,"--html").returncode,2)
