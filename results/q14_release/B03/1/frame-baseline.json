@@ -1,0 +1,194 @@
+{
+  "schema": "metroflow.q14.b03_frame_baseline.v1",
+  "source_commit": "811cdae3f2084e044aea8110673efd529a2d2de2",
+  "first_omission_point": {
+    "file": "crates/metroflow-rust/src/v1_qim_engine.rs",
+    "continuous_intermediate_loop_lines": "3140-3160",
+    "continuous_terminal_digest_lines": "3169-3170",
+    "resume_terminal_digest_line": "3396",
+    "cause": "Intermediate loop filters `c > 0. && c < end_s` and serializes `cells`, `totals`, `ledger`. Terminal push at `end_s` and `qim_resume_state` emit only `time_s`, `state_bytes`, `sha256`, `jam_census`, `stuck_census` (or only the first three on resume), omitting `cells`, `totals`, `ledger`."
+  },
+  "caller_input_request": {
+    "file": "crates/metroflow-control/src/bin/metroflow-q10-product-integration.rs",
+    "function": "checkpoints_96_csv()",
+    "requested_count": 96,
+    "requested_times_s": [
+      900,
+      1800,
+      2700,
+      3600,
+      4500,
+      5400,
+      6300,
+      7200,
+      8100,
+      9000,
+      9900,
+      10800,
+      11700,
+      12600,
+      13500,
+      14400,
+      15300,
+      16200,
+      17100,
+      18000,
+      18900,
+      19800,
+      20700,
+      21600,
+      22500,
+      23400,
+      24300,
+      25200,
+      26100,
+      27000,
+      27900,
+      28800,
+      29700,
+      30600,
+      31500,
+      32400,
+      33300,
+      34200,
+      35100,
+      36000,
+      36900,
+      37800,
+      38700,
+      39600,
+      40500,
+      41400,
+      42300,
+      43200,
+      44100,
+      45000,
+      45900,
+      46800,
+      47700,
+      48600,
+      49500,
+      50400,
+      51300,
+      52200,
+      53100,
+      54000,
+      54900,
+      55800,
+      56700,
+      57600,
+      58500,
+      59400,
+      60300,
+      61200,
+      62100,
+      63000,
+      63900,
+      64800,
+      65700,
+      66600,
+      67500,
+      68400,
+      69300,
+      70200,
+      71100,
+      72000,
+      72900,
+      73800,
+      74700,
+      75600,
+      76500,
+      77400,
+      78300,
+      79200,
+      80100,
+      81000,
+      81900,
+      82800,
+      83700,
+      84600,
+      85500,
+      86400
+    ]
+  },
+  "downstream_honest_marking": {
+    "file": "crates/metroflow-control/src/qim_spatial.rs",
+    "lines": "407-410",
+    "behavior": "Pushes digest time_s into `unobserved_digest_times_s` when `cells` key is absent; leaves `frames` at 95."
+  },
+  "downstream_hardcoded_95_consumers": [
+    "crates/metroflow-control/src/bin/metroflow-q10-product-integration.rs:352 (audit_frames)",
+    "crates/metroflow-control/src/bin/metroflow-q10-product-integration.rs:531-532 (py_audit)",
+    "crates/metroflow-control/src/bin/metroflow-q13-release-gate.rs:198-199",
+    "crates/metroflow-control/tests/q13_frames.rs:9-47 (historical censor test)"
+  ],
+  "frontend_display": {
+    "file": "frontend/src/metroflow_frontend/spatial.py",
+    "behavior": "Displays all recorded frames present in spatial.json and lists `unobserved_digest_times_s`; no interpolation or cloning."
+  },
+  "observed_q13_spatial_json": {
+    "sha256": "10f5d16b865de4660b354dfe66abb8aae22c2253a3ea51200219ecdd1e2deb9a",
+    "frame_count": 95,
+    "first_time_s": 900.0,
+    "last_time_s": 85500.0,
+    "unobserved_digest_times_s": [
+      86400.0
+    ]
+  },
+  "q13_runs": {
+    "default_product": {
+      "digest_count": 96,
+      "first_time_s": 900.0,
+      "penultimate": {
+        "time_s": 85500.0,
+        "sha256": "caf31e5d9f58d3d7535b35cb512f31c8606cf630376d1b035618c7a85a18a577",
+        "state_bytes": 51610270,
+        "has_cells": true,
+        "has_totals": true,
+        "has_ledger": true
+      },
+      "terminal": {
+        "time_s": 86400.0,
+        "sha256": "3afe958189af3b3c8d9af83b2e087f215d292b7e7d223f19504a53837b658b35",
+        "state_bytes": 51613446,
+        "has_cells": false,
+        "has_totals": false,
+        "has_ledger": false
+      },
+      "vehicles_end_on_road": 11102,
+      "vehicles_end_pending_entry": 16927
+    },
+    "combined_dyadic_causal_dedicated": {
+      "digest_count": 96,
+      "first_time_s": 900.0,
+      "penultimate": {
+        "time_s": 85500.0,
+        "sha256": "45898f7adfc5f543b479fbb155b4ae99c99743cff60119142eaadcc3c61b2dca",
+        "state_bytes": 61230572,
+        "has_cells": true,
+        "has_totals": true,
+        "has_ledger": true
+      },
+      "terminal": {
+        "time_s": 86400.0,
+        "sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+        "state_bytes": 61244166,
+        "has_cells": false,
+        "has_totals": false,
+        "has_ledger": false
+      },
+      "vehicles_end_on_road": 6,
+      "vehicles_end_pending_entry": 0
+    }
+  },
+  "c07_fixture_specifications": {
+    "moving_final_interval": {
+      "description": "Vehicle enters and advances during [T-900, T] so frame at t=T has strictly different mass/entered/exited/speed from t=T-900.",
+      "verifies": "Terminal snapshot reflects actual post-advance q(T) state rather than cloning frame T-900."
+    },
+    "stationary_final_interval": {
+      "description": "All vehicles exited or stationary across [T-900, T] so frame at t=T has identical stock/counter values to t=T-900 while retaining distinct timestamp T and verified terminal state_sha256.",
+      "verifies": "Legitimate identical states at distinct timestamps t_k < t_{k+1} are accepted and never falsely rejected."
+    }
+  }
+}
