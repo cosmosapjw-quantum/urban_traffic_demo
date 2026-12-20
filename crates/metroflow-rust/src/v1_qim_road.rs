@@ -43,6 +43,8 @@ mod traversal_cache;
 pub(crate) mod queue_lock;
 #[path = "v1_qim_adaptive_passage.rs"]
 pub(crate) mod adaptive_passage;
+#[path = "v1_qim_cycle_guard.rs"]
+mod cycle_guard;
 
 pub(crate) const QIM_ROAD_ID: &str = "qim-road-v4";
 /// Default backward wave speed of the kinematic-wave law (m/s): jam spacing 5 m (the
@@ -193,6 +195,9 @@ pub(crate) struct QimCell {
     /// v4 contested storage: entitlement (veh) of this approach in the sequential
     /// apportionment of contested receiving storage by the node model's weights.
     pub share: f64,
+    /// CycleGuard::Causal hold timers (never alter physics; read-only telemetry).
+    pub cg_road_held_since: f64,
+    pub cg_src_held_since: f64,
 }
 impl QimCell {
     fn road_busy(&self, anchors: bool) -> bool {
@@ -240,6 +245,8 @@ impl QimCell {
             src_debt_epoch: None,
             share: 0.,
             src_share: 0.,
+            cg_road_held_since: f64::NAN,
+            cg_src_held_since: f64::NAN,
         }
     }
 }
@@ -439,6 +446,7 @@ pub(crate) struct QimStepScratch {
     sparse_ready: bool,
     ablate_inner: bool,
     pub(crate) rej_capture: Option<Vec<QimRejectEvent>>,
+    pub(crate) cg_scratch: cycle_guard::CgScratch,
 }
 
 /// Static configuration of a QIM road run.
@@ -475,11 +483,13 @@ pub(crate) struct QimConfig {
     pub clock_events: bool,
     /// Persistent rate epochs; requires the strict event clock and causal sources.
     pub clock_anchors: bool,
+    /// Causal active-cycle integer pigeonhole clearance guard (default true for WholeFootprint).
+    pub cycle_guard_causal: bool,
 }
 impl QimConfig {
     pub(crate) fn new(law: QimLaw) -> Self {
         Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, scale: 1.0,
-            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false }
+            extra_routes: std::sync::Arc::new(Vec::new()), holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, cycle_guard_causal: true }
     }
 }
 
@@ -508,6 +518,13 @@ pub(crate) struct QimRoadState {
     pub clock_events: bool,
     /// Persistent rate epochs; requires the strict event clock and causal sources.
     pub clock_anchors: bool,
+    /// Causal active-cycle integer pigeonhole clearance guard.
+    pub cycle_guard_causal: bool,
+    /// [road_holds, source_holds, resolved_holds].
+    pub cg_holds: [u64; 3],
+    pub cg_max_hold_s: f64,
+    /// Ephemeral execution nonce matching `CgScratch::cached_seq` (never serialized).
+    pub cg_seq: u64,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
     /// usize::MAX when none; derived from the route registry (not state), and the route count seen.
     pub up_node: Vec<usize>,
@@ -593,6 +610,10 @@ impl V1Road {
             source_causal: cfg.source_causal,
             clock_events: cfg.clock_events,
             clock_anchors: cfg.clock_anchors,
+            cycle_guard_causal: cfg.admission == QimAdmission::WholeFootprint && cfg.cycle_guard_causal,
+            cg_holds: [0; 3],
+            cg_max_hold_s: 0.,
+            cg_seq: 0,
             up_node: Vec::new(),
             up_routes: 0,
             t,
@@ -1157,6 +1178,9 @@ impl V1Road {
         let settle = dt == 0.;
         let t = s.t;
         let end = t + dt;
+        let incoming_cg_seq = s.cg_seq;
+        s.cg_seq = 0;
+        scratch.cg_scratch.begin_step(incoming_cg_seq, s.scale.to_bits(), s.law.code());
         let whole = s.admission == QimAdmission::WholeFootprint;
         let waves = s.law == QimLaw::KinematicWave;
         let bulk = s.law == QimLaw::V03Bulk;
@@ -1543,6 +1567,9 @@ impl V1Road {
                 stats.atoms_on_road = fast_atoms_on_road;
                 stats.atoms_pending = fast_atoms_pending;
                 s.t = end;
+                if fast_sparse && s.cycle_guard_causal {
+                    scratch.cg_scratch.finish_step(&mut s.cg_seq);
+                }
                 return Ok(stats);
             }
             if settle {
@@ -1785,6 +1812,7 @@ impl V1Road {
             ref mut cell_seen,
             ref mut cell_stamp,
             ablate_inner,
+            ref mut cg_scratch,
             ..
         } = *scratch;
         let (mut sink, mut exit1, mut hold) = (0., 0., 0.);
@@ -1906,8 +1934,14 @@ impl V1Road {
                                 if causal { continue; } // Sources do not change road storage weights.
                                 let j = i - n;
                                 let a = *s.cells[j].pending.front().unwrap();
-                                if receive[j] > 0. && free[j] > 1e-13 {
-                                    el.push((r, i, j, a.mass * self.qim_footprint(ext, a.tag)));
+                                let fp = a.mass * self.qim_footprint(ext, a.tag);
+                                if receive[j] > 0. && free[j] > 1e-13
+                                    && (space[j] + QIM_SPACE_EPS < fp
+                                        || !cycle_guard::would_violate(
+                                            self, s, ext, None, j, &a, position, incoming, cg_scratch,
+                                        ))
+                                {
+                                    el.push((r, i, j, fp));
                                 }
                                 continue;
                             }
@@ -1916,8 +1950,14 @@ impl V1Road {
                             }
                             let a = s.cells[i].queue[position[i]];
                             if let Some(j) = self.qim_dest(ext, &a) {
-                                if free[j] > 1e-13 {
-                                    el.push((r, i, j, a.mass * self.qim_footprint(ext, a.tag)));
+                                let fp = a.mass * self.qim_footprint(ext, a.tag);
+                                if free[j] > 1e-13
+                                    && (space[j] + QIM_SPACE_EPS < fp
+                                        || !cycle_guard::would_violate(
+                                            self, s, ext, Some(i), j, &a, position, incoming, cg_scratch,
+                                        ))
+                                {
+                                    el.push((r, i, j, fp));
                                 }
                             }
                         }
@@ -2043,8 +2083,20 @@ impl V1Road {
                                     continue;
                                 }
                             }
+                            if cycle_guard::would_violate(self, s, ext, None, j, &a0, position, incoming, cg_scratch) {
+                                cycle_guard::note_hold(s, None, j, now);
+                                if let Some(rejs) = rej_capture.as_mut() {
+                                    record_reject(
+                                        rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                        None, Some(j), a0.id, if admit_offer { a0.target } else { a0.birth },
+                                        6, fp, space[j],
+                                    );
+                                }
+                                continue;
+                            }
                             space[j] = (space[j] - fp).max(0.);
                             let mut a = s.cells[j].pending.pop_front().unwrap();
+                            cycle_guard::on_source_admit(self, s, ext, j, &a, now, cg_scratch);
                             let kc = self.qim_class(ext, &a);
                             s.ledger[kc][2] += a.mass * (cursor - r);
                             source_wait += a.mass * (cursor - r);
@@ -2087,6 +2139,16 @@ impl V1Road {
                                 }
                                 continue;
                             }
+                            if cycle_guard::would_violate(self, s, ext, Some(i), j, &a, position, incoming, cg_scratch) {
+                                cycle_guard::note_hold(s, Some(i), j, now);
+                                if let Some(rejs) = rej_capture.as_mut() {
+                                    record_reject(
+                                        rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
+                                        Some(i), Some(j), a.id, a.target, 6, fp, space[j],
+                                    );
+                                }
+                                continue;
+                            }
                             space[j] = (space[j] - fp).max(0.);
                             if source_event {
                                 if fast_sparse && cross_in[j].is_empty() {
@@ -2097,6 +2159,7 @@ impl V1Road {
                         }
                         let cross = now;
                         position[i] += 1;
+                        cycle_guard::on_road_move(self, s, ext, i, j, &a, cross, cg_scratch);
                         let k = self.qim_class(ext, &a);
                         s.ledger[k][3] += a.mass * (cursor - r).max(0.);
                         let c = &mut s.cells[i];
@@ -2625,19 +2688,24 @@ impl V1Road {
                             let release = if admit_offer { a0.target } else { a0.birth };
                             let fp = a0.mass * self.qim_footprint(ext, a0.tag);
                             if release <= t && space[i] + QIM_SPACE_EPS >= fp {
-                                let mut a = s.cells[i].pending.pop_front().unwrap();
-                                let kc = self.qim_class(ext, &a);
-                                a.enter = t;
-                                space[i] = (space[i] - fp).max(0.);
-                                s.cells[i].src_debt = a.mass;
-                                if anchors {
-                                    s.cells[i].src_debt_epoch = Some(QimServiceEpoch::new(t, a.mass, 0.)?);
+                                if cycle_guard::would_violate(self, s, ext, None, i, &a0, position, incoming, cg_scratch) {
+                                    cycle_guard::note_hold(s, None, i, t);
+                                } else {
+                                    let mut a = s.cells[i].pending.pop_front().unwrap();
+                                    cycle_guard::on_source_admit(self, s, ext, i, &a, t, cg_scratch);
+                                    let kc = self.qim_class(ext, &a);
+                                    a.enter = t;
+                                    space[i] = (space[i] - fp).max(0.);
+                                    s.cells[i].src_debt = a.mass;
+                                    if anchors {
+                                        s.cells[i].src_debt_epoch = Some(QimServiceEpoch::new(t, a.mass, 0.)?);
+                                    }
+                                    if fast_sparse && incoming[i].is_empty() {
+                                        dirty_incoming.push(i);
+                                    }
+                                    incoming[i].push((a, (self.classes[kc][11], self.classes[kc][7])));
+                                    stats.admissions += 1;
                                 }
-                                if fast_sparse && incoming[i].is_empty() {
-                                    dirty_incoming.push(i);
-                                }
-                                incoming[i].push((a, (self.classes[kc][11], self.classes[kc][7])));
-                                stats.admissions += 1;
                             }
                         }
                     }
@@ -2743,7 +2811,12 @@ impl V1Road {
                     if !eligible {
                         break;
                     }
+                    if cycle_guard::would_violate(self, s, ext, None, i, &a, position, incoming, cg_scratch) {
+                        cycle_guard::note_hold(s, None, i, anchor_tm);
+                        break;
+                    }
                     let mut a = s.cells[i].pending.pop_front().unwrap();
+                    cycle_guard::on_source_admit(self, s, ext, i, &a, anchor_tm, cg_scratch);
                     let kc = self.qim_class(ext, &a);
                     s.ledger[kc][2] += a.mass * (tm - b);
                     source_wait += a.mass * (tm - b);
@@ -2788,15 +2861,19 @@ impl V1Road {
             while let Some(a) = s.cells[i].pending.front().copied() {
                 let fp = self.qim_footprint(ext, a.tag);
                 if whole {
-                    let c = &mut s.cells[i];
-                    if !c.pending_claim {
+                    if !s.cells[i].pending_claim {
                         let need_space = a.mass * fp;
                         if space[i] + QIM_SPACE_EPS < need_space {
                             break;
                         }
+                        if cycle_guard::would_violate(self, s, ext, None, i, &a, position, incoming, cg_scratch) {
+                            cycle_guard::note_hold(s, None, i, end);
+                            break;
+                        }
                         space[i] = (space[i] - need_space).max(0.);
-                        c.pending_claim = true;
+                        s.cells[i].pending_claim = true;
                     }
+                    let c = &mut s.cells[i];
                     let need = a.mass - c.pending_credit;
                     let possible = free[i].max(0.);
                     if possible + 1e-14 >= need {
@@ -2805,6 +2882,7 @@ impl V1Road {
                         c.pending_claim = false;
                         let mut a = c.pending.pop_front().unwrap();
                         a.enter = end;
+                        cycle_guard::on_source_admit(self, s, ext, i, &a, end, cg_scratch);
                         let k = self.qim_class(ext, &a);
                         incoming[i].push((a, (self.classes[k][11], self.classes[k][7])));
                         stats.admissions += 1;
@@ -2892,6 +2970,9 @@ impl V1Road {
             s.t = end;
             stats.atoms_on_road = on_road;
             stats.atoms_pending = pending_n;
+            if s.cycle_guard_causal {
+                scratch.cg_scratch.finish_step(&mut s.cg_seq);
+            }
             return Ok(stats);
         }
         for i in 0..n {
@@ -5696,6 +5777,7 @@ fn nodewait_anchor_inert_cut_case(anchors: bool) {
             source_causal: false,
             clock_events: false,
             clock_anchors: false,
+            cycle_guard_causal: true,
         };
         let mut s_fresh = road.qim_blank_config(0., &cfg).unwrap();
         let mut s_reuse = road.qim_blank_config(0., &cfg).unwrap();
@@ -5810,6 +5892,7 @@ fn nodewait_anchor_inert_cut_case(anchors: bool) {
                 source_causal: true,
                 clock_events: true,
                 clock_anchors: true,
+                cycle_guard_causal: true,
             };
             let mut s = road.qim_blank_config(t, &cfg).unwrap();
             road.qim_prepare_causal(&mut s, dt).unwrap();

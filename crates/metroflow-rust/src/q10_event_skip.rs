@@ -52,6 +52,7 @@ fn anchor_cfg() -> QimConfig {
         source_causal: true,
         clock_events: true,
         clock_anchors: true,
+        cycle_guard_causal: true,
     }
 }
 

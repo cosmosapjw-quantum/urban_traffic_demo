@@ -644,6 +644,7 @@ impl<'a> QimEngine<'a> {
                 tr.enroute += 1;
                 r.counters[4] += 1;
                 self.road_state.cells[j].queue[slot.unwrap()].tag = selected;
+                self.road_state.cg_seq = 0;
             }
             tr.last_switch = t;
             self.vtrips[id as usize].tag = selected;

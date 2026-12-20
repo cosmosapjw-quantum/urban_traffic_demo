@@ -1016,6 +1016,7 @@ impl<'a> QimEngine<'a> {
             let a = q.iter_mut().rev().find(|a| a.id == id).ok_or_else(|| bad("QIM route switch: atom not found in its cell"))?;
             a.tag = new_tag;
             self.vtrips[id as usize].tag = new_tag;
+            self.road_state.cg_seq = 0;
         }
         Ok(())
     }

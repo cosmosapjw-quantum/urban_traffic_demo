@@ -224,7 +224,7 @@ pub(crate) enum FreightPolicy {
     Consolidated { capacity_kg: f64, max_stops: usize },
 }
 
-/// Dedicated transit right-of-way mode (`transit_row=off|dedicated|dedicated_closed`).
+    /// Dedicated transit right-of-way mode (`transit_row=off|dedicated|dedicated_closed`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum TransitRowMode {
     Off,
@@ -232,6 +232,13 @@ pub(crate) enum TransitRowMode {
     Dedicated,
     /// Parallel SI-geometry bus-only cells with closures copied (car-queue isolation ablation).
     DedicatedClosed,
+}
+
+/// Causal active-cycle pigeonhole clearance guard (`cycle_guard=causal|off`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum CycleGuardMode {
+    Causal,
+    Off,
 }
 
 /// Parsed run specification `<law>[;key=value]*` with keys w, admission (whole|v2),
@@ -264,6 +271,9 @@ pub(crate) struct QimRunConfig {
     pub cfl_dyadic: bool,
     /// transit-row-v1: dedicated SI-geometry parallel bus-only cells in V1Road.
     pub transit_row: TransitRowMode,
+    /// cycle-guard-causal-v1: integer pigeonhole clearance guard on active-turn SCCs.
+    pub cycle_guard: CycleGuardMode,
+    pub cycle_guard_explicit: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -284,7 +294,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, cfl_dyadic: false, transit_row: TransitRowMode::Off, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, cfl_dyadic: false, transit_row: TransitRowMode::Off, cycle_guard: CycleGuardMode::Causal, cycle_guard_explicit: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         let mut adaptive_mode=None;
@@ -441,6 +451,14 @@ impl QimRunConfig {
                         _ => return Err(bad("QIM spec transit_row must be off, dedicated or dedicated_closed")),
                     };
                 }
+                "cycle_guard" => {
+                    c.cycle_guard = match v {
+                        "causal" => CycleGuardMode::Causal,
+                        "off" => CycleGuardMode::Off,
+                        _ => return Err(bad("QIM spec cycle_guard must be causal or off")),
+                    };
+                    c.cycle_guard_explicit = true;
+                }
                 "mm" => {
                     if v.is_empty() {
                         return Err(bad("QIM spec mm needs the multimodal input path"));
@@ -495,6 +513,12 @@ impl QimRunConfig {
             }
             c.routing = Some(rspec);
         }
+        if c.cycle_guard_explicit && c.cycle_guard == CycleGuardMode::Causal && c.admission != QimAdmission::WholeFootprint {
+            return Err(bad("QIM spec cycle_guard=causal requires whole-footprint admission"));
+        }
+        if !c.cycle_guard_explicit && c.admission != QimAdmission::WholeFootprint {
+            c.cycle_guard = CycleGuardMode::Off;
+        }
         if c.transit_row != TransitRowMode::Off && c.mm.is_none() {
             return Err(bad("QIM spec transit_row requires mm="));
         }
@@ -542,6 +566,11 @@ impl QimRunConfig {
             TransitRowMode::Off => {}
             TransitRowMode::Dedicated => s.push_str(";transit_row=dedicated"),
             TransitRowMode::DedicatedClosed => s.push_str(";transit_row=dedicated_closed"),
+        }
+        match (self.cycle_guard, self.cycle_guard_explicit) {
+            (CycleGuardMode::Off, true) => s.push_str(";cycle_guard=off"),
+            (CycleGuardMode::Causal, true) => s.push_str(";cycle_guard=causal"),
+            _ => {}
         }
         if let Some(r) = &self.routing {
             s.push(';');
@@ -594,6 +623,11 @@ impl QimRunConfig {
             TransitRowMode::Off => {}
             TransitRowMode::Dedicated => s.push_str("+transit-row-dedicated-v1"),
             TransitRowMode::DedicatedClosed => s.push_str("+transit-row-dedicated-closed-v1"),
+        }
+        match (self.cycle_guard, self.cycle_guard_explicit) {
+            (CycleGuardMode::Off, true) => s.push_str("+cycle-guard-off"),
+            (CycleGuardMode::Causal, true) => s.push_str("+cycle-guard-causal-v1"),
+            _ => {}
         }
         if let Some(r) = &self.routing {
             s.push_str(&r.identity());
@@ -974,6 +1008,7 @@ impl<'a> QimEngine<'a> {
             source_causal: cfg.source_causal,
             clock_events: cfg.clock_events,
             clock_anchors: cfg.clock_anchors,
+            cycle_guard_causal: cfg.admission == QimAdmission::WholeFootprint && cfg.cycle_guard == CycleGuardMode::Causal,
         };
         let mut s = Self {
             road,
@@ -1959,8 +1994,11 @@ impl<'a> QimEngine<'a> {
                 let (stats, output) = if strict_dec.is_some_and(|d| d.strict_holds) {
                     let mut output = RoadOutput::default();
                     let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
-                    let stats = self.road.qim_step_with_scratch(&mut self.road_state, seg_dt, Vec::new(),
-                        &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
+                    std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                    let step_res = self.road.qim_step_with_scratch(&mut self.road_state, seg_dt, Vec::new(),
+                        &mut self.preview_scratch, &mut |e| output.push(e, observe));
+                    std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                    let stats = step_res?;
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
                     }
@@ -1982,7 +2020,10 @@ impl<'a> QimEngine<'a> {
                     let preview_stats = if self.ablate_c08 {
                         self.road.qim_step_ablated(&mut preview, seg_dt, Vec::new(), &mut |e| output.push(e, observe))?
                     } else {
-                        self.road.qim_step_with_scratch(&mut preview, seg_dt, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
+                        std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                        let step_res = self.road.qim_step_with_scratch(&mut preview, seg_dt, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe));
+                        std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                        step_res?
                     };
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
@@ -2134,7 +2175,7 @@ impl<'a> QimEngine<'a> {
             TransitRowMode::Dedicated => 1,
             TransitRowMode::DedicatedClosed => 2,
         };
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10) | (((self.cfg.cycle_guard == CycleGuardMode::Off) as u64) << 12));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -2324,7 +2365,7 @@ impl<'a> QimEngine<'a> {
             TransitRowMode::Dedicated => 1,
             TransitRowMode::DedicatedClosed => 2,
         };
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10) | (((self.cfg.cycle_guard == CycleGuardMode::Off) as u64) << 12);
         if modes ^ want == 8 {
             // Checkpoint migration policy between the birth- and offer-admission laws: none. A
             // birth-law state may hold cars that entered before their offers; replay from t = 0.
@@ -2651,6 +2692,16 @@ impl<'a> QimEngine<'a> {
             "road_ledger_by_class": self.road_state.ledger,
             "road_totals": self.road_state.totals,
             "multimodal": self.mm_report(),
+            "cycle_guard": {
+                "policy": if self.road_state.cycle_guard_causal { "causal-scc-pigeonhole-v1" } else { "off" },
+                "road_holds": self.road_state.cg_holds[0],
+                "source_holds": self.road_state.cg_holds[1],
+                "holds": self.road_state.cg_holds[0] + self.road_state.cg_holds[1],
+                "resolved_holds": self.road_state.cg_holds[2],
+                "active_holds_end": self.road_state.cells.iter().filter(|c| !c.cg_road_held_since.is_nan()).count()
+                    + self.road_state.cells.iter().filter(|c| !c.cg_src_held_since.is_nan()).count(),
+                "max_hold_s": self.road_state.cg_max_hold_s,
+            },
         });
         if self.cfg.source_causal {
             let events: Vec<_> = self.causal_event_lag.iter().enumerate().map(|(kind, row)| serde_json::json!({
