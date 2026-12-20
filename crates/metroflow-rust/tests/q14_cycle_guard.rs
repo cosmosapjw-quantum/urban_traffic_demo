@@ -3,7 +3,7 @@
 //! Derives a cyclic mixed-lane manifest directly from `artifacts/q13_route_certification/diamond9.json`
 //! so the full `metroflow_native_declaration_v1` parser, `run_qim_native`, `qim_save_state`, and
 //! `qim_resume_state` paths are exercised without duplicating boilerplate schemas.
-use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native};
+use _metroflow_rust::{qim_resume_state, qim_save_state, run_qim_native, run_qim_native_with_drain};
 use serde_json::{json, Value};
 use std::fs;
 use std::path::Path;
@@ -104,4 +104,25 @@ fn c06_public_api_cycle_guard_wire_compat_and_cross_mode_resume_rejection() {
     let res_cross2 = qim_resume_state(d9, tmp.to_str().unwrap(), 120.0, spec_default);
     assert!(res_cross2.is_err(), "cross-mode off vs causal checkpoint resume must fail");
     let _ = fs::remove_file(&tmp);
+}
+
+#[test]
+fn c08_frozen_demand_drain_preserves_end_s_digest_and_drains_cohort() {
+    let spec = "kinematic-wave;admit=offer;wait_clock=offer;source=causal;clock=anchors";
+    let d9 = tight_diamond_cycle_manifest();
+    let plain = run_qim_native(d9.clone(), 1200.0, &[1200.0], spec).unwrap();
+    let (with_drain, drain) = run_qim_native_with_drain(d9, 1200.0, &[1200.0], spec, 7200.0).unwrap();
+    assert_eq!(plain["state_digests"][0]["sha256"], with_drain["state_digests"][0]["sha256"]);
+    assert_eq!(plain["vehicles"], with_drain["vehicles"]);
+    assert_eq!(plain["persons"], with_drain["persons"]);
+    assert_eq!(drain["schema"].as_str(), Some("metroflow_q14_frozen_demand_drain_v1"));
+    assert_eq!(drain["conservation_ok"].as_bool(), Some(true));
+    assert_eq!(drain["qim_check_ok"].as_bool(), Some(true));
+    assert_eq!(drain["permanently_blocked"].as_u64(), Some(0));
+    assert_eq!(drain["physical_cycles_at_drain_end"].as_u64(), Some(0));
+    let total = drain["cohort_86400_total"].as_u64().unwrap();
+    let exited = drain["exited_by_drain_end"].as_u64().unwrap();
+    let rem_r = drain["still_on_road_at_drain_end"].as_u64().unwrap();
+    let rem_p = drain["still_pending_at_drain_end"].as_u64().unwrap();
+    assert_eq!(total, exited + rem_r + rem_p);
 }

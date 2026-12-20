@@ -9,7 +9,7 @@
 //! checkpoint and never touches the original acceptance lane.
 use _metroflow_rust::{
     active_ablation_flags, configure_qim_threads, qim_resume_state, qim_save_state, run_qim_native,
-    run_qim_stream_checkpointed,
+    run_qim_native_with_drain, run_qim_stream_checkpointed,
 };
 use serde_json::json;
 use sha2::{Digest, Sha256};
@@ -195,9 +195,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
         return Ok(());
     }
+    let mut drain_to: Option<(f64, String)> = None;
+    let mut pos_args = Vec::with_capacity(a.len());
+    let mut idx = 0usize;
+    while idx < a.len() {
+        if a[idx] == "--drain-to" {
+            if drain_to.is_some() {
+                return Err("duplicate --drain-to option".into());
+            }
+            let d_end = a.get(idx + 1).ok_or("missing DRAIN_END_S for --drain-to")?.parse::<f64>()?;
+            let d_out = a.get(idx + 2).ok_or("missing DRAIN_JSON for --drain-to")?.clone();
+            if Path::new(&d_out).exists() {
+                return Err("drain output exists".into());
+            }
+            drain_to = Some((d_end, d_out));
+            idx += 3;
+            continue;
+        }
+        pos_args.push(a[idx].clone());
+        idx += 1;
+    }
+    let a = pos_args;
     if !(4..=6).contains(&a.len()) {
         return Err(
-            "usage: metroflow-qim-run MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]".into(),
+            "usage: metroflow-qim-run [--threads N] [--drain-to DRAIN_END_S DRAIN_JSON] MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]".into(),
         );
     }
     let started = Instant::now();
@@ -215,13 +236,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         _ => Vec::new(),
     };
     let law = a.get(5).map(String::as_str).unwrap_or("spatial-queue");
-    let mut out = run_qim_native(input, end, &times, law).map_err(|e| e.to_string())?;
+    let (mut out, drain_doc) = if let Some((d_end, _)) = &drain_to {
+        let (r, d) = run_qim_native_with_drain(input, end, &times, law, *d_end).map_err(|e| e.to_string())?;
+        (r, Some(d))
+    } else {
+        (run_qim_native(input, end, &times, law).map_err(|e| e.to_string())?, None)
+    };
     if digest(Path::new(&a[1]))? != manifest_hash {
         return Err("manifest changed".into());
     }
+    let exe_sha = digest(&std::env::current_exe()?)?;
     out["schema"] = json!("metroflow_qim_receipt_v1");
     out["manifest_sha256"] = json!(manifest_hash);
-    out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
+    out["executable_sha256"] = json!(exe_sha);
     out["peak_rss_bytes"] = json!(rss());
     out["wall_s"] = json!(started.elapsed().as_secs_f64());
     out["threads"] = json!(active_threads);
@@ -236,6 +263,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .open(&a[3])?,
         &out,
     )?;
+    if let (Some((_, d_out)), Some(mut d)) = (drain_to, drain_doc) {
+        d["manifest_sha256"] = json!(manifest_hash);
+        d["executable_sha256"] = json!(exe_sha);
+        d["receipt_sha256"] = json!(digest(Path::new(&a[3]))?);
+        serde_json::to_writer_pretty(
+            OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&d_out)?,
+            &d,
+        )?;
+    }
     let short = json!({"time_s": out["time_s"], "wall_s": out["wall_s"], "peak_rss_bytes": out["peak_rss_bytes"],
         "max_atoms_on_road": out["max_atoms_on_road"], "max_node_iterations_per_step": out["max_node_iterations_per_step"],
         "persons": out["persons"], "vehicles": out["vehicles"]});
