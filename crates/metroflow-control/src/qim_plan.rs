@@ -27,7 +27,7 @@ const HISTORICAL_SHA: &str = "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c20875
 /// Version 1.1 observes Coastal at noon because its frozen weekend calendar
 /// provides no completed car trips at 8 h. Other numerical predicates are unchanged.
 pub fn refinement_horizon(version: &str, case: &str) -> u64 {
-    if matches!(version, "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0" | "1.5.1" | "1.5.2") && case == COASTAL_CASE {
+    if matches!(version, "1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0" | "1.5.1" | "1.5.2" | "1.5.3") && case == COASTAL_CASE {
         43200
     } else {
         28800
@@ -48,7 +48,7 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
     let p = read_json(&root.join(AUTHORITY))?;
     let revised = matches!(
         p["version"].as_str(),
-        Some("1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0" | "1.5.1" | "1.5.2")
+        Some("1.1.0" | "1.2.0" | "1.3.0" | "1.4.0" | "1.5.0" | "1.5.1" | "1.5.2" | "1.5.3")
     );
     require(
         p["schema"] == 1
@@ -113,7 +113,7 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
         "QIM spec identity",
     )?;
     require(
-        (matches!(p["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2")) || p["release_accepted"] == false)
+        (matches!(p["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2" | "1.5.3")) || p["release_accepted"] == false)
             && p["automatic_restart"] == false,
         "release requires separate user approval",
     )?;
@@ -191,6 +191,8 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
         crate::q10_gate::validate(root, &p)?;
     } else if p["version"]=="1.5.2" {
         crate::q13_gate::validate(root, &p, false)?;
+    } else if p["version"] == "1.5.3" {
+        crate::q14_gate::validate_plan(root, &p, false)?;
     }
     Ok(p)
 }

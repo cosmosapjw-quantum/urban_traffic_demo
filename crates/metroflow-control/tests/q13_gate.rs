@@ -1,7 +1,7 @@
 #![cfg(unix)]
 use metroflow_control::{
     file_sha,
-    q13_gate::{A, Q},
+    q13_gate::{self, A, Q},
     read_json,
 };
 use serde_json::json;
@@ -55,9 +55,18 @@ fn approval_is_read_only() {
     let r = root();
     let p = r.join("docs/qim/PLAN.json");
     let before = file_sha(&p).unwrap();
-    let accepted = read_json(&p).unwrap()["release_accepted"] == true;
+    let plan = read_json(&p).unwrap();
+    let version = plan["version"].as_str().unwrap_or("");
+    let accepted = plan["release_accepted"] == true;
     let out = run(&r, true);
-    assert_eq!(out.status.success(), accepted, "{:?}", out.stderr);
+    if version == "1.5.2" {
+        assert_eq!(out.status.success(), accepted, "{:?}", out.stderr);
+    } else {
+        assert!(!out.status.success());
+        let err = String::from_utf8_lossy(&out.stderr);
+        assert!(err.contains("wrong plan version"), "unexpected err: {err}");
+        assert_eq!(q13_gate::validate_retained(&r).unwrap(), 25);
+    }
     assert_eq!(before, file_sha(&p).unwrap());
 }
 #[test]
@@ -103,9 +112,16 @@ fn missing_duplicate_mixed_and_resealed_inputs_fail() {
                 fs::write(p, v.to_string()).unwrap();
             }
         }
-        let out = run(&tmp.0, false);
-        assert!(!out.status.success(), "case {i}");
-        let err = String::from_utf8_lossy(&out.stderr);
+        let is_152 = read_json(&tmp.0.join("docs/qim/PLAN.json")).unwrap()["version"] == "1.5.2";
+        let err = if is_152 {
+            let out = run(&tmp.0, false);
+            assert!(!out.status.success(), "case {i}");
+            String::from_utf8_lossy(&out.stderr).into_owned()
+        } else {
+            let res = q13_gate::validate_retained(&tmp.0);
+            assert!(res.is_err(), "case {i}");
+            res.unwrap_err()
+        };
         assert!(
             err.contains("evidence") || err.contains("candidate") || err.contains("No such file"),
             "{i}: {err}"

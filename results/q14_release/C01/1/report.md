@@ -1,0 +1,10 @@
+# C01 1 PASS
+
+- 질문과 적용 범위, 선행 ID·시도·보고서 SHA-256, 변경 시 무효화할 소비자: `v1.5.2` `PLAN.json` 및 Q13 역사적 승인·증거 체인을 동결 보존하고 `v1.5.3` 후보용 `q14_gate`, `metroflow-q14-release-gate`, 버전별 분기 및 shallow-CI 호환 `q13_gate` 검증을 도입했다. 선행: `R10` 1 `PASS`. 변경 시 `C02–C10`, `V01–V03`, `P01–P03` 전체에 영향.
+- 실제 시험 대상 커밋·트리, 미커밋 차이의 내용 해시, 시나리오·run_spec·seed·도구·입력 식별자: `artifacts/q14_release/PLAN_1_5_2.json`(SHA-256 `3716cc3a0000babb2a0e1cd4cc8dd944be93ebda725800dbe197eaaa12b58a5e`), `docs/qim/PLAN.json`(`version=1.5.3`, `CANDIDATE_READY`, `release_accepted=false`), `q14_gate.rs`, `metroflow-q14-release-gate.rs`, `tests/q14_gate.rs`, `q13_gate.rs`(`validate_retained` 및 7개 Q14 대체 소스 목록 `SUPERSEDED_Q13_SOURCES`), `qim_plan.rs`, `tests/q13_gate.rs` 및 8개 버전 매칭 지점.
+- 정의·단위·가정·명제와 증명 또는 최소 반례, 검산과 구현 검증 구분: 역사적 `artifacts/q13_route_certification/*` 및 `results/q13_route_certification/*`, `v1.5.0–v1.5.2` 태그는 0건 변경으로 유지했다. `SUPERSEDED_Q13_SOURCES` 7개 현행 소스 외 `candidate.sha256`·`inputs.sha256`·`raw/SHA256SUMS`의 모든 항목과 25개 Q13 영수증을 엄격 검증한다.
+- 재현 명령·작업 디렉터리·환경·종료코드·로그 경로 및 해시: `git research cargo test --locked --offline -p metroflow-control --test q13_gate --test q14_gate --test cli --test q10_release_gate --test q08_convergence_dag --test q08_archive_port -- --test-threads=1` (`rc=0`), `metroflow plan validate-repo --root .` (`rc=0`).
+- 기대한 기준과 관측값, 실패·미결·검열·제외 내역, 대조군과 독립 검사: `cli` 13/13, `q08_archive_port` 1/1, `q08_convergence_dag` 2/2, `q10_release_gate` 2/2, `q13_gate` 2/2(v1.5.3에서 구 게이트 거부 + 8개 변조 음성 사례 거부), `q14_gate` 1/1(`--require-approved` 거부 및 미완료 이유 출력: `candidate.sha256 (freeze at C10)`). `validate-repo` 출력 `version=1.5.3`, `status=REPO_ARTIFACTS_VALIDATED`, `production_release_status=CANDIDATE_READY`, `release_accepted=false`.
+- 실행 시간·최대 RSS·주소공간·스레드·출력량과 보존 잔차: 컴파일 `10.03s`, 테스트 합계 `~9.3s`.
+- 영향 범위·변경 사유·수리 결과·남은 한계·다음 실행 가능한 노드: `C10`에서 `q14_gate.rs`와 `metroflow-q14-release-gate.rs`를 원자료 재집계 풀 게이트로 확장한다. 다음 병렬 실행 가능 노드는 `C02`, `C03`, `C05`, `C07`.
+- 원격 직전 커밋 검증과 백업 위치·파일 목록·해시·복원 결과: 직전 `R10` 커밋 `0f7419fed476955b7fea219da13e1728585af311` 원격 일치 확인.
