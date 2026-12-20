@@ -2040,9 +2040,14 @@ impl<'a> QimEngine<'a> {
                     let preview_stats = if self.ablate_c08 {
                         self.road.qim_step_ablated(&mut preview, seg_dt, Vec::new(), &mut |e| output.push(e, observe))?
                     } else {
+                        let saved_cg_seq = self.road_state.cg_seq;
+                        self.step_scratch.cg_scratch.begin_preview_undo(saved_cg_seq);
                         std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
                         let step_res = self.road.qim_step_with_scratch(&mut preview, seg_dt, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe));
                         std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                        if step_res.is_err() {
+                            self.step_scratch.cg_scratch.abort_preview_undo();
+                        }
                         step_res?
                     };
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
@@ -2052,6 +2057,9 @@ impl<'a> QimEngine<'a> {
                     let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
                     match first {
                         Some(at) if at <= t || !at.is_finite() => {
+                            if !self.ablate_c08 {
+                                self.step_scratch.cg_scratch.abort_preview_undo();
+                            }
                             let e = output.sinks.iter().min_by(|a, b| a.end.total_cmp(&b.end)).unwrap();
                             let cell = &self.road_state.cells[e.from as usize];
                             return Err(bad(format!(
@@ -2061,6 +2069,9 @@ impl<'a> QimEngine<'a> {
                             )));
                         }
                         Some(at) if at < next => {
+                            if !self.ablate_c08 {
+                                self.step_scratch.cg_scratch.rollback_preview_undo();
+                            }
                             self.clock_event_audit[2] += 1;
                             if fast { self.event_fast.evaluations += 1; }
                             self.preview_workspace.recycle(preview, false);
@@ -2068,6 +2079,9 @@ impl<'a> QimEngine<'a> {
                             self.road_segment(at - t, Vec::new())?
                         }
                         _ => {
+                            if !self.ablate_c08 {
+                                self.step_scratch.cg_scratch.commit_preview_undo();
+                            }
                             std::mem::swap(&mut self.road_state, &mut preview);
                             self.preview_workspace.recycle(preview, true);
                             (preview_stats, output)
