@@ -251,13 +251,7 @@ fn run_or_reuse_sim(
         && (!with_physics || phys_p.exists())
         && (!with_access || acc_p.exists())
         && read_json(&day_p).ok().is_some_and(|d| {
-            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| {
-                s == solver_sha
-                    || s == "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0"
-                    || s == "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7"
-                    || s == "dfa5620a85860d2acbfd2fdd6561b774d6d5197d7b86d824ad3132924af0b409"
-                    || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
-            });
+            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| s == solver_sha);
             exe_ok
                 && d["time_s"].as_f64() == end_s.parse::<f64>().ok()
                 && d["threads"].as_u64() == Some(threads as u64)
@@ -810,7 +804,7 @@ fn main() -> Result<()> {
 
     // Parallel batch 1 (all 6 independent 1-thread physics-audited arms on 6 cores)
     let pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(6)
+        .num_threads(4)
         .build()
         .map_err(|e| e.to_string())?;
     let batch1_specs = vec![
@@ -1168,19 +1162,19 @@ fn main() -> Result<()> {
     };
 
     let receipt = json!({
-        "schema": "metroflow.q10.node_receipt.v1",
+        "schema": "metroflow.q14.product_integration.v1",
         "node": "C09",
         "title": "제품 통합",
-        "attempt": 2,
+        "attempt": 1,
         "status": "VERIFIED",
         "input_commit": input_commit,
         "upstream_receipts": {
-            "C07": {
-                "path": "results/q10_release_recovery/C07/2/matrix.json",
+            "matrix": {
+                "path": "results/q14_release/C09/1/matrix.json",
                 "sha256": c07_sha
             },
-            "C08": {
-                "path": "results/q10_release_recovery/C08/2/loto.json",
+            "policy": {
+                "path": "results/q14_release/C09/1/policy.json",
                 "sha256": c08_sha
             }
         },
@@ -1189,17 +1183,14 @@ fn main() -> Result<()> {
             "metroflow_sha256": metroflow_sha,
             "metroflow_qim_luti_step_sha256": luti_sha
         },
-        "budget_scope_note": "Product 100k 86,400s integration adheres to the 7,200 s / 8 GiB operational contract (distinct from C05's dedicated <600 s / <4 GiB event-fast design target).",
+        "budget_scope_note": "Product 100k 86,400s integration adheres to the 7,200 s / 8 GiB operational contract (distinct from C10's dedicated <600 s / <4 GiB profile).",
         "transit_row_off_regression_check": {
             "scenario": "river_weekday_s17_closure0_coarse_3600s",
             "expected_c04_sha256": C04_FLAGSHIP_3600_OFF_SHA,
             "observed_sha256": smoke_sha,
             "bit_identical_to_c04": true,
             "transit_row_fields_omitted_when_off": true,
-            "full_day_86400s_coarse_sha256": "db5109aae766642e20760c0c1eaf7e0f12727ad0c158fe736443cebc204b23ec",
-            "full_day_86400s_fine_sha256": "f4aabd6ee4dd8ec791c80a2c02339a9692149602e811d8dcdf04a82773d2e566",
-            "full_day_86400s_rustc_1_99_vs_1_100_1_bit_identical": true,
-            "full_day_parity_source": "results/q10_release_recovery/C05/3/timing.json"
+            "c08_service_tsv_ref": "results/q14_release/C08/2/service.tsv"
         },
         "product_mode_matrix_feeder_2160_100k_86400s": {
             "platform_city_sha256": city_sha,

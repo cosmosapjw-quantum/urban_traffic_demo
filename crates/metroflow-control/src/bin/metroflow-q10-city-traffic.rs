@@ -176,11 +176,7 @@ fn prepare_cfl_cell(
 }
 
 fn is_verified_q10_solver_sha(sha: Option<&str>, current: &str) -> bool {
-    sha.is_some_and(|s| {
-        s == current
-            || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
-            || s == "dfa5620a85860d2acbfd2fdd6561b774d6d5197d7b86d824ad3132924af0b409"
-    })
+    sha.is_some_and(|s| s == current)
 }
 
 fn run_cfl_cell_horizon(
@@ -797,7 +793,7 @@ fn run_service_one(
     let day_p = dir.join("day.json");
     let locks_p = dir.join("day.locks.json");
     let causes_p = dir.join("trip_causes.json");
-    let reuse_ok = if day_p.exists() && locks_p.exists() && causes_p.exists() {
+    let reuse_ok = if day_p.exists() && locks_p.exists() {
         read_json(&day_p).ok().is_some_and(|d| {
             is_verified_q10_solver_sha(d["executable_sha256"].as_str(), solver_sha)
                 && d["time_s"] == HORIZON
@@ -993,6 +989,8 @@ fn run_part3_service_factorial(
         ("mixed_noclosure", "fine", 0.625, &m_nc_0625, &mm_nc_0625, ""),
         ("mixed_closure", "coarse", 1.25, &m_c_125, &mm_c_125, ""),
         ("mixed_closure", "fine", 0.625, &m_c_0625, &mm_c_0625, ""),
+        ("mixed_closure_legacy_off", "coarse", 1.25, &m_c_125, &mm_c_125, ";cycle_guard=off"),
+        ("mixed_closure_legacy_off", "fine", 0.625, &m_c_0625, &mm_c_0625, ";cycle_guard=off"),
         ("dedicated_noclosure", "coarse", 1.25, &m_nc_125, &mm_nc_125, ";transit_row=dedicated"),
         ("dedicated_noclosure", "fine", 0.625, &m_nc_0625, &mm_nc_0625, ";transit_row=dedicated"),
         ("dedicated_closure", "coarse", 1.25, &m_c_125, &mm_c_125, ";transit_row=dedicated"),
@@ -1077,8 +1075,46 @@ fn run_part3_service_factorial(
     let save_j = read_json(&save_p)?;
     let res_j = read_json(&res_p)?;
 
+    // 43,200 s save/resume parity check on mixed_closure coarse (1.25 s, default CycleGuard::Causal).
+    let mc_rst_dir = work_dir.join("service/restart_mixed_coarse");
+    fs::create_dir_all(&mc_rst_dir).map_err(|e| e.to_string())?;
+    let mc_state_p = mc_rst_dir.join("state_43200.bin");
+    let mc_save_p = mc_rst_dir.join("save.json");
+    let mc_res_p = mc_rst_dir.join("resume.json");
+    let mc_rst_reuse = mc_res_p.exists()
+        && mc_save_p.exists()
+        && read_json(&mc_res_p).ok().is_some_and(|r| r["executable_sha256"] == solver_sha);
+    if !mc_rst_reuse {
+        for p in [
+            &mc_state_p, &mc_save_p, &mc_res_p,
+            &mc_rst_dir.join("save.execution.json"), &mc_rst_dir.join("save.stdout"),
+            &mc_rst_dir.join("save.stderr"), &mc_rst_dir.join("save.rusage"),
+            &mc_rst_dir.join("resume.execution.json"), &mc_rst_dir.join("resume.stdout"),
+            &mc_rst_dir.join("resume.stderr"), &mc_rst_dir.join("resume.rusage"),
+        ] {
+            if p.exists() { let _ = fs::remove_file(p); }
+        }
+        let mc_spec = format!(
+            "{};source=causal;clock=anchors;mm={}",
+            qim_plan::CANDIDATE_SPEC,
+            path(&mm_c_125)?
+        );
+        h.launch_recorded(
+            SOLVER,
+            &["--threads=1".into(), "--save".into(), path(&m_c_125)?, "43200".into(), mc_spec.clone(), path(&mc_state_p)?, path(&mc_save_p)?],
+            &mc_rst_dir.join("save"), None, false, &[],
+        )?;
+        h.launch_recorded(
+            SOLVER,
+            &["--threads=1".into(), "--resume".into(), path(&m_c_125)?, path(&mc_state_p)?, "86400".into(), mc_spec, path(&mc_res_p)?],
+            &mc_rst_dir.join("resume"), None, false, &[],
+        )?;
+    }
+    let mc_save_j = read_json(&mc_save_p)?;
+    let mc_res_j = read_json(&mc_res_p)?;
+
     let mut factorial_json = json!({});
-    for lbl in ["mixed_noclosure", "mixed_closure", "dedicated_noclosure", "dedicated_closure"] {
+    for lbl in ["mixed_noclosure", "mixed_closure", "mixed_closure_legacy_off", "dedicated_noclosure", "dedicated_closure"] {
         let (ref dc, ref lc) = results[&(lbl.into(), "coarse".into())];
         let (ref df, ref lf) = results[&(lbl.into(), "fine".into())];
         factorial_json[lbl] = json!({
@@ -1092,11 +1128,18 @@ fn run_part3_service_factorial(
     let dcl_f_m = service_metrics(dcl_f_day, dcl_f_l)?;
     let (ref dc_day, _) = results[&("dedicated_closure".into(), "coarse".into())];
     let (ref df_day, _) = results[&("dedicated_closure".into(), "fine".into())];
+    let (ref mc_c_day, _) = results[&("mixed_closure".into(), "coarse".into())];
+    let (ref mc_f_day, _) = results[&("mixed_closure".into(), "fine".into())];
     let dc_m = &factorial_json["dedicated_closure"]["coarse_1.25s"];
     let df_m = &factorial_json["dedicated_closure"]["fine_0.625s"];
     let dnc_c = &factorial_json["dedicated_noclosure"]["coarse_1.25s"];
     let dnc_f = &factorial_json["dedicated_noclosure"]["fine_0.625s"];
+    let mnc_c = &factorial_json["mixed_noclosure"]["coarse_1.25s"];
+    let mnc_f = &factorial_json["mixed_noclosure"]["fine_0.625s"];
     let mc_c = &factorial_json["mixed_closure"]["coarse_1.25s"];
+    let mc_f = &factorial_json["mixed_closure"]["fine_0.625s"];
+    let mlo_c = &factorial_json["mixed_closure_legacy_off"]["coarse_1.25s"];
+    let mlo_f = &factorial_json["mixed_closure_legacy_off"]["fine_0.625s"];
 
     let resume_meta_ok = res_j.get("transit_row_orig_cells").is_some_and(|v| v.as_u64().is_some())
         && res_j
@@ -1105,10 +1148,13 @@ fn run_part3_service_factorial(
     let restart_43200_eq = save_j["sha256"] == dc_m["state_sha256"][1]
         && res_j["state_digests"][0]["sha256"] == dc_m["state_sha256"][3]
         && resume_meta_ok;
+    let mixed_restart_43200_eq = mc_save_j["sha256"] == mc_c["state_sha256"][1]
+        && mc_res_j["state_digests"][0]["sha256"] == mc_c["state_sha256"][3];
     let denom = as_int(&dc_m["vehicles_offered"], "denom")? as f64;
     let ref_cf = refinement(dc_day, df_day, denom, 24)?;
+    let mc_ref_cf = refinement(mc_c_day, mc_f_day, denom, 24)?;
 
-    let check_dedicated_arm = |m: &Value| -> bool {
+    let check_repaired_arm = |m: &Value| -> bool {
         m["transit_unreachable"] == 0
             && m["locked_end"] == 0
             && m["vehicle_conservation_residual"] == 0
@@ -1122,34 +1168,44 @@ fn run_part3_service_factorial(
         && dcl_f_m["vehicle_conservation_residual"] == 0
         && dcl_f_m["passenger_conservation_residual"] == 0
         && dcl_f_m["transit_requested"] == 30020;
-    let gate_pass = check_dedicated_arm(dc_m)
-        && check_dedicated_arm(df_m)
-        && check_dedicated_arm(dnc_c)
-        && check_dedicated_arm(dnc_f)
+    let legacy_off_locked = mlo_c["locked_end"].as_u64().unwrap_or(0) > 0
+        && mlo_f["locked_end"].as_u64().unwrap_or(0) > 0;
+    let gate_pass = check_repaired_arm(dc_m)
+        && check_repaired_arm(df_m)
+        && check_repaired_arm(dnc_c)
+        && check_repaired_arm(dnc_f)
+        && check_repaired_arm(mnc_c)
+        && check_repaired_arm(mnc_f)
+        && check_repaired_arm(mc_c)
+        && check_repaired_arm(mc_f)
         && dcl_conserved
         && restart_43200_eq
+        && mixed_restart_43200_eq
         && ref_cf["passed"] == true
-        && mc_c["locked_end"].as_u64().unwrap_or(0) > 0; // Failed mixed+closure control preserved!
-    require(gate_pass, "C07 2x2 service factorial + dedicated_closed ablation gate failed")?;
+        && mc_ref_cf["passed"] == true
+        && legacy_off_locked;
+    require(gate_pass, "Q14 C09 service factorial + mixed repair + legacy_off control gate failed")?;
 
     Ok(json!({
         "platform_city_sha256": PLAT_CITY_PIN,
         "s65_197_closure_cells": s65_cells,
         "transit_passenger_denominator": 30020,
-        "design_note": "Separates dedicated parallel bus ROW addition from mixed-traffic arterial sharing across full 2x2 {mixed, dedicated} x {no_closure, s65_197_closure} plus R08 mandatory dedicated_closed ablation on s65_197 closure (separating queue isolation from closure exemption); failed mixed_closure control is preserved honestly.",
+        "design_note": "Default mixed_closure (CycleGuard::Causal) is required to pass with locked_end==0 and >=98.5% transit completion on both 1.25 s and 0.625 s grids; mixed_closure_legacy_off (;cycle_guard=off) is retained separately as the negative control reproducing the v1.5.2 deadlock.",
         "factorial_2x2": factorial_json,
         "dedicated_closed_ablation": {
             "spec_flag": ";transit_row=dedicated_closed",
-            "mechanism_note": "Applies the same 07:00-10:00 s65_197 closure window to the dedicated parallel bus ROW cells as to mixed cars, isolating bus-vs-car queue separation from closure-exemption capacity addition per R08/1/physics.json.",
+            "mechanism_note": "Applies the same 07:00-10:00 s65_197 closure window to the dedicated parallel bus ROW cells as to mixed cars, isolating bus-vs-car queue separation from closure-exemption capacity addition.",
             "coarse_1.25s": dcl_c_m,
             "fine_0.625s": dcl_f_m,
             "coarse_delta_completion_pct_vs_mixed_closure": dcl_c_m["transit_completion_pct"].as_f64().unwrap_or(0.0) - mc_c["transit_completion_pct"].as_f64().unwrap_or(0.0),
             "coarse_delta_completion_pct_vs_dedicated_closure": dcl_c_m["transit_completion_pct"].as_f64().unwrap_or(0.0) - dc_m["transit_completion_pct"].as_f64().unwrap_or(0.0)
         },
+        "mixed_closure_restart_43200_bit_identical": mixed_restart_43200_eq,
+        "mixed_closure_refinement_1.25_to_0.625": mc_ref_cf,
         "dedicated_closure_restart_43200_bit_identical": restart_43200_eq,
         "dedicated_closure_resume_metadata_verified": resume_meta_ok,
         "dedicated_closure_refinement_1.25_to_0.625": ref_cf,
-        "failed_mixed_closure_control_preserved": mc_c["locked_end"].as_u64().unwrap_or(0) > 0,
+        "legacy_off_negative_control_locked": legacy_off_locked,
         "gate_pass": gate_pass
     }))
 }
@@ -1179,12 +1235,98 @@ fn main() -> Result<()> {
     let work_dir = fs::canonicalize(&work_dir).map_err(|e| e.to_string())?;
 
     let pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(8)
+        .num_threads(4)
         .build()
         .map_err(|e| e.to_string())?;
 
     let cfl_part = run_part1_cfl(&h, &solver_sha, &city_path, &work_dir, &pool)?;
-    eprintln!("C07 PART 1 (15/15 CFL) VERIFIED");
+    eprintln!("C09 PART 1 (15/15 CFL) VERIFIED");
+    // 3-city original contract check (step_s=5): 3 independent 86,400 s repeats + 28,800 s save/resume parity.
+    let digest_at = |doc: &Value, t: f64| -> Result<String> {
+        doc["state_digests"]
+            .as_array()
+            .and_then(|arr| {
+                arr.iter()
+                    .find(|v| v["time_s"].as_f64() == Some(t))
+                    .and_then(|v| v["sha256"].as_str())
+            })
+            .map(str::to_owned)
+            .ok_or_else(|| format!("missing state_digest at t={t}"))
+    };
+    let mut three_city_checks = json!({});
+    for case in [qim_plan::CASES[0], qim_plan::COASTAL_CASE, qim_plan::CASES[2]] {
+        let dir = work_dir.join("cfl").join(case).join("5");
+        let man_p = dir.join("manifest.json");
+        let mm_p = dir.join("mm.json");
+        let spec = format!("{SPEC_CFL};mm={}", path(&mm_p)?);
+        let rdir = work_dir.join("three_city_contract").join(case);
+        fs::create_dir_all(&rdir).map_err(|e| e.to_string())?;
+        let base_86400_p = dir.join("86400.cfl.json");
+        let base_86400 = read_json(&base_86400_p)?;
+        let mut rep_digs = Vec::new();
+        let mut max_rep_wall = 0.0f64;
+        let mut max_rep_rss = 0u64;
+        for rep in 1..=3 {
+            let doc = if rep == 1 && base_86400["executable_sha256"] == solver_sha {
+                base_86400.clone()
+            } else {
+                let rp = rdir.join(format!("rep{rep}_86400.json"));
+                if !rp.exists() || read_json(&rp).ok().is_none_or(|d| d["executable_sha256"] != solver_sha || d["time_s"].as_f64() != Some(86400.0)) {
+                    let _ = fs::remove_file(&rp);
+                    h.launch_recorded(
+                        SOLVER,
+                        &["--threads=1".into(), path(&man_p)?, "86400".into(), path(&rp)?, "28800,43200,86400".into(), spec.clone()],
+                        &rdir.join(format!("rep{rep}_86400")), None, false, &[],
+                    )?;
+                }
+                read_json(&rp)?
+            };
+            let w = doc["wall_s"].as_f64().unwrap_or(f64::INFINITY);
+            let rss = doc["peak_rss_bytes"].as_u64().unwrap_or(u64::MAX);
+            max_rep_wall = max_rep_wall.max(w);
+            max_rep_rss = max_rep_rss.max(rss);
+            rep_digs.push((
+                digest_at(&doc, 28800.0)?,
+                digest_at(&doc, 43200.0)?,
+                digest_at(&doc, 86400.0)?,
+            ));
+        }
+        let (sha_28800, sha_43200, target_86400) = rep_digs[0].clone();
+        let rep_eq = rep_digs.iter().all(|d| d == &rep_digs[0]);
+        let st_bin = rdir.join("state_28800.bin");
+        let sv_p = rdir.join("save_28800.json");
+        let rs_p = rdir.join("resume_28800.json");
+        if !rs_p.exists() || read_json(&rs_p).ok().is_none_or(|d| d["executable_sha256"] != solver_sha) {
+            for p in [&st_bin, &sv_p, &rs_p] { let _ = fs::remove_file(p); }
+            h.launch_recorded(
+                SOLVER,
+                &["--threads=1".into(), "--save".into(), path(&man_p)?, "28800".into(), spec.clone(), path(&st_bin)?, path(&sv_p)?],
+                &rdir.join("save"), None, false, &[],
+            )?;
+            h.launch_recorded(
+                SOLVER,
+                &["--threads=1".into(), "--resume".into(), path(&man_p)?, path(&st_bin)?, "86400".into(), spec, path(&rs_p)?],
+                &rdir.join("resume"), None, false, &[],
+            )?;
+        }
+        let sv_j = read_json(&sv_p)?;
+        let rs_j = read_json(&rs_p)?;
+        let rst_eq = sv_j["sha256"] == sha_28800 && digest_at(&rs_j, 86400.0)? == target_86400;
+        require(rep_eq && rst_eq, &format!("3-city contract check failed for {case}"))?;
+        require(max_rep_wall <= 7200.0 && max_rep_rss <= 8 * 1024 * 1024 * 1024, &format!("3-city budget exceeded for {case}: wall={max_rep_wall} rss={max_rep_rss}"))?;
+        three_city_checks[case] = json!({
+            "step_s": 5.0,
+            "horizon_s": 86400.0,
+            "repeats_3_bit_identical": rep_eq,
+            "max_repeat_wall_s": max_rep_wall,
+            "max_repeat_peak_rss_bytes": max_rep_rss,
+            "sha256_28800": sha_28800,
+            "sha256_43200": sha_43200,
+            "restart_28800_to_86400_bit_identical": rst_eq,
+            "sha256_86400": target_86400
+        });
+    }
+    eprintln!("C09 3-CITY CONTRACT (3x86400s repeat + 28800s restart) VERIFIED");
     let route_part = run_part2_routing(
         &h,
         &solver_sha,
@@ -1193,33 +1335,34 @@ fn main() -> Result<()> {
         &work_dir,
         &pool,
     )?;
-    eprintln!("C07 PART 2 (3-grid routing) VERIFIED");
+    eprintln!("C09 PART 2 (3-grid routing) VERIFIED");
     let service_part =
         run_part3_service_factorial(&root, &bins, &h, &solver_sha, &city_path, &work_dir, &pool)?;
-    eprintln!("C07 PART 3 (2x2 service factorial) VERIFIED");
+    eprintln!("C09 PART 3 (2x5 service + mixed_closure repair + legacy_off control) VERIFIED");
 
     let receipt = json!({
-        "schema": "metroflow.q10.node_receipt.v1",
-        "node": "C07",
-        "title": "도시와 교통",
-        "attempt": 2,
+        "schema": "metroflow.q14.city_matrix.v1",
+        "node": "C09",
+        "title": "도시 통합과 정책 재계산",
+        "attempt": 1,
         "status": "VERIFIED",
         "input_commit": input_commit,
         "upstream_receipts": {
-            "C05": {
-                "path": "results/q10_release_recovery/C05/3/timing.json",
+            "C04": {
+                "path": "results/q14_release/C04/1/old-input-parity.json",
                 "sha256": c05_sha
             },
-            "C06": {
-                "path": "results/q10_release_recovery/C06/2/policy.json",
+            "C08": {
+                "path": "results/q14_release/C08/2/service.tsv",
                 "sha256": c06_sha
             }
         },
         "executable_sha256": solver_sha,
+        "three_city_original_contract": three_city_checks,
         "cfl_4city_4grid_15pairs": cfl_part,
         "routing_3grid_125_0625_03125": route_part,
         "service_2x2_factorial_125_0625": service_part,
-        "diff_identifier": "C07-attempt2-cfl15-routing3grid-service2x2-and-dedicated-closed-ablation"
+        "diff_identifier": "Q14-C09-city-matrix-mixed-repair-3city-and-legacy-off-control"
     });
 
     let serialized = serde_json::to_string_pretty(&receipt).map_err(|e| e.to_string())? + "\n";

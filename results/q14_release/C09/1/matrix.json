@@ -1,0 +1,2149 @@
+{
+  "attempt": 1,
+  "cfl_4city_4grid_15pairs": {
+    "cell_dt_distribution": [
+      {
+        "case": "fabric_compact_river_s11",
+        "conservation_violations": 0,
+        "dyadic_substeps": 3,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 13.970295033439852,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 10.0,
+        "peak_rss_bytes": 1762996224,
+        "v_char_mps": 10.0,
+        "wall_s": 57.086514961
+      },
+      {
+        "case": "fabric_compact_river_s11",
+        "conservation_violations": 0,
+        "dyadic_substeps": 2,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 13.970295033439852,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 5.0,
+        "peak_rss_bytes": 1763598336,
+        "v_char_mps": 10.0,
+        "wall_s": 54.02272844
+      },
+      {
+        "case": "fabric_compact_river_s11",
+        "conservation_violations": 0,
+        "dyadic_substeps": 1,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 13.970295033439852,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 2.5,
+        "peak_rss_bytes": 1762742272,
+        "v_char_mps": 10.0,
+        "wall_s": 53.887558785
+      },
+      {
+        "case": "fabric_compact_river_s11",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 13.970295033439852,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 1.25,
+        "peak_rss_bytes": 1762566144,
+        "v_char_mps": 10.0,
+        "wall_s": 50.528541039
+      },
+      {
+        "case": "river_weekday_s17",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 10.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 136.14985029985417,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 10.0,
+        "peak_rss_bytes": 3345612800,
+        "v_char_mps": 10.0,
+        "wall_s": 40.704199538
+      },
+      {
+        "case": "river_weekday_s17",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 5.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 136.14985029985417,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 5.0,
+        "peak_rss_bytes": 3346837504,
+        "v_char_mps": 10.0,
+        "wall_s": 54.214788782
+      },
+      {
+        "case": "river_weekday_s17",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 2.5,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 136.14985029985417,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 2.5,
+        "peak_rss_bytes": 3345485824,
+        "v_char_mps": 10.0,
+        "wall_s": 43.194249284
+      },
+      {
+        "case": "river_weekday_s17",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 136.14985029985417,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 1.25,
+        "peak_rss_bytes": 3345600512,
+        "v_char_mps": 10.0,
+        "wall_s": 45.403066827
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 43200,
+        "internal_dt_cfl_s": 10.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 10.0,
+        "peak_rss_bytes": 1661181952,
+        "v_char_mps": 10.0,
+        "wall_s": 60.211832652
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 43200,
+        "internal_dt_cfl_s": 5.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 5.0,
+        "peak_rss_bytes": 1661968384,
+        "v_char_mps": 10.0,
+        "wall_s": 62.41361012
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 43200,
+        "internal_dt_cfl_s": 2.5,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 2.5,
+        "peak_rss_bytes": 1661603840,
+        "v_char_mps": 10.0,
+        "wall_s": 66.051524696
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 43200,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 1.25,
+        "peak_rss_bytes": 1661038592,
+        "v_char_mps": 10.0,
+        "wall_s": 65.565265871
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 86400,
+        "internal_dt_cfl_s": 10.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 10.0,
+        "peak_rss_bytes": 1660829696,
+        "v_char_mps": 10.0,
+        "wall_s": 119.055251058
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 86400,
+        "internal_dt_cfl_s": 5.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 5.0,
+        "peak_rss_bytes": 1661571072,
+        "v_char_mps": 10.0,
+        "wall_s": 123.054124606
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 86400,
+        "internal_dt_cfl_s": 2.5,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 2.5,
+        "peak_rss_bytes": 1659957248,
+        "v_char_mps": 10.0,
+        "wall_s": 120.507409464
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 86400,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 139.59561182339593,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 1.25,
+        "peak_rss_bytes": 1661952000,
+        "v_char_mps": 10.0,
+        "wall_s": 129.251650883
+      },
+      {
+        "case": "valley_weekday_s7",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 10.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 123.63212335617325,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 10.0,
+        "peak_rss_bytes": 641196032,
+        "v_char_mps": 10.0,
+        "wall_s": 16.566331934
+      },
+      {
+        "case": "valley_weekday_s7",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 5.0,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 123.63212335617325,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 5.0,
+        "peak_rss_bytes": 640831488,
+        "v_char_mps": 10.0,
+        "wall_s": 16.170253357
+      },
+      {
+        "case": "valley_weekday_s7",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 2.5,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 123.63212335617325,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 2.5,
+        "peak_rss_bytes": 641527808,
+        "v_char_mps": 10.0,
+        "wall_s": 16.826554754
+      },
+      {
+        "case": "valley_weekday_s7",
+        "conservation_violations": 0,
+        "dyadic_substeps": 0,
+        "fifo_violations": 0,
+        "horizon_s": 28800,
+        "internal_dt_cfl_s": 1.25,
+        "max_abs_cell_residual_veh": 0.0,
+        "min_link_len_m": 123.63212335617325,
+        "negative_occupancy_cells": 0,
+        "outer_dt_s": 1.25,
+        "peak_rss_bytes": 640475136,
+        "v_char_mps": 10.0,
+        "wall_s": 18.333520002
+      }
+    ],
+    "gate_pass": true,
+    "max_rss_bytes": 3346837504,
+    "max_wall_s": 129.251650883,
+    "pairs_15": [
+      {
+        "case": "fabric_compact_river_s11",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          1.25,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": false,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "fabric_compact_river_s11",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          1.25,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": false,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "fabric_compact_river_s11",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          1.25,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": false,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "river_weekday_s17",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outer_step_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "river_weekday_s17",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outer_step_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "river_weekday_s17",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 43200,
+        "internal_dt_cfl_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outer_step_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "coastal_12h"
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 43200,
+        "internal_dt_cfl_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outer_step_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "coastal_12h"
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 43200,
+        "internal_dt_cfl_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "coastal_12h"
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 86400,
+        "internal_dt_cfl_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outer_step_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "coastal_24h"
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 86400,
+        "internal_dt_cfl_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outer_step_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "coastal_24h"
+      },
+      {
+        "case": "coastal_weekend_s41",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 86400,
+        "internal_dt_cfl_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "coastal_24h"
+      },
+      {
+        "case": "valley_weekday_s7",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outer_step_pair_s": [
+          10.0,
+          5.0
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "valley_weekday_s7",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outer_step_pair_s": [
+          5.0,
+          2.5
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      },
+      {
+        "case": "valley_weekday_s7",
+        "curve_max_abs_fraction": 0.0,
+        "curve_passed": true,
+        "horizon_s": 28800,
+        "internal_dt_cfl_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outer_step_pair_s": [
+          2.5,
+          1.25
+        ],
+        "outward_mean_diff_s": 0.0,
+        "outward_passed": true,
+        "passed": true,
+        "pde_order_inference_allowed": true,
+        "road_mean_diff_s": 0.0,
+        "road_passed": true,
+        "window_kind": "8h"
+      }
+    ],
+    "passed_pairs": 15,
+    "pde_order_inference_guard_note": "Pairs where internal dt_cfl is identical across outer grids have pde_order_inference_allowed=false and are NEVER used to infer empirical PDE convergence order.",
+    "prefix_checks_verified": 7,
+    "total_conservation_violations": 0,
+    "total_fifo_checks": 7440400,
+    "total_fifo_violations": 0,
+    "total_negative_occupancy_cells": 0,
+    "total_pairs": 15
+  },
+  "diff_identifier": "Q14-C09-city-matrix-mixed-repair-3city-and-legacy-off-control",
+  "executable_sha256": "485fe0d1cdad6aea53a11ae5d68f19e3ff8194cc11dc366bf67abdabb9fdff97",
+  "input_commit": "343251ebb6ddc7b123f4564af0c0f6c62c8f6779",
+  "node": "C09",
+  "routing_3grid_125_0625_03125": {
+    "all_ledger_63884_conserved": true,
+    "all_locked_end_zero": true,
+    "all_spillback_beat_fixed_with_zero_unfinished": true,
+    "all_spillback_refinements_passed": true,
+    "arms": {
+      "fixed": {
+        "all_adjacent_refinements_passed": true,
+        "grids": {
+          "coarse": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": 0.0,
+            "outward_mean_cost_s": 7119.963044757225,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 409784320,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee",
+              "dfa0e156815852468f4236d7825e9ef644c5cbe08d4cd66a145b7124b5668aec",
+              "c314fbd17d796e165728e3de39354e3566485d4dca4e80a61815efaf8c9c4bb6",
+              "30022bd371cfc48c8634e968a73fdbe6e6cd2de0179bc9f46265e8aaec42fcc5"
+            ],
+            "wall_s": 380.038318234
+          },
+          "fine": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": 0.0,
+            "outward_mean_cost_s": 7119.963044757225,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 413671424,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "a5e4188928d0d620126e08f20f23ea11c2d402bb81acc6a50e783a59c9861c19",
+              "8024c9e67cecf43bf620e6ae280a8c4b07ce3bddcb46d1d722d1df7c1d4b3a25",
+              "f62a3cdbddaf8e6c3acff974853ea7d61c2bf36db400e4831185b630165392c6",
+              "3877f787450b3b07518a586e5218836f63ce5befbbd96242311456b6922aa925"
+            ],
+            "wall_s": 581.982602445
+          },
+          "ufine": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": 0.0,
+            "outward_mean_cost_s": 7119.963044757225,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 423972864,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "97ee59e9826075c1b2d683dc6b00cc3f49fc701ab9606c1d0040a6b19ad4a27e",
+              "b1a56e1d8e52dbca49adbbcf07ecc97fcf1ce7d477598e40ddb8efeee8beb01e",
+              "1a103df30ad0fe784bc269baa956c9a433f3b9537bbeb6d08ebe022144e8e511",
+              "01ea1159482080bfb96e46c5e05bc87adfa54f45c1cd562eabc1139f9fc4e5cc"
+            ],
+            "wall_s": 605.223922398
+          }
+        },
+        "refinement_0.625_to_0.3125": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                2977.0,
+                3634.0,
+                3774.0,
+                17967.0,
+                29714.0,
+                31581.0,
+                38351.0,
+                39291.0,
+                41767.0,
+                42707.0,
+                51990.0,
+                61982.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                2977.0,
+                3634.0,
+                3774.0,
+                17967.0,
+                29714.0,
+                31581.0,
+                38351.0,
+                39291.0,
+                41767.0,
+                42707.0,
+                51990.0,
+                61982.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.0,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                7119.963044757179,
+                7119.963044757179
+              ],
+              "passed": true,
+              "tolerance_s": 142.39926089514358
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                414.06212026961725,
+                414.06212026961725
+              ],
+              "passed": true,
+              "tolerance_s": 8.281242405392344
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                3557.319464323537,
+                3557.319464323537
+              ],
+              "passed": true,
+              "tolerance_s": 71.14638928647074
+            }
+          },
+          "passed": true
+        },
+        "refinement_1.25_to_0.625": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                2977.0,
+                3634.0,
+                3774.0,
+                17967.0,
+                29714.0,
+                31581.0,
+                38351.0,
+                39291.0,
+                41767.0,
+                42707.0,
+                51990.0,
+                61982.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                2977.0,
+                3634.0,
+                3774.0,
+                17967.0,
+                29714.0,
+                31581.0,
+                38351.0,
+                39291.0,
+                41767.0,
+                42707.0,
+                51990.0,
+                61982.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.0,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                7119.963044757179,
+                7119.963044757179
+              ],
+              "passed": true,
+              "tolerance_s": 142.39926089514358
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                414.06212026961725,
+                414.06212026961725
+              ],
+              "passed": true,
+              "tolerance_s": 8.281242405392344
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.0,
+              "means_s": [
+                3557.319464323537,
+                3557.319464323537
+              ],
+              "passed": true,
+              "tolerance_s": 71.14638928647074
+            }
+          },
+          "passed": true
+        }
+      },
+      "spillback_enroute_off": {
+        "all_adjacent_refinements_passed": true,
+        "grids": {
+          "coarse": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": -12.563556075047018,
+            "outward_mean_cost_s": 7107.399488682178,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 430862336,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "683ffa11beb40aad74df92e3fcdcae2a412344a78bc503e9d9bdf83abec5cd8c",
+              "ac1992c7685900358128eb95f79ab752030301cb3e04f544411f3af2f32f0c4f",
+              "f5bbe47468c3a8626c6bd6ca9a3038f0c231c5b81da143c21843261189b084fc",
+              "1b259009964824a35e293fca6bde69505641cc822d4f2c64f8ddb07f3682d175"
+            ],
+            "wall_s": 440.510086848
+          },
+          "fine": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": -11.181207549331702,
+            "outward_mean_cost_s": 7108.781837207894,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 434810880,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "8da7dc5f2b03cf015efa7c06e8ae059d392761da6600251821f313214ead453f",
+              "93ca4052c62b03e56569f9e8ba3f8cbf972ae6d7b36e9e0e6738e52ff1ac3fe1",
+              "61c396270d38c4824de1af1e343c13fb11a20f30d2f0164fe7745d2b77f6cc36",
+              "a2caddd526a46b7a18e711e982b3ee4227ef969514a9508cb5679a82f093176a"
+            ],
+            "wall_s": 755.27279026
+          },
+          "ufine": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": -3.7549709278173395,
+            "outward_mean_cost_s": 7116.208073829408,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 444903424,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "ef4bef56e79d50e2b1b981dc63857c9a3db03c07fd2fcba7db654d50b52ed581",
+              "a9f03291d2b8d2bb8142d49d7da018e8bd29185ed01a92f04ef2daef80c27304",
+              "af31d2a8ff8e96f4642153d1802b410270d1f889a7adc418a92c4d6535ce3d35",
+              "06d1756d7df0cf4963aa311bfc139d488d41c2b8cfa2525791beb32ef52f04ac"
+            ],
+            "wall_s": 569.616164082
+          }
+        },
+        "refinement_0.625_to_0.3125": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                17842.0,
+                29744.0,
+                31581.0,
+                38346.0,
+                39293.0,
+                41767.0,
+                42707.0,
+                51986.0,
+                61973.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                17820.0,
+                29721.0,
+                31582.0,
+                38345.0,
+                39292.0,
+                41766.0,
+                42707.0,
+                51988.0,
+                61974.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.00036002754993425586,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 7.426236621464341,
+              "means_s": [
+                7108.781837208003,
+                7116.208073829467
+              ],
+              "passed": true,
+              "tolerance_s": 142.32416147658935
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.028037889724259912,
+              "means_s": [
+                415.8400355971371,
+                415.86807348686136
+              ],
+              "passed": true,
+              "tolerance_s": 8.317361469737227
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 3.7271372555992457,
+              "means_s": [
+                3552.6178182127014,
+                3556.3449554683007
+              ],
+              "passed": true,
+              "tolerance_s": 71.12689910936602
+            }
+          },
+          "passed": true
+        },
+        "refinement_1.25_to_0.625": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                18010.0,
+                29744.0,
+                31581.0,
+                38346.0,
+                39293.0,
+                41767.0,
+                42707.0,
+                51986.0,
+                61972.0,
+                63318.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                17842.0,
+                29744.0,
+                31581.0,
+                38346.0,
+                39293.0,
+                41767.0,
+                42707.0,
+                51986.0,
+                61973.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.002629766451693695,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 1.3823485257689754,
+              "means_s": [
+                7107.399488682234,
+                7108.781837208003
+              ],
+              "passed": true,
+              "tolerance_s": 142.17563674416007
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.012682245784844781,
+              "means_s": [
+                415.82735335135226,
+                415.8400355971371
+              ],
+              "passed": true,
+              "tolerance_s": 8.316800711942742
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.6975153857561054,
+              "means_s": [
+                3551.9203028269453,
+                3552.6178182127014
+              ],
+              "passed": true,
+              "tolerance_s": 71.05235636425402
+            }
+          },
+          "passed": true
+        }
+      },
+      "spillback_enroute_on": {
+        "all_adjacent_refinements_passed": true,
+        "grids": {
+          "coarse": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": -12.563556075047018,
+            "outward_mean_cost_s": 7107.399488682178,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 430170112,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "54f16270e6446e08d40212d3c54df2b68456cf87084dc607ccc1a995a69e5ff6",
+              "1fa4fa7f5572da0a8f79bfcec1ffc986e28a3d1b9cdaadcd7f8f2d240f3dcda7",
+              "283f4936b2db7833f84edba5958ee3e06612d97333094e060a1939301c2c3cf1",
+              "a3bffd4ed103bfc1a734d9d8b9e9a95c8e5046205f53dfa3c132c28f6ec18a21"
+            ],
+            "wall_s": 528.18364618
+          },
+          "fine": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": -11.181207549331702,
+            "outward_mean_cost_s": 7108.781837207894,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 434532352,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "e8aca7bfb27e7ce5e4ca12f6a2b22dedc9db898605acacf9b01727954e268c4e",
+              "94d844dd54b912b455908fc327f1a8962c0d95e55075e39e923e31b447956575",
+              "031d5823d36135f50c53cc85add6559e9d563eebc116d2089cb8cf6c71b8790e",
+              "6d6520d6870c540ba70546c68ac6b13d5b67339583da11b1da7e58c861e2a955"
+            ],
+            "wall_s": 745.262658258
+          },
+          "ufine": {
+            "completed_total": 63884,
+            "conservation_residual": 0,
+            "exited_total": 63884,
+            "locked_end": 0,
+            "offered_total": 63884,
+            "on_road_end": 0,
+            "outward_diff_vs_fixed_s": -3.7549709278173395,
+            "outward_mean_cost_s": 7116.208073829408,
+            "outward_unfinished": 0,
+            "peak_rss_bytes": 444870656,
+            "pending_entry_end": 0,
+            "state_sha256": [
+              "f3aa9e84527a37ba9e208ed9e932b19b1492b5797f91ffd5fe31f7ae69f90018",
+              "0525df0b1bfc329c36f5c0b03b63bd3d200b62174428308968536adbef37698a",
+              "82467ccae47ee5d13f1e6c68f859cce53e90640face444067835393b4af662df",
+              "01c1affd8fa37f7cc71122101a377637a5d698d548903c2e724ca905671b2bac"
+            ],
+            "wall_s": 562.207514753
+          }
+        },
+        "refinement_0.625_to_0.3125": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                17842.0,
+                29744.0,
+                31581.0,
+                38346.0,
+                39293.0,
+                41767.0,
+                42707.0,
+                51986.0,
+                61973.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                17820.0,
+                29721.0,
+                31582.0,
+                38345.0,
+                39292.0,
+                41766.0,
+                42707.0,
+                51988.0,
+                61974.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.00036002754993425586,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 7.426236621464341,
+              "means_s": [
+                7108.781837208003,
+                7116.208073829467
+              ],
+              "passed": true,
+              "tolerance_s": 142.32416147658935
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.028037889724259912,
+              "means_s": [
+                415.8400355971371,
+                415.86807348686136
+              ],
+              "passed": true,
+              "tolerance_s": 8.317361469737227
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 3.7271372555992457,
+              "means_s": [
+                3552.6178182127014,
+                3556.3449554683007
+              ],
+              "passed": true,
+              "tolerance_s": 71.12689910936602
+            }
+          },
+          "passed": true
+        },
+        "refinement_1.25_to_0.625": {
+          "curve": {
+            "cumulative_sinks": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                18010.0,
+                29744.0,
+                31581.0,
+                38346.0,
+                39293.0,
+                41767.0,
+                42707.0,
+                51986.0,
+                61972.0,
+                63318.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                394.0,
+                3016.0,
+                3674.0,
+                3814.0,
+                17842.0,
+                29744.0,
+                31581.0,
+                38346.0,
+                39293.0,
+                41767.0,
+                42707.0,
+                51986.0,
+                61973.0,
+                63319.0,
+                63597.0,
+                63876.0,
+                63884.0,
+                63884.0
+              ]
+            ],
+            "denominator_full_day_vehicles": 63884.0,
+            "max_absolute_fraction": 0.002629766451693695,
+            "passed": true,
+            "tolerance": 0.02
+          },
+          "means": {
+            "outward_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 1.3823485257689754,
+              "means_s": [
+                7107.399488682234,
+                7108.781837208003
+              ],
+              "passed": true,
+              "tolerance_s": 142.17563674416007
+            },
+            "return_release_to_completion": {
+              "counts": [
+                28613,
+                28613
+              ],
+              "difference_s": 0.012682245784844781,
+              "means_s": [
+                415.82735335135226,
+                415.8400355971371
+              ],
+              "passed": true,
+              "tolerance_s": 8.316800711942742
+            },
+            "road_offer_to_exit": {
+              "counts": [
+                57226,
+                57226
+              ],
+              "difference_s": 0.6975153857561054,
+              "means_s": [
+                3551.9203028269453,
+                3552.6178182127014
+              ],
+              "passed": true,
+              "tolerance_s": 71.05235636425402
+            }
+          },
+          "passed": true
+        }
+      }
+    },
+    "gate_pass": true,
+    "grids_s": [
+      1.25,
+      0.625,
+      0.3125
+    ],
+    "separate_q10_tdsp_regret_table": {
+      "fixed": {
+        "coarse": {
+          "censored_count": 0,
+          "exact_count": 26098,
+          "mean_regret_lb_s": 4687.713051762074,
+          "mean_regret_ub_s": 4725.857225962087,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2515
+        },
+        "fine": {
+          "censored_count": 0,
+          "exact_count": 26098,
+          "mean_regret_lb_s": 4687.713051762074,
+          "mean_regret_ub_s": 4725.857225962087,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2515
+        },
+        "ufine": {
+          "censored_count": 0,
+          "exact_count": 26098,
+          "mean_regret_lb_s": 4687.713051762074,
+          "mean_regret_ub_s": 4725.857225962087,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2515
+        }
+      },
+      "spillback_enroute_off": {
+        "coarse": {
+          "censored_count": 0,
+          "exact_count": 26095,
+          "mean_regret_lb_s": 4687.896942627011,
+          "mean_regret_ub_s": 4725.876370262593,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2518
+        },
+        "fine": {
+          "censored_count": 0,
+          "exact_count": 26089,
+          "mean_regret_lb_s": 4689.509939290889,
+          "mean_regret_ub_s": 4727.3375279265465,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2524
+        },
+        "ufine": {
+          "censored_count": 0,
+          "exact_count": 26091,
+          "mean_regret_lb_s": 4694.249813909355,
+          "mean_regret_ub_s": 4731.835097334411,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2522
+        }
+      },
+      "spillback_enroute_on": {
+        "coarse": {
+          "censored_count": 0,
+          "exact_count": 26095,
+          "mean_regret_lb_s": 4687.896942627011,
+          "mean_regret_ub_s": 4725.876370262593,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2518
+        },
+        "fine": {
+          "censored_count": 0,
+          "exact_count": 26089,
+          "mean_regret_lb_s": 4689.509939290889,
+          "mean_regret_ub_s": 4727.3375279265465,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2524
+        },
+        "ufine": {
+          "censored_count": 0,
+          "exact_count": 26091,
+          "mean_regret_lb_s": 4694.249813909355,
+          "mean_regret_ub_s": 4731.835097334411,
+          "n": 28613,
+          "unreachable_count": 0,
+          "unresolved_count": 2522
+        }
+      }
+    }
+  },
+  "schema": "metroflow.q14.city_matrix.v1",
+  "service_2x2_factorial_125_0625": {
+    "dedicated_closed_ablation": {
+      "coarse_1.25s": {
+        "delta_vs_100_pct": 0.0,
+        "locked_end": 0,
+        "on_road_end": 6,
+        "passenger_conservation_residual": 0,
+        "peak_rss_bytes": 1763311616,
+        "pending_entry_end": 0,
+        "state_sha256": [
+          "19c47d8892b57499ec6f84f634051ae8fd978a6b6cce38dc9db5a83acfef99c2",
+          "7eb67594dfb049599d804e3e2a44b205d83e09ebfb11ae02a655ba8689f0f56e",
+          "a70db3c6b939cf6e958297657de90628163db00578e6aaa9fe1ee781aa9b3d04",
+          "dda96aabd3d9bd49a1b553ed5a0f2886e93cd98a2cdd982fc169a7412ce00a3b"
+        ],
+        "transit_completed": 30020,
+        "transit_completion_pct": 100.0,
+        "transit_requested": 30020,
+        "transit_stranded": 0,
+        "transit_stranded_pct": 0.0,
+        "transit_unfinished": 0,
+        "transit_unreachable": 0,
+        "vehicle_conservation_residual": 0,
+        "vehicles_exited": 71910,
+        "vehicles_offered": 71916,
+        "wall_s": 611.387322679
+      },
+      "coarse_delta_completion_pct_vs_dedicated_closure": 0.0,
+      "coarse_delta_completion_pct_vs_mixed_closure": 0.0,
+      "fine_0.625s": {
+        "delta_vs_100_pct": 0.0,
+        "locked_end": 0,
+        "on_road_end": 6,
+        "passenger_conservation_residual": 0,
+        "peak_rss_bytes": 1763553280,
+        "pending_entry_end": 0,
+        "state_sha256": [
+          "95d620480e413f5c396d0d45ed31bf1047d245bee4b63acd88f2bd2747ac0196",
+          "3604db1ddf483e99db2161a8e3a99a3002e74f64587052ad33facd4d965b6d54",
+          "82bd8929fbfca50a5f36435ab21c72b5f8d274c0b83d01dd6ce0773e31fdc22c",
+          "70d9b313750f0f11e93b69cb7d189afb2ada7fb8dca0b962503b0c62a49c43a7"
+        ],
+        "transit_completed": 30020,
+        "transit_completion_pct": 100.0,
+        "transit_requested": 30020,
+        "transit_stranded": 0,
+        "transit_stranded_pct": 0.0,
+        "transit_unfinished": 0,
+        "transit_unreachable": 0,
+        "vehicle_conservation_residual": 0,
+        "vehicles_exited": 71910,
+        "vehicles_offered": 71916,
+        "wall_s": 736.259995504
+      },
+      "mechanism_note": "Applies the same 07:00-10:00 s65_197 closure window to the dedicated parallel bus ROW cells as to mixed cars, isolating bus-vs-car queue separation from closure-exemption capacity addition.",
+      "spec_flag": ";transit_row=dedicated_closed"
+    },
+    "dedicated_closure_refinement_1.25_to_0.625": {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            772.0,
+            3911.0,
+            5197.0,
+            6041.0,
+            21259.0,
+            32750.0,
+            34361.0,
+            41611.0,
+            43104.0,
+            46072.0,
+            47303.0,
+            56801.0,
+            67030.0,
+            68724.0,
+            69534.0,
+            70326.0,
+            71118.0,
+            71910.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            772.0,
+            3911.0,
+            5197.0,
+            6041.0,
+            21259.0,
+            32750.0,
+            34361.0,
+            41611.0,
+            43104.0,
+            46072.0,
+            47303.0,
+            56801.0,
+            67030.0,
+            68724.0,
+            69534.0,
+            70326.0,
+            71118.0,
+            71910.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 71916.0,
+        "max_absolute_fraction": 0.0,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            28613,
+            28613
+          ],
+          "difference_s": 0.0,
+          "means_s": [
+            7014.97287664433,
+            7014.97287664433
+          ],
+          "passed": true,
+          "tolerance_s": 140.2994575328866
+        },
+        "return_release_to_completion": {
+          "counts": [
+            28613,
+            28613
+          ],
+          "difference_s": 0.0,
+          "means_s": [
+            413.91865947015503,
+            413.91865947015503
+          ],
+          "passed": true,
+          "tolerance_s": 8.278373189403101
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            57226,
+            57226
+          ],
+          "difference_s": 0.0,
+          "means_s": [
+            3504.7526498673815,
+            3504.7526498673815
+          ],
+          "passed": true,
+          "tolerance_s": 70.09505299734764
+        }
+      },
+      "passed": true
+    },
+    "dedicated_closure_restart_43200_bit_identical": true,
+    "dedicated_closure_resume_metadata_verified": true,
+    "design_note": "Default mixed_closure (CycleGuard::Causal) is required to pass with locked_end==0 and >=98.5% transit completion on both 1.25 s and 0.625 s grids; mixed_closure_legacy_off (;cycle_guard=off) is retained separately as the negative control reproducing the v1.5.2 deadlock.",
+    "factorial_2x2": {
+      "dedicated_closure": {
+        "coarse_1.25s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1763377152,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "358dc048d377cdda060a53e7e3badcb753bfc38fcfad39e93b15ab4132fec79c",
+            "bd457503b45e406e5a3d5db629f2eb150a051b8b36a1f14f11f5fad4212a2f5a",
+            "3215f11e5fe20e1a54ea303b490254f41f458ff9191131fafc88f4632e97399b",
+            "aea0a17c78d500f32df44b78408099f3062127dae57664bc4740c459ee9ad184"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 567.18160634
+        },
+        "fine_0.625s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1763561472,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "21a71f84ad4f425ec841fd51939c3967b8dd3aaff7cdea2d20b3dfebecbe7e08",
+            "b6ce1a642bb716112868a8823fadf063992f16ff919fc9946b7423209faa4c5e",
+            "08a34d2ae1cbe6607358deb1cf44308f29f6e6b82f176a623c92f622eccae3cb",
+            "17ec8c8faed8cd220617f05e99778c93cb6ca3ee3caa30f33b54751a4ae2bdf3"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 639.108494129
+        }
+      },
+      "dedicated_noclosure": {
+        "coarse_1.25s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1764229120,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "9b1523324f5f7f0561b703e74a1fef6952cdbf759336c5735f195d13b67fe5c9",
+            "7b06932669065f444720bdb6e1327522c68b299e0a3e9b88944d76ce73161798",
+            "79d23c6f456d4d82903452358583068a8ab266f2a0ab7478e63a3f8895f14ffb",
+            "72f021c089e63e178da367bbaf39cf4781f8cec98b088954e652318e388206a2"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 213.828437802
+        },
+        "fine_0.625s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1763786752,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "1b3d6f6da65d951383d3ed649b03b7515d3696c20ae54b71cf632b646e37c889",
+            "e744b0728caf7b3821fa9e163bce420ee221abeaf87f6780c3ece6bf682e002b",
+            "156a95c67b4b8a637161f10d53f45e4afe387ad3610669f52e7abcec16de1913",
+            "a64b8556a7382f04ce6baf32c2f6cc46f59c3d092e005605427214c20323f876"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 224.287831373
+        }
+      },
+      "mixed_closure": {
+        "coarse_1.25s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1763418112,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "fe463b3bbcb2bb9c17f9bc1035a1853d227108cd161c5bfe346ac30145645a64",
+            "8a02500da90ae166d070a27cec95e0bb6efb667bc01f3012bb803cfccd2f7447",
+            "2b92c5b5f880219bd5e9620ad3d6e3587979c5f3c57dbee3e5fe31e84476887e",
+            "d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 407.387087127
+        },
+        "fine_0.625s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1762455552,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "52e55aa1aa2eab6ed874c9a21211c84554b248ab7d3777ad204032b44e6bcd0f",
+            "df05d23aa4566bc8be952ff431d464be7414376a94f8a931c1dc68f66f3eeb4f",
+            "2ac6d88a4b3b455d7ba8a267d9104cf25469a885753957fdb374ab10991a495b",
+            "e324be7024b5bfb5283b7f1cd4fb2c82e3549f71213f9516276f5ba7c25c3912"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 641.241552437
+        }
+      },
+      "mixed_closure_legacy_off": {
+        "coarse_1.25s": {
+          "delta_vs_100_pct": 83.96735509660226,
+          "locked_end": 11102,
+          "on_road_end": 11102,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1761488896,
+          "pending_entry_end": 16927,
+          "state_sha256": [
+            "409a9bd8ff4b380484315e99d45807197b2126ae63398e772d7ec98987968c66",
+            "145b70d2465542baf5462bfc0c08d96262c2200f41caf3ace302f537079c10bc",
+            "c120546629ae71056af3bf13daf83c1a07ab7020c8cd7a98961babff78e66dc8",
+            "27317f98858e9e833471423b220fc9ef1f3bae171f28df7b04c8e77d02330b16"
+          ],
+          "transit_completed": 4813,
+          "transit_completion_pct": 16.032644903397735,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 25207,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 26606,
+          "vehicles_offered": 54635,
+          "wall_s": 960.219142165
+        },
+        "fine_0.625s": {
+          "delta_vs_100_pct": 83.96735509660226,
+          "locked_end": 11102,
+          "on_road_end": 11102,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1762541568,
+          "pending_entry_end": 16927,
+          "state_sha256": [
+            "0b0b0fe5529269c5a89b15b8c1e447b8826270aa5b76afe9d255530f49d0aeab",
+            "044b7637b94f09420a80ed2c7554bac0055eedb0e442886c98ea5da555603625",
+            "0db314bcfe20d9649a1daa128ca15c294642f8fb3cdc12222071aafc260e8e14",
+            "215ac345d4aedaeefa41935da4e4cd52fc8e1e22fdefae7a5b3b2b582f101acb"
+          ],
+          "transit_completed": 4813,
+          "transit_completion_pct": 16.032644903397735,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 25207,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 26606,
+          "vehicles_offered": 54635,
+          "wall_s": 1472.823483779
+        }
+      },
+      "mixed_noclosure": {
+        "coarse_1.25s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1763414016,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "a2c1b5639cc438413eb159b39cc06ecc7c76d1d3463366fd0108de2d03907e91",
+            "38ab347f4f07528fc3342ac497bf3815789dfd0770ec789d7b8f7a2238329197",
+            "8753285f239a2b1fd64886baa2055de1ad863f15b19b0b0ef7fe074638be92e8",
+            "c8ff332d0e188249b36935ada17af2d918eac2a2259ca6771d7d14648283a61d"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 186.063202831
+        },
+        "fine_0.625s": {
+          "delta_vs_100_pct": 0.0,
+          "locked_end": 0,
+          "on_road_end": 6,
+          "passenger_conservation_residual": 0,
+          "peak_rss_bytes": 1762881536,
+          "pending_entry_end": 0,
+          "state_sha256": [
+            "fc6fa897507596f35e90a94377ed73b5fe9bbecbbf4bdb1795af40d03581f3fd",
+            "850dcf35cc64defa6e7938cc6e496a8aa5fbe2a1a135d4344d803fa6cb26e7ec",
+            "3d42d47b2312b2d7fe3b4a5724a14a6fb4ce152ccebc9ed4988d0db55c8f517a",
+            "9ad13ec66c075f9457e9143e11da74ac39ae553d7751c15b38d2db7f2994f14e"
+          ],
+          "transit_completed": 30020,
+          "transit_completion_pct": 100.0,
+          "transit_requested": 30020,
+          "transit_stranded": 0,
+          "transit_stranded_pct": 0.0,
+          "transit_unfinished": 0,
+          "transit_unreachable": 0,
+          "vehicle_conservation_residual": 0,
+          "vehicles_exited": 71910,
+          "vehicles_offered": 71916,
+          "wall_s": 211.952870584
+        }
+      }
+    },
+    "gate_pass": true,
+    "legacy_off_negative_control_locked": true,
+    "mixed_closure_refinement_1.25_to_0.625": {
+      "curve": {
+        "cumulative_sinks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            772.0,
+            3505.0,
+            4177.0,
+            4352.0,
+            19154.0,
+            31694.0,
+            34341.0,
+            41613.0,
+            43096.0,
+            46072.0,
+            47303.0,
+            56801.0,
+            67033.0,
+            68724.0,
+            69534.0,
+            70326.0,
+            71118.0,
+            71910.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            772.0,
+            3505.0,
+            4177.0,
+            4352.0,
+            19156.0,
+            31689.0,
+            34340.0,
+            41612.0,
+            43094.0,
+            46072.0,
+            47303.0,
+            56801.0,
+            67033.0,
+            68724.0,
+            69534.0,
+            70326.0,
+            71118.0,
+            71910.0
+          ]
+        ],
+        "denominator_full_day_vehicles": 71916.0,
+        "max_absolute_fraction": 0.00006952555759497191,
+        "passed": true,
+        "tolerance": 0.02
+      },
+      "means": {
+        "outward_release_to_completion": {
+          "counts": [
+            28613,
+            28613
+          ],
+          "difference_s": 1.0399622381373774,
+          "means_s": [
+            7122.4192820006465,
+            7123.459244238784
+          ],
+          "passed": true,
+          "tolerance_s": 142.46918488477567
+        },
+        "return_release_to_completion": {
+          "counts": [
+            28613,
+            28613
+          ],
+          "difference_s": 0.005605506851225073,
+          "means_s": [
+            414.0910259255075,
+            414.08542041865627
+          ],
+          "passed": true,
+          "tolerance_s": 8.281708408373126
+        },
+        "road_offer_to_exit": {
+          "counts": [
+            57226,
+            57226
+          ],
+          "difference_s": 0.5171783656483058,
+          "means_s": [
+            3558.5620357732305,
+            3559.079214138879
+          ],
+          "passed": true,
+          "tolerance_s": 71.18158428277758
+        }
+      },
+      "passed": true
+    },
+    "mixed_closure_restart_43200_bit_identical": true,
+    "platform_city_sha256": "44ca662be5d03a5dbeff0c5f2d017ec0e9153c00d40d4f5abf1223fd39c83b98",
+    "s65_197_closure_cells": [
+      3122,
+      3123
+    ],
+    "transit_passenger_denominator": 30020
+  },
+  "status": "VERIFIED",
+  "three_city_original_contract": {
+    "coastal_weekend_s41": {
+      "horizon_s": 86400.0,
+      "max_repeat_peak_rss_bytes": 1661636608,
+      "max_repeat_wall_s": 123.054124606,
+      "repeats_3_bit_identical": true,
+      "restart_28800_to_86400_bit_identical": true,
+      "sha256_28800": "4bed32a1f82780570ef9ec8531e2b2cb1055c8dac01ac1666961900f04b91866",
+      "sha256_43200": "5547050f9d0bd57974189391d1cc1c81322b86f152ab8bb0845c8fdaef316c1d",
+      "sha256_86400": "21315c90ecbf3f805b0134bb0eb99361499f320b6d9cb7b97b908446a1610d30",
+      "step_s": 5.0
+    },
+    "river_weekday_s17": {
+      "horizon_s": 86400.0,
+      "max_repeat_peak_rss_bytes": 3345338368,
+      "max_repeat_wall_s": 166.816269821,
+      "repeats_3_bit_identical": true,
+      "restart_28800_to_86400_bit_identical": true,
+      "sha256_28800": "038d3a65d3ffb45f1ec880d51696187547636e4be4751a8c81a79a30c6ddaa15",
+      "sha256_43200": "bf68af21dcfa061c28ca120a16077d336daeb73bdca528897e65f2bb893bfe96",
+      "sha256_86400": "ba1785991857e41d8ff344afe9bd6c9abb79acbe8f30b61a46fbb85e16cf45ea",
+      "step_s": 5.0
+    },
+    "valley_weekday_s7": {
+      "horizon_s": 86400.0,
+      "max_repeat_peak_rss_bytes": 641216512,
+      "max_repeat_wall_s": 92.22856353,
+      "repeats_3_bit_identical": true,
+      "restart_28800_to_86400_bit_identical": true,
+      "sha256_28800": "fd66ad2e08dfdda2c8cd9caa54b8267751f6e79df266a678ddcc9cb8547cad3d",
+      "sha256_43200": "953519355d15a4f9fe98858a7d11d9760ff98de84babea9ffc89475c3a5c6304",
+      "sha256_86400": "a9d047437e6f17295e8f7547126482533c7eb47241c55b0df96a6db36f8d025c",
+      "step_s": 5.0
+    }
+  },
+  "title": "도시 통합과 정책 재계산",
+  "upstream_receipts": {
+    "C04": {
+      "path": "results/q14_release/C04/1/old-input-parity.json",
+      "sha256": "34b0680b2e3467c1566d66829ed8a9e5587c896a2c39b078cb670102b0ef4fe5"
+    },
+    "C08": {
+      "path": "results/q14_release/C08/2/service.tsv",
+      "sha256": "96186a7501a62de42a5c34d4d14d37cf05e21be8c4a9d87865d6c62f228b042a"
+    }
+  }
+}
