@@ -194,6 +194,10 @@ fn rejects_leaked_host_path_in_results() {
     fs::write(&leak, "leaked path /home/alice/secret\n").unwrap();
     let err = q14_gate::validate_evidence_files(&dir).unwrap_err();
     assert!(err.contains("host path leaked"), "unexpected err: {err}");
+
+    fs::write(&leak, "leaked mount /mnt/extdrive/scratch\n").unwrap();
+    let err2 = q14_gate::validate_evidence_files(&dir).unwrap_err();
+    assert!(err2.contains("host path leaked"), "unexpected err2: {err2}");
     let _ = fs::remove_dir_all(&dir);
 }
 

@@ -62,6 +62,7 @@ fn is_forbidden_candidate_entry(name: &str) -> bool {
         || FORBIDDEN_IN_CANDIDATE_PREFIXES
             .iter()
             .any(|p| name.starts_with(p))
+        || (name.starts_with("results/q14_release/C10/") && name.ends_with("/report.md"))
 }
 
 pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
@@ -87,6 +88,24 @@ pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
     Ok(found.len())
 }
 
+fn contains_leaked_host_path(text: &str) -> bool {
+    for prefix in ["/home/", "/mnt/"] {
+        let mut rest = text;
+        while let Some(pos) = rest.find(prefix) {
+            let after = &rest[pos + prefix.len()..];
+            if after
+                .bytes()
+                .next()
+                .is_some_and(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'))
+            {
+                return true;
+            }
+            rest = after;
+        }
+    }
+    false
+}
+
 fn scan_host_paths_dir(dir: &Path, hits: &mut Vec<String>) -> Result<()> {
     if !dir.exists() {
         return Ok(());
@@ -98,7 +117,7 @@ fn scan_host_paths_dir(dir: &Path, hits: &mut Vec<String>) -> Result<()> {
             scan_host_paths_dir(&p, hits)?;
         } else if p.is_file() {
             if let Ok(text) = fs::read_to_string(&p) {
-                if text.contains("/home/") || text.contains("/mnt/") {
+                if contains_leaked_host_path(&text) {
                     hits.push(p.display().to_string());
                 }
             }
@@ -114,7 +133,7 @@ fn check_no_host_paths(root: &Path) -> Result<()> {
     let rn = root.join("docs/qim/RELEASE_NOTES_v1.5.3_KO.md");
     if rn.is_file() {
         if let Ok(text) = fs::read_to_string(&rn) {
-            if text.contains("/home/") || text.contains("/mnt/") {
+            if contains_leaked_host_path(&text) {
                 hits.push(rn.display().to_string());
             }
         }
