@@ -1,0 +1,62 @@
+{
+  "schema": "metroflow.q14.p01.ci.v1",
+  "candidate_commit": "41d090980184d46a2b5d4cb9f175ae6918ec7d18",
+  "main_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+  "candidate_tree": "26e99f478da537906d4002ec7193297e6f8b108d",
+  "main_tree": "26e99f478da537906d4002ec7193297e6f8b108d",
+  "trees_identical": true,
+  "candidate_ci": {
+    "run_id": 50671936254,
+    "workflow": "product CI",
+    "headSha": "41d090980184d46a2b5d4cb9f175ae6918ec7d18",
+    "headBranch": "research/metroflow-q14-v153",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50671936254",
+    "jobs": [
+      {
+        "name": "python frontend tests",
+        "conclusion": "success",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50671936254/job/156357728304"
+      },
+      {
+        "name": "rust workspace tests",
+        "conclusion": "success",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50671936254/job/156357728594"
+      },
+      {
+        "name": "ci gate",
+        "conclusion": "success",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50671936254/job/156362337324"
+      }
+    ]
+  },
+  "main_ci": {
+    "run_id": 50673441037,
+    "workflow": "product CI",
+    "headSha": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+    "headBranch": "main",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50673441037",
+    "jobs": [
+      {
+        "name": "python frontend tests",
+        "conclusion": "success",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50673441037/job/156362502802"
+      },
+      {
+        "name": "rust workspace tests",
+        "conclusion": "success",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50673441037/job/156362502990"
+      },
+      {
+        "name": "ci gate",
+        "conclusion": "success",
+        "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/50673441037/job/156369379248"
+      }
+    ]
+  }
+}
