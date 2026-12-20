@@ -1,0 +1,148 @@
+{
+  "schema": "metroflow.q14.p03.reinstall.v1",
+  "version": "1.5.3",
+  "tag": "v1.5.3",
+  "tag_object": "c9f4fdc547b71debcb2bc816f98934c6badc46c4",
+  "peeled_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+  "tree": "26e99f478da537906d4002ec7193297e6f8b108d",
+  "candidate_commit": "41d090980184d46a2b5d4cb9f175ae6918ec7d18",
+  "download_mode": "unauthenticated_public_https_curl",
+  "source_tarball_sha256": "509fe7a44dd60fcad4b8d31de32df383549e54fe5fe925020e575154a0912fcd",
+  "assets_sha256": {
+    "installed.sha256": "54e1ad9333b6c7c2191534a952101a8b5e8d256f9adbf50241c334d449fb1e76",
+    "metroflow-v1.5.3-x86_64-linux-cli.tar.zst": "91e38df342af9da469a797601ab0028651848001abef4af13841695005d726ab",
+    "metroflow-v1.5.3-x86_64-linux-python-frontend.tar.zst": "0c96a893570924664edea50bd51d12bfaf98b7c44cb89b3fcced402271a9a23c",
+    "Q14_RELEASE_MANIFEST.json": "7fd1e25fa60c88666df7116d0b4532e80cfba51927660345470048b6aae5ac33",
+    "RELEASE_NOTES_v1.5.3_KO.md": "ae0a4cee850b142c4f8ea32561c27924a6f036e19c083d91f27ed777da29f9ed",
+    "SHA256SUMS": "a67970dbc670978d9c42de71ab7f241ffeed18d48328171f9c86410eb3d8acb4"
+  },
+  "sha256sums_verified": "5/5 OK",
+  "installed_sha256_verified": "23/23 OK",
+  "source_candidate_sha256_verified": "593/593 OK",
+  "environment": {
+    "isolated_empty_home": true,
+    "isolated_venv": true,
+    "pip_no_cache_dir": true,
+    "python_version": "3.12.3",
+    "frontend_dist_version": "3.0.0",
+    "control_language": "Rust",
+    "python_runtime_dependency": "none"
+  },
+  "checks_executed_in_p03": {
+    "capabilities": {
+      "default_manifest_engine": "qim",
+      "plan_authority": "docs/qim/PLAN.json",
+      "release_authority": "docs/qim/PLAN.json",
+      "python_runtime_dependency": "none",
+      "rc": 0
+    },
+    "plan_validate": {
+      "version": "1.5.3",
+      "status": "ACTIVE_CONTRACT_VALIDATED",
+      "production_release_status": "APPROVED",
+      "release_accepted": true,
+      "plan_id": "METROFLOW-QIM-KW-PRIMARY",
+      "nodes": 5,
+      "rc": 0
+    },
+    "q14_release_gate_require_approved": {
+      "version": "1.5.3",
+      "status": "APPROVED",
+      "release_accepted": true,
+      "candidate": "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38",
+      "candidate_items": 593,
+      "rc": 0
+    },
+    "q13_release_gate_version_separation": {
+      "expected": "reject v1.5.3 plan",
+      "observed": "Error: \"wrong plan version\"",
+      "rc": 1
+    },
+    "pyo3_import": {
+      "module": "_metroflow_rust",
+      "mode": "python -IB",
+      "v1_routing_graph_attrs": [
+        "cached_destinations",
+        "potential_builds",
+        "search",
+        "search_batch"
+      ],
+      "ok": true
+    },
+    "diamond9_witness": {
+      "binary_sha256": "1c57c31970293ecfd25223650adb631e4cd548895a77c8ddf79e303d4ea4c055",
+      "input_sha256": "f4e7f07fb9654bc85ed909479880f190ba467607002c3d854c180109e44f1372",
+      "off_json_sha256": "baa1766103d4fe32ec2748b215e0faad21e466c7affcf823bfc0be974ba0ba58",
+      "on_json_sha256": "c5366dfae03658ced1e0d42883074e23936d40ab36f174869658b69bf88a23e5",
+      "off_csv_sha256": "8c3c53579f9e44b1b4b2acd3dc22fbfed5f956f8ac2d9851e9ced246b2ee90dc",
+      "on_csv_sha256": "c94999527c9b78dd15fb35ca6c4a860ef290c3feb1fd3fc38cfdd45196c56f57",
+      "policy": "causal-scc-pigeonhole-v1",
+      "off_completed": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "on_completed": [
+        10,
+        0,
+        0,
+        0
+      ],
+      "off_last_digest_sha256": "b25e20464abbcb02e9f020cdff6fb76e722acd9b9ca0243207f57f4e785c6835",
+      "on_last_digest_sha256": "b71d5381ade8431ae8f426460325b24545a392b7092baa79dd33b96dc2b26a43",
+      "off_physical_gridlock_cycles": 0,
+      "on_physical_gridlock_cycles": 0,
+      "off_wall_s": 0.013056892,
+      "on_wall_s": 0.012492196,
+      "off_peak_rss_bytes": 9285632,
+      "on_peak_rss_bytes": 9383936
+    },
+    "example_spatial_and_dual_html_views": {
+      "spatial_schema": "metroflow_qim_spatial_v1",
+      "frames": 96,
+      "first_time_s": 900.0,
+      "last_time_s": 86400.0,
+      "unobserved_digest_times_s": [],
+      "default_product_html": {
+        "sha256": "074ff1b0ad13277df61c31589e37d9b8bf59ecfef0690a56b4f053b699e6e50f",
+        "bytes": 4425170,
+        "distinct_time_s_ge900": 96,
+        "max_time_s": 86400.0,
+        "has_frame_select": true
+      },
+      "combined_dyadic_causal_dedicated_html": {
+        "sha256": "8112f9ac5b45d4711b913623090cdae5b635a0eef74eb84d03298711a2665508",
+        "bytes": 4490303,
+        "distinct_time_s_ge900": 96,
+        "max_time_s": 86400.0,
+        "has_frame_select": true
+      }
+    }
+  },
+  "four_defects_verification_provenance": {
+    "defect_1_graph_immutability_and_update": "verified on identical tree 26e99f478da537906d4002ec7193297e6f8b108d in C02/C04, V01/2 (1,389 debug/release workspace tests), V02/1 (7-surface break test), PR #44 CI 50671936254, and main CI 50673441037; candidate inventory 593/593 verified on downloaded v1.5.3.tar.gz",
+    "defect_2_closure_boundary": "verified on identical tree 26e99f478da537906d4002ec7193297e6f8b108d in C03/C04, V01/2, V02/1, CI 50671936254, and main CI 50673441037; candidate inventory 593/593 verified on downloaded v1.5.3.tar.gz",
+    "defect_3_mixed_closure_liveness": "diamond9 enroute=off/on directly executed from downloaded v1.5.3 binary (physical_gridlock_cycles=0, completed=[10,0,0,0]); full-city coarse/fine mixed_closure (locked_end=0, 30,020/30,020, 108,000 s drain) verified on identical tree 26e99f47... in C08/2, C10/5, V01/2, V02/1, CI 50673441037",
+    "defect_4_96_frame_t86400_observation": "example/spatial.json (96 frames, 900.0..86400.0 s, unobserved=[]) and both 96-frame HTML views directly rendered and verified from downloaded v1.5.3 release; 4-viewport headless Chrome CDP audit verified on identical tree 26e99f47... in V01/2"
+  },
+  "backup_restore_verified_pre_p03_commit": {
+    "latest_zip_sha256": "ad0c8e87a16ba99a7ebf9aa9e13c24698345052c925dcc0dba99d3e045ced19e",
+    "latest_zip_no_git": true,
+    "docs_v1_plan_present_in_zip": true,
+    "docs_v1_plan_sha256": "80f64cb836782f1557f70eece21a1431e7e9f5aefdc0c208758ccef30b143313",
+    "zip_plan_validate": "APPROVED",
+    "zip_q14_gate_require_approved": "APPROVED",
+    "bundle_sha256": "0216a65e1508c4f9d886555f66f76bf2f598443845d49dedc207cb9cbb6eb036",
+    "bundle_refs_verified": {
+      "refs/tags/v1.5.3^{commit}": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+      "refs/remotes/origin/main_fetched_from_bundle": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+      "refs/remotes/origin/research/metroflow-q14-v153": "41d090980184d46a2b5d4cb9f175ae6918ec7d18",
+      "refs/heads/research/metroflow-q14-publication-evidence": "8da100747090195aa954c267a14b0ab7c6813597"
+    },
+    "bundle_plan_validate": "APPROVED",
+    "bundle_q14_gate_require_approved": "APPROVED",
+    "note": "Final backup refresh incorporating committed P03/1 evidence runs immediately after P03 commit/push and is recorded in the closeout report."
+  },
+  "final_release_status": "RELEASED_VERIFIED"
+}
