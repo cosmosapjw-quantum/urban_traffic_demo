@@ -792,21 +792,25 @@ impl<'a> QimEngine<'a> {
     /// Route tag of `path` with class `class`: the static tag `orig` when the path is the
     /// static route, else an interned dynamic route (appended to the road's route extension).
     fn route_intern(&mut self, path: Vec<usize>, class: usize, orig: u32) -> u32 {
-        let ext = self.road_state.extra_routes.clone();
-        if self.road.qim_path_ext(&ext, orig) == path.as_slice() && self.road.qim_class_ext(&ext, orig) == class {
+        let same_orig = {
+            let ext = &self.road_state.extra_routes;
+            self.road.qim_path_ext(ext, orig) == path.as_slice()
+                && self.road.qim_class_ext(ext, orig) == class
+        };
+        if same_orig {
             return orig;
         }
-        drop(ext);
         let base = self.road.qim_route_count();
         let r = self.route.as_mut().expect("routing attached");
-        if let Some(&t) = r.index.get(&(path.clone(), class)) {
+        let key = (path, class);
+        if let Some(&t) = r.index.get(&key) {
             return t;
         }
         let ext = Arc::make_mut(&mut self.road_state.extra_routes);
-        ext.push((path.clone(), class));
+        ext.push(key.clone());
         let tag = (base + ext.len() - 1) as u32;
-        r.dyn_routes.push((path.clone(), class));
-        r.index.insert((path, class), tag);
+        r.dyn_routes.push(key.clone());
+        r.index.insert(key, tag);
         r.counters[8] += 1;
         tag
     }
@@ -1014,8 +1018,16 @@ impl<'a> QimEngine<'a> {
         for (j, id, new_tag) in switches {
             let q = &mut self.road_state.cells[j].queue;
             let a = q.iter_mut().rev().find(|a| a.id == id).ok_or_else(|| bad("QIM route switch: atom not found in its cell"))?;
+            let old_atom = *a;
             a.tag = new_tag;
             self.vtrips[id as usize].tag = new_tag;
+            self.step_scratch.cg_scratch.on_in_place_tag_switch(
+                self.road,
+                &mut self.road_state,
+                j,
+                &old_atom,
+                new_tag,
+            );
         }
         Ok(())
     }

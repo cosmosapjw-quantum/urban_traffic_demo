@@ -119,7 +119,7 @@ pub fn campaign(bins: &Path, city: &Path, out: &Path, feeder: bool) -> Result<()
         h.unchanged()?;
         let plan_target = if crate::read_json(&h.root.join(p::AUTHORITY))
             .ok()
-            .is_some_and(|v| matches!(v["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2")))
+            .is_some_and(|v| matches!(v["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2" | "1.5.3")))
         {
             h.root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
         } else {

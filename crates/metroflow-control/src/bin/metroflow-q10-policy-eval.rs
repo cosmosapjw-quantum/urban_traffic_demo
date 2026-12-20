@@ -75,10 +75,7 @@ fn run_sim_arm(
     let traj_p = dir.join("link_traj.json");
     let reuse_ok = if day_p.exists() && locks_p.exists() && trips_p.exists() && traj_p.exists() {
         read_json(&day_p).ok().is_some_and(|d| {
-            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| {
-                s == solver_sha
-                    || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
-            });
+            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| s == solver_sha);
             exe_ok && d["time_s"] == HORIZON
         })
     } else {
@@ -716,7 +713,7 @@ fn main() -> Result<()> {
         ("uncontrolled_q08_enroute_on", format!("{ADAPTIVE_COMMON};enroute=on")),
     ];
     let sim_pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(5)
+        .num_threads(4)
         .build()
         .map_err(|e| e.to_string())?;
     let q10_sim_dir = work_dir.join("q10_arms");
@@ -801,19 +798,19 @@ fn main() -> Result<()> {
         .to_string();
 
     let receipt = json!({
-        "schema": "metroflow.q10.node_receipt.v1",
-        "node": "C06",
-        "title": "정책 재평가",
-        "attempt": 2,
+        "schema": "metroflow.q14.policy_eval.v1",
+        "node": "C09",
+        "title": "정책 재계산",
+        "attempt": 1,
         "status": "VERIFIED",
         "input_commit": input_commit,
         "upstream_receipts": {
-            "C02": {
-                "path": "results/q10_release_recovery/C02/2/solver.json",
+            "C04": {
+                "path": "results/q14_release/C04/1/old-input-parity.json",
                 "sha256": c02_sha
             },
-            "C04": {
-                "path": "results/q10_release_recovery/C04/1/skip.json",
+            "C08": {
+                "path": "results/q14_release/C08/2/service.tsv",
                 "sha256": c04_sha
             }
         },

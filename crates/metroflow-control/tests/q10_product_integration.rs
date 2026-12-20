@@ -307,59 +307,72 @@ fn c09_spatial_folds_transit_row_with_exact_conservation_and_frontend_parity() {
     assert!(html.contains("not observed"));
     assert!(!html.contains("<iframe"));
 
-    // Verify embedded #native-data frame parity (first/middle/last) & multi-resolution view_box bounds via python3 -S.
-    let html_p = tmp.0.join("view.html");
-    fs::write(&html_p, &html).unwrap();
-    let py = r#"
-import json, math, re, sys
-html = open(sys.argv[1], encoding="utf-8").read()
-m = re.search(r'<script id="native-data" type="application/json">(.*?)</script>', html, re.S)
-assert m, "missing native-data"
-payload = json.loads(m.group(1))
-sp = payload["spatial"]
-vb = sp["view_box"]
-assert len(vb) == 4 and all(math.isfinite(x) for x in vb) and vb[2] > 0 and vb[3] > 0
-# Decode frames (dense/delta) and verify first, middle, last totals match raw folded ledger
-frames = sp["frames"]
-assert len(frames) == 3
-n = sp["link_count"]
-cur = [[0, 0, 0, 0, 0.0] for _ in range(n)]
-decoded = []
-for f in frames:
-    if f["encoding"] == "dense":
-        cur = [list(r) for r in f["rows"]]
-    else:
-        for idx, row in f["rows"]:
-            cur[idx] = list(row)
-    assert sum(r[0] for r in cur) == f["total_atoms"]
-    assert sum(r[1] for r in cur) == f["total_pending"]
-    decoded.append([list(r) for r in cur])
-assert decoded[0][0] == [3, 1, 5, 2, 8.0]
-assert decoded[1][2] == [3, 1, 4, 1, (2*7.0 + 1*5.0)/3.0]
-assert decoded[2][2] == [2, 0, 6, 4, 7.0]
-# Multi-resolution viewport projection check (1280x720, 1920x1080, 2560x1440)
-for vw, vh in ((1280, 720), (1920, 1080), (2560, 1440)):
-    sx = vw / vb[2]
-    sy = vh / vb[3]
-    scale = min(sx, sy)
-    assert math.isfinite(scale) and scale > 0
-    for sec in sp["sections"]:
-        pts = [[float(c) for c in pair.split(",")] for pair in sec["points_xy"].split()]
-        assert len(pts) >= 2
-        for x, y in pts:
-            px = (x - vb[0]) * scale
-            py = (y - vb[1]) * scale
-            assert -1e-6 <= px <= vw + 1e-6 and -1e-6 <= py <= vh + 1e-6
-"#;
-    let check = Command::new("python3")
-        .args(["-S", "-c", py, &html_p.to_string_lossy()])
-        .output()
-        .expect("run python3 -S frame/viewport audit");
-    assert!(
-        check.status.success(),
-        "python3 -S audit failed: {}",
-        String::from_utf8_lossy(&check.stderr)
-    );
+    // Pure Rust audit of embedded #native-data frame parity (first/middle/last) & multi-resolution view_box bounds.
+    let marker = r#"<script id="native-data" type="application/json">"#;
+    let start = html.find(marker).expect("missing native-data") + marker.len();
+    let end = html[start..].find("</script>").expect("unterminated native-data") + start;
+    let payload: Value = serde_json::from_str(&html[start..end]).expect("parse native-data");
+    let sp = &payload["spatial"];
+    let vb = sp["view_box"].as_array().unwrap();
+    assert_eq!(vb.len(), 4);
+    let vb0 = vb[0].as_f64().unwrap();
+    let vb1 = vb[1].as_f64().unwrap();
+    let vb2 = vb[2].as_f64().unwrap();
+    let vb3 = vb[3].as_f64().unwrap();
+    assert!(vb0.is_finite() && vb1.is_finite() && vb2.is_finite() && vb3.is_finite() && vb2 > 0.0 && vb3 > 0.0);
+
+    let frames = sp["frames"].as_array().unwrap();
+    assert_eq!(frames.len(), 3);
+    let n = sp["link_count"].as_u64().unwrap() as usize;
+    let parse_row = |v: &Value| -> (u64, u64, u64, u64, f64) {
+        (
+            v[0].as_u64().unwrap(),
+            v[1].as_u64().unwrap(),
+            v[2].as_u64().unwrap(),
+            v[3].as_u64().unwrap(),
+            v[4].as_f64().unwrap(),
+        )
+    };
+    let mut cur = vec![(0u64, 0u64, 0u64, 0u64, 0.0f64); n];
+    let mut decoded = Vec::new();
+    for f in frames {
+        let rows = f["rows"].as_array().unwrap();
+        if f["encoding"] == "dense" {
+            cur = rows.iter().map(parse_row).collect();
+        } else {
+            for item in rows {
+                let idx = item[0].as_u64().unwrap() as usize;
+                cur[idx] = parse_row(&item[1]);
+            }
+        }
+        assert_eq!(cur.iter().map(|r| r.0).sum::<u64>(), f["total_atoms"].as_u64().unwrap());
+        assert_eq!(cur.iter().map(|r| r.1).sum::<u64>(), f["total_pending"].as_u64().unwrap());
+        decoded.push(cur.clone());
+    }
+    assert_eq!(decoded[0][0], (3, 1, 5, 2, 8.0));
+    assert_eq!(decoded[1][2].0, 3);
+    assert_eq!(decoded[1][2].1, 1);
+    assert_eq!(decoded[1][2].2, 4);
+    assert_eq!(decoded[1][2].3, 1);
+    assert_eq!(decoded[1][2].4.to_bits(), ((2.0_f64 * 7.0 + 1.0 * 5.0) / 3.0).to_bits());
+    assert_eq!(decoded[2][2], (2, 0, 6, 4, 7.0));
+
+    for (vw, vh) in [(1280.0_f64, 720.0_f64), (1920.0, 1080.0), (2560.0, 1440.0)] {
+        let scale = (vw / vb2).min(vh / vb3);
+        assert!(scale.is_finite() && scale > 0.0);
+        for sec in sp["sections"].as_array().unwrap() {
+            let pts: Vec<&str> = sec["points_xy"].as_str().unwrap().split_whitespace().collect();
+            assert!(pts.len() >= 2);
+            for pair in pts {
+                let (xs, ys) = pair.split_once(',').unwrap();
+                let x: f64 = xs.parse().unwrap();
+                let y: f64 = ys.parse().unwrap();
+                let px = (x - vb0) * scale;
+                let py = (y - vb1) * scale;
+                assert!((-1e-6..=vw + 1e-6).contains(&px) && (-1e-6..=vh + 1e-6).contains(&py));
+            }
+        }
+    }
 }
 
 #[test]

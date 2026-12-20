@@ -54,6 +54,7 @@ fn reason_name(code: u8) -> &'static str {
         3 => "receive_budget_exhausted",
         4 => "storage_shortage",
         5 => "causal_source_residual_zero",
+        6 => "causal_cycle_clearance_hold",
         _ => "unknown",
     }
 }
@@ -179,8 +180,8 @@ pub(super) struct Observer {
     total_moves: u64,
     total_road_rejections: u64,
     total_source_rejections: u64,
-    rejections_by_reason: [u64; 6],
-    road_rejections_by_reason: [u64; 6],
+    rejections_by_reason: [u64; 7],
+    road_rejections_by_reason: [u64; 7],
     move_chunks: ChunkAcc,
     road_reject_chunks: ChunkAcc,
     first_moves: Vec<Value>,
@@ -221,8 +222,8 @@ impl Observer {
             total_moves: 0,
             total_road_rejections: 0,
             total_source_rejections: 0,
-            rejections_by_reason: [0; 6],
-            road_rejections_by_reason: [0; 6],
+            rejections_by_reason: [0; 7],
+            road_rejections_by_reason: [0; 7],
             move_chunks: ChunkAcc::new(),
             road_reject_chunks: ChunkAcc::new(),
             first_moves: Vec::new(),
@@ -268,7 +269,7 @@ impl Observer {
             }
         }
         for r in rejections {
-            let code = (r.reason as usize).min(5);
+            let code = (r.reason as usize).min(6);
             self.rejections_by_reason[code] += 1;
             if r.from == u32::MAX {
                 self.total_source_rejections += 1;
@@ -322,14 +323,17 @@ impl Observer {
             .as_array()
             .map(|a| a.iter().map(|x| x["sha256"].clone()).collect())
             .unwrap_or_default();
-        let reason_map = |arr: &[u64; 6]| {
-            json!({
-                "zero_send_closed_or_red": arr[1],
-                "fair_merge_contested": arr[2],
-                "receive_budget_exhausted": arr[3],
-                "storage_shortage": arr[4],
-                "causal_source_residual_zero": arr[5],
-            })
+        let reason_map = |arr: &[u64; 7]| {
+            let mut m = serde_json::Map::new();
+            m.insert("zero_send_closed_or_red".into(), json!(arr[1]));
+            m.insert("fair_merge_contested".into(), json!(arr[2]));
+            m.insert("receive_budget_exhausted".into(), json!(arr[3]));
+            m.insert("storage_shortage".into(), json!(arr[4]));
+            m.insert("causal_source_residual_zero".into(), json!(arr[5]));
+            if arr[6] > 0 {
+                m.insert("causal_cycle_clearance_hold".into(), json!(arr[6]));
+            }
+            Value::Object(m)
         };
         let doc = json!({
             "schema": "metroflow_qim_move_trace_v1",

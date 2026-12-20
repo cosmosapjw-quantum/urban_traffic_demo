@@ -13,11 +13,24 @@ def _validate_spatial(spatial):
         raise ValueError("HTML spatial replay requires a native spatial projection")
     if not all(isinstance(spatial.get(k), list) for k in ("sections", "links", "frames", "view_box", "unobserved_digest_times_s")) or not spatial["frames"]:
         raise ValueError("invalid spatial presentation structure")
+    last_t = None
+    observed_times = set()
     for frame in spatial["frames"]:
+        t = frame.get("time_s")
+        if not isinstance(t, (int, float)) or isinstance(t, bool) or (last_t is not None and t <= last_t):
+            raise ValueError("spatial frame times must be strictly increasing")
+        last_t = t
+        observed_times.add(float(t))
+        sha = frame.get("state_sha256")
+        if sha is not None and (not isinstance(sha, str) or len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha)):
+            raise ValueError("invalid spatial frame state_sha256")
         if "link_metrics" in frame:
             metrics = frame["link_metrics"]
             if not isinstance(metrics, list) or len(metrics) != spatial["link_count"] or any(not isinstance(row, list) or len(row) != 3 for row in metrics):
                 raise ValueError("native link metrics must align with directed links")
+    for ut in spatial["unobserved_digest_times_s"]:
+        if isinstance(ut, (int, float)) and not isinstance(ut, bool) and float(ut) in observed_times:
+            raise ValueError("observed frame time cannot also be marked unobserved")
     if "review" in spatial and not isinstance(spatial["review"], dict):
         raise ValueError("invalid native review metadata")
 

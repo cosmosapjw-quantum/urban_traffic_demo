@@ -13,6 +13,7 @@ use crate::q10_theory::{bin_index_clamped, ExPostGraph, PathDomain, BIN_WIDTH_S,
 use crate::{require, Result};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::time::Instant;
@@ -91,6 +92,7 @@ pub struct TripQuery {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TripRestart {
     pub input_digest: String,
+    graph_digest: String,
     pub previous_budget: SolveBudget,
     pub interrupted: TripSolveResult,
     start: usize,
@@ -100,23 +102,51 @@ pub struct TripRestart {
 
 impl TripRestart {
     pub fn capture(
+        graph: &CertifiedTdspGraph,
         input_digest: String,
         q: TripQuery,
         previous_budget: SolveBudget,
         interrupted: TripSolveResult,
     ) -> Result<Self> {
-        require(!input_digest.is_empty() && interrupted.trip_id == q.trip_id
-            && interrupted.status.is_unresolved(), "invalid interrupted query")?;
-        Ok(Self { input_digest, previous_budget, interrupted, start: q.start,
-            target: q.target, offer_bits: q.t0.to_bits() })
+        require(
+            !input_digest.is_empty()
+                && interrupted.trip_id == q.trip_id
+                && interrupted.status.is_unresolved()
+                && q.start < graph.n_cells()
+                && q.target < graph.n_cells()
+                && q.t0.is_finite()
+                && q.t0 >= 0.0,
+            "invalid interrupted query",
+        )?;
+        Ok(Self {
+            input_digest,
+            graph_digest: graph.graph_digest().to_owned(),
+            previous_budget,
+            interrupted,
+            start: q.start,
+            target: q.target,
+            offer_bits: q.t0.to_bits(),
+        })
+    }
+
+    pub fn graph_digest(&self) -> &str {
+        &self.graph_digest
     }
 
     pub fn restart(&self, graph: &CertifiedTdspGraph, digest: &str, budget: SolveBudget)
         -> Result<TripSolveResult>
     {
         require(self.input_digest == digest, "changed route inputs")?;
+        require(
+            self.graph_digest == graph.graph_digest(),
+            "stale or cross-generation graph digest",
+        )?;
         let q = TripQuery { trip_id: self.interrupted.trip_id, start: self.start,
             target: self.target, t0: f64::from_bits(self.offer_bits) };
+        require(
+            q.start < graph.n_cells() && q.target < graph.n_cells() && q.t0.is_finite() && q.t0 >= 0.0,
+            "restart query out of bounds",
+        )?;
         let mut rows = graph.solve_batch(&[q], self.interrupted.domain, budget)?;
         Ok(rows.remove(0))
     }
@@ -124,10 +154,28 @@ impl TripRestart {
 
 /// Reverse free-flow shortest-path remaining cost AFTER exiting cell `u` (`dist[target] = 0`)
 /// together with next-hop pointer `next[u]` along the free-flow suffix to `target`.
+/// Bound to the exact compiled graph digest and target cell.
 #[derive(Clone, Debug)]
 pub struct ReverseHFree {
-    pub dist: Vec<f64>,
-    pub next: Vec<u32>,
+    graph_digest: String,
+    target: usize,
+    dist: Vec<f64>,
+    next: Vec<u32>,
+}
+
+impl ReverseHFree {
+    pub fn graph_digest(&self) -> &str {
+        &self.graph_digest
+    }
+    pub fn target(&self) -> usize {
+        self.target
+    }
+    pub fn dist(&self) -> &[f64] {
+        &self.dist
+    }
+    pub fn next(&self) -> &[u32] {
+        &self.next
+    }
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -237,26 +285,30 @@ fn next_down_pos(x: f64) -> f64 {
 }
 
 
-/// Compiled CSR + dense-delay + FIFO-envelope TDSP graph.
+/// Immutable compiled CSR + dense-delay + FIFO-envelope TDSP graph.
+/// All internal and derived fields are private; updates go strictly through
+/// `rebuild_from_expost`, which atomically replaces the whole generation on success.
 pub struct CertifiedTdspGraph {
-    pub n_cells: usize,
-    pub fwd_offsets: Vec<u32>,
-    pub fwd_edges: Vec<u32>,
-    pub rev_offsets: Vec<u32>,
-    pub rev_edges: Vec<u32>,
-    pub car_free: Vec<f64>,
-    pub min_free_s: f64,
+    n_cells: usize,
+    fwd_offsets: Vec<u32>,
+    fwd_edges: Vec<u32>,
+    rev_offsets: Vec<u32>,
+    rev_edges: Vec<u32>,
+    car_free: Vec<f64>,
+    min_free_s: f64,
     /// Merged disjoint half-open closures `[a, b)` per cell.
-    pub closures: Vec<Vec<(f64, f64)>>,
+    closures: Vec<Vec<(f64, f64)>>,
     /// Index into `delay_rows` (or `u32::MAX` if cell has 0 delay across all 1440 bins).
     delay_row_idx: Vec<u32>,
     delay_rows: Vec<[f64; N_BINS]>,
     /// Index into `env_rows` (or `u32::MAX` if cell is verified FIFO across all 1440 bins).
     env_row_idx: Vec<u32>,
     env_rows: Vec<[f64; N_BINS]>,
-    pub is_fifo_cell: Vec<bool>,
-    pub all_fifo: bool,
-    pub non_fifo_cell_count: usize,
+    is_fifo_cell: Vec<bool>,
+    all_fifo: bool,
+    non_fifo_cell_count: usize,
+    graph_digest: String,
+    generation: u64,
 }
 
 impl CertifiedTdspGraph {
@@ -366,6 +418,8 @@ impl CertifiedTdspGraph {
             is_fifo_cell: Vec::new(),
             all_fifo: false,
             non_fifo_cell_count: 0,
+            graph_digest: String::new(),
+            generation: 1,
         };
 
         for c in 0..n {
@@ -408,7 +462,109 @@ impl CertifiedTdspGraph {
         tmp.is_fifo_cell = is_fifo_cell;
         tmp.non_fifo_cell_count = non_fifo_cell_count;
         tmp.all_fifo = non_fifo_cell_count == 0;
+        tmp.graph_digest = tmp.compute_graph_digest();
         Ok(tmp)
+    }
+
+    fn compute_graph_digest(&self) -> String {
+        let mut h = Sha256::new();
+        h.update(b"metroflow.tdsp.graph.v1\0");
+        h.update((self.n_cells as u64).to_le_bytes());
+        for arr in [
+            &self.fwd_offsets,
+            &self.fwd_edges,
+            &self.rev_offsets,
+            &self.rev_edges,
+            &self.delay_row_idx,
+            &self.env_row_idx,
+        ] {
+            h.update((arr.len() as u64).to_le_bytes());
+            for &x in arr {
+                h.update(x.to_le_bytes());
+            }
+        }
+        for &f in &self.car_free {
+            h.update(f.to_bits().to_le_bytes());
+        }
+        h.update(self.min_free_s.to_bits().to_le_bytes());
+        for ivs in &self.closures {
+            h.update((ivs.len() as u64).to_le_bytes());
+            for &(a, b) in ivs {
+                h.update(a.to_bits().to_le_bytes());
+                h.update(b.to_bits().to_le_bytes());
+            }
+        }
+        h.update((self.delay_rows.len() as u64).to_le_bytes());
+        for row in &self.delay_rows {
+            for &x in row {
+                h.update(x.to_bits().to_le_bytes());
+            }
+        }
+        h.update((self.env_rows.len() as u64).to_le_bytes());
+        for row in &self.env_rows {
+            for &x in row {
+                h.update(x.to_bits().to_le_bytes());
+            }
+        }
+        for &b in &self.is_fifo_cell {
+            h.update([u8::from(b)]);
+        }
+        h.update([u8::from(self.all_fifo)]);
+        h.update((self.non_fifo_cell_count as u64).to_le_bytes());
+        format!("{:x}", h.finalize())
+    }
+
+    /// Atomically rebuild this compiled graph from a new `ExPostGraph`.
+    /// On error, `self` (including all derived tables, digest, and generation) is preserved intact.
+    pub fn rebuild_from_expost(&mut self, g: &ExPostGraph) -> Result<()> {
+        let next_gen = self
+            .generation
+            .checked_add(1)
+            .ok_or("graph generation overflow")?;
+        let mut next = Self::from_expost(g)?;
+        next.generation = next_gen;
+        *self = next;
+        Ok(())
+    }
+
+    pub fn n_cells(&self) -> usize {
+        self.n_cells
+    }
+    pub fn all_fifo(&self) -> bool {
+        self.all_fifo
+    }
+    pub fn non_fifo_cell_count(&self) -> usize {
+        self.non_fifo_cell_count
+    }
+    pub fn is_fifo_cell(&self) -> &[bool] {
+        &self.is_fifo_cell
+    }
+    pub fn car_free(&self) -> &[f64] {
+        &self.car_free
+    }
+    pub fn min_free_s(&self) -> f64 {
+        self.min_free_s
+    }
+    pub fn closures_for(&self, cell: usize) -> &[(f64, f64)] {
+        &self.closures[cell]
+    }
+    pub fn fwd_offsets(&self) -> &[u32] {
+        &self.fwd_offsets
+    }
+    pub fn fwd_edges(&self) -> &[u32] {
+        &self.fwd_edges
+    }
+    pub fn rev_offsets(&self) -> &[u32] {
+        &self.rev_offsets
+    }
+    pub fn rev_edges(&self) -> &[u32] {
+        &self.rev_edges
+    }
+    pub fn graph_digest(&self) -> &str {
+        &self.graph_digest
+    }
+    pub fn generation(&self) -> u64 {
+        self.generation
     }
 
     #[inline]
@@ -427,8 +583,11 @@ impl CertifiedTdspGraph {
 
     #[inline]
     pub fn open_exact(&self, c: usize, t: f64) -> f64 {
+        if !t.is_finite() || t < 0.0 {
+            return f64::NAN;
+        }
         let ivs = &self.closures[c];
-        if ivs.is_empty() || !t.is_finite() {
+        if ivs.is_empty() {
             return t;
         }
         // Merged disjoint intervals: binary search for the unique interval with a <= t < b.
@@ -465,6 +624,9 @@ impl CertifiedTdspGraph {
 
     #[inline]
     pub fn through(&self, c: usize, t: f64) -> f64 {
+        if !t.is_finite() || t < 0.0 {
+            return f64::NAN;
+        }
         let t_in = self.open_exact(c, t);
         self.through_from_tin(c, t_in)
     }
@@ -595,7 +757,12 @@ impl CertifiedTdspGraph {
                 }
             }
         }
-        ReverseHFree { dist: h, next }
+        ReverseHFree {
+            graph_digest: self.graph_digest.clone(),
+            target,
+            dist: h,
+            next,
+        }
     }
 
     /// Reverse free-flow shortest-path remaining cost AFTER exiting cell `u` (`h[target] = 0`).
@@ -883,12 +1050,20 @@ impl CertifiedTdspGraph {
         &self,
         q: TripQuery,
         domain: PathDomain,
-        _h: &ReverseHFree,
+        h: &ReverseHFree,
         budget: SolveBudget,
         scratch: &mut TdspScratch,
     ) -> Result<TripSolveResult> {
         require(q.target < self.n_cells, "invalid target")?;
-        let h = self.reverse_h_free_with_next(q.target);
+        require(
+            h.graph_digest == self.graph_digest,
+            "stale or cross-generation ReverseHFree cache",
+        )?;
+        require(h.target == q.target, "ReverseHFree target mismatch")?;
+        require(
+            h.dist.len() == self.n_cells && h.next.len() == self.n_cells,
+            "invalid ReverseHFree dimensions",
+        )?;
         self.solve_trip_inner(q, domain, &h.dist, Some(&h.next), None, budget, scratch)
     }
 

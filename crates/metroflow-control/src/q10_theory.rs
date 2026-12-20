@@ -85,6 +85,38 @@ pub struct ExPostGraph {
     pub n_delay_entries: usize,
 }
 
+/// Exact opening instant `O(t)` over arbitrary overlapping half-open windows `[a, b)`
+/// with `factor <= 0.0`. Returns the merged upper endpoint `x` directly without
+/// intermediate `t + (x - t)` rounding; returns `NaN` on invalid non-finite or negative inputs.
+pub fn closure_open_exact(windows: &[(f64, f64, f64)], t: f64) -> f64 {
+    if !t.is_finite() || t < 0.0 {
+        return f64::NAN;
+    }
+    if windows.is_empty() {
+        return t;
+    }
+    for &(a, b, f) in windows {
+        if !a.is_finite() || !b.is_finite() || !f.is_finite() || a >= b {
+            return f64::NAN;
+        }
+    }
+    let mut x = t;
+    // Upper bound `windows.len() + 1` guarantees exact convergence even for >= 33 overlaps.
+    for _ in 0..=windows.len() {
+        let mut nxt: Option<f64> = None;
+        for &(a, b, f) in windows {
+            if f <= 0.0 && a <= x && x < b {
+                nxt = Some(nxt.map_or(b, |y| y.max(b)));
+            }
+        }
+        match nxt {
+            Some(e) if e > x => x = e,
+            _ => break,
+        }
+    }
+    x
+}
+
 /// Exact fixed-point closure wait over arbitrary overlapping half-open windows `[a, b)`
 /// with `factor <= 0.0`. Terminates in at most `windows.len()` iterations because each
 /// strictly advancing step consumes at least one distinct window upper endpoint `b`.
@@ -180,7 +212,10 @@ impl ExPostGraph {
         let mut windows = vec![Vec::new(); n];
         let mut n_windows = 0usize;
         for (c, a, b, f) in wins {
-            require(c < n && a < b, "invalid closure window")?;
+            require(
+                c < n && a.is_finite() && b.is_finite() && f.is_finite() && a < b,
+                "invalid closure window",
+            )?;
             windows[c].push((a, b, f));
             n_windows += 1;
         }
@@ -215,6 +250,10 @@ impl ExPostGraph {
         })
     }
 
+    pub fn open_at(&self, c: usize, t: f64) -> f64 {
+        closure_open_exact(&self.windows[c], t)
+    }
+
     pub fn closure_wait(&self, c: usize, t: f64) -> f64 {
         closure_wait_exact(&self.windows[c], t)
     }
@@ -225,12 +264,19 @@ impl ExPostGraph {
     }
 
     /// Exact baseline ex-post link traversal arrival time without voluntary waiting:
-    /// entry closure wait -> bin delay at `t_in` -> free travel -> exit closure wait.
+    /// direct entry opening endpoint -> bin delay at `t_in` -> free travel -> direct exit opening endpoint.
+    /// Matches `CertifiedTdspGraph::through` operation-for-operation in IEEE-754 binary64.
     pub fn through(&self, c: usize, t: f64) -> f64 {
-        let t_in = t + self.closure_wait(c, t);
-        let d = self.delay_at(c, t_in);
-        let a = t_in + self.car_free[c] + d;
-        a + self.closure_wait(c, a)
+        if !t.is_finite() || t < 0.0 {
+            return f64::NAN;
+        }
+        let u = self.open_at(c, t);
+        if !u.is_finite() {
+            return f64::NAN;
+        }
+        let d = self.delay_at(c, u);
+        let v = (u + self.car_free[c]) + d;
+        self.open_at(c, v)
     }
 
     /// Replay a sequence of cells `[c_0, c_1, ..., c_k]` from `t0 = offer`, validating
@@ -244,6 +290,7 @@ impl ExPostGraph {
         domain: PathDomain,
     ) -> Result<f64> {
         require(!path.is_empty(), "empty path")?;
+        require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
         require(path[0] == start, "path start mismatch")?;
         require(*path.last().unwrap() == target, "path target mismatch")?;
         if domain == PathDomain::SimpleCell {
@@ -262,6 +309,7 @@ impl ExPostGraph {
         for &c in path {
             require(c < self.n_cells, "cell out of bounds")?;
             t = self.through(c, t);
+            require(t.is_finite(), "non-finite route time")?;
         }
         Ok((t - t0).max(0.0))
     }

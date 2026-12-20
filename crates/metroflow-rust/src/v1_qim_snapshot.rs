@@ -68,6 +68,7 @@ fn refresh_cell(target: &mut QimCell, source: &QimCell) -> u64 {
         x, speed, latent, counters, queue, credit, head_start, pending, pending_credit,
         head_claim, pending_claim, holes, debt, debt_epoch, debt_to, src_share,
         src_debt, src_debt_epoch, share,
+        cg_road_held_since, cg_src_held_since,
     } = source;
     target.x = *x;
     target.speed = *speed;
@@ -100,6 +101,8 @@ fn refresh_cell(target: &mut QimCell, source: &QimCell) -> u64 {
     target.src_debt = *src_debt;
     target.src_debt_epoch = *src_debt_epoch;
     target.share = *share;
+    target.cg_road_held_since = *cg_road_held_since;
+    target.cg_src_held_since = *cg_src_held_since;
     cell_dynamic_bytes(source)
 }
 
@@ -108,7 +111,9 @@ pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, pa
     let QimRoadState {
         law, admission, wave_speed, scale, extra_routes, holes_event, source_event,
         fair_merge, admit_offer, wait_from_offer, source_weighted, source_causal,
-        adaptive_free, adaptive_entries: _, adaptive_passages: _, clock_events, clock_anchors, up_node, up_routes, t, cells, totals, ledger,
+        adaptive_free, adaptive_entries: _, adaptive_passages: _, clock_events, clock_anchors,
+        cycle_guard_causal, cg_holds, cg_max_hold_s, cg_seq,
+        up_node, up_routes, t, cells, totals, ledger,
     } = source;
     target.adaptive_free.clone_from(adaptive_free);
     target.adaptive_entries.clear();
@@ -127,6 +132,10 @@ pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, pa
     target.source_causal = *source_causal;
     target.clock_events = *clock_events;
     target.clock_anchors = *clock_anchors;
+    target.cycle_guard_causal = *cycle_guard_causal;
+    target.cg_holds = *cg_holds;
+    target.cg_max_hold_s = *cg_max_hold_s;
+    target.cg_seq = *cg_seq;
     target.up_node.clone_from(up_node);
     target.up_routes = *up_routes;
     target.t = *t;
@@ -253,6 +262,7 @@ impl PreviewWorkspace {
         state.adaptive_free = None;
         state.adaptive_entries = Vec::new();
         state.adaptive_passages.clear();
+        state.cg_seq = 0;
         state.extra_routes.clone_from(empty_retained_routes());
         let bytes = owned_capacity_bytes(&state);
         self.max_candidate_backing_bytes = self.max_candidate_backing_bytes.max(bytes);
@@ -401,6 +411,8 @@ mod tests {
             debt_to: seed as usize, src_share: seed + 0.25, src_debt: seed + 0.375,
             src_debt_epoch: Some(QimServiceEpoch { start: seed, debt: 0.75, rate: 0., deadline: seed }),
             share: seed + 0.625,
+            cg_road_held_since: f64::NAN,
+            cg_src_held_since: seed,
         }
     }
 
@@ -414,6 +426,9 @@ mod tests {
             holes_event: seed > 1., source_event: seed > 1., fair_merge: seed > 1.,
             admit_offer: seed > 1., wait_from_offer: seed > 1., source_weighted: seed > 1.,
             source_causal: seed > 1., clock_events: seed > 1., clock_anchors: seed > 1.,
+            cycle_guard_causal: seed > 1.,
+            cg_holds: [seed as u64, seed as u64 + 1, seed as u64 + 2], cg_max_hold_s: seed + 0.5,
+            cg_seq: seed as u64 + 3,
             up_node: (0..cells).map(|i| i + seed as usize).collect(), up_routes: seed as usize,
             t: seed + 10., cells: (0..cells).map(|i| cell(seed + i as f64, atoms)).collect(),
             totals: [seed; 7], ledger: vec![[seed; 5]; seed as usize % 3 + 1],
@@ -425,7 +440,10 @@ mod tests {
         let mut out = vec![s.law as u64, s.admission as u64, s.wave_speed.to_bits(), s.scale.to_bits(),
             s.holes_event as u64, s.source_event as u64, s.fair_merge as u64, s.admit_offer as u64,
             s.wait_from_offer as u64, s.source_weighted as u64, s.source_causal as u64,
-            s.clock_events as u64, s.clock_anchors as u64, s.up_routes as u64, s.t.to_bits()];
+            s.clock_events as u64, s.clock_anchors as u64,
+            s.cycle_guard_causal as u64,
+            s.cg_holds[0], s.cg_holds[1], s.cg_holds[2], s.cg_max_hold_s.to_bits(), s.cg_seq,
+            s.up_routes as u64, s.t.to_bits()];
         out.push(s.up_node.len() as u64);
         out.extend(s.up_node.iter().map(|&x| x as u64));
         out.push(s.extra_routes.len() as u64);
@@ -436,6 +454,7 @@ mod tests {
         out.push(s.cells.len() as u64);
         for c in &s.cells {
             out.extend([c.x, c.speed, c.credit, c.pending_credit, c.debt, c.src_share, c.src_debt, c.share].map(f64::to_bits));
+            out.extend([c.cg_road_held_since.to_bits(), c.cg_src_held_since.to_bits()]);
             out.extend(c.counters.map(f64::to_bits));
             for x in c.latent.iter().chain(std::iter::once(&c.head_start)) {
                 out.extend([x.is_some() as u64, x.unwrap_or(0.).to_bits()]);

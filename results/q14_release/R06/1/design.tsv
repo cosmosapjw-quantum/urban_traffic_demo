@@ -1,0 +1,13 @@
+arm	grid	step_s	transit_row	s65_197_closure	cycle_guard	role	transit_denom	min_completed_num_x1000	max_stranded_num_x1000	locked_end_req	cons_fifo_viol_req
+mixed_noclosure	coarse	1.25	off	none	causal	candidate_default	30020	29569700	150100	0	0
+mixed_closure	coarse	1.25	off	25200..36000	causal	primary_repaired	30020	29569700	150100	0	0
+dedicated_noclosure	coarse	1.25	dedicated	none	causal	comparison_dedicated	30020	29569700	150100	0	0
+dedicated_closure	coarse	1.25	dedicated	25200..36000	causal	comparison_dedicated	30020	29569700	150100	0	0
+dedicated_closed_closure	coarse	1.25	dedicated_closed	25200..36000	causal	ablation_row_closed	30020	0	30020000	0	0
+mixed_noclosure	fine	0.625	off	none	causal	candidate_default	30020	29569700	150100	0	0
+mixed_closure	fine	0.625	off	25200..36000	causal	primary_repaired	30020	29569700	150100	0	0
+dedicated_noclosure	fine	0.625	dedicated	none	causal	comparison_dedicated	30020	29569700	150100	0	0
+dedicated_closure	fine	0.625	dedicated	25200..36000	causal	comparison_dedicated	30020	29569700	150100	0	0
+dedicated_closed_closure	fine	0.625	dedicated_closed	25200..36000	causal	ablation_row_closed	30020	0	30020000	0	0
+mixed_closure_legacy_off	coarse	1.25	off	25200..36000	off	negative_control_v152_lock	30020	0	30020000	>0	0
+mixed_closure_legacy_off	fine	0.625	off	25200..36000	off	negative_control_v152_lock	30020	0	30020000	>0	0

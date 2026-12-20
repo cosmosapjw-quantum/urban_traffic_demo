@@ -44,10 +44,10 @@ fn c02_solver_matches_c01_59_60_merge_exact_61s() {
         vec![vec![]; 5],
         &[(0, 4, 100.0)],
     );
-    assert!(!cg.all_fifo);
-    assert_eq!(cg.non_fifo_cell_count, 1);
+    assert!(!cg.all_fifo());
+    assert_eq!(cg.non_fifo_cell_count(), 1);
     let h = cg.reverse_h_free(4);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    let mut sc = TdspScratch::new(cg.n_cells());
     let res = cg
         .solve_trip(
             TripQuery { trip_id: 0, start: 0, target: 4, t0: 0.0 },
@@ -74,8 +74,8 @@ fn c02_solver_same_start_target_35_overlaps_and_unreachable_never_zero() {
         vec![chain35, vec![]],
         &[],
     );
-    assert!(cg.all_fifo);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    assert!(cg.all_fifo());
+    let mut sc = TdspScratch::new(cg.n_cells());
     // start == target
     let h0 = cg.reverse_h_free(0);
     let r0 = cg
@@ -115,7 +115,7 @@ fn c02_solver_matches_c01_walk_beats_simple_via_revisit_cycle() {
         &[(0, 2, 200.0)],
     );
     let h = cg.reverse_h_free(2);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    let mut sc = TdspScratch::new(cg.n_cells());
 
     let r_simple = cg
         .solve_trip(
@@ -153,9 +153,9 @@ fn c02_solver_fifo_control_uses_fifo_fast_path() {
         vec![vec![]; 5],
         &delays,
     );
-    assert!(cg.all_fifo);
+    assert!(cg.all_fifo());
     let h = cg.reverse_h_free(4);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    let mut sc = TdspScratch::new(cg.n_cells());
     let r = cg
         .solve_trip(
             TripQuery { trip_id: 0, start: 0, target: 4, t0: 0.0 },
@@ -182,7 +182,7 @@ fn c02_solver_entry_closure_crossing_bin_with_delay_drop_stays_sound() {
         &[(0, 4, 100.0)],
     );
     let h = cg.reverse_h_free(4);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    let mut sc = TdspScratch::new(cg.n_cells());
     let res = cg
         .solve_trip(
             TripQuery { trip_id: 0, start: 0, target: 4, t0: 0.0 },
@@ -226,7 +226,7 @@ fn c02_solver_tiny_budgets_emit_sound_brackets_containing_exact_opt() {
         &[(0, 4, 200.0), (0, 8, 200.0), (1, 8, 200.0)],
     );
     let h = cg.reverse_h_free(8);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    let mut sc = TdspScratch::new(cg.n_cells());
     let exact = cg
         .solve_trip(
             TripQuery { trip_id: 0, start: 0, target: 8, t0: 0.0 },
@@ -335,7 +335,7 @@ fn c02_solver_rejects_negative_t0_and_never_promotes_budget_stop_to_exact() {
         &[(0, 4, 100.0)],
     );
     let h = cg.reverse_h_free(4);
-    let mut sc = TdspScratch::new(cg.n_cells);
+    let mut sc = TdspScratch::new(cg.n_cells());
     let neg_err = cg.solve_trip(
         TripQuery { trip_id: 0, start: 0, target: 4, t0: -1.0 },
         PathDomain::SimpleCell,

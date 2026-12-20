@@ -1,0 +1,1020 @@
+{
+  "all_repaired_drained_cleanly": true,
+  "arms": {
+    "mixed_closure_coarse": {
+      "arm": "mixed_closure",
+      "cg_holds_delta": [
+        0,
+        0,
+        0
+      ],
+      "cg_max_hold_s_at_drain": 1413.137903554314,
+      "cohort_86400_on_road": 6,
+      "cohort_86400_pending": 0,
+      "cohort_86400_total": 6,
+      "cohort_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "conservation_ok": true,
+      "cycle_cells_at_drain_end": 0,
+      "cycle_guard": "causal",
+      "day_86400_sha256": "d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd",
+      "drain_end_s": 108000.0,
+      "drain_wall_s": 2.50184304299999,
+      "executable_sha256": "485fe0d1cdad6aea53a11ae5d68f19e3ff8194cc11dc366bf67abdabb9fdff97",
+      "exited_by_drain_end": 6,
+      "exited_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "frozen_at_s": 86400.0,
+      "grid": "coarse",
+      "locked_end_86400": 0,
+      "manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+      "permanently_blocked": 0,
+      "permanently_blocked_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "physical_cycles_at_drain_end": 0,
+      "physical_cycles_at_end_s": 0,
+      "qim_check_ok": true,
+      "receipt_sha256": "cbd96c556f5e384bff9be0cf2833a8acb9a6fa4c6d59b3707b682e22163d48f9",
+      "role": "primary_repaired",
+      "schema": "metroflow_q14_frozen_demand_drain_v1",
+      "stalled_cells_at_drain_end": 0,
+      "still_moving_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "still_moving_legitimately": 0,
+      "still_on_road_at_drain_end": 0,
+      "still_pending_at_drain_end": 0,
+      "stuck_census_at_drain_end": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [],
+        "t": 108000.0
+      },
+      "stuck_census_at_end_s": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [],
+        "t": 86400.0
+      },
+      "suppressed_releases": 0,
+      "transit_at_drain_end": {
+        "completed": 30020,
+        "completion_of_requested": 1.0,
+        "door_to_door_s": {
+          "max": 23572.161612473377,
+          "mean": 6564.94199301089,
+          "n": 30020,
+          "p50": 3859.582259537354,
+          "p90": 15603.078554800428,
+          "p95": 17032.804115252744,
+          "p99": 19022.973517203915
+        },
+        "in_transit": 0,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 14216,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 21735.946453991146,
+          "mean": 5388.293477987426,
+          "n": 30020,
+          "p50": 2613.740335495313,
+          "p90": 14321.029087465584,
+          "p95": 15748.365527053222,
+          "p99": 17562.907793374925
+        },
+        "released": 30020,
+        "requested": 30020,
+        "returns_not_created": 0,
+        "returns_not_created_outward_unfinished": 0,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 6.0,
+          "mean": 1.579880079946702,
+          "n": 30020,
+          "p50": 1.0,
+          "p90": 3.0,
+          "p95": 3.0,
+          "p99": 4.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 30020,
+        "trips_created": 30020,
+        "unfinished": 0,
+        "unfinished_by_state": {
+          "on_board": 0,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 0,
+          "waiting_without_denial": 0,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 21347.412931663737,
+          "mean": 3676.6185562100136,
+          "n": 30020,
+          "p50": 630.5815804932136,
+          "p90": 11819.434792790318,
+          "p95": 13553.205569571248,
+          "p99": 16330.932806571163
+        },
+        "wait_s": {
+          "max": 21347.412931663737,
+          "mean": 3676.6185562100136,
+          "n": 30020,
+          "p50": 630.5815804932136,
+          "p90": 11819.434792790318,
+          "p95": 13553.205569571248,
+          "p99": 16330.932806571163
+        },
+        "waiting": 0
+      },
+      "transit_at_end_s": {
+        "completed": 30020,
+        "completion_of_requested": 1.0,
+        "door_to_door_s": {
+          "max": 23572.161612473377,
+          "mean": 6564.94199301089,
+          "n": 30020,
+          "p50": 3859.582259537354,
+          "p90": 15603.078554800428,
+          "p95": 17032.804115252744,
+          "p99": 19022.973517203915
+        },
+        "in_transit": 0,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 14216,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 21735.946453991146,
+          "mean": 5388.293477987426,
+          "n": 30020,
+          "p50": 2613.740335495313,
+          "p90": 14321.029087465584,
+          "p95": 15748.365527053222,
+          "p99": 17562.907793374925
+        },
+        "released": 30020,
+        "requested": 30020,
+        "returns_not_created": 0,
+        "returns_not_created_outward_unfinished": 0,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 6.0,
+          "mean": 1.579880079946702,
+          "n": 30020,
+          "p50": 1.0,
+          "p90": 3.0,
+          "p95": 3.0,
+          "p99": 4.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 30020,
+        "trips_created": 30020,
+        "unfinished": 0,
+        "unfinished_by_state": {
+          "on_board": 0,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 0,
+          "waiting_without_denial": 0,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 21347.412931663737,
+          "mean": 3676.6185562100136,
+          "n": 30020,
+          "p50": 630.5815804932136,
+          "p90": 11819.434792790318,
+          "p95": 13553.205569571248,
+          "p99": 16330.932806571163
+        },
+        "wait_s": {
+          "max": 21347.412931663737,
+          "mean": 3676.6185562100136,
+          "n": 30020,
+          "p50": 630.5815804932136,
+          "p90": 11819.434792790318,
+          "p95": 13553.205569571248,
+          "p99": 16330.932806571163
+        },
+        "waiting": 0
+      }
+    },
+    "mixed_closure_fine": {
+      "arm": "mixed_closure",
+      "cg_holds_delta": [
+        0,
+        0,
+        0
+      ],
+      "cg_max_hold_s_at_drain": 2010.3673487218184,
+      "cohort_86400_on_road": 6,
+      "cohort_86400_pending": 0,
+      "cohort_86400_total": 6,
+      "cohort_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "conservation_ok": true,
+      "cycle_cells_at_drain_end": 0,
+      "cycle_guard": "causal",
+      "day_86400_sha256": "e324be7024b5bfb5283b7f1cd4fb2c82e3549f71213f9516276f5ba7c25c3912",
+      "drain_end_s": 108000.0,
+      "drain_wall_s": 5.143965730000017,
+      "executable_sha256": "485fe0d1cdad6aea53a11ae5d68f19e3ff8194cc11dc366bf67abdabb9fdff97",
+      "exited_by_drain_end": 6,
+      "exited_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "frozen_at_s": 86400.0,
+      "grid": "fine",
+      "locked_end_86400": 0,
+      "manifest_sha256": "5862df511e8e531eee3e0ad44149dd2daecf70bb58f4cb3644f66da26e4b9b48",
+      "permanently_blocked": 0,
+      "permanently_blocked_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "physical_cycles_at_drain_end": 0,
+      "physical_cycles_at_end_s": 0,
+      "qim_check_ok": true,
+      "receipt_sha256": "9e1ea43cbd1f45b2361f58e4195d38d8e06e4fc5f4a18d608d499c1841784b1d",
+      "role": "primary_repaired",
+      "schema": "metroflow_q14_frozen_demand_drain_v1",
+      "stalled_cells_at_drain_end": 0,
+      "still_moving_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "still_moving_legitimately": 0,
+      "still_on_road_at_drain_end": 0,
+      "still_pending_at_drain_end": 0,
+      "stuck_census_at_drain_end": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [],
+        "t": 108000.0
+      },
+      "stuck_census_at_end_s": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 0,
+        "reservation_examples": [],
+        "t": 86400.0
+      },
+      "suppressed_releases": 0,
+      "transit_at_drain_end": {
+        "completed": 30020,
+        "completion_of_requested": 1.0,
+        "door_to_door_s": {
+          "max": 23537.372128335206,
+          "mean": 6570.209383916712,
+          "n": 30020,
+          "p50": 3888.5012105471906,
+          "p90": 15614.809743974998,
+          "p95": 17023.017331849027,
+          "p99": 18980.594183779882
+        },
+        "in_transit": 0,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 14236,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 21701.156969852975,
+          "mean": 5393.581080251143,
+          "n": 30020,
+          "p50": 2643.967544561354,
+          "p90": 14362.257116609435,
+          "p95": 15721.786990791454,
+          "p99": 17555.545638632157
+        },
+        "released": 30020,
+        "requested": 30020,
+        "returns_not_created": 0,
+        "returns_not_created_outward_unfinished": 0,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 6.0,
+          "mean": 1.5797135243171219,
+          "n": 30020,
+          "p50": 1.0,
+          "p90": 3.0,
+          "p95": 3.0,
+          "p99": 4.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 30020,
+        "trips_created": 30020,
+        "unfinished": 0,
+        "unfinished_by_state": {
+          "on_board": 0,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 0,
+          "waiting_without_denial": 0,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 21344.912931663737,
+          "mean": 3678.7046779073185,
+          "n": 30020,
+          "p50": 608.5422411454128,
+          "p90": 11866.434582129888,
+          "p95": 13529.910861246495,
+          "p99": 16427.94932126239
+        },
+        "wait_s": {
+          "max": 21344.912931663737,
+          "mean": 3678.7046779073185,
+          "n": 30020,
+          "p50": 608.5422411454128,
+          "p90": 11866.434582129888,
+          "p95": 13529.910861246495,
+          "p99": 16427.94932126239
+        },
+        "waiting": 0
+      },
+      "transit_at_end_s": {
+        "completed": 30020,
+        "completion_of_requested": 1.0,
+        "door_to_door_s": {
+          "max": 23537.372128335206,
+          "mean": 6570.209383916712,
+          "n": 30020,
+          "p50": 3888.5012105471906,
+          "p90": 15614.809743974998,
+          "p95": 17023.017331849027,
+          "p99": 18980.594183779882
+        },
+        "in_transit": 0,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 14236,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 21701.156969852975,
+          "mean": 5393.581080251143,
+          "n": 30020,
+          "p50": 2643.967544561354,
+          "p90": 14362.257116609435,
+          "p95": 15721.786990791454,
+          "p99": 17555.545638632157
+        },
+        "released": 30020,
+        "requested": 30020,
+        "returns_not_created": 0,
+        "returns_not_created_outward_unfinished": 0,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 6.0,
+          "mean": 1.5797135243171219,
+          "n": 30020,
+          "p50": 1.0,
+          "p90": 3.0,
+          "p95": 3.0,
+          "p99": 4.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 30020,
+        "trips_created": 30020,
+        "unfinished": 0,
+        "unfinished_by_state": {
+          "on_board": 0,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 0,
+          "waiting_without_denial": 0,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 21344.912931663737,
+          "mean": 3678.7046779073185,
+          "n": 30020,
+          "p50": 608.5422411454128,
+          "p90": 11866.434582129888,
+          "p95": 13529.910861246495,
+          "p99": 16427.94932126239
+        },
+        "wait_s": {
+          "max": 21344.912931663737,
+          "mean": 3678.7046779073185,
+          "n": 30020,
+          "p50": 608.5422411454128,
+          "p90": 11866.434582129888,
+          "p95": 13529.910861246495,
+          "p99": 16427.94932126239
+        },
+        "waiting": 0
+      }
+    },
+    "mixed_closure_legacy_off_coarse": {
+      "arm": "mixed_closure_legacy_off",
+      "cg_holds_delta": [
+        0,
+        0,
+        0
+      ],
+      "cg_max_hold_s_at_drain": 0.0,
+      "cohort_86400_on_road": 11102,
+      "cohort_86400_pending": 16927,
+      "cohort_86400_total": 28029,
+      "cohort_by_mode": {
+        "bus": 1447,
+        "car": 26558,
+        "freight": 24
+      },
+      "conservation_ok": true,
+      "cycle_cells_at_drain_end": 12,
+      "cycle_guard": "off",
+      "day_86400_sha256": "27317f98858e9e833471423b220fc9ef1f3bae171f28df7b04c8e77d02330b16",
+      "drain_end_s": 108000.0,
+      "drain_wall_s": 130.13250343399991,
+      "executable_sha256": "485fe0d1cdad6aea53a11ae5d68f19e3ff8194cc11dc366bf67abdabb9fdff97",
+      "exited_by_drain_end": 0,
+      "exited_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "frozen_at_s": 86400.0,
+      "grid": "coarse",
+      "locked_end_86400": 11102,
+      "manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+      "permanently_blocked": 28029,
+      "permanently_blocked_by_mode": {
+        "bus": 1447,
+        "car": 26558,
+        "freight": 24
+      },
+      "physical_cycles_at_drain_end": 1,
+      "physical_cycles_at_end_s": 1,
+      "qim_check_ok": true,
+      "receipt_sha256": "0ee8de8f318fdb4cf02f91887da19c109fa92efb08ada958a85e11cf66570946",
+      "role": "negative_control_v152_lock",
+      "schema": "metroflow_q14_frozen_demand_drain_v1",
+      "stalled_cells_at_drain_end": 889,
+      "still_moving_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "still_moving_legitimately": 0,
+      "still_on_road_at_drain_end": 11102,
+      "still_pending_at_drain_end": 16927,
+      "stuck_census_at_drain_end": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 12,
+        "cycles": [
+          [
+            589,
+            590,
+            130,
+            135,
+            136,
+            133,
+            115,
+            116,
+            166,
+            176,
+            151,
+            113
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 889,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 108000.0
+      },
+      "stuck_census_at_end_s": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 12,
+        "cycles": [
+          [
+            589,
+            590,
+            130,
+            135,
+            136,
+            133,
+            115,
+            116,
+            166,
+            176,
+            151,
+            113
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 889,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 86400.0
+      },
+      "suppressed_releases": 0,
+      "transit_at_drain_end": {
+        "completed": 4813,
+        "completion_of_requested": 0.16032644903397736,
+        "door_to_door_s": {
+          "max": 16533.007455558247,
+          "mean": 6158.346889725097,
+          "n": 4813,
+          "p50": 5043.242309530164,
+          "p90": 13054.539589669686,
+          "p95": 14400.112600090572,
+          "p99": 15639.679759346363
+        },
+        "in_transit": 4308,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 6866,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 15012.463561914174,
+          "mean": 5108.759849647059,
+          "n": 4813,
+          "p50": 4169.77379180252,
+          "p90": 11974.586440632153,
+          "p95": 13315.741920589895,
+          "p99": 14421.185808687711
+        },
+        "released": 19286,
+        "requested": 30020,
+        "returns_not_created": 10734,
+        "returns_not_created_outward_unfinished": 10734,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 3.0,
+          "mean": 1.162061084562643,
+          "n": 4813,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 2.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 19286,
+        "trips_created": 19286,
+        "unfinished": 25207,
+        "unfinished_by_state": {
+          "on_board": 4308,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 5429,
+          "waiting_without_denial": 4736,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 82350.92459714627,
+          "mean": 36159.12449238082,
+          "n": 19286,
+          "p50": 40739.17433229557,
+          "p90": 77883.95987880733,
+          "p95": 79096.43406908377,
+          "p99": 81080.95275420025
+        },
+        "wait_s": {
+          "max": 14331.938918510314,
+          "mean": 2373.083589471825,
+          "n": 4813,
+          "p50": 185.39512249642212,
+          "p90": 9531.23630223735,
+          "p95": 10416.904151991483,
+          "p99": 12524.421487091488
+        },
+        "waiting": 10165
+      },
+      "transit_at_end_s": {
+        "completed": 4813,
+        "completion_of_requested": 0.16032644903397736,
+        "door_to_door_s": {
+          "max": 16533.007455558247,
+          "mean": 6158.346889725097,
+          "n": 4813,
+          "p50": 5043.242309530164,
+          "p90": 13054.539589669686,
+          "p95": 14400.112600090572,
+          "p99": 15639.679759346363
+        },
+        "in_transit": 4308,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 6866,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 15012.463561914174,
+          "mean": 5108.759849647059,
+          "n": 4813,
+          "p50": 4169.77379180252,
+          "p90": 11974.586440632153,
+          "p95": 13315.741920589895,
+          "p99": 14421.185808687711
+        },
+        "released": 19286,
+        "requested": 30020,
+        "returns_not_created": 10734,
+        "returns_not_created_outward_unfinished": 10734,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 3.0,
+          "mean": 1.162061084562643,
+          "n": 4813,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 2.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 19286,
+        "trips_created": 19286,
+        "unfinished": 25207,
+        "unfinished_by_state": {
+          "on_board": 4308,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 5429,
+          "waiting_without_denial": 4736,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 60750.924597146266,
+          "mean": 24774.49315358583,
+          "n": 19286,
+          "p50": 19139.174332295574,
+          "p90": 56283.959878807334,
+          "p95": 57496.43406908377,
+          "p99": 59480.95275420025
+        },
+        "wait_s": {
+          "max": 14331.938918510314,
+          "mean": 2373.083589471825,
+          "n": 4813,
+          "p50": 185.39512249642212,
+          "p90": 9531.23630223735,
+          "p95": 10416.904151991483,
+          "p99": 12524.421487091488
+        },
+        "waiting": 10165
+      }
+    },
+    "mixed_closure_legacy_off_fine": {
+      "arm": "mixed_closure_legacy_off",
+      "cg_holds_delta": [
+        0,
+        0,
+        0
+      ],
+      "cg_max_hold_s_at_drain": 0.0,
+      "cohort_86400_on_road": 11102,
+      "cohort_86400_pending": 16927,
+      "cohort_86400_total": 28029,
+      "cohort_by_mode": {
+        "bus": 1447,
+        "car": 26558,
+        "freight": 24
+      },
+      "conservation_ok": true,
+      "cycle_cells_at_drain_end": 12,
+      "cycle_guard": "off",
+      "day_86400_sha256": "215ac345d4aedaeefa41935da4e4cd52fc8e1e22fdefae7a5b3b2b582f101acb",
+      "drain_end_s": 108000.0,
+      "drain_wall_s": 238.87170422400172,
+      "executable_sha256": "485fe0d1cdad6aea53a11ae5d68f19e3ff8194cc11dc366bf67abdabb9fdff97",
+      "exited_by_drain_end": 0,
+      "exited_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "frozen_at_s": 86400.0,
+      "grid": "fine",
+      "locked_end_86400": 11102,
+      "manifest_sha256": "5862df511e8e531eee3e0ad44149dd2daecf70bb58f4cb3644f66da26e4b9b48",
+      "permanently_blocked": 28029,
+      "permanently_blocked_by_mode": {
+        "bus": 1447,
+        "car": 26558,
+        "freight": 24
+      },
+      "physical_cycles_at_drain_end": 1,
+      "physical_cycles_at_end_s": 1,
+      "qim_check_ok": true,
+      "receipt_sha256": "1b723c3cd2b76fbae6909ae070f5d2c927983fcd2c0d0e0e19dcae445a6bf66f",
+      "role": "negative_control_v152_lock",
+      "schema": "metroflow_q14_frozen_demand_drain_v1",
+      "stalled_cells_at_drain_end": 889,
+      "still_moving_by_mode": {
+        "bus": 0,
+        "car": 0,
+        "freight": 0
+      },
+      "still_moving_legitimately": 0,
+      "still_on_road_at_drain_end": 11102,
+      "still_pending_at_drain_end": 16927,
+      "stuck_census_at_drain_end": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 12,
+        "cycles": [
+          [
+            589,
+            590,
+            130,
+            135,
+            136,
+            133,
+            115,
+            116,
+            166,
+            176,
+            151,
+            113
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 889,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 108000.0
+      },
+      "stuck_census_at_end_s": {
+        "admission": "whole-footprint",
+        "cells_in_physical_cycles": 12,
+        "cycles": [
+          [
+            589,
+            590,
+            130,
+            135,
+            136,
+            133,
+            115,
+            116,
+            166,
+            176,
+            151,
+            113
+          ]
+        ],
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "heads_waiting_physical": 889,
+        "heads_waiting_reservation": 0,
+        "held_total_m": 0.0,
+        "law": "kinematic-wave-holes-finite-response",
+        "physical_gridlock_cycles": 1,
+        "reservation_examples": [],
+        "t": 86400.0
+      },
+      "suppressed_releases": 0,
+      "transit_at_drain_end": {
+        "completed": 4813,
+        "completion_of_requested": 0.16032644903397736,
+        "door_to_door_s": {
+          "max": 16533.007455558247,
+          "mean": 6158.346889725097,
+          "n": 4813,
+          "p50": 5043.242309530164,
+          "p90": 13054.539589669686,
+          "p95": 14400.112600090572,
+          "p99": 15639.679759346363
+        },
+        "in_transit": 4308,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 6866,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 15012.463561914174,
+          "mean": 5108.759849647059,
+          "n": 4813,
+          "p50": 4169.77379180252,
+          "p90": 11974.586440632153,
+          "p95": 13315.741920589895,
+          "p99": 14421.185808687711
+        },
+        "released": 19286,
+        "requested": 30020,
+        "returns_not_created": 10734,
+        "returns_not_created_outward_unfinished": 10734,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 3.0,
+          "mean": 1.162061084562643,
+          "n": 4813,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 2.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 19286,
+        "trips_created": 19286,
+        "unfinished": 25207,
+        "unfinished_by_state": {
+          "on_board": 4308,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 5429,
+          "waiting_without_denial": 4736,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 82350.92459714627,
+          "mean": 36159.12449238082,
+          "n": 19286,
+          "p50": 40739.17433229557,
+          "p90": 77883.95987880733,
+          "p95": 79096.43406908377,
+          "p99": 81080.95275420025
+        },
+        "wait_s": {
+          "max": 14331.938918510314,
+          "mean": 2373.083589471825,
+          "n": 4813,
+          "p50": 185.39512249642212,
+          "p90": 9531.23630223735,
+          "p95": 10416.904151991483,
+          "p99": 12524.421487091488
+        },
+        "waiting": 10165
+      },
+      "transit_at_end_s": {
+        "completed": 4813,
+        "completion_of_requested": 0.16032644903397736,
+        "door_to_door_s": {
+          "max": 16533.007455558247,
+          "mean": 6158.346889725097,
+          "n": 4813,
+          "p50": 5043.242309530164,
+          "p90": 13054.539589669686,
+          "p95": 14400.112600090572,
+          "p99": 15639.679759346363
+        },
+        "in_transit": 4308,
+        "not_released_yet": 0,
+        "persons_denied_at_least_once": 6866,
+        "persons_replanned": 0,
+        "realized_minus_planned_arrival_s": {
+          "max": 15012.463561914174,
+          "mean": 5108.759849647059,
+          "n": 4813,
+          "p50": 4169.77379180252,
+          "p90": 11974.586440632153,
+          "p95": 13315.741920589895,
+          "p99": 14421.185808687711
+        },
+        "released": 19286,
+        "requested": 30020,
+        "returns_not_created": 10734,
+        "returns_not_created_outward_unfinished": 10734,
+        "returns_of_unreachable_outward": 0,
+        "rides_per_completed_trip": {
+          "max": 3.0,
+          "mean": 1.162061084562643,
+          "n": 4813,
+          "p50": 1.0,
+          "p90": 2.0,
+          "p95": 2.0,
+          "p99": 2.0
+        },
+        "stranded": 0,
+        "stranded_by_reason": {
+          "no_itinerary_left": 0,
+          "replan_limit": 0
+        },
+        "supported": 19286,
+        "trips_created": 19286,
+        "unfinished": 25207,
+        "unfinished_by_state": {
+          "on_board": 4308,
+          "stranded_no_itinerary_left": 0,
+          "waiting_after_denial": 5429,
+          "waiting_without_denial": 4736,
+          "walking": 0
+        },
+        "unreachable": 0,
+        "unreachable_decided": 0,
+        "unreachable_reasons": {},
+        "wait_incl_unfinished_s": {
+          "max": 60750.924597146266,
+          "mean": 24774.49315358583,
+          "n": 19286,
+          "p50": 19139.174332295574,
+          "p90": 56283.959878807334,
+          "p95": 57496.43406908377,
+          "p99": 59480.95275420025
+        },
+        "wait_s": {
+          "max": 14331.938918510314,
+          "mean": 2373.083589471825,
+          "n": 4813,
+          "p50": 185.39512249642212,
+          "p90": 9531.23630223735,
+          "p95": 10416.904151991483,
+          "p99": 12524.421487091488
+        },
+        "waiting": 10165
+      }
+    }
+  },
+  "drain_end_s": 108000.0,
+  "frozen_at_s": 86400.0,
+  "schema": "metroflow_q14_c08_drain_summary_v1"
+}

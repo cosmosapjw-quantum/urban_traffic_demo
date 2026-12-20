@@ -129,7 +129,7 @@ fn restart_discards_old_bounds_and_threads_preserve_rows() {
         );
     }
     let row = run(1, low).pop().unwrap();
-    let saved = TripRestart::capture("diamonds4".into(), queries[0], low, row).unwrap();
+    let saved = TripRestart::capture(&g, "diamonds4".into(), queries[0], low, row).unwrap();
     let mut saved: TripRestart =
         serde_json::from_slice(&serde_json::to_vec(&saved).unwrap()).unwrap();
     saved.interrupted.lower_s = 999.;

@@ -627,7 +627,9 @@ fn run_r06_absorbing_cycle_deadlock(trials: usize) -> Value {
                 true,
             )
             .expect("r06 ring");
-            let cfg = anchor_cfg();
+            let mut cfg = anchor_cfg();
+            // R06 witnesses the historical unguarded 3-cell absorbing deadlock; Q14 CycleGuard::Causal is verified in q14_cycle_guard.
+            cfg.cycle_guard_causal = false;
             let mut s = road.qim_blank_config(0.0, &cfg).expect("r06 state");
             // Fill all 3 ring cells simultaneously with 1 car (5 m == storage 5 m) heading to next ring cell.
             let offers = (0..3u32)

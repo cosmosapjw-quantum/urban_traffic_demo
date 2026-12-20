@@ -224,7 +224,7 @@ fn run_audit(root: &Path, out_root: &Path, round: u64, note: &str) -> Result<()>
         let target = if rel == "docs/qim/PLAN.json"
             && read_json(&root.join(rel))
                 .ok()
-                .is_some_and(|v| matches!(v["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2")))
+                .is_some_and(|v| matches!(v["version"].as_str(), Some("1.5.0" | "1.5.1" | "1.5.2" | "1.5.3")))
         {
             root.join("artifacts/q09_production_release_20261213/PLAN_1_4.json")
         } else {

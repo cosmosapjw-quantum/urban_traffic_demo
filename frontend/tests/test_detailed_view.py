@@ -8,7 +8,7 @@ from metroflow_frontend.detailed import render_detailed_html
 class DetailedReviewTests(unittest.TestCase):
     def setUp(self):
         self.city = {"identity": "city"}
-        frame = {"time_s": 1800, "state_sha256": "state", "link_metrics": [[0, 0, 0]]}
+        frame = {"time_s": 1800, "state_sha256": "c" * 64, "link_metrics": [[0, 0, 0]]}
         self.arm = {
             "schema": "metroflow_qim_spatial_v1",
             "city_identity": "city",
@@ -29,8 +29,8 @@ class DetailedReviewTests(unittest.TestCase):
                        "car_pending_entry", "freight_pending_entry", "bus_pending_entry"],
             "density_fields": ["car_vehicles_per_km","freight_vehicles_per_km","bus_vehicles_per_km"],
             "link_ids": ["link"],
-            "frames": [{"time_s": 1800, "state_sha256": "state", "rows": [[0]*6]}],
-            "state_sha256": "state",
+            "frames": [{"time_s": 1800, "state_sha256": "c" * 64, "rows": [[0]*6]}],
+            "state_sha256": "c" * 64,
         }
 
     def render(self, stock):

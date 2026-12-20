@@ -1,0 +1,390 @@
+{
+  "schema": "metroflow.q14.b02_lock_baseline.v1",
+  "source_commit": "811cdae3f2084e044aea8110673efd529a2d2de2",
+  "raw_manifest_repo_path": "results/q13_route_certification/C09/1/raw.sha256",
+  "note": "40,200 s zero count is non-detection at 300 s sampling cadence, NOT proof of liveness or creation instant.",
+  "grids": {
+    "coarse": {
+      "step_s": 1.25,
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=95fc9da57bdd07e9b45fb01c0b48ac866755bd7760920231d9341d29b11e8bc9",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-95fc9da57bdd",
+      "day_json_sha256": "04c33725d02c3b134758a1bc3f2a21b5b4b780e2c3a337266ffdc0e130de6055",
+      "day_locks_json_sha256": "c803e12d5524edf22b5c3cb0884b630e608cd61ecb6b7ebb8987ace4f4698ae0",
+      "sample_cadence_s": 300,
+      "sample_count": 288,
+      "first_positive_sample_s": 40500.0,
+      "last_closure_end_s": 36000.0,
+      "sample_40200s": {
+        "busy_heads": 0,
+        "cycles": 0,
+        "cyclic_cells": 0,
+        "locked_cells": 0,
+        "locked_vehicles": 0,
+        "on_road": 5214,
+        "ready_heads": 0,
+        "red_heads": 0,
+        "t": 40200.0
+      },
+      "sample_40500s": {
+        "busy_heads": 0,
+        "cycles": 1,
+        "cyclic_cells": 12,
+        "locked_cells": 213,
+        "locked_vehicles": 2911,
+        "on_road": 4993,
+        "ready_heads": 213,
+        "red_heads": 0,
+        "t": 40500.0
+      },
+      "sample_86400s": {
+        "busy_heads": 0,
+        "cycles": 1,
+        "cyclic_cells": 12,
+        "locked_cells": 889,
+        "locked_vehicles": 11102,
+        "on_road": 11102,
+        "ready_heads": 889,
+        "red_heads": 0,
+        "t": 86400.0
+      },
+      "vehicles_end": {
+        "offered": [
+          49008,
+          29,
+          5598
+        ],
+        "completed": [
+          22450,
+          5,
+          4151
+        ],
+        "on_road": 11102,
+        "pending_entry": 16927
+      },
+      "transit_end": {
+        "requested": 30020,
+        "completed": 4813,
+        "unfinished": 25207,
+        "stranded": 0,
+        "unreachable": 0,
+        "in_transit": 4308,
+        "waiting": 10165
+      },
+      "cycle0_min_cell": 113,
+      "cycle0_edge_count": 12,
+      "cycle0_edges": [
+        {
+          "available_integer_m": 1,
+          "from": 130,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 26.302731267398986,
+          "target_used_m": 25,
+          "to": 135,
+          "vehicle": 11532
+        },
+        {
+          "available_integer_m": 1,
+          "from": 135,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 21.947731264667553,
+          "target_used_m": 20,
+          "to": 136,
+          "vehicle": 1378
+        },
+        {
+          "available_integer_m": 3,
+          "from": 136,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 93.67549531876476,
+          "target_used_m": 90,
+          "to": 133,
+          "vehicle": 19740
+        },
+        {
+          "available_integer_m": 3,
+          "from": 133,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 27.650985419485163,
+          "target_used_m": 24,
+          "to": 115,
+          "vehicle": 23262
+        },
+        {
+          "available_integer_m": 1,
+          "from": 115,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 61.24591241059843,
+          "target_used_m": 60,
+          "to": 116,
+          "vehicle": 41430
+        },
+        {
+          "available_integer_m": 1,
+          "from": 116,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 37.74483686435312,
+          "target_used_m": 36,
+          "to": 166,
+          "vehicle": 41332
+        },
+        {
+          "available_integer_m": 10,
+          "from": 166,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 80.08081183165783,
+          "target_used_m": 70,
+          "to": 176,
+          "vehicle": 41159
+        },
+        {
+          "available_integer_m": 3,
+          "from": 176,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 107.09951214614557,
+          "target_used_m": 104,
+          "to": 151,
+          "vehicle": 27055
+        },
+        {
+          "available_integer_m": 4,
+          "from": 151,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 19.592083455756747,
+          "target_used_m": 15,
+          "to": 113,
+          "vehicle": 31735
+        },
+        {
+          "available_integer_m": 1,
+          "from": 113,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 236.86223323733282,
+          "target_used_m": 235,
+          "to": 589,
+          "vehicle": 26702
+        },
+        {
+          "available_integer_m": 1,
+          "from": 589,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 166.59654812793372,
+          "target_used_m": 165,
+          "to": 590,
+          "vehicle": 27130
+        },
+        {
+          "available_integer_m": 4,
+          "from": 590,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 94.21448895031129,
+          "target_used_m": 90,
+          "to": 130,
+          "vehicle": 28351
+        }
+      ]
+    },
+    "fine": {
+      "step_s": 0.625,
+      "run_spec": "kinematic-wave;w=5;admission=whole;replica=1;freight=consolidated;capacity_kg=2000;max_stops=20;holes=event;source=causal;merge=fair;admit=offer;wait_clock=offer;transfers=live;clock=anchors;mm=d74dd37edeee801f890077f96179ecdefa5cec993430f7c5cacc55667aa5595c",
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-d74dd37edeee",
+      "day_json_sha256": "ce5cf64d44a8833f975cdc09c8fd6e9b629a0b22a42f603d8e2703482ff2a014",
+      "day_locks_json_sha256": "233485603a507ea4beaf870c49fcd3fe287b95f86e17d74b3e99c21262802e11",
+      "sample_cadence_s": 300,
+      "sample_count": 288,
+      "first_positive_sample_s": 40500.0,
+      "last_closure_end_s": 36000.0,
+      "sample_40200s": {
+        "busy_heads": 0,
+        "cycles": 0,
+        "cyclic_cells": 0,
+        "locked_cells": 0,
+        "locked_vehicles": 0,
+        "on_road": 5214,
+        "ready_heads": 0,
+        "red_heads": 0,
+        "t": 40200.0
+      },
+      "sample_40500s": {
+        "busy_heads": 0,
+        "cycles": 1,
+        "cyclic_cells": 12,
+        "locked_cells": 213,
+        "locked_vehicles": 2911,
+        "on_road": 4993,
+        "ready_heads": 213,
+        "red_heads": 0,
+        "t": 40500.0
+      },
+      "sample_86400s": {
+        "busy_heads": 0,
+        "cycles": 1,
+        "cyclic_cells": 12,
+        "locked_cells": 889,
+        "locked_vehicles": 11102,
+        "on_road": 11102,
+        "ready_heads": 889,
+        "red_heads": 0,
+        "t": 86400.0
+      },
+      "vehicles_end": {
+        "offered": [
+          49008,
+          29,
+          5598
+        ],
+        "completed": [
+          22450,
+          5,
+          4151
+        ],
+        "on_road": 11102,
+        "pending_entry": 16927
+      },
+      "transit_end": {
+        "requested": 30020,
+        "completed": 4813,
+        "unfinished": 25207,
+        "stranded": 0,
+        "unreachable": 0,
+        "in_transit": 4308,
+        "waiting": 10165
+      },
+      "cycle0_min_cell": 113,
+      "cycle0_edge_count": 12,
+      "cycle0_edges": [
+        {
+          "available_integer_m": 1,
+          "from": 130,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 26.302731267398986,
+          "target_used_m": 25,
+          "to": 135,
+          "vehicle": 11532
+        },
+        {
+          "available_integer_m": 1,
+          "from": 135,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 21.947731264667553,
+          "target_used_m": 20,
+          "to": 136,
+          "vehicle": 1378
+        },
+        {
+          "available_integer_m": 3,
+          "from": 136,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 93.67549531876476,
+          "target_used_m": 90,
+          "to": 133,
+          "vehicle": 19740
+        },
+        {
+          "available_integer_m": 3,
+          "from": 133,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 27.650985419485163,
+          "target_used_m": 24,
+          "to": 115,
+          "vehicle": 23262
+        },
+        {
+          "available_integer_m": 1,
+          "from": 115,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 61.24591241059843,
+          "target_used_m": 60,
+          "to": 116,
+          "vehicle": 41430
+        },
+        {
+          "available_integer_m": 1,
+          "from": 116,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 37.74483686435312,
+          "target_used_m": 36,
+          "to": 166,
+          "vehicle": 41332
+        },
+        {
+          "available_integer_m": 10,
+          "from": 166,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 80.08081183165783,
+          "target_used_m": 70,
+          "to": 176,
+          "vehicle": 41159
+        },
+        {
+          "available_integer_m": 3,
+          "from": 176,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 107.09951214614557,
+          "target_used_m": 104,
+          "to": 151,
+          "vehicle": 27055
+        },
+        {
+          "available_integer_m": 4,
+          "from": 151,
+          "required_m": 12,
+          "target_return_queue_empty": true,
+          "target_storage_m": 19.592083455756747,
+          "target_used_m": 15,
+          "to": 113,
+          "vehicle": 31735
+        },
+        {
+          "available_integer_m": 1,
+          "from": 113,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 236.86223323733282,
+          "target_used_m": 235,
+          "to": 589,
+          "vehicle": 26702
+        },
+        {
+          "available_integer_m": 1,
+          "from": 589,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 166.59654812793372,
+          "target_used_m": 165,
+          "to": 590,
+          "vehicle": 27130
+        },
+        {
+          "available_integer_m": 4,
+          "from": 590,
+          "required_m": 5,
+          "target_return_queue_empty": true,
+          "target_storage_m": 94.21448895031129,
+          "target_used_m": 90,
+          "to": 130,
+          "vehicle": 28351
+        }
+      ]
+    }
+  }
+}

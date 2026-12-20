@@ -224,7 +224,7 @@ pub(crate) enum FreightPolicy {
     Consolidated { capacity_kg: f64, max_stops: usize },
 }
 
-/// Dedicated transit right-of-way mode (`transit_row=off|dedicated|dedicated_closed`).
+    /// Dedicated transit right-of-way mode (`transit_row=off|dedicated|dedicated_closed`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum TransitRowMode {
     Off,
@@ -232,6 +232,13 @@ pub(crate) enum TransitRowMode {
     Dedicated,
     /// Parallel SI-geometry bus-only cells with closures copied (car-queue isolation ablation).
     DedicatedClosed,
+}
+
+/// Causal active-cycle pigeonhole clearance guard (`cycle_guard=causal|off`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum CycleGuardMode {
+    Causal,
+    Off,
 }
 
 /// Parsed run specification `<law>[;key=value]*` with keys w, admission (whole|v2),
@@ -264,6 +271,9 @@ pub(crate) struct QimRunConfig {
     pub cfl_dyadic: bool,
     /// transit-row-v1: dedicated SI-geometry parallel bus-only cells in V1Road.
     pub transit_row: TransitRowMode,
+    /// cycle-guard-causal-v1: integer pigeonhole clearance guard on active-turn SCCs.
+    pub cycle_guard: CycleGuardMode,
+    pub cycle_guard_explicit: bool,
     /// Dynamic route choice of car trips (None: fixed routes).
     pub routing: Option<RoutingSpec>,
     /// Multimodal layer: input path (spec `mm=<path>`) and its verified identity.
@@ -284,7 +294,7 @@ impl QimRunConfig {
         };
         let mut c = Self { law, admission: QimAdmission::WholeFootprint, wave_speed: QIM_DEFAULT_WAVE_SPEED, replica: 1,
             freight: FreightPolicy::Consolidated { capacity_kg: 2000., max_stops: 20 },
-            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, cfl_dyadic: false, transit_row: TransitRowMode::Off, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
+            holes_event: true, source_event: true, fair_merge: true, admit_offer: false, wait_from_offer: false, source_weighted: false, source_causal: false, clock_events: false, clock_anchors: false, cfl_dyadic: false, transit_row: TransitRowMode::Off, cycle_guard: CycleGuardMode::Causal, cycle_guard_explicit: false, routing: None, live_transfers: false, live_binding: [0;32], mm: None, mm_id: None };
         let (mut cap, mut stops, mut legacy) = (2000f64, 20usize, false);
         let (mut rspec, mut dynamic, mut rkeys) = (RoutingSpec::default(), false, false);
         let mut adaptive_mode=None;
@@ -441,6 +451,14 @@ impl QimRunConfig {
                         _ => return Err(bad("QIM spec transit_row must be off, dedicated or dedicated_closed")),
                     };
                 }
+                "cycle_guard" => {
+                    c.cycle_guard = match v {
+                        "causal" => CycleGuardMode::Causal,
+                        "off" => CycleGuardMode::Off,
+                        _ => return Err(bad("QIM spec cycle_guard must be causal or off")),
+                    };
+                    c.cycle_guard_explicit = true;
+                }
                 "mm" => {
                     if v.is_empty() {
                         return Err(bad("QIM spec mm needs the multimodal input path"));
@@ -495,6 +513,12 @@ impl QimRunConfig {
             }
             c.routing = Some(rspec);
         }
+        if c.cycle_guard_explicit && c.cycle_guard == CycleGuardMode::Causal && c.admission != QimAdmission::WholeFootprint {
+            return Err(bad("QIM spec cycle_guard=causal requires whole-footprint admission"));
+        }
+        if !c.cycle_guard_explicit && c.admission != QimAdmission::WholeFootprint {
+            c.cycle_guard = CycleGuardMode::Off;
+        }
         if c.transit_row != TransitRowMode::Off && c.mm.is_none() {
             return Err(bad("QIM spec transit_row requires mm="));
         }
@@ -542,6 +566,11 @@ impl QimRunConfig {
             TransitRowMode::Off => {}
             TransitRowMode::Dedicated => s.push_str(";transit_row=dedicated"),
             TransitRowMode::DedicatedClosed => s.push_str(";transit_row=dedicated_closed"),
+        }
+        match (self.cycle_guard, self.cycle_guard_explicit) {
+            (CycleGuardMode::Off, true) => s.push_str(";cycle_guard=off"),
+            (CycleGuardMode::Causal, true) => s.push_str(";cycle_guard=causal"),
+            _ => {}
         }
         if let Some(r) = &self.routing {
             s.push(';');
@@ -594,6 +623,11 @@ impl QimRunConfig {
             TransitRowMode::Off => {}
             TransitRowMode::Dedicated => s.push_str("+transit-row-dedicated-v1"),
             TransitRowMode::DedicatedClosed => s.push_str("+transit-row-dedicated-closed-v1"),
+        }
+        match (self.cycle_guard, self.cycle_guard_explicit) {
+            (CycleGuardMode::Off, true) => s.push_str("+cycle-guard-off"),
+            (CycleGuardMode::Causal, true) => s.push_str("+cycle-guard-causal-v1"),
+            _ => {}
         }
         if let Some(r) = &self.routing {
             s.push_str(&r.identity());
@@ -901,6 +935,8 @@ pub(crate) struct QimEngine<'a> {
     physics: Option<Box<physics::Observer>>,
     queue_audit: Option<Box<QueueAudit>>,
     move_trace: Option<Box<move_trace::Observer>>,
+    drain_active: bool,
+    drain_suppressed_releases: u64,
 }
 
 impl<'a> QimEngine<'a> {
@@ -974,6 +1010,7 @@ impl<'a> QimEngine<'a> {
             source_causal: cfg.source_causal,
             clock_events: cfg.clock_events,
             clock_anchors: cfg.clock_anchors,
+            cycle_guard_causal: cfg.admission == QimAdmission::WholeFootprint && cfg.cycle_guard == CycleGuardMode::Causal,
         };
         let mut s = Self {
             road,
@@ -1030,6 +1067,8 @@ impl<'a> QimEngine<'a> {
             physics: None,
             queue_audit: None,
             move_trace: None,
+            drain_active: false,
+            drain_suppressed_releases: 0,
         };
         s.integerize(&freight)?;
         Ok(s)
@@ -1561,6 +1600,10 @@ impl<'a> QimEngine<'a> {
     }
 
     fn spawn_returns(&mut self, leg: usize, completion: f64, occupants: u16, vehicle: u32) {
+        if self.drain_active {
+            self.drain_suppressed_releases += 1;
+            return;
+        }
         let slot = self.leg_completed[leg];
         self.leg_completed[leg] += 1;
         self.leg_completion_times[leg].push(completion);
@@ -1651,8 +1694,14 @@ impl<'a> QimEngine<'a> {
             }
             let te = te.max(t);
             match Ev::from(ev) {
+                Ev::MmRelease if self.drain_active => {
+                    self.drain_suppressed_releases += 1;
+                }
                 e @ (Ev::MmRelease | Ev::MmAtStop | Ev::MmDone | Ev::MmRunStart | Ev::MmBusStop | Ev::MmBusDepart | Ev::MmCheckDoors | Ev::MmCheckIdleDoors) => {
                     self.mm_event(e, id, if self.cfg.live_transfers { te } else { raw }, t, &mut offers)?;
+                }
+                Ev::Offer if self.drain_active => {
+                    self.drain_suppressed_releases += 1;
                 }
                 Ev::Offer => {
                     if self.vtrips[id as usize].mode == 0 && self.routing_active() {
@@ -1709,10 +1758,16 @@ impl<'a> QimEngine<'a> {
                         self.spawn_returns(leg, te, persons, u32::MAX);
                     }
                 }
+                Ev::FreightRelease if self.drain_active => {
+                    self.drain_suppressed_releases += 1;
+                }
                 Ev::FreightRelease => {
                     let (vid, tag) = self.freight_leg_trip(id as usize, 0, te);
                     self.trucks_dispatched += 1;
                     offers.push(QimAtom { id: vid, tag, offset: 0, mass: 1.0, birth: te, target: te, enter: t });
+                }
+                Ev::BusDepart if self.drain_active => {
+                    self.drain_suppressed_releases += 1;
                 }
                 Ev::BusDepart => {
                     let (tag, _, capacity) = self.bus_runs[id as usize];
@@ -1959,8 +2014,11 @@ impl<'a> QimEngine<'a> {
                 let (stats, output) = if strict_dec.is_some_and(|d| d.strict_holds) {
                     let mut output = RoadOutput::default();
                     let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
-                    let stats = self.road.qim_step_with_scratch(&mut self.road_state, seg_dt, Vec::new(),
-                        &mut self.preview_scratch, &mut |e| output.push(e, observe))?;
+                    std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                    let step_res = self.road.qim_step_with_scratch(&mut self.road_state, seg_dt, Vec::new(),
+                        &mut self.preview_scratch, &mut |e| output.push(e, observe));
+                    std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                    let stats = step_res?;
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
                     }
@@ -1982,7 +2040,15 @@ impl<'a> QimEngine<'a> {
                     let preview_stats = if self.ablate_c08 {
                         self.road.qim_step_ablated(&mut preview, seg_dt, Vec::new(), &mut |e| output.push(e, observe))?
                     } else {
-                        self.road.qim_step_with_scratch(&mut preview, seg_dt, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe))?
+                        let saved_cg_seq = self.road_state.cg_seq;
+                        self.step_scratch.cg_scratch.begin_preview_undo(saved_cg_seq);
+                        std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                        let step_res = self.road.qim_step_with_scratch(&mut preview, seg_dt, Vec::new(), &mut self.preview_scratch, &mut |e| output.push(e, observe));
+                        std::mem::swap(&mut self.step_scratch.cg_scratch, &mut self.preview_scratch.cg_scratch);
+                        if step_res.is_err() {
+                            self.step_scratch.cg_scratch.abort_preview_undo();
+                        }
+                        step_res?
                     };
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
@@ -1991,6 +2057,9 @@ impl<'a> QimEngine<'a> {
                     let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
                     match first {
                         Some(at) if at <= t || !at.is_finite() => {
+                            if !self.ablate_c08 {
+                                self.step_scratch.cg_scratch.abort_preview_undo();
+                            }
                             let e = output.sinks.iter().min_by(|a, b| a.end.total_cmp(&b.end)).unwrap();
                             let cell = &self.road_state.cells[e.from as usize];
                             return Err(bad(format!(
@@ -2000,6 +2069,9 @@ impl<'a> QimEngine<'a> {
                             )));
                         }
                         Some(at) if at < next => {
+                            if !self.ablate_c08 {
+                                self.step_scratch.cg_scratch.rollback_preview_undo();
+                            }
                             self.clock_event_audit[2] += 1;
                             if fast { self.event_fast.evaluations += 1; }
                             self.preview_workspace.recycle(preview, false);
@@ -2007,6 +2079,9 @@ impl<'a> QimEngine<'a> {
                             self.road_segment(at - t, Vec::new())?
                         }
                         _ => {
+                            if !self.ablate_c08 {
+                                self.step_scratch.cg_scratch.commit_preview_undo();
+                            }
                             std::mem::swap(&mut self.road_state, &mut preview);
                             self.preview_workspace.recycle(preview, true);
                             (preview_stats, output)
@@ -2134,7 +2209,7 @@ impl<'a> QimEngine<'a> {
             TransitRowMode::Dedicated => 1,
             TransitRowMode::DedicatedClosed => 2,
         };
-        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10));
+        u(&mut b, (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10) | (((self.cfg.cycle_guard == CycleGuardMode::Off) as u64) << 12));
         f(&mut b, self.road_state.wave_speed);
         f(&mut b, self.road_state.scale);
         // Route extension built from the manifest; dynamic routes are encoded in the routing section.
@@ -2324,7 +2399,7 @@ impl<'a> QimEngine<'a> {
             TransitRowMode::Dedicated => 1,
             TransitRowMode::DedicatedClosed => 2,
         };
-        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10);
+        let want = (self.road_state.holes_event as u64) | ((self.road_state.source_event as u64) << 1) | ((self.road_state.fair_merge as u64) << 2) | ((self.road_state.admit_offer as u64) << 3) | ((self.road_state.source_weighted as u64) << 4) | ((self.road_state.wait_from_offer as u64) << 5) | ((self.road_state.source_causal as u64) << 6) | ((self.cfg.clock_events as u64) << 7) | ((self.cfg.clock_anchors as u64) << 8) | ((self.cfg.cfl_dyadic as u64) << 9) | (trow_bits << 10) | (((self.cfg.cycle_guard == CycleGuardMode::Off) as u64) << 12);
         if modes ^ want == 8 {
             // Checkpoint migration policy between the birth- and offer-admission laws: none. A
             // birth-law state may hold cars that entered before their offers; replay from t = 0.
@@ -2651,6 +2726,16 @@ impl<'a> QimEngine<'a> {
             "road_ledger_by_class": self.road_state.ledger,
             "road_totals": self.road_state.totals,
             "multimodal": self.mm_report(),
+            "cycle_guard": {
+                "policy": if self.road_state.cycle_guard_causal { "causal-scc-pigeonhole-v1" } else { "off" },
+                "road_holds": self.road_state.cg_holds[0],
+                "source_holds": self.road_state.cg_holds[1],
+                "holds": self.road_state.cg_holds[0] + self.road_state.cg_holds[1],
+                "resolved_holds": self.road_state.cg_holds[2],
+                "active_holds_end": self.road_state.cells.iter().filter(|c| !c.cg_road_held_since.is_nan()).count()
+                    + self.road_state.cells.iter().filter(|c| !c.cg_src_held_since.is_nan()).count(),
+                "max_hold_s": self.road_state.cg_max_hold_s,
+            },
         });
         if self.cfg.source_causal {
             let events: Vec<_> = self.causal_event_lag.iter().enumerate().map(|(kind, row)| serde_json::json!({
@@ -2763,7 +2848,24 @@ pub fn qim_spec_binding(manifest: &serde_json::Value, law: &str) -> CoreResult<s
 mod native_stream;
 
 pub fn run_qim_native(manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str) -> CoreResult<serde_json::Value> {
-    run_qim_native_impl(manifest,end_s,digest_at,law,None,None)
+    let (report, _) = run_qim_native_impl(manifest, end_s, digest_at, law, None, None, None)?;
+    Ok(report)
+}
+
+/// Run the unmodified QIM identity to `end_s`, then freeze new exogenous releases and drain
+/// the active `end_s` cohort (`on_road` + `pending`) to `drain_end_s`.
+pub fn run_qim_native_with_drain(
+    manifest: serde_json::Value,
+    end_s: f64,
+    digest_at: &[f64],
+    law: &str,
+    drain_end_s: f64,
+) -> CoreResult<(serde_json::Value, serde_json::Value)> {
+    if !drain_end_s.is_finite() || drain_end_s <= end_s {
+        return Err(bad("drain_end_s must be finite and strictly greater than end_s"));
+    }
+    let (report, drain) = run_qim_native_impl(manifest, end_s, digest_at, law, None, None, Some(drain_end_s))?;
+    Ok((report, drain.ok_or_else(|| bad("missing drain diagnostic payload"))?))
 }
 
 /// Stream bounded observations from the same native physical path. Manifest SHA
@@ -2784,7 +2886,8 @@ pub fn run_qim_stream_checkpointed(manifest: serde_json::Value, end_s: f64, dige
         }
     }
     let mut observer=native_stream::StreamObserver::new(&manifest,end_s,interval_s,manifest_sha,writer,checkpoint)?;
-    run_qim_native_impl(manifest,end_s,digest_at,law,Some(&mut observer),intermediate)
+    let (report, _) = run_qim_native_impl(manifest, end_s, digest_at, law, Some(&mut observer), intermediate, None)?;
+    Ok(report)
 }
 
 /// Construct parallel SI-geometry dedicated transit right-of-way cells in `manifest["static"]`
@@ -3015,8 +3118,171 @@ fn verify_transit_row_isolation(q: &QimEngine<'_>, orig_n: Option<usize>) -> Cor
     Ok(())
 }
 
+fn observe_state_digest(q: &QimEngine<'_>, bytes: &[u8], sha: String) -> serde_json::Value {
+    let rs = &q.road_state;
+    serde_json::json!({
+        "time_s": rs.t,
+        "state_bytes": bytes.len(),
+        "sha256": sha,
+        "jam_census": q.road.qim_jam_census(rs),
+        "stuck_census": q.road.qim_stuck_census(rs),
+        "cells": {
+            "mass": rs.cells.iter().map(|x| x.queue.len()).collect::<Vec<_>>(),
+            "entered": rs.cells.iter().map(|x| x.counters[0]).collect::<Vec<_>>(),
+            "exited": rs.cells.iter().map(|x| x.counters[1]).collect::<Vec<_>>(),
+            "speed": rs.cells.iter().map(|x| x.speed).collect::<Vec<_>>(),
+            "pending": rs.cells.iter().map(|x| x.pending.len()).collect::<Vec<_>>()
+        },
+        "totals": rs.totals,
+        "ledger": rs.ledger
+    })
+}
+
+fn run_frozen_demand_drain(q: &mut QimEngine<'_>, end_s: f64, drain_end_s: f64) -> CoreResult<serde_json::Value> {
+    use std::collections::{BTreeMap, BTreeSet};
+    let _ = ticks_to(q.road_state.t, drain_end_s, q.dt)?;
+    let mut cohort: BTreeMap<u32, (u8, u8)> = BTreeMap::new(); // id -> (mode, 0=on_road|1=pending)
+    let mut init_on_road = 0u64;
+    let mut init_pending = 0u64;
+    let mut init_by_mode = [0u64; 3];
+    let mut init_entered = Vec::with_capacity(q.road_state.cells.len());
+    let mut init_departed = Vec::with_capacity(q.road_state.cells.len());
+    for c in &q.road_state.cells {
+        init_entered.push(c.counters[0]);
+        init_departed.push(c.counters[1]);
+        for a in &c.queue {
+            let mode = q.vtrips.get(a.id as usize).map_or(0u8, |v| v.mode.min(2));
+            cohort.insert(a.id, (mode, 0));
+            init_on_road += 1;
+            init_by_mode[mode as usize] += 1;
+        }
+        for a in &c.pending {
+            let mode = q.vtrips.get(a.id as usize).map_or(0u8, |v| v.mode.min(2));
+            cohort.insert(a.id, (mode, 1));
+            init_pending += 1;
+            init_by_mode[mode as usize] += 1;
+        }
+    }
+    let stuck_start = q.road.qim_stuck_census(&q.road_state);
+    let holds_start = q.road_state.cg_holds;
+    let transit_start = q.mm.as_ref().map(|_| q.report()["multimodal"]["by_mode"]["transit"].clone());
+
+    q.drain_active = true;
+    q.drain_suppressed_releases = 0;
+    let mut drain_wall = 0.0;
+    q.advance(drain_end_s, &mut drain_wall)?;
+    q.check()?;
+    let stuck_end = q.road.qim_stuck_census(&q.road_state);
+    let mut cycle_cells = BTreeSet::new();
+    if let Some(cycles) = stuck_end["cycles"].as_array() {
+        for cyc in cycles {
+            if let Some(arr) = cyc.as_array() {
+                for cell in arr {
+                    if let Some(ci) = cell.as_u64() {
+                        cycle_cells.insert(ci as usize);
+                    }
+                }
+            }
+        }
+    }
+    let mut stalled_cells = BTreeSet::new();
+    let long_window = drain_end_s - end_s >= 3600.0;
+    let mut rem_map: BTreeMap<u32, (usize, u8)> = BTreeMap::new(); // id -> (cell, 0=queue|1=pending)
+    let mut on_road_end = 0u64;
+    let mut pending_end = 0u64;
+    for (ci, c) in q.road_state.cells.iter().enumerate() {
+        on_road_end += c.queue.len() as u64;
+        pending_end += c.pending.len() as u64;
+        if long_window && !c.queue.is_empty() && c.counters[1] == init_departed[ci] {
+            stalled_cells.insert(ci);
+        }
+        if long_window && !c.pending.is_empty() && c.counters[0] == init_entered[ci] {
+            stalled_cells.insert(ci);
+        }
+        for a in &c.queue {
+            rem_map.insert(a.id, (ci, 0));
+        }
+        for a in &c.pending {
+            rem_map.insert(a.id, (ci, 1));
+        }
+    }
+    let mut exited = 0u64;
+    let mut exited_by_mode = [0u64; 3];
+    let mut still_moving = 0u64;
+    let mut permanently_blocked = 0u64;
+    let mut blocked_by_mode = [0u64; 3];
+    let mut moving_by_mode = [0u64; 3];
+    let mut rem_in_queue = 0u64;
+    let mut rem_in_pending = 0u64;
+    for (&id, &(mode, _orig_loc)) in &cohort {
+        let mi = mode as usize;
+        match rem_map.get(&id) {
+            None => {
+                exited += 1;
+                exited_by_mode[mi] += 1;
+            }
+            Some(&(ci, loc)) => {
+                if loc == 0 {
+                    rem_in_queue += 1;
+                } else {
+                    rem_in_pending += 1;
+                }
+                if cycle_cells.contains(&ci) || stalled_cells.contains(&ci) {
+                    permanently_blocked += 1;
+                    blocked_by_mode[mi] += 1;
+                } else {
+                    still_moving += 1;
+                    moving_by_mode[mi] += 1;
+                }
+            }
+        }
+    }
+    let conservation_ok = exited + rem_in_queue + rem_in_pending == cohort.len() as u64
+        && rem_in_queue == on_road_end
+        && rem_in_pending == pending_end;
+    let transit_end = q.mm.as_ref().map(|_| q.report()["multimodal"]["by_mode"]["transit"].clone());
+    let locked_start = stuck_start["cycles"].as_array().map_or(0, Vec::len);
+    let locked_end = stuck_end["cycles"].as_array().map_or(0, Vec::len);
+    Ok(serde_json::json!({
+        "schema": "metroflow_q14_frozen_demand_drain_v1",
+        "frozen_at_s": end_s,
+        "drain_end_s": drain_end_s,
+        "drain_wall_s": drain_wall,
+        "suppressed_releases": q.drain_suppressed_releases,
+        "cohort_86400_total": cohort.len() as u64,
+        "cohort_86400_on_road": init_on_road,
+        "cohort_86400_pending": init_pending,
+        "cohort_by_mode": {"car": init_by_mode[0], "freight": init_by_mode[1], "bus": init_by_mode[2]},
+        "exited_by_drain_end": exited,
+        "exited_by_mode": {"car": exited_by_mode[0], "freight": exited_by_mode[1], "bus": exited_by_mode[2]},
+        "still_on_road_at_drain_end": on_road_end,
+        "still_pending_at_drain_end": pending_end,
+        "still_moving_legitimately": still_moving,
+        "still_moving_by_mode": {"car": moving_by_mode[0], "freight": moving_by_mode[1], "bus": moving_by_mode[2]},
+        "permanently_blocked": permanently_blocked,
+        "permanently_blocked_by_mode": {"car": blocked_by_mode[0], "freight": blocked_by_mode[1], "bus": blocked_by_mode[2]},
+        "cycle_cells_at_drain_end": cycle_cells.len(),
+        "stalled_cells_at_drain_end": stalled_cells.len(),
+        "physical_cycles_at_end_s": locked_start,
+        "physical_cycles_at_drain_end": locked_end,
+        "stuck_census_at_end_s": stuck_start,
+        "stuck_census_at_drain_end": stuck_end,
+        "cg_holds_delta": [
+            q.road_state.cg_holds[0].saturating_sub(holds_start[0]),
+            q.road_state.cg_holds[1].saturating_sub(holds_start[1]),
+            q.road_state.cg_holds[2].saturating_sub(holds_start[2]),
+        ],
+        "cg_max_hold_s_at_drain": q.road_state.cg_max_hold_s,
+        "transit_at_end_s": transit_start,
+        "transit_at_drain_end": transit_end,
+        "qim_check_ok": true,
+        "conservation_ok": conservation_ok,
+    }))
+}
+
 fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &[f64], law: &str,
-    mut observer: Option<&mut native_stream::StreamObserver<'_>>, intermediate: Option<(f64,&str)>) -> CoreResult<serde_json::Value> {
+    mut observer: Option<&mut native_stream::StreamObserver<'_>>, intermediate: Option<(f64,&str)>,
+    drain_end_s: Option<f64>) -> CoreResult<(serde_json::Value, Option<serde_json::Value>)> {
     let include_car_clusters = match std::env::var("METROFLOW_QIM_ACCESS_CAR_CLUSTERS") {
         Err(std::env::VarError::NotPresent) => false,
         Ok(v) if v == "0" => false,
@@ -3137,7 +3403,10 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
         o.header(&q,&cfg)?;
         if cfg.routing.is_some() { q.enable_route_probes()?; }
     }
-    for &c in checkpoints.iter().filter(|&&c| c > 0. && c < end_s) {
+    let mut mid_checkpoints: Vec<f64> = checkpoints.iter().copied().filter(|&c| c > 0. && c < end_s).collect();
+    mid_checkpoints.sort_by(f64::total_cmp);
+    mid_checkpoints.dedup_by(|a, b| a.to_bits() == b.to_bits());
+    for c in mid_checkpoints {
         if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,c,&mut wall)?;}
         else {q.advance(c, &mut wall)?;}
         q.check()?;
@@ -3147,16 +3416,8 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
             let mut file=std::fs::OpenOptions::new().create_new(true).write(true).open(path).map_err(|e|bad(e.to_string()))?;
             file.write_all(&bytes).and_then(|_|file.sync_all()).map_err(|e|bad(e.to_string()))?;
         }
-        let rs = &q.road_state;
-        digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes),
-            "jam_census": q.road.qim_jam_census(rs),
-            "stuck_census": q.road.qim_stuck_census(rs),
-            "cells": {"mass": rs.cells.iter().map(|x| x.queue.len()).collect::<Vec<_>>(),
-                "entered": rs.cells.iter().map(|x| x.counters[0]).collect::<Vec<_>>(),
-                "exited": rs.cells.iter().map(|x| x.counters[1]).collect::<Vec<_>>(),
-                "speed": rs.cells.iter().map(|x| x.speed).collect::<Vec<_>>(),
-                "pending": rs.cells.iter().map(|x| x.pending.len()).collect::<Vec<_>>()},
-            "totals": rs.totals, "ledger": rs.ledger}));
+        let sha = sha256_hex(&bytes);
+        digests.push(observe_state_digest(&q, &bytes, sha));
     }
     if let Some(o)=observer.as_deref_mut(){o.advance_to(&mut q,end_s,&mut wall)?;}
     else {q.advance(end_s, &mut wall)?;}
@@ -3166,8 +3427,7 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     let bytes = q.encode();
     let encode_check_s = check_started.elapsed().as_secs_f64();
     let final_sha=sha256_hex(&bytes);
-    digests.push(serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": final_sha,
-        "jam_census": q.road.qim_jam_census(&q.road_state), "stuck_census": q.road.qim_stuck_census(&q.road_state)}));
+    digests.push(observe_state_digest(&q, &bytes, final_sha.clone()));
     let mut report = q.report();
     if let Some(o)=observer.as_deref_mut(){o.finish(&mut report,&bytes,&final_sha)?;}
     drop(bytes);
@@ -3288,7 +3548,11 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     if let Some(a) = q.queue_audit.as_ref() { a.finish(&report, &binding)?; }
     if let Some(audit) = q.physics.as_mut() { audit.finish(&binding, &report)?; }
     if let Some(tr) = q.move_trace.as_mut() { tr.finish(&binding, &report)?; }
-    Ok(report)
+    let drain_report = match drain_end_s {
+        Some(target_s) => Some(run_frozen_demand_drain(&mut q, end_s, target_s)?),
+        None => None,
+    };
+    Ok((report, drain_report))
 }
 
 
@@ -3393,7 +3657,7 @@ pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64,
         report["transit_row_orig_cells"] = serde_json::json!(orig_n);
         report["transit_row_parent_links"] = serde_json::json!(parents);
     }
-    report["state_digests"] = serde_json::json!([{"time_s": q.road_state.t, "state_bytes": out.len(), "sha256": sha256_hex(&out)}]);
+    report["state_digests"] = serde_json::json!([observe_state_digest(&q, &out, sha256_hex(&out))]);
     report["timing_s"] = serde_json::json!({"simulation": wall});
     Ok(report)
 }
@@ -3639,6 +3903,8 @@ mod tests {
             physics: None,
             queue_audit: None,
             move_trace: None,
+            drain_active: false,
+            drain_suppressed_releases: 0,
         }
     }
 

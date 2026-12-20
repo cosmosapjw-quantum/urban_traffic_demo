@@ -1,0 +1,12 @@
+import MetroflowQim.Q14
+#print axioms MetroflowQimQ14.atomicRebuild_err_preserves
+#print axioms MetroflowQimQ14.atomicRebuild_ok_advances
+#print axioms MetroflowQimQ14.cache_rejects_stale_generation
+#print axioms MetroflowQimQ14.openInterval_inflates
+#print axioms MetroflowQimQ14.openInterval_mono
+#print axioms MetroflowQimQ14.openInterval_idemp
+#print axioms MetroflowQimQ14.wait_for_cycle_no_first_move
+#print axioms MetroflowQimQ14.pigeonhole_list_sum
+#print axioms MetroflowQimQ14.internal_transfer_preserves_clearance_sum
+#print axioms MetroflowQimQ14.observe_preserves_state
+#print axioms MetroflowQimQ14.busrow_fold_conserves

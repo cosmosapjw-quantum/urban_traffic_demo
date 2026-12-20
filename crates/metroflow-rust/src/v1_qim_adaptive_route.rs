@@ -33,6 +33,18 @@ struct AdaptiveWire {
     #[serde(default, skip_serializing_if = "is_zero_u32")]
     window_switches: u32,
 }
+const ADAPTIVE_PASSAGE_MEMO_LEN: usize = 65_536;
+
+#[derive(Clone, Copy, Default)]
+struct AdaptivePassageMemoSlot {
+    road_ptr: usize,
+    v_bits: u64,
+    elapsed_bits: u64,
+    exit_bits: u64,
+    cell_plus1: u32,
+    class: u8,
+}
+
 pub(crate) struct AdaptiveRouter {
     wire: AdaptiveWire,
     turns: Vec<Vec<usize>>,
@@ -42,6 +54,11 @@ pub(crate) struct AdaptiveRouter {
     spillback: bool,
     trunk_key: Vec<usize>,
     closure_trunk: Vec<bool>,
+    cells_by_head: Vec<Vec<usize>>,
+    cells_head_unmapped: Vec<usize>,
+    costs_buf: Vec<f64>,
+    forbidden_buf: Vec<bool>,
+    passage_memo: Vec<AdaptivePassageMemoSlot>,
     #[cfg(test)]
     overrides: BTreeMap<u64, Vec<f64>>,
 }
@@ -115,6 +132,23 @@ impl AdaptiveRouter {
         } else {
             (Vec::new(), Vec::new(), Vec::new())
         };
+        let num_head_nodes = router
+            .head
+            .iter()
+            .chain(&router.tail)
+            .filter(|&&x| x != u32::MAX)
+            .copied()
+            .max()
+            .map_or(0, |m| m as usize + 1);
+        let mut cells_by_head = vec![Vec::new(); num_head_nodes];
+        let mut cells_head_unmapped = Vec::new();
+        for (v, &head) in router.head.iter().enumerate() {
+            if head == u32::MAX {
+                cells_head_unmapped.push(v);
+            } else {
+                cells_by_head[head as usize].push(v);
+            }
+        }
         Ok(Self {
             wire: AdaptiveWire {
                 memory: InternalState::new(cfg).map_err(bad)?,
@@ -136,6 +170,11 @@ impl AdaptiveRouter {
             spillback,
             trunk_key: Vec::new(),
             closure_trunk: vec![false; n],
+            cells_by_head,
+            cells_head_unmapped,
+            costs_buf: Vec::with_capacity(n),
+            forbidden_buf: Vec::with_capacity(n),
+            passage_memo: Vec::new(),
             #[cfg(test)]
             overrides: BTreeMap::new(),
         })
@@ -194,10 +233,63 @@ impl AdaptiveRouter {
             0.
         }
     }
+    #[inline]
+    fn cached_free_passage(
+        &mut self,
+        road: &V1Road,
+        c: usize,
+        k: usize,
+        v: f64,
+    ) -> CoreResult<(f64, f64)> {
+        let Ok(c32) = u32::try_from(c) else {
+            let p = road.qim_free_passage(c, k, v)?;
+            return Ok((p.elapsed_s, p.exit_speed_m_s));
+        };
+        if c32 == u32::MAX || k > u8::MAX as usize {
+            let p = road.qim_free_passage(c, k, v)?;
+            return Ok((p.elapsed_s, p.exit_speed_m_s));
+        }
+        let road_ptr = road as *const V1Road as usize;
+        let cell_plus1 = c32 + 1;
+        let class_u8 = k as u8;
+        let v_bits = v.to_bits();
+        if self.passage_memo.len() != ADAPTIVE_PASSAGE_MEMO_LEN {
+            self.passage_memo
+                .resize(ADAPTIVE_PASSAGE_MEMO_LEN, AdaptivePassageMemoSlot::default());
+        }
+        let mut h = v_bits
+            ^ ((cell_plus1 as u64) << 32)
+            ^ (class_u8 as u64)
+            ^ (road_ptr as u64).rotate_left(17);
+        h = (h ^ (h >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        h = (h ^ (h >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        let idx = ((h ^ (h >> 31)) as usize) & (ADAPTIVE_PASSAGE_MEMO_LEN - 1);
+        let slot = self.passage_memo[idx];
+        if slot.cell_plus1 == cell_plus1
+            && slot.class == class_u8
+            && slot.v_bits == v_bits
+            && slot.road_ptr == road_ptr
+        {
+            return Ok((
+                f64::from_bits(slot.elapsed_bits),
+                f64::from_bits(slot.exit_bits),
+            ));
+        }
+        let p = road.qim_free_passage(c, k, v)?;
+        self.passage_memo[idx] = AdaptivePassageMemoSlot {
+            road_ptr,
+            v_bits,
+            elapsed_bits: p.elapsed_s.to_bits(),
+            exit_bits: p.exit_speed_m_s.to_bits(),
+            cell_plus1,
+            class: class_u8,
+        };
+        Ok((p.elapsed_s, p.exit_speed_m_s))
+    }
     /// Free characteristic advances to the downstream boundary; a released delay
     /// and any announced closure wait are applied once, followed by the same stop-line projection.
     fn predict_detailed(
-        &self,
+        &mut self,
         road: &V1Road,
         router: &QimRouter,
         path: &[usize],
@@ -207,11 +299,15 @@ impl AdaptiveRouter {
     ) -> CoreResult<(f64, f64, f64)> {
         let (mut at, mut v, mut free, mut vf, mut closure_wait) = (t, speed, 0., speed, 0.);
         for (offset, &c) in path.iter().enumerate() {
-            let pp = road.qim_free_passage(c, k, v)?;
-            let pf = road.qim_free_passage(c, k, vf)?;
-            free += pf.elapsed_s;
-            vf = pf.exit_speed_m_s;
-            at += pp.elapsed_s;
+            let (pp_elapsed, pp_exit) = self.cached_free_passage(road, c, k, v)?;
+            let (pf_elapsed, pf_exit) = if v.to_bits() == vf.to_bits() {
+                (pp_elapsed, pp_exit)
+            } else {
+                self.cached_free_passage(road, c, k, vf)?
+            };
+            free += pf_elapsed;
+            vf = pf_exit;
+            at += pp_elapsed;
             let receiving = path.get(offset + 1)
                 .map_or(&[][..], |&next| router.windows[next].as_slice());
             let observed_wait = self.local_delay(path[0], c);
@@ -219,13 +315,13 @@ impl AdaptiveRouter {
             let crossing = adaptive_movement_open(earliest, &router.windows[c], receiving);
             let cw = crossing - earliest;
             closure_wait += cw;
-            v = road.qim_boundary_speed(k, pp.exit_speed_m_s, observed_wait + cw);
+            v = road.qim_boundary_speed(k, pp_exit, observed_wait + cw);
             at = crossing;
         }
         Ok((at - t, free, closure_wait))
     }
     fn predict(
-        &self,
+        &mut self,
         road: &V1Road,
         router: &QimRouter,
         path: &[usize],
@@ -546,29 +642,37 @@ impl<'a> QimEngine<'a> {
             r.counters[5] += settled as u64;
             found
         } else {
-            let mut costs = router.free.clone();
+            a.costs_buf.clear();
+            a.costs_buf.extend_from_slice(&router.free);
             for &c in &a.support[j] {
-                costs[c] += a.wire.delays[c];
+                a.costs_buf[c] += a.wire.delays[c];
             }
-            let mut forbidden = vec![false; router.cells()];
+            let n_cells = router.cells();
+            a.forbidden_buf.clear();
+            a.forbidden_buf.resize(n_cells, false);
             if let Some(n0) = router.bus_only_from {
-                for slot in forbidden.iter_mut().skip(n0) {
+                for slot in a.forbidden_buf.iter_mut().skip(n0) {
                     *slot = true;
                 }
             }
             for &past in &path[..=k] {
-                for (v, &head) in router.head.iter().enumerate() {
-                    if head == router.tail[past] {
-                        forbidden[v] = true;
+                let tail_node = router.tail[past];
+                if tail_node == u32::MAX {
+                    for &v in &a.cells_head_unmapped {
+                        a.forbidden_buf[v] = true;
+                    }
+                } else if let Some(entering) = a.cells_by_head.get(tail_node as usize) {
+                    for &v in entering {
+                        a.forbidden_buf[v] = true;
                     }
                 }
             }
             let found = frozen_suffix(
                 &a.turns,
-                &costs,
+                &a.costs_buf,
                 j,
                 target_cell,
-                &forbidden,
+                &a.forbidden_buf,
                 &mut a.scratch,
             );
             r.counters[5] += a.scratch.last_search_work().0;
@@ -614,8 +718,10 @@ impl<'a> QimEngine<'a> {
             .map_or(tag, |x| x.orig_tag);
         let mut selected = tag;
         if accepted && fits {
-            let mut full = path[..k].to_vec();
+            let mut full = Vec::with_capacity(k + new_path.len());
+            full.extend_from_slice(&path[..k]);
             full.extend_from_slice(&new_path);
+            drop(ext);
             selected = self.route_intern(full, class, orig);
             let r = self.route.as_mut().unwrap();
             let a = r.adaptive.as_mut().unwrap();
@@ -643,7 +749,16 @@ impl<'a> QimEngine<'a> {
                 a.wire.memory.accept_switch(id, t, selected).map_err(bad)?;
                 tr.enroute += 1;
                 r.counters[4] += 1;
-                self.road_state.cells[j].queue[slot.unwrap()].tag = selected;
+                let q_slot = slot.unwrap();
+                let old_atom = self.road_state.cells[j].queue[q_slot];
+                self.road_state.cells[j].queue[q_slot].tag = selected;
+                self.step_scratch.cg_scratch.on_in_place_tag_switch(
+                    self.road,
+                    &mut self.road_state,
+                    j,
+                    &old_atom,
+                    selected,
+                );
             }
             tr.last_switch = t;
             self.vtrips[id as usize].tag = selected;
@@ -672,37 +787,31 @@ impl<'a> QimEngine<'a> {
                 a.wire.decisions[0] += 1;
             }
         }
-        let mut meta = None;
-        if let Some(probe) = self
+        if self
             .route
             .as_ref()
-            .unwrap()
-            .probes
-            .as_ref()
-            .filter(|p| p.wants(t, reason == "switched"))
+            .and_then(|r| r.probes.as_ref())
+            .is_some_and(|p| p.wants(t, reason == "switched"))
         {
-            meta = Some((
-                probe.records.len(),
-                serde_json::json!({"phase":if departure{"offer"}else{"link_entry"},"current_cell":j,
+            let planned_owned = self.road.qim_path_ext(&self.road_state.extra_routes, tag)[k..].to_vec();
+            let slot = self.route.as_ref().unwrap().probes.as_ref().unwrap().records.len();
+            let metadata = serde_json::json!({"phase":if departure{"offer"}else{"link_entry"},"current_cell":j,
                 "current_offset":k,"entry_speed_m_s":speed,"activity":activity,"released_at_s":self.route.as_ref().unwrap().adaptive.as_ref().unwrap().wire.source.map(|s|s+cfg.latency_s),"prepared_source_s":self.route.as_ref().unwrap().adaptive.as_ref().unwrap().wire.source,
                 "source_kind":if self.route.as_ref().unwrap().adaptive.as_ref().unwrap().wire.source.is_some() {"released"}else{"static_prior"},
-                "available_delay_s":self.route.as_ref().unwrap().adaptive.as_ref().unwrap().wire.delays[j],"current_tag":tag}),
-            ));
-        }
-        self.record_route_probe(RouteProbeEvent {
-            id,
-            t,
-            information_t,
-            planned_tag: tag,
-            selected_tag: selected,
-            planned: &path[k..],
-            planned_cost: old,
-            planned_delay: (old - free).max(0.),
-            candidate: Some((new, &new_path)),
-            need,
-            decision: reason,
-        });
-        if let Some((slot, metadata)) = meta {
+                "available_delay_s":self.route.as_ref().unwrap().adaptive.as_ref().unwrap().wire.delays[j],"current_tag":tag});
+            self.record_route_probe(RouteProbeEvent {
+                id,
+                t,
+                information_t,
+                planned_tag: tag,
+                selected_tag: selected,
+                planned: &planned_owned,
+                planned_cost: old,
+                planned_delay: (old - free).max(0.),
+                candidate: Some((new, &new_path)),
+                need,
+                decision: reason,
+            });
             if let Some(record) = self
                 .route
                 .as_mut()

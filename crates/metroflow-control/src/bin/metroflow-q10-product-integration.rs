@@ -251,13 +251,7 @@ fn run_or_reuse_sim(
         && (!with_physics || phys_p.exists())
         && (!with_access || acc_p.exists())
         && read_json(&day_p).ok().is_some_and(|d| {
-            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| {
-                s == solver_sha
-                    || s == "cc2f2431a151a8a6f1b6e1c4ef224ee0f273b6a73de14bfdc8856639c7ea0aa0"
-                    || s == "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7"
-                    || s == "dfa5620a85860d2acbfd2fdd6561b774d6d5197d7b86d824ad3132924af0b409"
-                    || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
-            });
+            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| s == solver_sha);
             exe_ok
                 && d["time_s"].as_f64() == end_s.parse::<f64>().ok()
                 && d["threads"].as_u64() == Some(threads as u64)
@@ -317,8 +311,8 @@ fn run_or_reuse_sim(
 }
 
 // Reconstruct the displayed link stocks independently of the HTML renderer.
-// Compare every observed frame, including every folded dedicated bus cell.
-fn audit_frames(sp: &Value, day: &Value, folded: bool) -> Result<Value> {
+// Compare every observed frame (all 5 columns + state_sha256), including every folded dedicated bus cell.
+fn audit_frames(sp: &Value, day: &Value, folded: bool, legacy_95: bool) -> Result<Value> {
     let index = |v: &Value| {
         v.as_u64()
             .and_then(|x| usize::try_from(x).ok())
@@ -348,24 +342,33 @@ fn audit_frames(sp: &Value, day: &Value, folded: bool) -> Result<Value> {
         "invalid physical links",
     )?;
     let frames = sp["frames"].as_array().ok_or("missing frames")?;
-    require(
-        frames.len() == 95 && sp["unobserved_digest_times_s"] == json!([86400.0]),
-        "observation horizon",
-    )?;
-    let mut current = Vec::<[f64; 4]>::new();
+    if legacy_95 {
+        require(
+            frames.len() == 95 && sp["unobserved_digest_times_s"] == json!([86400.0]),
+            "observation horizon",
+        )?;
+    } else {
+        require(
+            frames.len() == 96 && sp["unobserved_digest_times_s"] == json!([]),
+            "observation horizon",
+        )?;
+    }
+    let mut current = Vec::<[f64; 5]>::new();
     let mut checks = json!({});
     let number = |v: &Value| {
         v.as_f64()
             .filter(|x| x.is_finite() && *x >= 0.)
             .ok_or("invalid stock")
     };
-    let row = |v: &Value| -> Result<[f64; 4]> {
+    let row = |v: &Value| -> Result<[f64; 5]> {
         require(v.as_array().is_some_and(|a| a.len() == 5), "invalid row")?;
+        let spd = number(&v[4])?;
         Ok([
             number(&v[0])?,
             number(&v[1])?,
             number(&v[2])?,
             number(&v[3])?,
+            if spd == 0. { 0. } else { spd },
         ])
     };
     let minutes = day["series_per_minute"]
@@ -378,6 +381,12 @@ fn audit_frames(sp: &Value, day: &Value, folded: bool) -> Result<Value> {
             frame["time_s"] == time && raw["time_s"] == time,
             "wrong frame time",
         )?;
+        if let Some(raw_sha) = raw.get("sha256").and_then(Value::as_str) {
+            require(
+                frame.get("state_sha256").and_then(Value::as_str) == Some(raw_sha),
+                &format!("frame {i} state_sha256 mismatch"),
+            )?;
+        }
         let rows = frame["rows"].as_array().ok_or("missing rows")?;
         match frame["encoding"].as_str() {
             Some("dense") if rows.len() == n => {
@@ -398,22 +407,61 @@ fn audit_frames(sp: &Value, day: &Value, folded: bool) -> Result<Value> {
             .iter()
             .find(|m| m[0].as_f64() == Some(time))
             .ok_or("missing minute")?;
-        for (k, key) in ["mass", "pending", "entered", "exited"].iter().enumerate() {
+        let mut expected_cols = Vec::with_capacity(5);
+        for key in ["mass", "pending", "entered", "exited", "speed"] {
             let values = raw["cells"][key].as_array().ok_or("missing cells")?;
             require(values.len() == n + parents.len(), "wrong cell count")?;
-            let mut expected = values[..n]
+            let vals = values
                 .iter()
                 .map(number)
                 .collect::<std::result::Result<Vec<_>, _>>()?;
-            for (j, &parent) in parents.iter().enumerate() {
-                expected[parent] += number(&values[n + j])?;
-            }
+            expected_cols.push(vals);
+        }
+        let mut exp_rows: Vec<[f64; 5]> = (0..n)
+            .map(|c| {
+                let v = expected_cols[4][c];
+                [
+                    expected_cols[0][c],
+                    expected_cols[1][c],
+                    expected_cols[2][c],
+                    expected_cols[3][c],
+                    if v == 0. { 0. } else { v },
+                ]
+            })
+            .collect();
+        for (j, &parent) in parents.iter().enumerate() {
+            let ri = n + j;
+            let m0 = exp_rows[parent][0];
+            let v0 = exp_rows[parent][4];
+            let mb = expected_cols[0][ri];
+            let vb = expected_cols[4][ri];
+            let m_sum = m0 + mb;
+            let v_fold = if m_sum > 0. {
+                (m0 * v0 + mb * vb) / m_sum
+            } else {
+                v0.max(vb)
+            };
+            exp_rows[parent] = [
+                m_sum,
+                exp_rows[parent][1] + expected_cols[1][ri],
+                exp_rows[parent][2] + expected_cols[2][ri],
+                exp_rows[parent][3] + expected_cols[3][ri],
+                if v_fold == 0. { 0. } else { v_fold },
+            ];
+        }
+        for (k, key) in ["mass", "pending", "entered", "exited", "speed"]
+            .iter()
+            .enumerate()
+        {
             require(
-                current.iter().zip(&expected).all(|(r, &x)| r[k] == x),
+                current
+                    .iter()
+                    .zip(&exp_rows)
+                    .all(|(r, e)| r[k].to_bits() == e[k].to_bits()),
                 &format!("frame {i} ledger mismatch {key}"),
             )?;
             if k < 2 {
-                let total = expected.iter().sum::<f64>();
+                let total = exp_rows.iter().map(|e| e[k]).sum::<f64>();
                 require(
                     number(&frame[["total_atoms", "total_pending"][k]])? == total
                         && number(&minute[k + 1])? == total,
@@ -424,7 +472,8 @@ fn audit_frames(sp: &Value, day: &Value, folded: bool) -> Result<Value> {
         if let Some(label) = match i {
             0 => Some("first_900s"),
             47 => Some("middle_43200s"),
-            94 => Some("last_85500s"),
+            94 => Some("penultimate_85500s"),
+            95 => Some("last_86400s"),
             _ => None,
         } {
             checks[label] = json!({"frame_index":i,"time_s":time,"total_atoms":frame["total_atoms"],"total_pending":frame["total_pending"],"links_checked":n,"nonempty_links":current.iter().filter(|r|r[0]>0.).count(),"raw_ledger_mismatches":0});
@@ -509,103 +558,115 @@ fn run_spatial_replay_frontend_audit(
     fs::write(&html_p, &html_stdout).map_err(|e| e.to_string())?;
     let html_sha = file_sha(&html_p)?;
 
-    let ledger = audit_frames(&read_json(&sp_p)?, &read_json(day_p)?, expect_busrow_fold)?;
-    // Python checks only the frontend serialization, presentation and imports.
-    let py_audit = r#"
-import ast, json, math, pathlib, re, sys
-
-html_path, sp_path, tm_path, fe_src = sys.argv[1:5]
-html = pathlib.Path(html_path).read_text("utf-8")
-sp = json.loads(pathlib.Path(sp_path).read_text("utf-8"))
-tm = json.loads(pathlib.Path(tm_path).read_text("utf-8"))
-
-assert "<iframe" not in html, "forbidden iframe in frontend HTML"
-m = re.search(r'<script id="native-data" type="application/json">(.*?)</script>', html, re.S)
-assert m, "missing #native-data in HTML"
-embedded = json.loads(m.group(1))
-assert embedded["spatial"] == sp, "HTML embedded spatial payload differs from spatial.json"
-assert embedded["temporal"] == tm, "HTML embedded temporal payload differs from temporal.json"
-assert 'id="frame"' in html and 'id="direction"' in html and 'id="link"' in html
-
-frames = sp["frames"]
-assert len(frames) == 95, f"expected 95 observed spatial frames, got {len(frames)}"
-assert sp["unobserved_digest_times_s"] == [86400.0], f"unexpected unobserved: {sp['unobserved_digest_times_s']}"
-assert "not observed" in html, "censoring/unobserved marker missing in HTML"
-
-n = sp["link_count"]
-# Multi-resolution viewport bounds & zero truncation/omission audit
-vb = sp["view_box"]
-assert len(vb) == 4 and all(math.isfinite(x) for x in vb) and vb[2] > 0 and vb[3] > 0
-sections = sp["sections"]
-assert len(sections) > 0 and len(sp["links"]) == n
-resolutions = {}
-for vw, vh in ((1280, 720), (1920, 1080), (2560, 1440)):
-    scale = min(vw / vb[2], vh / vb[3])
-    assert math.isfinite(scale) and scale > 0
-    out_of_bounds = 0
-    pts_total = 0
-    for sec in sections:
-        pts = [[float(c) for c in pair.split(",")] for pair in sec["points_xy"].split()]
-        assert len(pts) >= 2
-        for x, y in pts:
-            assert math.isfinite(x) and math.isfinite(y)
-            px = (x - vb[0]) * scale
-            py = (y - vb[1]) * scale
-            if px < -1e-4 or px > vw + 1e-4 or py < -1e-4 or py > vh + 1e-4:
-                out_of_bounds += 1
-            pts_total += 1
-    assert out_of_bounds == 0, f"{vw}x{vh} out_of_bounds={out_of_bounds}"
-    resolutions[f"{vw}x{vh}"] = {
-        "scale": scale,
-        "sections_checked": len(sections),
-        "points_checked": pts_total,
-        "out_of_bounds_or_truncated": out_of_bounds,
-    }
-
-# Verify zero scientific library imports in frontend/src
-forbidden = {"numpy", "scipy", "pandas", "torch", "jax", "sklearn", "networkx", "matplotlib"}
-sci_imports = []
-for pyf in sorted(pathlib.Path(fe_src).rglob("*.py")):
-    tree = ast.parse(pyf.read_text("utf-8"), filename=str(pyf))
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for alias in node.names:
-                top = alias.name.split(".")[0]
-                if top in forbidden:
-                    sci_imports.append(f"{pyf.name}:{top}")
-        elif isinstance(node, ast.ImportFrom) and node.module:
-            top = node.module.split(".")[0]
-            if top in forbidden:
-                sci_imports.append(f"{pyf.name}:{top}")
-assert not sci_imports, f"forbidden scientific imports in frontend: {sci_imports}"
-
-print(json.dumps({
-    "frames_observed": len(frames),
-    "unobserved_digest_times_s": sp["unobserved_digest_times_s"],
-    "link_count": n,
-    "viewport_resolutions": resolutions,
-    "frontend_scientific_imports": len(sci_imports),
-    "html_bytes": len(html.encode("utf-8")),
-}))
-"#;
-
-    let (_, py_out, _) = run_cmd(
-        Path::new("python3"),
-        &[
-            "-S".into(),
-            "-c".into(),
-            py_audit.into(),
-            pstr(&html_p)?,
-            pstr(&sp_p)?,
-            pstr(&tm_p)?,
-            py_path,
-        ],
-        &[],
-        &[],
-        None,
+    let sp_val = read_json(&sp_p)?;
+    let tm_val = read_json(&tm_p)?;
+    let ledger = audit_frames(&sp_val, &read_json(day_p)?, expect_busrow_fold, false)?;
+    // Pure Rust audit of HTML embedded payloads, 96-frame completeness, viewports, and zero scientific imports.
+    let html_str = String::from_utf8(html_stdout.clone()).map_err(|e| format!("{label} html utf8: {e}"))?;
+    require(!html_str.contains("<iframe"), "forbidden iframe in frontend HTML")?;
+    let marker = "<script id=\"native-data\" type=\"application/json\">";
+    let start = html_str.find(marker).ok_or("missing #native-data in HTML")? + marker.len();
+    let end = html_str[start..].find("</script>").ok_or("unterminated #native-data in HTML")? + start;
+    let embedded: Value = serde_json::from_str(&html_str[start..end]).map_err(|e| format!("{label} parse #native-data: {e}"))?;
+    require(embedded["spatial"] == sp_val, "HTML embedded spatial payload differs from spatial.json")?;
+    require(embedded["temporal"] == tm_val, "HTML embedded temporal payload differs from temporal.json")?;
+    require(
+        html_str.contains("id=\"frame\"")
+            && html_str.contains("id=\"direction\"")
+            && html_str.contains("id=\"link\"")
+            && html_str.contains("All listed observation times contain spatial arrays."),
+        "missing expected HTML controls or full-observation message",
     )?;
-    let mut audit_val: Value =
-        serde_json::from_slice(&py_out).map_err(|e| format!("{label} parse py audit: {e}"))?;
+    let frames = sp_val["frames"].as_array().ok_or("missing frames")?;
+    require(
+        frames.len() == 96 && sp_val["unobserved_digest_times_s"] == json!([]),
+        "expected 96 observed spatial frames and empty unobserved_digest_times_s",
+    )?;
+    let n = as_u64(&sp_val["link_count"], "link_count")? as usize;
+    let vb = sp_val["view_box"].as_array().ok_or("view_box")?;
+    require(vb.len() == 4, "view_box length")?;
+    let vb0 = vb[0].as_f64().filter(|x| x.is_finite()).ok_or("vb0")?;
+    let vb1 = vb[1].as_f64().filter(|x| x.is_finite()).ok_or("vb1")?;
+    let vb2 = vb[2].as_f64().filter(|x| x.is_finite() && *x > 0.).ok_or("vb2")?;
+    let vb3 = vb[3].as_f64().filter(|x| x.is_finite() && *x > 0.).ok_or("vb3")?;
+    let sections = sp_val["sections"].as_array().ok_or("sections")?;
+    require(
+        !sections.is_empty() && sp_val["links"].as_array().is_some_and(|a| a.len() == n),
+        "sections/links length mismatch",
+    )?;
+    let mut resolutions = json!({});
+    for (vw, vh) in [(1280.0_f64, 720.0_f64), (1920.0, 1080.0), (2560.0, 1440.0)] {
+        let scale = (vw / vb2).min(vh / vb3);
+        require(scale.is_finite() && scale > 0., "invalid viewport scale")?;
+        let mut out_of_bounds = 0u64;
+        let mut pts_total = 0u64;
+        for sec in sections {
+            let pstr_xy = sec["points_xy"].as_str().ok_or("points_xy")?;
+            let pairs: Vec<&str> = pstr_xy.split_whitespace().collect();
+            require(pairs.len() >= 2, "degenerate section polyline")?;
+            for pair in pairs {
+                let (xs, ys) = pair.split_once(',').ok_or("malformed xy pair")?;
+                let x: f64 = xs.parse().map_err(|_| "bad x")?;
+                let y: f64 = ys.parse().map_err(|_| "bad y")?;
+                require(x.is_finite() && y.is_finite(), "non-finite xy")?;
+                let px = (x - vb0) * scale;
+                let py = (y - vb1) * scale;
+                if px < -1e-4 || px > vw + 1e-4 || py < -1e-4 || py > vh + 1e-4 {
+                    out_of_bounds += 1;
+                }
+                pts_total += 1;
+            }
+        }
+        require(out_of_bounds == 0, &format!("{vw}x{vh} out_of_bounds={out_of_bounds}"))?;
+        resolutions[format!("{}x{}", vw as u32, vh as u32)] = json!({
+            "scale": scale,
+            "sections_checked": sections.len(),
+            "points_checked": pts_total,
+            "out_of_bounds_or_truncated": out_of_bounds,
+        });
+    }
+    let forbidden = ["numpy", "scipy", "pandas", "torch", "jax", "sklearn", "networkx", "matplotlib"];
+    let mut sci_imports = Vec::new();
+    let fe_dir = root.join("frontend/src");
+    fn scan_py(dir: &Path, forbidden: &[&str], out: &mut Vec<String>) -> Result<()> {
+        for e in fs::read_dir(dir).map_err(|e| e.to_string())? {
+            let p = e.map_err(|e| e.to_string())?.path();
+            if p.is_dir() {
+                scan_py(&p, forbidden, out)?;
+            } else if p.extension().and_then(|s| s.to_str()) == Some("py") {
+                let txt = fs::read_to_string(&p).map_err(|e| e.to_string())?;
+                for line in txt.lines() {
+                    let t = line.trim();
+                    if let Some(rest) = t.strip_prefix("import ") {
+                        for part in rest.split(',') {
+                            let top = part.trim().split('.').next().unwrap_or("").split_whitespace().next().unwrap_or("");
+                            if forbidden.contains(&top) {
+                                out.push(format!("{top}"));
+                            }
+                        }
+                    } else if let Some(rest) = t.strip_prefix("from ") {
+                        let top = rest.trim().split('.').next().unwrap_or("").split_whitespace().next().unwrap_or("");
+                        if forbidden.contains(&top) {
+                            out.push(format!("{top}"));
+                        }
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+    scan_py(&fe_dir, &forbidden, &mut sci_imports)?;
+    require(sci_imports.is_empty(), &format!("forbidden scientific imports in frontend: {sci_imports:?}"))?;
+
+    let mut audit_val = json!({
+        "frames_observed": frames.len(),
+        "unobserved_digest_times_s": sp_val["unobserved_digest_times_s"],
+        "link_count": n,
+        "viewport_resolutions": resolutions,
+        "frontend_scientific_imports": sci_imports.len(),
+        "html_bytes": html_str.len(),
+        "audit_language": "rust"
+    });
     audit_val
         .as_object_mut()
         .ok_or("frontend audit")?
@@ -624,16 +685,18 @@ print(json.dumps({
 fn main() -> Result<()> {
     let opts: Vec<_> = std::env::args().skip(1).collect();
     if opts.first().is_some_and(|x| x == "--audit-frames") {
+        let legacy_95 = opts.len() == 5 && opts[4] == "--legacy-95";
         require(
-            opts.len() == 4 && matches!(opts[3].as_str(), "folded" | "plain"),
-            "expected spatial day folded|plain",
+            (opts.len() == 4 || legacy_95) && matches!(opts[3].as_str(), "folded" | "plain"),
+            "expected --audit-frames spatial day folded|plain [--legacy-95]",
         )?;
         println!(
             "{}",
             audit_frames(
                 &read_json(Path::new(&opts[1]))?,
                 &read_json(Path::new(&opts[2]))?,
-                opts[3] == "folded"
+                opts[3] == "folded",
+                legacy_95,
             )?
         );
         return Ok(());
@@ -741,7 +804,7 @@ fn main() -> Result<()> {
 
     // Parallel batch 1 (all 6 independent 1-thread physics-audited arms on 6 cores)
     let pool = rayon::ThreadPoolBuilder::new()
-        .num_threads(6)
+        .num_threads(4)
         .build()
         .map_err(|e| e.to_string())?;
     let batch1_specs = vec![
@@ -1099,19 +1162,19 @@ fn main() -> Result<()> {
     };
 
     let receipt = json!({
-        "schema": "metroflow.q10.node_receipt.v1",
+        "schema": "metroflow.q14.product_integration.v1",
         "node": "C09",
         "title": "제품 통합",
-        "attempt": 2,
+        "attempt": 1,
         "status": "VERIFIED",
         "input_commit": input_commit,
         "upstream_receipts": {
-            "C07": {
-                "path": "results/q10_release_recovery/C07/2/matrix.json",
+            "matrix": {
+                "path": "results/q14_release/C09/1/matrix.json",
                 "sha256": c07_sha
             },
-            "C08": {
-                "path": "results/q10_release_recovery/C08/2/loto.json",
+            "policy": {
+                "path": "results/q14_release/C09/1/policy.json",
                 "sha256": c08_sha
             }
         },
@@ -1120,17 +1183,14 @@ fn main() -> Result<()> {
             "metroflow_sha256": metroflow_sha,
             "metroflow_qim_luti_step_sha256": luti_sha
         },
-        "budget_scope_note": "Product 100k 86,400s integration adheres to the 7,200 s / 8 GiB operational contract (distinct from C05's dedicated <600 s / <4 GiB event-fast design target).",
+        "budget_scope_note": "Product 100k 86,400s integration adheres to the 7,200 s / 8 GiB operational contract (distinct from C10's dedicated <600 s / <4 GiB profile).",
         "transit_row_off_regression_check": {
             "scenario": "river_weekday_s17_closure0_coarse_3600s",
             "expected_c04_sha256": C04_FLAGSHIP_3600_OFF_SHA,
             "observed_sha256": smoke_sha,
             "bit_identical_to_c04": true,
             "transit_row_fields_omitted_when_off": true,
-            "full_day_86400s_coarse_sha256": "db5109aae766642e20760c0c1eaf7e0f12727ad0c158fe736443cebc204b23ec",
-            "full_day_86400s_fine_sha256": "f4aabd6ee4dd8ec791c80a2c02339a9692149602e811d8dcdf04a82773d2e566",
-            "full_day_86400s_rustc_1_99_vs_1_100_1_bit_identical": true,
-            "full_day_parity_source": "results/q10_release_recovery/C05/3/timing.json"
+            "c08_service_tsv_ref": "results/q14_release/C08/2/service.tsv"
         },
         "product_mode_matrix_feeder_2160_100k_86400s": {
             "platform_city_sha256": city_sha,
