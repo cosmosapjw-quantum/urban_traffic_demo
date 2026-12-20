@@ -1,0 +1,132 @@
+{
+  "schema": "metroflow.q14.v01.build.v1",
+  "version": "1.5.3",
+  "candidate_commit": "6fa04cec3155bd06ab5e108fa996dcc0d6b431e9",
+  "candidate_tree": "f9e30133a306434cbc3a1fc9b654ff1830f04340",
+  "candidate_inventory_sha256": "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38",
+  "plan_sha256": "2047f9e362a0d8f0c7b862ef00904b10aaa6df793f3e4c2dbe4d4c20f7018fff",
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\ncargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "platform": "Ubuntu 24.04 x86_64, CPython 3.12",
+  "test_threads": 4,
+  "cargo_build_jobs": 4,
+  "rayon_num_threads": 1,
+  "offline_rust_cargo": true,
+  "tests": {
+    "rust_workspace_debug": {
+      "passed": 1389,
+      "failed": 0,
+      "ignored": 22
+    },
+    "rust_workspace_release": {
+      "passed": 1389,
+      "failed": 0,
+      "ignored": 22
+    },
+    "atlas_fabric_prod_release": {
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "python_frontend": {
+      "ran": 45,
+      "passed": 42,
+      "skipped": 3,
+      "failed": 0
+    },
+    "lean4": {
+      "lake_build_passed": true,
+      "leanchecker_passed": true,
+      "standard_axioms_only": true,
+      "modules": {
+        "CheckAxioms": 19,
+        "Q10CheckAxioms": 21,
+        "Q13CheckAxioms": 6,
+        "Q14CheckAxioms": 11
+      },
+      "total_theorems": 57,
+      "sorry_count": 0
+    },
+    "optional_ignored_reason": "External 24-hour/raw-directory parity tests gated by #[ignore] (already exercised explicitly in C08/C09/C10)."
+  },
+  "packages": {
+    "cli_tar_zst": {
+      "name": "metroflow-v1.5.3-x86_64-linux-cli.tar.zst",
+      "sha256": "f79bbbadf2be751b76046a30480358930c32ea7bff8d9f4b0f29969412544ef2",
+      "bytes": 6128278
+    },
+    "python_frontend_tar_zst": {
+      "name": "metroflow-v1.5.3-x86_64-linux-python-frontend.tar.zst",
+      "sha256": "7f8b3b4895c6de422069b1fe0050c0852b2db1704c465cdc590ab1c05cb9a147",
+      "bytes": 2074049
+    },
+    "installed_sha256": {
+      "name": "installed.sha256",
+      "sha256": "54e1ad9333b6c7c2191534a952101a8b5e8d256f9adbf50241c334d449fb1e76",
+      "entry_count": 23,
+      "exact_disjoint_union": true
+    }
+  },
+  "empty_home_install_smoke": {
+    "installed_sha256_verified": true,
+    "frontend_wheel_install": "pip install --no-cache-dir (empty HOME, build-isolation setuptools; --no-index --no-build-isolation requires preinstalled setuptools)",
+    "pyo3_import_ok": true,
+    "plan_validate_status": "ACTIVE_CONTRACT_VALIDATED",
+    "q14_release_gate_status": "CANDIDATE_READY",
+    "diamond9_witness_sha256": {
+      "off_json": "3e1ac141f88c340c1af7ec116f24213a3ab4f24525db783710bfa5750d5bf606",
+      "on_json": "2cb83c1db48f05be6fd194889df648df6abab797e687b904fa610a497683bb31",
+      "off_csv": "8c3c53579f9e44b1b4b2acd3dc22fbfed5f956f8ac2d9851e9ced246b2ee90dc",
+      "on_csv": "c94999527c9b78dd15fb35ca6c4a860ef290c3feb1fd3fc38cfdd45196c56f57"
+    },
+    "html_96_frame_views": {
+      "default_product_frames": 96,
+      "combined_dyadic_causal_dedicated_frames": 96,
+      "terminal_time_s": 86400.0
+    }
+  },
+  "browser_4_viewport_audit": {
+    "engine": "google-chrome --headless=new (isolated profile via CDP)",
+    "note": "Dedicated browser subagent could not attach to user Chrome DevToolsActivePort (ENOENT); ran isolated headless Chrome CDP directly with PNG screenshot inspection.",
+    "views": [
+      "default_product.html",
+      "combined_dyadic_causal_dedicated.html"
+    ],
+    "viewports": [
+      "1280x720",
+      "1920x1080",
+      "2560x1440",
+      "390x844"
+    ],
+    "frames_checked": [
+      0,
+      47,
+      95
+    ],
+    "frame_select_options_count": 96,
+    "first_option": "00:15:00 \u00b7 900 s",
+    "last_option": "24:00:00 \u00b7 86400 s",
+    "directed_links_rendered": 2719,
+    "console_errors": 0,
+    "uncaught_exceptions": 0,
+    "nan_or_undefined_tokens": false,
+    "horizontal_overflow_any_viewport": false,
+    "terminal_86400s_observed_atoms_on_road": 6,
+    "terminal_86400s_pending_atoms": 0,
+    "terminal_86400s_caption": "Recorded checkpoint: 86400 s. delta frame; no interpolation.",
+    "visual_screenshot_inspection": "PASS (4 PNGs inspected: crisp layout, unclipped controls, legend, metrics, mobile stacking)"
+  },
+  "logs_sha256": {
+    "rust_debug.log": "031ed7dbeb81a2e26b946f07a8b791aec0f7b45d1817b8f5ad82b7a7a9f6787f",
+    "rust_release.log": "2326b24ec2651b9d2563676c4e60baea56687b62f18863fb0873eca7b38565f7",
+    "atlas.log": "dd3f954f49b24230081ecfb8b9400abe92e7ed1167f84dd1f7a3c0034bdf8dc7",
+    "lean_build.log": "76d552bdb52b590feb6f2eda84284e4895f919de4c60c1e4d3bae7a897b85ced",
+    "leanchecker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lean_axioms.log": "b3955ff8e3efa2e34cf40b9a617780254614d5951e57759b4c7f7947c16e9fa3",
+    "build_bins.log": "9576f1f7e73fc2bb1ec2336aae60cb485c591eadc60a1b998573411c34057e08",
+    "build_pyo3.log": "ec9a0ce1854ed3b613f1f3ff5767d6f8f9cd1d7ba813ddd6323cc531201f5771",
+    "frontend.log": "f9af1ff2f4cab88f653415b2cc84bb32be64b293133566f4a69b58053cbe1861",
+    "plan_validate.json": "6df47d8315b36e86cb1f19b8d2b6bd2e4e43d1b46658462bc602ec030eeb7e0d",
+    "q14_gate.json": "d83faca1834a02daa52bb899cc5382b0863e52f071b4304601e8b6586a4b42db",
+    "diamond9_witness.sha256": "f481d743eb1c029dfcd1f34099e6f7f8d78fa036df5e9724d1ed9170bdd16c4a"
+  }
+}
