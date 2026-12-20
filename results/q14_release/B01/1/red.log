@@ -1,0 +1,110 @@
+# raw_debug_log_sha256=6bf9ec76f8c4ba94f2ec4269cc43ad50aab27a195d7c67ac66be33aed7d3d9a2
+# raw_release_log_sha256=25c34050a1ba4c743172a5679db7c3d4de5a0e84dc2672c45d9151ac747c7993
+=== B01 DEBUG ===
+$CARGO_SHARED_TARGET pins 0
+   Compiling metroflow-control v0.1.0 ($TMP_V152/crates/metroflow-control)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.98s
+     Running tests/metroflow_boundary.rs ($CARGO_SHARED_TARGET
+
+running 2 tests
+test batch_certificate_must_contain_the_feasible_minimum ... choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448
+ok
+test replay_matches_independent_four_path_enumeration ... choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/metroflow_q13_audit.rs ($CARGO_SHARED_TARGET
+
+running 3 tests
+test changing_public_closures_must_not_leave_a_stale_certificate ... cached all_fifo=true, direct=103, detour=62
+status=Exact interval=[103,103]
+
+thread 'changing_public_closures_must_not_leave_a_stale_certificate' (3390460) panicked at crates/metroflow-control/tests/metroflow_q13_audit.rs:72:5:
+certificate excludes a feasible optimum
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test consistent_closure_boundary_across_public_replays ... legacy entry=60.00000000000000000, compiled entry=59.99999999999999289, legacy cost=60, compiled cost=160
+status=Exact interval=[160,160]
+
+thread 'consistent_closure_boundary_across_public_replays' (3390485) panicked at crates/metroflow-control/tests/metroflow_q13_audit.rs:42:5:
+assertion `left == right` failed: public replay APIs disagree on the same feasible path
+  left: 60.0
+ right: 160.0
+FAILED
+test rebuilt_graph_control ... status=Exact interval=[62,62]
+ok
+
+failures:
+
+failures:
+    changing_public_closures_must_not_leave_a_stale_certificate
+    consistent_closure_boundary_across_public_replays
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --test metroflow_q13_audit`
+error: 1 target failed:
+    `-p metroflow-control --test metroflow_q13_audit`
+DEBUG_RC=101
+=== B01 RELEASE ===
+$CARGO_SHARED_TARGET pins 0
+   Compiling metroflow-control v0.1.0 ($TMP_V152/crates/metroflow-control)
+    Finished `release` profile [optimized] target(s) in 18.83s
+     Running tests/metroflow_boundary.rs ($CARGO_SHARED_TARGET
+
+running 2 tests
+test batch_certificate_must_contain_the_feasible_minimum ... choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+status=Exact returned=[76.49999999985448, 76.49999999985448] four_path_min=76.49999999985448
+ok
+test replay_matches_independent_four_path_enumeration ... choices=(1,4) target_entry=39600.00000000000000000 cost=130.49999999989813659
+choices=(1,5) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,4) target_entry=39601.00000000000000000 cost=131.49999999989813659
+choices=(2,5) target_entry=39599.99999999995634425 cost=76.49999999985448085
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/metroflow_q13_audit.rs ($CARGO_SHARED_TARGET
+
+running 3 tests
+test changing_public_closures_must_not_leave_a_stale_certificate ... cached all_fifo=true, direct=103, detour=62
+status=Exact interval=[103,103]
+
+thread 'changing_public_closures_must_not_leave_a_stale_certificate' (3393181) panicked at crates/metroflow-control/tests/metroflow_q13_audit.rs:72:5:
+certificate excludes a feasible optimum
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test consistent_closure_boundary_across_public_replays ... legacy entry=60.00000000000000000, compiled entry=59.99999999999999289, legacy cost=60, compiled cost=160
+status=Exact interval=[160,160]
+
+thread 'consistent_closure_boundary_across_public_replays' (3393206) panicked at crates/metroflow-control/tests/metroflow_q13_audit.rs:42:5:
+assertion `left == right` failed: public replay APIs disagree on the same feasible path
+  left: 60.0
+ right: 160.0
+FAILED
+test rebuilt_graph_control ... status=Exact interval=[62,62]
+ok
+
+failures:
+
+failures:
+    changing_public_closures_must_not_leave_a_stale_certificate
+    consistent_closure_boundary_across_public_replays
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p metroflow-control --test metroflow_q13_audit`
+error: 1 target failed:
+    `-p metroflow-control --test metroflow_q13_audit`
+RELEASE_RC=101
