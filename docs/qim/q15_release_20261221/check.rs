@@ -51,7 +51,7 @@ fn graph<'a>(s: &'a str, notes: &str) -> Res<Vec<Node<'a>>> {
         result.iter().map(|n| n.id).eq(IDS.split_whitespace()),
         "unexpected node list",
     )?;
-    let parents = "- B00 B00 B00 B01 B01 R01,R02 B02 R04 R05 B03 B03 R03,R06,R07,R08 R09 R10 C01 C01 C02,C03 C01 C05 C01 C04,C06,C07 C08 C09 C10 V01 V02 V03 P01 P02";
+    let parents = "- B00 B00 B00 B01 B01 R01,R02 B02 R04 R05 B03 R02,R07 R03,R06,R07,R08 R09 R10 C01 C01 C02,C03 C03 C05 C03 C04,C06,C07 C08 C09 C10 V01 V02 V03 P01 P02";
     need(
         result
             .iter()
@@ -94,6 +94,10 @@ fn graph<'a>(s: &'a str, notes: &str) -> Res<Vec<Node<'a>>> {
         ("B01", "R02"),
         ("B02", "R04"),
         ("B03", "R07"),
+        ("R02", "R08"),
+        ("R07", "R08"),
+        ("C03", "C05"),
+        ("C03", "C07"),
         ("C01", "C02"),
         ("C01", "C03"),
         ("C01", "C05"),
@@ -209,16 +213,76 @@ where
     }
     Ok(live)
 }
-fn verify(id: &str, attempt: u32, state: &str, hash: &str) -> Res<()> {
-    let path = format!("{ROOT}/{id}/{attempt}/report.md");
-    let content = fs::read_to_string(&path).map_err(|e| format!("{path} {e}"))?;
+const CASES: &str = include_str!("ISSUES.tsv");
+const CASE_HEADER: &str =
+    "issue\tbaseline\ttheory\trepair\tintegration\tchallenge\tsignoff\treinstall";
+const CASE_ROUTES: &[(&str, &str)] = &[
+    ("CACHE-SUM", "R08 C03 C09"),
+    ("CACHE-SET", "R08 C03 C09"),
+    ("RESTART-TIME", "R07 C03 C09"),
+    ("TRIP-CSV", "R07 C07 C09"),
+    ("HTML", "R07 C07 C09"),
+    ("ZIP-LINK", "R08 C10 V01"),
+    ("RUST-LEDGER", "R08 C03 C09"),
+];
+fn issue_map(nodes: &[Node<'_>], map: &str) -> Res<()> {
+    let mut lines = map.lines();
+    need(lines.next() == Some(CASE_HEADER), "bad issue header")?;
+    for &(issue, route) in CASE_ROUTES {
+        let cols: Vec<_> = lines.next().unwrap_or("").split('\t').collect();
+        need(
+            cols.len() == 8
+                && cols[0] == issue
+                && cols[1..].join(" ") == format!("B03 {route} V02 V03 P03"),
+            format!("wrong or missing issue route {issue}"),
+        )?;
+        for edge in cols[1..].windows(2) {
+            need(
+                edge[0] != edge[1] && impact(nodes, edge[0])?.contains(edge[1]),
+                format!("unreachable {issue} {} -> {}", edge[0], edge[1]),
+            )?;
+        }
+    }
+    need(lines.next().is_none(), "unexpected issue row")
+}
+fn required(id: &str) -> Set<&'static str> {
+    CASES
+        .lines()
+        .skip(1)
+        .filter_map(|r| {
+            let (issue, route) = r.split_once('\t')?;
+            route.split('\t').any(|p| p == id).then_some(issue)
+        })
+        .collect()
+}
+fn evidence_file(path: &Path) -> Res<()> {
+    for p in path.ancestors().filter(|p| !p.as_os_str().is_empty()) {
+        let md = fs::symlink_metadata(p).map_err(|e| format!("{} {e}", p.display()))?;
+        need(
+            !md.file_type().is_symlink(),
+            format!("unexpected link {}", p.display()),
+        )?;
+        if p == path {
+            need(
+                md.is_file() && md.len() > 0,
+                format!("empty or non-file {}", path.display()),
+            )?;
+        }
+    }
+    Ok(())
+}
+fn verify_hash(path: &Path, hash: &str) -> Res<()> {
+    evidence_file(path)?;
     need(
-        content.lines().next() == Some(format!("# {id} {attempt} {state}").as_str())
-            && content.lines().skip(1).any(|l| !l.trim().is_empty()),
-        format!("bad report {path}"),
+        hash.len() == 64
+            && hash
+                .bytes()
+                .all(|c| c.is_ascii_digit() || matches!(c, b'a'..=b'f')),
+        "invalid sha256",
     )?;
     let out = Command::new("sha256sum")
-        .arg(&path)
+        .arg("--")
+        .arg(path)
         .output()
         .map_err(|e| e.to_string())?;
     need(
@@ -227,8 +291,69 @@ fn verify(id: &str, attempt: u32, state: &str, hash: &str) -> Res<()> {
                 .split_whitespace()
                 .next()
                 == Some(hash),
-        format!("changed report {path}"),
+        format!("changed evidence {}", path.display()),
     )
+}
+fn audit_rows<F>(id: &str, body: &str, mut verify_row: F) -> Res<()>
+where
+    F: FnMut(&str, &str) -> Res<()>,
+{
+    let mut left = required(id);
+    let mut lines = body.lines();
+    need(
+        lines.next() == Some("issue\tevidence\tsha256"),
+        "bad audit header",
+    )?;
+    for line in lines {
+        let c: Vec<_> = line.split('\t').collect();
+        need(
+            c.len() == 3 && left.remove(c[0]),
+            format!("unexpected or duplicate case in {id}"),
+        )?;
+        let name = c[1];
+        need(
+            !name.is_empty()
+                && !name.starts_with('.')
+                && !matches!(name, "report.md" | "audit.tsv")
+                && name
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b)),
+            format!("invalid evidence filename {name}"),
+        )?;
+        verify_row(name, c[2])?;
+    }
+    need(left.is_empty(), format!("missing cases in {id} {left:?}"))
+}
+fn audit_pass(dir: &Path, id: &str, report: &str) -> Res<()> {
+    if required(id).is_empty() {
+        return Ok(());
+    }
+    let hashes: Vec<_> = report
+        .lines()
+        .filter_map(|line| line.strip_prefix("Q15-AUDIT "))
+        .collect();
+    need(
+        hashes.len() == 1,
+        format!("expected Q15-AUDIT binding for {id}"),
+    )?;
+    let manifest = dir.join("audit.tsv");
+    verify_hash(&manifest, hashes[0])?;
+    let body = fs::read_to_string(&manifest).map_err(|e| e.to_string())?;
+    audit_rows(id, &body, |name, hash| verify_hash(&dir.join(name), hash))
+}
+fn verify(id: &str, attempt: u32, state: &str, hash: &str) -> Res<()> {
+    let path = format!("{ROOT}/{id}/{attempt}/report.md");
+    verify_hash(Path::new(&path), hash)?;
+    let content = fs::read_to_string(&path).map_err(|e| format!("{path} {e}"))?;
+    need(
+        content.lines().next() == Some(format!("# {id} {attempt} {state}").as_str())
+            && content.lines().skip(1).any(|l| !l.trim().is_empty()),
+        format!("bad report {path}"),
+    )?;
+    if state == "PASS" {
+        audit_pass(Path::new(&path).parent().unwrap(), id, &content)?;
+    }
+    Ok(())
 }
 fn ready<'a>(nodes: &[Node<'a>], live: &Set<&str>) -> Vec<&'a str> {
     nodes
@@ -240,10 +365,18 @@ fn ready<'a>(nodes: &[Node<'a>], live: &Set<&str>) -> Vec<&'a str> {
 fn run() -> Res<()> {
     let v = graph(DAG, NOTES)?;
     cycle(CYCLE)?;
+    issue_map(&v, CASES)?;
     let args: Vec<_> = env::args().skip(1).collect();
     match args.as_slice() {
         [cmd] if cmd == "check" => {
-            println!("nodes={} witness_edges=12 planning_only=true", v.len())
+            println!(
+                "nodes={} witness_edges=12 local_checks=7 planning_only=true",
+                v.len()
+            )
+        }
+        [cmd, id] if cmd == "required" => {
+            need(v.iter().any(|n| n.id == id), format!("unknown node {id}"))?;
+            println!("{}", required(id).into_iter().collect::<Vec<_>>().join(" "));
         }
         [cmd, id] if cmd == "impact" => {
             let a = impact(&v, id)?;
@@ -272,7 +405,7 @@ fn run() -> Res<()> {
                 ready(&v, &live).join(",")
             );
         }
-        _ => return Err("usage: q15 check | status | impact ID".into()),
+        _ => return Err("usage: q15 check | status | impact ID | required ID".into()),
     }
     Ok(())
 }
@@ -390,5 +523,97 @@ mod tests {
     fn corrupted_hash() {
         assert!(apply(&event("B00", 1, "PASS").replace("aa", "FF")).is_err());
         assert!(apply(&event("B00", 1, "PASS").replace("aa", "a")).is_err());
+    }
+    #[test]
+    fn routes_cover_all_cases() {
+        issue_map(&g(), CASES).unwrap();
+        for id in ["B03", "V02", "V03", "P03"] {
+            assert_eq!(required(id).len(), 7);
+        }
+        assert_eq!(required("C03").len(), 4);
+        assert_eq!(required("C07").len(), 2);
+        assert_eq!(required("V01"), Set::from(["ZIP-LINK"]));
+        assert!(required("B00").is_empty());
+    }
+    #[test]
+    fn wrong_route_fails() {
+        for bad in [
+            CASES.replace("CACHE-SET", "CACHE-SUM"),
+            CASES.replace("C09", "C10"),
+            CASES.replace("V02", "V01"),
+            CASES.replace("P03", "P02"),
+            CASES.lines().take(7).collect::<Vec<_>>().join("\n"),
+        ] {
+            assert!(issue_map(&g(), &bad).is_err());
+        }
+    }
+    #[test]
+    fn route_reopen() {
+        let live = apply(&(history() + &event("C03", 2, "REOPEN"))).unwrap();
+        for id in ["C04", "C05", "C06", "C07", "C08", "P03"] {
+            assert!(!live.contains(id));
+        }
+        assert!(live.contains("C02"));
+        assert_eq!(ready(&g(), &live), ["C03"]);
+        let live = apply(&(history() + &event("C03", 2, "PASS"))).unwrap();
+        assert_eq!(ready(&g(), &live), ["C04", "C05", "C07"]);
+    }
+    #[test]
+    fn new_edges() {
+        for (a, b) in [
+            ("R02,R07", "R07"),
+            ("R02,R07", "R02"),
+            ("C05\tC03", "C05\tC01"),
+            ("C07\tC03", "C07\tC01"),
+        ] {
+            assert!(graph(&DAG.replace(a, b), NOTES).is_err());
+        }
+    }
+    #[test]
+    fn required_rows() {
+        let sample =
+            "issue\tevidence\tsha256\nTRIP-CSV\tcheck.json\tHASH\nHTML\tcheck.json\tHASH\n";
+        assert!(audit_rows("C07", sample, |_, _| Ok(())).is_ok());
+        for bad in [
+            sample.replace("HTML", "TRIP-CSV"),
+            sample.replace("HTML", "CACHE-SET"),
+            sample.replace("check.json", "../other"),
+            sample.replace("check.json", "report.md"),
+            sample.lines().take(2).collect::<Vec<_>>().join("\n"),
+        ] {
+            assert!(audit_rows("C07", &bad, |_, _| Ok(())).is_err());
+        }
+        assert!(audit_rows("C07", sample, |_, _| Err("changed".into())).is_err());
+    }
+    #[test]
+    fn manifest_binding() {
+        let temp = env::temp_dir().join(format!("mf-q15-check-{}", std::process::id()));
+        fs::create_dir(&temp).unwrap();
+        let doc = temp.join("restore.json");
+        let manifest = temp.join("audit.tsv");
+        let digest = |path: &Path| {
+            String::from_utf8(Command::new("sha256sum").arg(path).output().unwrap().stdout).unwrap()
+                [..64]
+                .to_string()
+        };
+        fs::write(&doc, "fixture").unwrap();
+        fs::write(
+            &manifest,
+            format!(
+                "issue\tevidence\tsha256\nZIP-LINK\trestore.json\t{}\n",
+                digest(&doc)
+            ),
+        )
+        .unwrap();
+        let report = format!("Q15-AUDIT {}", digest(&manifest));
+        assert!(audit_pass(&temp, "V01", &report).is_ok());
+        assert!(audit_pass(&temp, "V01", "missing").is_err());
+        assert!(audit_pass(&temp, "V01", &format!("{report}\n{report}")).is_err());
+        fs::write(&doc, "different").unwrap();
+        assert!(audit_pass(&temp, "V01", &report).is_err());
+        fs::write(&doc, "fixture").unwrap();
+        fs::write(&manifest, "changed").unwrap();
+        assert!(audit_pass(&temp, "V01", &report).is_err());
+        fs::remove_dir_all(&temp).unwrap();
     }
 }
