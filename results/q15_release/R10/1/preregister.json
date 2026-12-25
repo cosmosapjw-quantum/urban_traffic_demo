@@ -1,0 +1,315 @@
+{
+  "additional_audit_items_7": [
+    {
+      "id": "CACHE-SUM",
+      "nodes": [
+        "B03",
+        "R08",
+        "C03",
+        "C09",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "recompute summary from verified raw ledger; reject 999"
+    },
+    {
+      "id": "CACHE-SET",
+      "nodes": [
+        "B03",
+        "R08",
+        "C03",
+        "C09",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "derive required artifact set R(req) independently from request"
+    },
+    {
+      "id": "RESTART-TIME",
+      "nodes": [
+        "B03",
+        "R07",
+        "C03",
+        "C09",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "disjoint merge T=(T\u2229(0,c])\u2294(T\u2229(c,H]), no drop/dup; reject unsupported pre-flight"
+    },
+    {
+      "id": "TRIP-CSV",
+      "nodes": [
+        "B03",
+        "R07",
+        "C07",
+        "C09",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "atomic external materialization on both fresh & cache hit"
+    },
+    {
+      "id": "HTML",
+      "nodes": [
+        "B03",
+        "R07",
+        "C07",
+        "C09",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "--render-html requires --city pre-flight; render & verify on fresh & hit"
+    },
+    {
+      "id": "ZIP-LINK",
+      "nodes": [
+        "B03",
+        "R08",
+        "C10",
+        "V01",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "Git object 100644/100755/120000 ZIP_STORED isomorphism; reject 160000/escapes; 0 world-writable"
+    },
+    {
+      "id": "RUST-LEDGER",
+      "nodes": [
+        "B03",
+        "R08",
+        "C03",
+        "C09",
+        "V02",
+        "V03",
+        "P03"
+      ],
+      "rule": "100% Rust schema/conservation/aggregation/verdict; zero Python math"
+    }
+  ],
+  "base_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+  "base_release": "v1.5.3",
+  "failure_attribution": "Any defect or regression after freezing requires preserving FAIL evidence, REOPEN at root-cause node, check impact invalidation, fix, rerun affected descendants, and independent re-audit.",
+  "mutable_scope_post_r10": "Product implementation C01-C10, tests, formal Q15.lean, thin frontend tools/metroflow_exec.py, ZIP-LINK bundle fix, and Q15 release gate/evidence. Thresholds cannot be loosened after seeing results.",
+  "plan_pin": "20f3edd7ef65254b57ad5d623eec680039aae9b4",
+  "product_defects_6": [
+    {
+      "expect": "Ok(Exact 1e308) via [0,2,1,4]",
+      "fix_node": "C02",
+      "id": "D1",
+      "test": "overflow_must_not_hide_a_finite_better_path"
+    },
+    {
+      "expect": "reject mutated domain/fields/token swap; valid restart succeeds",
+      "fix_node": "C03",
+      "id": "D2",
+      "test": "restart_must_bind_original_domain"
+    },
+    {
+      "expect": "2.0 s regardless of succ permutation; disallowed turn rejected",
+      "fix_node": "C03",
+      "id": "D3",
+      "test": "public_replay_matches_compiled_on_unsorted_turns"
+    },
+    {
+      "expect": "clean Err before indexing on bad start/mid/end ID",
+      "fix_node": "C03",
+      "id": "D4",
+      "test": "public_replay_rejects_bad_start_without_panic"
+    },
+    {
+      "expect": "reject missing/null/malformed/mismatched raw & display sha256",
+      "fix_node": "C07",
+      "id": "D5",
+      "test": "frame_sha_must_exist"
+    },
+    {
+      "expect": "reject forged or missing max_atoms/nonempty_links",
+      "fix_node": "C07",
+      "id": "D6",
+      "test": "frame_display_totals_must_agree"
+    }
+  ],
+  "schema": "metroflow_q15_preregister_v1",
+  "target_release": "v1.5.4",
+  "theory_nodes": {
+    "R01": {
+      "artifact": "results/q15_release/R01/1/arithmetic.md",
+      "artifact_sha256": "435932ca11e4487ffc33d11adc696e9b13a4a34cf7651709cf42779242f1660a",
+      "attempt": 1,
+      "new_boundary_counterexample": "Two-path cell where bin 0 delay is f64::MAX and bin 1 delay is 1.0 s: must mark non-FIFO without NaN and reject +inf in forward_single_label.",
+      "observable_limit": "If every legal path overflows f64::MAX, solver returns explicit Range/Overflow Err instead of arbitrary precision fallback.",
+      "report_sha256": "15fa3b685f152f6589574f706baab8782007b4281f63de345a9b1c18e52f44d3",
+      "target_code": [
+        "crates/metroflow-control/src/q10_theory.rs",
+        "crates/metroflow-control/src/q10_tdsp.rs"
+      ],
+      "target_node": "C02"
+    },
+    "R02": {
+      "artifact": "results/q15_release/R02/1/identity.md",
+      "artifact_sha256": "88c15646524e98083a14e2a2e5298fc43c553ef3fad5d970543f40afa390c71f",
+      "attempt": 1,
+      "new_boundary_counterexample": "Serialized TripRestart JSON where domain AND a naive unsealed digest are mutated or two distinct queries swap tokens: must fail deserialization/restart.",
+      "observable_limit": "Caller must bind external original request tuple when verifying cross-process restart tokens.",
+      "report_sha256": "17e08da7187f88feb43c3c8b9680b3c498d458c146e0e4adb1e31d75c1a4b5ab",
+      "target_code": [
+        "crates/metroflow-control/src/q10_tdsp.rs",
+        "crates/metroflow-control/src/q10_theory.rs"
+      ],
+      "target_node": "C03"
+    },
+    "R03": {
+      "artifact": "results/q15_release/R03/1/certification.md",
+      "artifact_sha256": "8cc73cb35b7b332c49cb0fbffcb69ec3317aca31edbc2f0f81a4dc67730b6076",
+      "attempt": 1,
+      "new_boundary_counterexample": "Walk domain with min_free_s=0.5 s and 2-cycle where env_path overflows but a 3-hop finite path exists: never seed best_u with non-finite env_path, never truncate Walk and mark Exact.",
+      "observable_limit": "For t >= 2^20 s, entry_potential conservatively degrades to t - t0 (soundness retained).",
+      "report_sha256": "3b39bafe3e560af5b6ba31226526ac42c603c784c3d33dc7c19cfa97672fa00c",
+      "target_code": [
+        "crates/metroflow-control/src/q10_tdsp.rs",
+        "crates/metroflow-control/tests/q15_independent_oracle.rs"
+      ],
+      "target_node": "C02,C04"
+    },
+    "R04": {
+      "artifact": "results/q15_release/R04/1/trap.md",
+      "artifact_sha256": "81d10fe483403fe9ff49b114d08721d1e04832b0d369100d41c082b1e432d4c5",
+      "attempt": 1,
+      "new_boundary_counterexample": "Simultaneous-timestamp tie at 40201.901065 s (move 621762/621765): causal attribution requires verifying event ordering AND counterfactual prefix replay before declaring unique cause.",
+      "observable_limit": "If two distinct legal orderings both explain the trap, report minimal joint-cause set and identifiability limit (never claim uniqueness without proof).",
+      "report_sha256": "18892c4fb947b7fbab4888a08f24a9b5184ae10e101d357e4a7507353756e5e6",
+      "target_code": [
+        "crates/metroflow-rust/src/v1_move_trace.rs"
+      ],
+      "target_node": "C05"
+    },
+    "R05": {
+      "artifact": "results/q15_release/R05/1/service.md",
+      "artifact_sha256": "a0ee2f74d39392083e21886debb5d05069438c8129879838c380ccc9bf71d62b",
+      "attempt": 1,
+      "new_boundary_counterexample": "Departure 1 s before closure window start [25200 - sched_span, 25200) vs inside window on feeder_2160 bus_detour; non-finite wait value must fail rather than be silently retained out.",
+      "observable_limit": "bus_detour applies only to pre-announced closures with fixed 2160 runs, seats, stops, timetable, and mixed ROW.",
+      "report_sha256": "cb158be6475eec634e3ccf5516f4611b55c09c622e2a0c73d473b062f5022098",
+      "target_code": [
+        "crates/metroflow-rust/src/v1_qim_mm.rs",
+        "crates/metroflow-rust/src/v1_qim_cycle_guard.rs"
+      ],
+      "target_node": "C06"
+    },
+    "R06": {
+      "artifact": "results/q15_release/R06/1/policy.md",
+      "artifact_sha256": "a21ace69570abe9c4d0dd00eb9079a8fda8dbf79814e5ed9696a1310aff63976",
+      "attempt": 1,
+      "new_boundary_counterexample": "Candidate interval [4688.0, 4725.2] vs control [4688.4, 4725.3]: overlapping intervals MUST classify as Inconclusive (never ProvenReduction), and enroute_switches == 0 blocks promotion.",
+      "observable_limit": "Regret intervals measure optimality uncertainty from finite search budget, not statistical confidence intervals.",
+      "report_sha256": "c0bb33626a470800a812ae9b9664c76addd7e9d1307dceee67fb92c0f5eed6f0",
+      "target_code": [
+        "crates/metroflow-rust/src/v1_qim_adaptive_route.rs",
+        "crates/metroflow-control/src/q10_theory.rs"
+      ],
+      "target_node": "C08"
+    },
+    "R07": {
+      "artifact": "results/q15_release/R07/1/projection.md",
+      "artifact_sha256": "8ce35294f7d875d7f78f035f34a79b086538a54c7c63c6a99d458669d86fa546",
+      "attempt": 1,
+      "new_boundary_counterexample": "Checkpoint at 60 s with digest_times=30,60,90,120: boundary 60 s must appear EXACTLY once, all four digests must match direct run, and missing external CSV on hit must materialize atomically.",
+      "observable_limit": "Daily spatial audit caps at 288 frames; standard product requires exactly 96 frames (900..=86400 s).",
+      "report_sha256": "04a2cd9f2f114555c9a4321712ed2a2f2522f946dd112815c1207b71a04f4448",
+      "target_code": [
+        "crates/metroflow-control/src/qim_frame_audit.rs",
+        "crates/metroflow-rust/src/v1_qim_engine.rs"
+      ],
+      "target_node": "C03,C07"
+    },
+    "R08": {
+      "artifact": "results/q15_release/R08/1/integrity.md",
+      "artifact_sha256": "167f28b57af0532ddc4f85951764a252ab591a014750fb68a78061cb2b7a5f9a",
+      "attempt": 1,
+      "new_boundary_counterexample": "Simultaneous forgery of day.json summary AND index.json hash, plus symlink target escaping archive root ('../../etc/passwd') and gitlink mode 160000: all must fail closed.",
+      "observable_limit": "Historical Q14 backups stay read-only and unmodified.",
+      "report_sha256": "d7d2ac1671fb3df7bf192fd6ac82f9fb48d3dca4874859421cf414f9f4744c53",
+      "target_code": [
+        "crates/metroflow-control/src/qim_exec_replay.rs",
+        "tools/metroflow_exec.py",
+        "tools/build_external_audit_bundle.py"
+      ],
+      "target_node": "C03,C10"
+    },
+    "R09": {
+      "artifact": "results/q15_release/R09/3/cost.md",
+      "artifact_sha256": "930f3b14dc3a0f457934805ddf10b182786aa135f2a382d5f83ff8f6fd388231",
+      "attempt": 3,
+      "new_boundary_counterexample": "Two concurrent identical-key requests plus one different-key request sharing cache index: must compute identical key once, serialize shared index writes cleanly, and keep hit vs fresh timing separate.",
+      "observable_limit": "Worst-case non-FIFO SimpleCell search can be exponential and terminates cleanly with Unresolved* bounds under SolveBudget.",
+      "report_sha256": "a494c90d40bcf242c3bd30e86e8b8f5ff63794aaa731d8bfd8030430563e430a",
+      "target_code": [
+        "crates/metroflow-control/src/qim_exec_replay.rs",
+        "crates/metroflow-control/src/q15_gate.rs"
+      ],
+      "target_node": "C10"
+    }
+  },
+  "thresholds": {
+    "active_demand_required_in": [
+      "C03",
+      "C09",
+      "V02"
+    ],
+    "perf_fast": {
+      "idle_min": 0.75,
+      "protocol": "ABBAAB+6P",
+      "rss_lt_bytes": 4294967296,
+      "wall_lt_s": 600.0
+    },
+    "policy_promotion_rule": "enroute_switches > 0 on closure0 AND strict U_cand < L_off for both outward(28613) and peak(8433) under matched departures AND C06 safety preserved AND 1t==8t & restart determinism",
+    "service_mixed_closure_baseline": {
+      "coarse_1_25s": {
+        "completed": 30020,
+        "drain_108000": 0,
+        "max_wait_s": 21347.412932,
+        "on_road_end_max": 6,
+        "p95_s": 17032.804115
+      },
+      "fine_0_625s": {
+        "completed": 30020,
+        "drain_108000": 0,
+        "max_wait_s": 21344.912932,
+        "on_road_end_max": 6,
+        "p95_s": 17023.017332
+      }
+    },
+    "service_promotion_rule": "strictly lower P95 AND max_wait on BOTH 1.25s and 0.625s with 30020/30020, 0 locked/pending/stranded/cons/fifo, on_road_end<=6, drain_108000=0, no group starvation",
+    "spatial_frames": {
+      "count": 96,
+      "end_s": 86400,
+      "start_s": 900,
+      "step_s": 900
+    },
+    "three_city": {
+      "as_max_bytes": 8589934592,
+      "coastal_refinement_horizon_s": 43200,
+      "curve_frac": 0.02,
+      "horizon_s": 86400,
+      "mean_abs_s": 1.0,
+      "mean_rel": 0.02,
+      "population": 100000,
+      "refinement_steps_s": [
+        10,
+        5,
+        2.5
+      ],
+      "repeats_per_city": 3,
+      "restart_s": 28800,
+      "rss_max_bytes": 8589934592,
+      "step_s": 5,
+      "wall_max_s": 7200
+    }
+  }
+}
