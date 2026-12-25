@@ -347,6 +347,18 @@ pub fn required_artifact_set(
     has_city: bool,
     render_html: bool,
 ) -> Result<BTreeSet<String>> {
+    required_artifact_set_with_sides(has_checkpoint, has_city, render_html, false, false, false)
+}
+
+/// Independent required artifact set `R(req)` including requested side-output artifacts.
+pub fn required_artifact_set_with_sides(
+    has_checkpoint: bool,
+    has_city: bool,
+    render_html: bool,
+    has_trip_table: bool,
+    has_trip_causes: bool,
+    has_move_trace: bool,
+) -> Result<BTreeSet<String>> {
     if render_html && !has_city {
         return Err("HTML pre-flight rejected: --render-html requires --city".into());
     }
@@ -363,7 +375,166 @@ pub fn required_artifact_set(
     if render_html {
         set.insert("view.html".to_owned());
     }
+    if has_trip_table {
+        set.insert("trip_table.csv".to_owned());
+    }
+    if has_trip_causes {
+        set.insert("trip_causes.json".to_owned());
+    }
+    if has_move_trace {
+        set.insert("move_trace.json".to_owned());
+    }
     Ok(set)
+}
+
+fn parse_trip_cells(csv: &str) -> Result<Vec<usize>> {
+    if csv.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut out = Vec::new();
+    for raw in csv.split(',') {
+        let s = raw.trim();
+        if s.is_empty() {
+            continue;
+        }
+        let idx: usize = s
+            .parse()
+            .map_err(|_| format!("invalid --trip-cells index: {s}"))?;
+        out.push(idx);
+    }
+    require(out.len() <= 64, "--trip-cells: at most 64 cells")?;
+    Ok(out)
+}
+
+fn audit_html_against_receipts(html_path: &Path, sp_path: &Path, tp_path: &Path) -> Result<()> {
+    let html_str = fs::read_to_string(html_path).map_err(|e| format!("HTML unreadable: {e}"))?;
+    require(!html_str.is_empty(), "HTML output is empty")?;
+    require(!html_str.contains("<iframe"), "forbidden iframe in frontend HTML")?;
+    let marker = "<script id=\"native-data\" type=\"application/json\">";
+    let start = html_str
+        .find(marker)
+        .ok_or("missing #native-data in frontend HTML")?
+        + marker.len();
+    let end = html_str[start..]
+        .find("</script>")
+        .ok_or("unterminated #native-data in frontend HTML")?
+        + start;
+    let embedded: Value = serde_json::from_str(&html_str[start..end])
+        .map_err(|e| format!("invalid #native-data JSON in HTML: {e}"))?;
+    let sp_val = read_json(sp_path)?;
+    let tp_val = read_json(tp_path)?;
+    require(
+        sp_val["frames"].as_array().is_some_and(|a| !a.is_empty()),
+        "HTML spatial.json has no frames",
+    )?;
+    require(
+        sp_val["unobserved_digest_times_s"] == json!([]),
+        "HTML spatial.json has unobserved_digest_times_s",
+    )?;
+    require(
+        embedded["spatial"] == sp_val,
+        "HTML embedded spatial payload differs from spatial.json",
+    )?;
+    require(
+        embedded["temporal"] == tp_val,
+        "HTML embedded temporal payload differs from temporal.json",
+    )?;
+    require(
+        html_str.contains("id=\"frame\"")
+            && html_str.contains("id=\"direction\"")
+            && html_str.contains("id=\"link\"")
+            && html_str.contains("All listed observation times contain spatial arrays."),
+        "HTML missing expected controls or full-observation message",
+    )?;
+    Ok(())
+}
+
+fn write_fresh_file(src: &Path, dst: &Path) -> Result<()> {
+    let parent = dst.parent().ok_or("output path missing parent dir")?;
+    require(
+        dst.is_absolute() && parent.is_dir(),
+        &format!("fresh output requires absolute path under existing directory: {}", dst.display()),
+    )?;
+    require(
+        !dst.exists(),
+        &format!("refusing to overwrite existing output: {}", dst.display()),
+    )?;
+    let mut r = BufReader::new(File::open(src).map_err(|e| e.to_string())?);
+    let mut w = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(dst)
+        .map_err(|e| format!("cannot create {}: {e}", dst.display()))?;
+    let res = std::io::copy(&mut r, &mut w).and_then(|_| w.sync_all());
+    drop(w);
+    if let Err(e) = res {
+        let _ = fs::remove_file(dst);
+        return Err(format!("failed writing {}: {e}", dst.display()));
+    }
+    fsync_dir(parent)?;
+    Ok(())
+}
+
+fn strip_side_env(cmd: &mut Command) {
+    for k in [
+        "METROFLOW_QIM_TRIP_TABLE",
+        "METROFLOW_QIM_TRIP_CELLS",
+        "METROFLOW_QIM_TRIP_CAUSES",
+        "METROFLOW_QIM_MOVE_TRACE",
+        "METROFLOW_QIM_TRACE_WINDOW",
+    ] {
+        cmd.env_remove(k);
+    }
+}
+
+fn check_side_dest(p: &Path, label: &str, must_be_fresh: bool) -> Result<()> {
+    let parent = p
+        .parent()
+        .ok_or_else(|| format!("{label} missing parent directory: {}", p.display()))?;
+    require(
+        parent.is_dir(),
+        &format!("{label} parent directory does not exist: {}", parent.display()),
+    )?;
+    if must_be_fresh {
+        require(
+            p.is_absolute(),
+            &format!("{label} requires an absolute path: {}", p.display()),
+        )?;
+        require(
+            !p.exists(),
+            &format!("{label} requires a fresh non-existent path: {}", p.display()),
+        )?;
+    } else {
+        require(
+            !p.is_dir(),
+            &format!("{label} destination is a directory: {}", p.display()),
+        )?;
+    }
+    Ok(())
+}
+
+fn materialize_side_outputs(
+    entry_dir: &Path,
+    trip_table_out: Option<&Path>,
+    trip_causes_out: Option<&Path>,
+    move_trace_out: Option<&Path>,
+) -> Result<()> {
+    if let Some(dst) = trip_table_out {
+        let src = entry_dir.join("trip_table.csv");
+        require(src.is_file(), "cached trip_table.csv missing")?;
+        copy_file_atomic(&src, dst)?;
+    }
+    if let Some(dst) = trip_causes_out {
+        let src = entry_dir.join("trip_causes.json");
+        require(src.is_file(), "cached trip_causes.json missing")?;
+        write_fresh_file(&src, dst)?;
+    }
+    if let Some(dst) = move_trace_out {
+        let src = entry_dir.join("move_trace.json");
+        require(src.is_file(), "cached move_trace.json missing")?;
+        write_fresh_file(&src, dst)?;
+    }
+    Ok(())
 }
 
 fn is_safe_entry_name(name: &str) -> bool {
@@ -688,6 +859,11 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     let mut runner_sha = String::new();
     let mut html_stage_in: Option<PathBuf> = None;
     let mut pending_html = false;
+    let mut trip_table_out: Option<PathBuf> = None;
+    let mut trip_cells_raw: Option<String> = None;
+    let mut trip_causes_out: Option<PathBuf> = None;
+    let mut move_trace_out: Option<PathBuf> = None;
+    let mut trace_window_raw: Option<String> = None;
 
     let mut i = 0usize;
     while i < args.len() {
@@ -701,7 +877,9 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
             | "--seed" | "--threads" | "--replay-bins" | "--save-checkpoint-s"
             | "--cache-dir" | "--out-dir" | "--admit-bytes" | "--git-head"
             | "--dirty-diff-sha256" | "--cargo-lock-sha256" | "--rustc-vv"
-            | "--python-version" | "--runner-sha256" | "--html-file" => {
+            | "--python-version" | "--runner-sha256" | "--html-file"
+            | "--trip-table-out" | "--trip-cells" | "--trip-causes-out"
+            | "--move-trace-out" | "--trace-window" => {
                 require(i + 1 < args.len(), &format!("missing value for {k}"))?;
                 let v = &args[i + 1];
                 match k {
@@ -725,6 +903,11 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
                     "--python-version" => python_version = v.clone(),
                     "--runner-sha256" => runner_sha = v.clone(),
                     "--html-file" => html_stage_in = Some(PathBuf::from(v)),
+                    "--trip-table-out" => trip_table_out = Some(PathBuf::from(v)),
+                    "--trip-cells" => trip_cells_raw = Some(v.clone()),
+                    "--trip-causes-out" => trip_causes_out = Some(PathBuf::from(v)),
+                    "--move-trace-out" => move_trace_out = Some(PathBuf::from(v)),
+                    "--trace-window" => trace_window_raw = Some(v.clone()),
                     _ => unreachable!(),
                 }
                 i += 2;
@@ -745,8 +928,44 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     if let Some(c) = save_ckpt_s {
         require(c.is_finite() && c > 0.0 && c < until, "--save-checkpoint-s must satisfy 0 < t < --until")?;
     }
+    // Pre-flight side-output checks BEFORE any cache lookup or simulation!
+    let has_any_side = trip_table_out.is_some() || trip_causes_out.is_some() || move_trace_out.is_some();
+    if trip_cells_raw.is_some() {
+        require(trip_table_out.is_some(), "--trip-cells requires --trip-table-out")?;
+    }
+    if trace_window_raw.is_some() {
+        require(move_trace_out.is_some(), "--trace-window requires --move-trace-out")?;
+    }
+    let trip_cells_vec = match &trip_cells_raw {
+        Some(s) => parse_trip_cells(s)?,
+        None => Vec::new(),
+    };
+    let trip_cells_csv = trip_cells_vec
+        .iter()
+        .map(usize::to_string)
+        .collect::<Vec<_>>()
+        .join(",");
+    if has_any_side && save_ckpt_s.is_some() {
+        return Err("unsupported combination: --save-checkpoint-s does not persist trip_table/trip_causes/move_trace across checkpoints".into());
+    }
+    if let Some(p) = &trip_table_out {
+        check_side_dest(p, "METROFLOW_QIM_TRIP_TABLE", false)?;
+    }
+    if let Some(p) = &trip_causes_out {
+        check_side_dest(p, "METROFLOW_QIM_TRIP_CAUSES", true)?;
+    }
+    if let Some(p) = &move_trace_out {
+        check_side_dest(p, "METROFLOW_QIM_MOVE_TRACE", true)?;
+    }
     // Pre-flight HTML and digest-times validation BEFORE any cache lookup or simulation!
-    let required = required_artifact_set(save_ckpt_s.is_some(), city_p.is_some(), render_html)?;
+    let required = required_artifact_set_with_sides(
+        save_ckpt_s.is_some(),
+        city_p.is_some(),
+        render_html,
+        trip_table_out.is_some(),
+        trip_causes_out.is_some(),
+        move_trace_out.is_some(),
+    )?;
     let digest_times = parse_digest_times(&digest_times_raw, until)?;
     let canon_digest_csv = format_digest_times(&digest_times);
 
@@ -759,7 +978,7 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         Some(p) => Some(file_sha(p)?),
         None => None,
     };
-    let key_material = json!({
+    let mut key_material = json!({
         "cargo_lock_sha256": cargo_lock_sha,
         "city_sha256": city_sha,
         "dirty_source_diff_sha256": dirty_diff_sha,
@@ -783,6 +1002,15 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         "rustc_vV": rustc_vv,
         "schema": SCHEMA_KEY,
     });
+    if has_any_side {
+        key_material["side_outputs"] = json!({
+            "move_trace": move_trace_out.is_some(),
+            "trace_window": trace_window_raw.clone().unwrap_or_default(),
+            "trip_causes": trip_causes_out.is_some(),
+            "trip_cells": trip_cells_csv,
+            "trip_table": trip_table_out.is_some(),
+        });
+    }
     let cache_key = sha(&canonical_json_bytes(&key_material)?);
     let cache_root = cache_dir.ok_or("missing --cache-dir")?;
     let locks_dir = cache_root.join("locks");
@@ -798,6 +1026,7 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     } else {
         entries_dir.join(&cache_key)
     };
+    let pending_dir = staging_root.join(format!("pending-{cache_key}"));
 
     let lock_file = OpenOptions::new()
         .create(true)
@@ -807,21 +1036,47 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         .map_err(|e| e.to_string())?;
     lock_file.lock().map_err(|e| format!("flock failed: {e}"))?;
 
-    // Handle seal-html second phase (Python frontend wrote view.html after phase 1 returned pending_html).
+    // Handle seal-html second phase: audit & seal strictly from staging/pending-<key> -> entries/<key>.
     if let Some(html_in) = html_stage_in {
         require(render_html && city_p.is_some(), "--html-file requires --render-html and --city")?;
-        let html_dst = entry_dir.join("view.html");
-        copy_file_atomic(&html_in, &html_dst)?;
-        let mut index = read_json(&entry_dir.join("index.json"))?;
-        let html_sha = file_sha(&html_dst)?;
-        let html_bytes = fs::metadata(&html_dst).map_err(|e| e.to_string())?.len();
-        index["artifacts"]["view.html"] = json!({
-            "bytes": html_bytes,
-            "path": html_dst.to_string_lossy(),
-            "sha256": html_sha,
-        });
+        require(pending_dir.is_dir(), "HTML seal staging directory missing")?;
+        let mut index = read_json(&pending_dir.join("index.json"))?;
+        require(
+            index["cache_key"].as_str() == Some(cache_key.as_str())
+                && index["status"].as_str() == Some("PENDING_HTML"),
+            "HTML seal staging index mismatch",
+        )?;
+        audit_html_against_receipts(
+            &html_in,
+            &pending_dir.join("spatial.json"),
+            &pending_dir.join("temporal.json"),
+        )?;
+        let html_staged = pending_dir.join("view.html");
+        copy_file_atomic(&html_in, &html_staged)?;
+        let html_sha = file_sha(&html_staged)?;
+        let html_bytes = fs::metadata(&html_staged).map_err(|e| e.to_string())?.len();
+        let art_map = index["artifacts"]
+            .as_object_mut()
+            .ok_or("HTML seal index missing artifacts map")?;
+        for (name, meta) in art_map.iter_mut() {
+            meta["path"] = json!(entry_dir.join(name).to_string_lossy());
+        }
+        art_map.insert(
+            "view.html".to_owned(),
+            json!({
+                "bytes": html_bytes,
+                "path": entry_dir.join("view.html").to_string_lossy(),
+                "sha256": html_sha,
+            }),
+        );
         index["status"] = json!(INDEX_STATUS);
-        write_atomic_json(&entry_dir.join("index.json"), &index)?;
+        write_atomic_json(&pending_dir.join("index.json"), &index)?;
+        require(
+            !entry_dir.exists(),
+            "refusing to overwrite existing cache entry during HTML seal",
+        )?;
+        fs::rename(&pending_dir, &entry_dir).map_err(|e| e.to_string())?;
+        fsync_dir(entry_dir.parent().unwrap())?;
         let (_idx, summary) = verify_cache_entry_strict(
             &entry_dir,
             &cache_key,
@@ -830,6 +1085,12 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
             &digest_times,
         )?
         .ok_or("sealed entry missing after HTML write")?;
+        materialize_side_outputs(
+            &entry_dir,
+            trip_table_out.as_deref(),
+            trip_causes_out.as_deref(),
+            move_trace_out.as_deref(),
+        )?;
         let mut result = json!({
             "artifacts": index["artifacts"],
             "cache_files_written": required.len(),
@@ -855,6 +1116,12 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
             until,
             &digest_times,
         )? {
+            materialize_side_outputs(
+                &entry_dir,
+                trip_table_out.as_deref(),
+                trip_causes_out.as_deref(),
+                move_trace_out.as_deref(),
+            )?;
             let mut result = json!({
                 "artifacts": index["artifacts"],
                 "cache_files_written": 0,
@@ -904,6 +1171,7 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         let ckpt_path = stage.join("checkpoint.bin");
         let save_receipt = stage.join("save_receipt.json");
         let mut save_cmd = Command::new(&mf_bin);
+        strip_side_env(&mut save_cmd);
         save_cmd.args(["--bin-dir"]).arg(bin_dir).args([
             "run",
             "--manifest",
@@ -923,6 +1191,7 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         )?;
 
         let mut res_cmd = Command::new(&mf_bin);
+        strip_side_env(&mut res_cmd);
         res_cmd.args(["--bin-dir"]).arg(bin_dir).args(["run", "--manifest"]).arg(&manifest_p).args(["--mm"]).arg(&mm_p).args([
             "--until", &until.to_string(),
             "--threads", &threads.to_string(),
@@ -940,6 +1209,28 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         produced.push(("save_receipt.json", save_receipt));
     } else {
         let mut run_cmd = Command::new(&mf_bin);
+        strip_side_env(&mut run_cmd);
+        if trip_table_out.is_some() {
+            let tt_stage = stage.join("trip_table.csv");
+            run_cmd.env("METROFLOW_QIM_TRIP_TABLE", &tt_stage);
+            if !trip_cells_csv.is_empty() {
+                run_cmd.env("METROFLOW_QIM_TRIP_CELLS", &trip_cells_csv);
+            }
+            produced.push(("trip_table.csv", tt_stage));
+        }
+        if trip_causes_out.is_some() {
+            let tc_stage = stage.join("trip_causes.json");
+            run_cmd.env("METROFLOW_QIM_TRIP_CAUSES", &tc_stage);
+            produced.push(("trip_causes.json", tc_stage));
+        }
+        if move_trace_out.is_some() {
+            let mt_stage = stage.join("move_trace.json");
+            run_cmd.env("METROFLOW_QIM_MOVE_TRACE", &mt_stage);
+            if let Some(w) = &trace_window_raw {
+                run_cmd.env("METROFLOW_QIM_TRACE_WINDOW", w);
+            }
+            produced.push(("move_trace.json", mt_stage));
+        }
         run_cmd.args(["--bin-dir"]).arg(bin_dir).args(["run", "--manifest"]).arg(&manifest_p).args(["--mm"]).arg(&mm_p).args([
             "--until", &until.to_string(),
             "--threads", &threads.to_string(),
@@ -954,13 +1245,22 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         )?;
     }
 
+    for (name, p) in &produced {
+        require(
+            p.is_file(),
+            &format!("expected produced artifact {name} missing at {}", p.display()),
+        )?;
+    }
+
     let sim_summary = validate_day_receipt(&day_path, until, &digest_times)?;
     let day_sha = file_sha(&day_path)?;
     produced.push(("day.json", day_path.clone()));
     let mut summary = json!({ "rust_simulation": sim_summary });
 
     if let (Some(cp), Some(c_sha)) = (&city_p, &city_sha) {
-        let sp_out = Command::new(&mf_bin)
+        let mut sp_cmd = Command::new(&mf_bin);
+        strip_side_env(&mut sp_cmd);
+        let sp_out = sp_cmd
             .args(["--bin-dir"])
             .arg(bin_dir)
             .args(["qim-spatial"])
@@ -986,7 +1286,9 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         summary["rust_spatial"] = sp_sum;
         produced.push(("spatial.json", sp_path));
 
-        let tp_out = Command::new(&mf_bin)
+        let mut tp_cmd = Command::new(&mf_bin);
+        strip_side_env(&mut tp_cmd);
+        let tp_out = tp_cmd
             .args(["--bin-dir"])
             .arg(bin_dir)
             .args(["qim-replay"])
@@ -1004,6 +1306,12 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         produced.push(("temporal.json", tp_path));
     }
 
+    let is_pending_html = render_html && pending_html;
+    let publish_dir = if is_pending_html { &pending_dir } else { &entry_dir };
+    if is_pending_html && pending_dir.exists() {
+        fs::remove_dir_all(&pending_dir).map_err(|e| e.to_string())?;
+    }
+
     produced.sort_by_key(|(name, _)| *name);
     let mut artifacts = serde_json::Map::new();
     for (name, p) in &produced {
@@ -1012,12 +1320,12 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
             (*name).to_owned(),
             json!({
                 "bytes": fs::metadata(p).map_err(|e| e.to_string())?.len(),
-                "path": entry_dir.join(name).to_string_lossy(),
+                "path": publish_dir.join(name).to_string_lossy(),
                 "sha256": file_sha(p)?,
             }),
         );
     }
-    let status = if render_html && pending_html {
+    let status = if is_pending_html {
         "PENDING_HTML"
     } else {
         INDEX_STATUS
@@ -1035,24 +1343,33 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         "summary": summary,
     });
     write_atomic_json(&stage.join("index.json"), &index)?;
-    fs::rename(stage, &entry_dir).map_err(|e| e.to_string())?;
-    fsync_dir(entry_dir.parent().unwrap())?;
+    fs::rename(stage, publish_dir).map_err(|e| e.to_string())?;
+    fsync_dir(publish_dir.parent().unwrap())?;
+
+    if !is_pending_html {
+        materialize_side_outputs(
+            publish_dir,
+            trip_table_out.as_deref(),
+            trip_causes_out.as_deref(),
+            move_trace_out.as_deref(),
+        )?;
+    }
 
     let mut result = json!({
         "artifacts": Value::Object(artifacts),
         "cache_files_written": produced.len(),
         "cache_key": cache_key,
         "new_large_copies": produced.len(),
-        "pending_html": render_html && pending_html,
+        "pending_html": is_pending_html,
         "reused": false,
         "summary": summary,
     });
-    if !(render_html && pending_html) {
-        if let Some(od) = out_dir {
-            let ref_p = od.join("artifact_ref.json");
-            write_atomic_json(&ref_p, &result)?;
-            result["artifact_ref"] = json!(ref_p.to_string_lossy());
-        }
+    if is_pending_html {
+        result["pending_dir"] = json!(pending_dir.to_string_lossy());
+    } else if let Some(od) = out_dir {
+        let ref_p = od.join("artifact_ref.json");
+        write_atomic_json(&ref_p, &result)?;
+        result["artifact_ref"] = json!(ref_p.to_string_lossy());
     }
     Ok(result)
 }

@@ -430,6 +430,16 @@ def cmd_replay(args: argparse.Namespace) -> int:
         base_cmd.extend(["--admit-bytes", str(args.admit_bytes)])
     if args.allow_low_disk_fixture:
         base_cmd.append("--allow-low-disk-fixture")
+    for env_key, flag in (
+        ("METROFLOW_QIM_TRIP_TABLE", "--trip-table-out"),
+        ("METROFLOW_QIM_TRIP_CELLS", "--trip-cells"),
+        ("METROFLOW_QIM_TRIP_CAUSES", "--trip-causes-out"),
+        ("METROFLOW_QIM_MOVE_TRACE", "--move-trace-out"),
+        ("METROFLOW_QIM_TRACE_WINDOW", "--trace-window"),
+    ):
+        val = os.environ.get(env_key)
+        if val is not None:
+            base_cmd.extend([flag, val])
 
     proc = subprocess.run(
         base_cmd,

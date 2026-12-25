@@ -1,0 +1,40 @@
+{
+  "closure0_120s": {
+    "bad_parent_rejected": true,
+    "base_sha": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+    "csv_bytes": 2643252,
+    "csv_sha256": "e00b00c5209e1ac96c9750a00ee9f330319a236fd4fd673b1c1b7df95dd812c5",
+    "hit_reused": true,
+    "iso_parity": true
+  },
+  "closure0_26400s_active": {
+    "checkpoint_combo_rejected": true,
+    "existing_path_rejected": true,
+    "hit_reused_parity": true,
+    "move_trace_bytes": 804998,
+    "move_trace_sha256": "7cbbb47b71500bd877260384584f3a9eeb67a6106f2ab1c31fc584786f8895eb",
+    "sim": {
+      "cycle_guard_holds": 0,
+      "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+      "digest_times_s": [
+        26400.0
+      ],
+      "last_state_sha256": "732d62871cc4ff6b77665617995a8b1558260b9165866bdf127c475017455fa3",
+      "last_time_s": 26400.0,
+      "physical_gridlock_cycles": 0,
+      "vehicle_conservation_residual": 0,
+      "vehicles_completed": 1671,
+      "vehicles_exited": 1780,
+      "vehicles_offered": 3507,
+      "vehicles_on_road_end": 1663,
+      "vehicles_pending_end": 64,
+      "vehicles_post_exit": 109
+    },
+    "trip_causes_bytes": 28659625,
+    "trip_causes_sha256": "99f8b17f723d25174c24ce867726824438a4d06a8cba022669fc37793471af01",
+    "trip_table_bytes": 2946595,
+    "trip_table_sha256": "9800e3eaea0c626448e31fbf75949dfae7636f741f748c9b87736e4ef2c219ed"
+  },
+  "issue": "TRIP-CSV",
+  "status": "PASS"
+}

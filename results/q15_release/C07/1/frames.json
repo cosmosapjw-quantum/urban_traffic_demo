@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "defects_fixed": [
+    "frame_sha_must_exist",
+    "frame_display_totals_must_agree"
+  ],
+  "node": "C07",
+  "q13_frames": {
+    "debug": {
+      "failed": 0,
+      "passed": 1
+    },
+    "release": {
+      "failed": 0,
+      "passed": 1
+    }
+  },
+  "q14_gate": {
+    "debug": {
+      "failed": 0,
+      "passed": 10
+    }
+  },
+  "q14_review_debug": {
+    "failed": 0,
+    "passed": 7
+  },
+  "q14_review_release": {
+    "failed": 0,
+    "passed": 7
+  },
+  "q15_c03_restart_ledger": {
+    "debug": {
+      "failed": 0,
+      "passed": 4
+    },
+    "release": {
+      "failed": 0,
+      "passed": 4
+    }
+  },
+  "q15_c07_frames_and_outputs": {
+    "debug": {
+      "failed": 0,
+      "passed": 2
+    },
+    "negative_mutations_rejected": 25,
+    "positive_modes": [
+      "dense",
+      "delta",
+      "zero_occupancy_fold",
+      "legacy_95_opt_in"
+    ],
+    "release": {
+      "failed": 0,
+      "passed": 2
+    }
+  },
+  "qim_spatial": {
+    "debug": {
+      "failed": 0,
+      "passed": 4
+    }
+  }
+}

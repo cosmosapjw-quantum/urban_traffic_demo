@@ -728,6 +728,7 @@ pub const RETAINED_Q14_APPROVAL_SHA: &str =
 pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
     "crates/metroflow-control/src/bin/metroflow-archive-port.rs",
     "crates/metroflow-control/src/bin/metroflow-q08-validate-design.rs",
+    "crates/metroflow-control/src/bin/metroflow-q10-product-integration.rs",
     "crates/metroflow-control/src/bin/metroflow-release-audit.rs",
     "crates/metroflow-control/src/bin/metroflow-validate-proof-shape.rs",
     "crates/metroflow-control/src/lib.rs",
@@ -740,6 +741,7 @@ pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
     "crates/metroflow-control/tests/cli.rs",
     "crates/metroflow-control/tests/q08_archive_port.rs",
     "crates/metroflow-control/tests/q08_convergence_dag.rs",
+    "crates/metroflow-control/tests/q13_frames.rs",
     "crates/metroflow-control/tests/q14_gate.rs",
     "crates/metroflow-rust/src/bin/metroflow-qim-run.rs",
     "crates/metroflow-rust/src/lib.rs",

@@ -29,6 +29,8 @@ fn make_fixture(count: usize, stationary_tail: bool) -> (Value, Value) {
             "state_sha256": sha,
             "total_atoms": total,
             "total_pending": 0,
+            "max_atoms": total,
+            "nonempty_links": usize::from(total > 0),
             "encoding": encoding,
             "rows": rows
         }));

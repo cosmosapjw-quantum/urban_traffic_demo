@@ -1,0 +1,23 @@
+{
+  "feeder_2160_1800s": {
+    "fresh_reused": false,
+    "hit_reused": true,
+    "html_bytes": 2329083,
+    "html_sha256": "166a39bf08bda50cffa47e43d317cd0dedf77716f44cfc611f67a25d4c8275d9",
+    "spatial": {
+      "frames": 2,
+      "last_state_sha256": "00255eb21934dda0e12e3a1dad203f4acb740939d344769abf5bfd67ab3209b2",
+      "last_time_s": 1800.0,
+      "model_identity": "qim-engine-v2+qim-road-v4+kinematic-wave-holes-finite-response+whole-footprint+w5+admit-offer+offer-wait-v1+source-causal-v1+live-transfers-v1+clock-events-v1+clock-anchors-v1+qim-mm-v3-95fc9da57bdd",
+      "total_atoms": 0,
+      "total_pending": 0,
+      "unobserved_digest_times_s": []
+    },
+    "staging_clean": true
+  },
+  "issue": "HTML",
+  "missing_city_preflight": "HTML pre-flight rejected: --render-html requires --city",
+  "rust_native_data_audit": true,
+  "staging_only_atomic_seal": true,
+  "status": "PASS"
+}
