@@ -731,6 +731,8 @@ pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
     "crates/metroflow-control/src/bin/metroflow-release-audit.rs",
     "crates/metroflow-control/src/bin/metroflow-validate-proof-shape.rs",
     "crates/metroflow-control/src/lib.rs",
+    "crates/metroflow-control/src/q10_tdsp.rs",
+    "crates/metroflow-control/src/q10_theory.rs",
     "crates/metroflow-control/src/q14_gate.rs",
     "crates/metroflow-control/src/qim_grid_run.rs",
     "crates/metroflow-control/src/qim_plan.rs",

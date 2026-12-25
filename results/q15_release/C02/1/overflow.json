@@ -1,0 +1,28 @@
+{
+  "schema": "metroflow_q15_c02_overflow_v1",
+  "fix_summary": "through_from_tin and ExPostGraph::through return +inf on finite addition overflow without NaN poisoning in open_exact; from_expost marks overflow cells non-FIFO; forward_single_label skips !is_finite(); solve_trip_inner seeds best_u=+inf and accepts only finite verified replay_path, returning explicit overflow Err when no finite path exists.",
+  "preserved_q14_contract": "closure_open_exact, open_at, open_exact, through still return NaN on non-finite or negative inputs (metroflow_q14_audit 4/4 passed).",
+  "tests": {
+    "q15_c02_overflow_debug": "6 passed, 0 failed",
+    "q15_c02_overflow_release": "6 passed, 0 failed",
+    "q13_bounds_debug_release": "2 passed, 0 failed (both)",
+    "metroflow_q14_audit_debug_release": "4 passed, 0 failed (both)",
+    "q14_gate_debug": "10 passed, 0 failed"
+  },
+  "b01_witness": {
+    "car_free": [1.0, 1e308, 59.0, 1.5e308, 1.0],
+    "cell1_bin0_delay": 1e308,
+    "status": "Exact",
+    "lower_s": 1e308,
+    "upper_s": 1e308,
+    "path": [0, 2, 1, 4],
+    "all_paths_overflow": "Err",
+    "r01_f64_max_delay_then_1s": "Exact 63.0 via [0, 2, 1, 3]"
+  },
+  "modified_files": {
+    "q10_theory.rs": "33435299f5967daf69d8ca3e595adc4a62fb4624aa8d99d503ff94a6535c3a89",
+    "q10_tdsp.rs": "4fbef3ba51867aba532128fe576a3ddbb154b57f0c9eaa53738a5e000aea7185",
+    "q14_gate.rs": "9baea48e7613974224684084c89ab017b4fc9c022deb99d258df08282aae5edd",
+    "q15_c02_overflow.rs": "d2e9bee7b42ae5d290052bf2aa701d681f2269a5d1ab9a9b98c505d7a272375f"
+  }
+}
