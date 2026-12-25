@@ -1,0 +1,119 @@
+{
+  "schema": "metroflow_q15_b01_red_api_v1",
+  "baseline_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+  "baseline_tree": "26e99f478da537906d4002ec7193297e6f8b108d",
+  "q14_review_rs_sha256": "347ed88029332b51960b5dae9e99a37f123b95ed109d67d2e9fe8368d267507f",
+  "profiles": {
+    "debug": {
+      "exit_code": 101,
+      "passed": 1,
+      "failed": 6,
+      "log_sha256": "9b66f8066073209f1c23547740aa4ce158f50aed96786d0c4fb23b18a6c58089",
+      "passed_tests": [
+        "frame_positive_and_negative_control"
+      ],
+      "failed_tests": [
+        "overflow_must_not_hide_a_finite_better_path",
+        "restart_must_bind_original_domain",
+        "public_replay_matches_compiled_on_unsorted_turns",
+        "public_replay_rejects_bad_start_without_panic",
+        "frame_sha_must_exist",
+        "frame_display_totals_must_agree"
+      ]
+    },
+    "release": {
+      "exit_code": 101,
+      "passed": 1,
+      "failed": 6,
+      "log_sha256": "589b1124c9cc979c5b9846dcd7a82306a797ae65f9812bf689e331f1a598d967",
+      "passed_tests": [
+        "frame_positive_and_negative_control"
+      ],
+      "failed_tests": [
+        "overflow_must_not_hide_a_finite_better_path",
+        "restart_must_bind_original_domain",
+        "public_replay_matches_compiled_on_unsorted_turns",
+        "public_replay_rejects_bad_start_without_panic",
+        "frame_sha_must_exist",
+        "frame_display_totals_must_agree"
+      ]
+    }
+  },
+  "four_api_defects": [
+    {
+      "id": "overflow_must_not_hide_a_finite_better_path",
+      "minimal_input": {
+        "car_free": [
+          1.0,
+          1e+308,
+          59.0,
+          1.5e+308,
+          1.0
+        ],
+        "delay_cell1_bin0_s": 1e+308
+      },
+      "legal_path": [
+        0,
+        2,
+        1,
+        4
+      ],
+      "legal_cost_s": "1e308",
+      "observed_status": "Exact",
+      "observed_lower_s": "1.5e308",
+      "observed_upper_s": "1.5e308",
+      "observed_path": [
+        0,
+        3,
+        4
+      ],
+      "panic_or_assert_site": "crates/metroflow-control/tests/q14_review.rs:125",
+      "root_cause": "1.0 + 1e308 + 1e308 overflows to +inf; open_exact returns NaN; FIFO check NaN > 1e308 is false and forward_single_label drops NaN silently."
+    },
+    {
+      "id": "restart_must_bind_original_domain",
+      "minimal_mutation": "token.interrupted.domain = Walk (originally SimpleCell)",
+      "unchanged_cost_s": 103.0,
+      "mutated_result": "Ok((Exact, 61.0, 61.0))",
+      "panic_or_assert_site": "crates/metroflow-control/tests/q14_review.rs:92",
+      "root_cause": "TripRestart.interrupted is pub and restart() passes self.interrupted.domain directly without binding original domain in immutable seal."
+    },
+    {
+      "id": "public_replay_matches_compiled_on_unsorted_turns",
+      "minimal_input": {
+        "succ_0": [
+          2,
+          1
+        ],
+        "path": [
+          0,
+          2
+        ]
+      },
+      "compiled_cost_s": 2.0,
+      "public_raw_result": "Err(\"disallowed turn in path\")",
+      "panic_or_assert_site": "crates/metroflow-control/tests/q14_review.rs:58",
+      "root_cause": "ExPostGraph::replay_path calls binary_search on public unsorted Vec succ[w[0]]."
+    },
+    {
+      "id": "public_replay_rejects_bad_start_without_panic",
+      "minimal_input": {
+        "n_cells": 2,
+        "path": [
+          2,
+          1
+        ],
+        "start": 2,
+        "target": 1
+      },
+      "observed": "thread panicked at crates/metroflow-control/src/q10_theory.rs:304:26",
+      "panic_or_assert_site": "crates/metroflow-control/src/q10_theory.rs:304:26",
+      "root_cause": "ExPostGraph::replay_path indexes self.succ[w[0]] before checking path cell bounds < n_cells."
+    }
+  ],
+  "positive_controls_verified": [
+    "unmodified TripRestart returns Exact 103.0 s",
+    "compiled CertifiedTdspGraph::replay_path returns 2.0 s on unsorted succ[0]=[2,1]",
+    "frame_positive_and_negative_control passes in both debug and release"
+  ]
+}
