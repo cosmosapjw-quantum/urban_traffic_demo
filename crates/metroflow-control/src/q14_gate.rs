@@ -717,3 +717,108 @@ pub fn validate(root: &Path, p: &Value, require_approved: bool) -> Result<usize>
     }
     Ok(n)
 }
+
+pub const RETAINED_Q14_CANDIDATE_SHA: &str =
+    "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38";
+pub const RETAINED_Q14_APPROVAL_SHA: &str =
+    "1a2d617998bcbc00baff3aa92469301272a69330131db2b554dd9e1290bae220";
+
+/// Exact v1.5.3 source files intentionally superseded by v1.5.4 (Q15).
+/// Historical v1.5.3 PLAN, candidate manifest, approval, and evidence remain strictly pinned.
+pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
+    "crates/metroflow-control/src/bin/metroflow-archive-port.rs",
+    "crates/metroflow-control/src/bin/metroflow-q08-validate-design.rs",
+    "crates/metroflow-control/src/bin/metroflow-release-audit.rs",
+    "crates/metroflow-control/src/bin/metroflow-validate-proof-shape.rs",
+    "crates/metroflow-control/src/lib.rs",
+    "crates/metroflow-control/src/q14_gate.rs",
+    "crates/metroflow-control/src/qim_grid_run.rs",
+    "crates/metroflow-control/src/qim_plan.rs",
+    "crates/metroflow-control/tests/cli.rs",
+    "crates/metroflow-control/tests/q08_archive_port.rs",
+    "crates/metroflow-control/tests/q08_convergence_dag.rs",
+    "crates/metroflow-control/tests/q14_gate.rs",
+];
+
+fn inventory_retained(root: &Path, path: &Path) -> Result<usize> {
+    let s = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut found = BTreeSet::new();
+    for line in s.lines() {
+        let (sha, name) = line.split_once("  ").ok_or("malformed Q14 inventory")?;
+        require(
+            !is_forbidden_candidate_entry(name),
+            &format!("circular/post-freeze entry forbidden in candidate.sha256: {name}"),
+        )?;
+        require(
+            is_hex64(sha)
+                && !name.is_empty()
+                && !name.starts_with('/')
+                && !name.contains("..")
+                && found.insert(name),
+            &format!("duplicate or malformed retained Q14 evidence {name}"),
+        )?;
+        if SUPERSEDED_Q14_SOURCES.contains(&name) {
+            require(
+                root.join(name).is_file(),
+                &format!("missing superseded Q14 source {name}"),
+            )?;
+            continue;
+        }
+        require(
+            file_sha(&root.join(name))? == sha,
+            &format!("changed retained Q14 evidence {name}"),
+        )?;
+    }
+    require(!found.is_empty(), "empty Q14 inventory")?;
+    Ok(found.len())
+}
+
+/// Validates the frozen historical Q14 (v1.5.3) chain retained under v1.5.4.
+pub fn validate_retained(root: &Path) -> Result<usize> {
+    let plan_153_path = root.join(crate::q15_gate::PRIOR);
+    require(
+        file_sha(&plan_153_path)? == crate::q15_gate::PREVIOUS_SHA,
+        "missing or altered retained PLAN_1_5_3",
+    )?;
+    let p = read_strict_json(&plan_153_path)?;
+    require(
+        file_sha(&root.join(PRIOR))? == PREVIOUS_SHA,
+        "missing or altered retained PLAN_1_5_2",
+    )?;
+    let cand_path = root.join(CANDIDATE_FILE);
+    require(
+        file_sha(&cand_path)? == RETAINED_Q14_CANDIDATE_SHA,
+        "wrong retained Q14 candidate pin",
+    )?;
+    let ap_path = root.join(APPROVAL_FILE);
+    require(
+        file_sha(&ap_path)? == RETAINED_Q14_APPROVAL_SHA,
+        "wrong retained Q14 approval pin",
+    )?;
+    let approval = read_strict_json(&ap_path)?;
+    require(
+        p["version"] == "1.5.3"
+            && p["release_accepted"] == true
+            && p["production_release_status"] == "APPROVED"
+            && p["q14_prior_plan"] == PRIOR
+            && p["q14_prior_plan_sha256"] == PREVIOUS_SHA
+            && p["q14_evidence"] == CANDIDATE_FILE
+            && p["q14_evidence_sha256"] == RETAINED_Q14_CANDIDATE_SHA
+            && p["q14_approval_sha256"] == RETAINED_Q14_APPROVAL_SHA
+            && approval["version"] == "1.5.3"
+            && approval["candidate"] == RETAINED_Q14_CANDIDATE_SHA
+            && approval["status"] == "APPROVED",
+        "invalid retained Q14 approval or plan",
+    )?;
+    let n = inventory_retained(root, &cand_path)?;
+    q13_gate::validate_retained(root)?;
+    let active_pass = replay_events(root)?;
+    for &id in PRE_FREEZE_NODES {
+        require(
+            active_pass.contains_key(id),
+            &format!("missing active PASS in retained Q14 events.tsv for {id}"),
+        )?;
+    }
+    check_approval_reports(root, &active_pass)?;
+    Ok(n)
+}

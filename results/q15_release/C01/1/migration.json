@@ -1,0 +1,26 @@
+{
+  "schema": "metroflow_q15_c01_migration_v1",
+  "prior_version": "1.5.3",
+  "prior_plan": "artifacts/q15_release/PLAN_1_5_3.json",
+  "prior_plan_sha256": "d29205d21650dbe771c45129b5a47d249270a30142c68a8a1f3f0445e79776d4",
+  "active_plan": "docs/qim/PLAN.json",
+  "active_plan_sha256": "18f719cc0c14b2f37ecd386769e517475cc24e7c96abd1f3721865db3f972db9",
+  "active_version": "1.5.4",
+  "production_release_status": "CANDIDATE_READY",
+  "release_accepted": false,
+  "retained_q14_candidate_sha256": "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38",
+  "retained_q14_approval_sha256": "1a2d617998bcbc00baff3aa92469301272a69330131db2b554dd9e1290bae220",
+  "retained_q14_items_verified": 593,
+  "retained_q13_nodes_verified": 25,
+  "superseded_q14_sources_count": 12,
+  "checks": {
+    "v153_tree_q14_gate_require_approved": "PASS (rc=0, candidate_items=593, version=1.5.3)",
+    "v154_tree_plan_validate_repo": "PASS (rc=0, version=1.5.4, CANDIDATE_READY, release_accepted=false)",
+    "v154_tree_q14_gate_rejected": "PASS (rc=1, wrong plan version for q14 gate)",
+    "v154_tree_q15_gate_candidate_incomplete": "PASS (rc=1)",
+    "v154_tree_q15_gate_require_approved_rejected": "PASS (rc=1, approval missing)",
+    "tests_passed": {"cli": 13, "q08_archive_port": 1, "q08_convergence_dag": 2, "q13_gate": 2, "q14_gate": 10}
+  },
+  "preserved_dedup_tools_isolated": true,
+  "python_compute_imported": false
+}
