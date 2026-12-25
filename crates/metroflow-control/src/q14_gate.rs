@@ -731,6 +731,7 @@ pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
     "crates/metroflow-control/src/bin/metroflow-release-audit.rs",
     "crates/metroflow-control/src/bin/metroflow-validate-proof-shape.rs",
     "crates/metroflow-control/src/lib.rs",
+    "crates/metroflow-control/src/main.rs",
     "crates/metroflow-control/src/q10_tdsp.rs",
     "crates/metroflow-control/src/q10_theory.rs",
     "crates/metroflow-control/src/q14_gate.rs",
@@ -740,6 +741,10 @@ pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
     "crates/metroflow-control/tests/q08_archive_port.rs",
     "crates/metroflow-control/tests/q08_convergence_dag.rs",
     "crates/metroflow-control/tests/q14_gate.rs",
+    "crates/metroflow-rust/src/bin/metroflow-qim-run.rs",
+    "crates/metroflow-rust/src/lib.rs",
+    "crates/metroflow-rust/src/v1_engine.rs",
+    "crates/metroflow-rust/src/v1_qim_engine.rs",
 ];
 
 fn inventory_retained(root: &Path, path: &Path) -> Result<usize> {

@@ -3556,8 +3556,32 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
 }
 
 
-/// Save the canonical dynamic state at `at_s` to `path` (fresh-process restart input).
-pub fn qim_save_state(mut manifest: serde_json::Value, at_s: f64, law: &str, path: &str) -> CoreResult<serde_json::Value> {
+fn validate_split_digests(digest_at: &[f64], end_s: f64, dt: f64) -> CoreResult<Vec<f64>> {
+    let mut out = Vec::with_capacity(digest_at.len());
+    for &t in digest_at {
+        if !t.is_finite() || t <= 0.0 || t > end_s + 1e-9 || ticks_to(0., t.min(end_s), dt).is_err() {
+            return Err(bad(format!("invalid or unaligned digest time: {t}")));
+        }
+        out.push(if (t - end_s).abs() <= 1e-9 { end_s } else { t });
+    }
+    out.sort_by(f64::total_cmp);
+    for w in out.windows(2) {
+        if (w[1] - w[0]).abs() <= 1e-9 {
+            return Err(bad(format!("duplicate digest time: {}", w[1])));
+        }
+    }
+    Ok(out)
+}
+
+/// Save the canonical dynamic state at `at_s` to `path` (fresh-process restart input),
+/// optionally capturing requested digest anchors in `(0, at_s]` without double-counting `at_s`.
+pub fn qim_save_state_with_digests(
+    mut manifest: serde_json::Value,
+    at_s: f64,
+    law: &str,
+    path: &str,
+    digest_at: &[f64],
+) -> CoreResult<serde_json::Value> {
     let mut cfg = QimRunConfig::parse(law)?;
     let mut mm_input = cfg.load_mm(&manifest)?;
     let trow_info = if let Some(inp) = mm_input.as_mut() {
@@ -3586,14 +3610,28 @@ pub fn qim_save_state(mut manifest: serde_json::Value, at_s: f64, law: &str, pat
         q.enable_event_fast();
     }
     let mut wall = 0.;
+    let mut pre_digests = Vec::new();
+    let max_t = digest_at.iter().copied().fold(at_s, f64::max);
+    let valid_times = validate_split_digests(digest_at, max_t, q.dt)?;
+    for &t in &valid_times {
+        if t < at_s - 1e-9 {
+            q.advance(t, &mut wall)?;
+            q.check()?;
+            let tb = q.encode();
+            let tsha = sha256_hex(&tb);
+            pre_digests.push(observe_state_digest(&q, &tb, tsha));
+        }
+    }
     q.advance(at_s, &mut wall)?;
     q.check()?;
     verify_transit_row_isolation(&q, orig_cells_trow)?;
     let bytes = q.encode();
+    let ckpt_sha = sha256_hex(&bytes);
+    pre_digests.push(observe_state_digest(&q, &bytes, ckpt_sha.clone()));
     std::fs::write(path, &bytes).map_err(|e| bad(e.to_string()))?;
-    let mut out = serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": sha256_hex(&bytes), "simulation_s": wall,
+    let mut out = serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": ckpt_sha, "simulation_s": wall,
         "run_spec": cfg.canonical(), "model_identity": cfg.identity(), "state_census": q.state_census(),
-        "event_fast_active": q.event_fast.enabled});
+        "state_digests": pre_digests, "event_fast_active": q.event_fast.enabled});
     let rep = q.report();
     if q.cfg.clock_events {
         out["clock_event_audit"] = rep["clock_event_audit"].clone();
@@ -3605,9 +3643,20 @@ pub fn qim_save_state(mut manifest: serde_json::Value, at_s: f64, law: &str, pat
     Ok(out)
 }
 
-/// Fresh-process resume: rebuild registries from the manifest, decode the saved state,
-/// verify its digest round trip, then advance to `end_s`.
-pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64, law: &str) -> CoreResult<serde_json::Value> {
+/// Save the canonical dynamic state at `at_s` to `path` (fresh-process restart input).
+pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &str) -> CoreResult<serde_json::Value> {
+    qim_save_state_with_digests(manifest, at_s, law, path, &[])
+}
+
+/// Fresh-process resume with disjoint observation merge `T = (T∩(0,c]) ⊔ (T∩(c,end_s])`.
+pub fn qim_resume_state_with_digests(
+    mut manifest: serde_json::Value,
+    path: &str,
+    end_s: f64,
+    law: &str,
+    digest_at: &[f64],
+    prior_digests: Option<&[serde_json::Value]>,
+) -> CoreResult<serde_json::Value> {
     let mut cfg = QimRunConfig::parse(law)?;
     let mut mm_input = cfg.load_mm(&manifest)?;
     let trow_info = if let Some(inp) = mm_input.as_mut() {
@@ -3642,7 +3691,31 @@ pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64,
         q.enable_event_fast();
     }
     let start = q.road_state.t;
+    let valid_times = validate_split_digests(digest_at, end_s, q.dt)?;
+    let mut merged_digests: Vec<serde_json::Value> = Vec::new();
+    if !valid_times.is_empty() {
+        let priors = prior_digests.ok_or_else(|| bad("RESTART-TIME resume with --digest-times requires prior receipt digests"))?;
+        for &t in &valid_times {
+            if t <= start + 1e-9 {
+                let found = priors.iter().find(|d| {
+                    d["time_s"].as_f64().is_some_and(|x| (x - t).abs() <= 1e-6)
+                        && d["sha256"].as_str().is_some_and(|s| s.len() == 64)
+                });
+                let entry = found.ok_or_else(|| bad(format!("RESTART-TIME prior receipt missing requested digest at {t} s")))?;
+                merged_digests.push(entry.clone());
+            }
+        }
+    }
     let mut wall = 0.;
+    for &t in &valid_times {
+        if t > start + 1e-9 && t < end_s - 1e-9 {
+            q.advance(t, &mut wall)?;
+            q.check()?;
+            let tb = q.encode();
+            let tsha = sha256_hex(&tb);
+            merged_digests.push(observe_state_digest(&q, &tb, tsha));
+        }
+    }
     q.advance(end_s, &mut wall)?;
     q.check()?;
     verify_transit_row_isolation(&q, orig_cells_trow)?;
@@ -3657,9 +3730,16 @@ pub fn qim_resume_state(mut manifest: serde_json::Value, path: &str, end_s: f64,
         report["transit_row_orig_cells"] = serde_json::json!(orig_n);
         report["transit_row_parent_links"] = serde_json::json!(parents);
     }
-    report["state_digests"] = serde_json::json!([observe_state_digest(&q, &out, sha256_hex(&out))]);
+    merged_digests.push(observe_state_digest(&q, &out, sha256_hex(&out)));
+    report["state_digests"] = serde_json::Value::Array(merged_digests);
     report["timing_s"] = serde_json::json!({"simulation": wall});
     Ok(report)
+}
+
+/// Fresh-process resume: rebuild registries from the manifest, decode the saved state,
+/// verify its digest round trip, then advance to `end_s`.
+pub fn qim_resume_state(manifest: serde_json::Value, path: &str, end_s: f64, law: &str) -> CoreResult<serde_json::Value> {
+    qim_resume_state_with_digests(manifest, path, end_s, law, &[], None)
 }
 
 #[cfg(test)]

@@ -89,7 +89,10 @@ pub struct TripQuery {
 /// Restart one interrupted query from its original inputs. The search arena is
 /// thread-local and recycled. Its indices and bounds are never valid on disk.
 /// The caller binds the graph to the input manifest digest when saving/loading.
+/// All original query parameters and the interrupted snapshot are bound by
+/// `query_seal` (verified on both `Deserialize` and `restart`).
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(try_from = "TripRestartRaw")]
 pub struct TripRestart {
     pub input_digest: String,
     graph_digest: String,
@@ -98,9 +101,94 @@ pub struct TripRestart {
     start: usize,
     target: usize,
     offer_bits: u64,
+    query_seal: String,
+}
+
+#[derive(Deserialize)]
+struct TripRestartRaw {
+    input_digest: String,
+    graph_digest: String,
+    previous_budget: SolveBudget,
+    interrupted: TripSolveResult,
+    start: usize,
+    target: usize,
+    offer_bits: u64,
+    query_seal: String,
 }
 
 impl TripRestart {
+    fn compute_seal(
+        input_digest: &str,
+        graph_digest: &str,
+        previous_budget: &SolveBudget,
+        interrupted: &TripSolveResult,
+        start: usize,
+        target: usize,
+        offer_bits: u64,
+    ) -> String {
+        let mut h = Sha256::new();
+        h.update(b"metroflow.trip_restart.v2\0");
+        h.update((input_digest.len() as u64).to_le_bytes());
+        h.update(input_digest.as_bytes());
+        h.update((graph_digest.len() as u64).to_le_bytes());
+        h.update(graph_digest.as_bytes());
+        h.update((previous_budget.max_expansions as u64).to_le_bytes());
+        h.update((previous_budget.max_frontier as u64).to_le_bytes());
+        h.update(previous_budget.max_time_ms.to_le_bytes());
+        h.update((interrupted.trip_id as u64).to_le_bytes());
+        h.update([match interrupted.domain {
+            PathDomain::SimpleCell => 0u8,
+            PathDomain::Walk => 1u8,
+        }]);
+        h.update([match interrupted.status {
+            SolveStatus::Exact => 0u8,
+            SolveStatus::Unreachable => 1u8,
+            SolveStatus::UnresolvedExpansionLimit => 2u8,
+            SolveStatus::UnresolvedFrontierLimit => 3u8,
+            SolveStatus::UnresolvedTimeLimit => 4u8,
+        }]);
+        for x in [
+            interrupted.lower_s,
+            interrupted.upper_s,
+            interrupted.env_lower_s,
+            interrupted.frontier_min_s,
+            interrupted.replay_cost_s,
+        ] {
+            h.update(x.to_bits().to_le_bytes());
+        }
+        h.update((interrupted.incumbent_path.len() as u64).to_le_bytes());
+        for &c in &interrupted.incumbent_path {
+            h.update((c as u64).to_le_bytes());
+        }
+        h.update((interrupted.expansions as u64).to_le_bytes());
+        h.update([u8::from(interrupted.used_fifo_fast_path)]);
+        h.update((start as u64).to_le_bytes());
+        h.update((target as u64).to_le_bytes());
+        h.update(offer_bits.to_le_bytes());
+        format!("{:x}", h.finalize())
+    }
+
+    fn verify_seal(&self) -> Result<()> {
+        let expected = Self::compute_seal(
+            &self.input_digest,
+            &self.graph_digest,
+            &self.previous_budget,
+            &self.interrupted,
+            self.start,
+            self.target,
+            self.offer_bits,
+        );
+        require(
+            !self.input_digest.is_empty()
+                && !self.graph_digest.is_empty()
+                && self.interrupted.status.is_unresolved()
+                && f64::from_bits(self.offer_bits).is_finite()
+                && f64::from_bits(self.offer_bits) >= 0.0
+                && self.query_seal == expected,
+            "TripRestart query_seal mismatch (mutated original query or domain)",
+        )
+    }
+
     pub fn capture(
         graph: &CertifiedTdspGraph,
         input_digest: String,
@@ -118,14 +206,26 @@ impl TripRestart {
                 && q.t0 >= 0.0,
             "invalid interrupted query",
         )?;
+        let graph_digest = graph.graph_digest().to_owned();
+        let offer_bits = q.t0.to_bits();
+        let query_seal = Self::compute_seal(
+            &input_digest,
+            &graph_digest,
+            &previous_budget,
+            &interrupted,
+            q.start,
+            q.target,
+            offer_bits,
+        );
         Ok(Self {
             input_digest,
-            graph_digest: graph.graph_digest().to_owned(),
+            graph_digest,
             previous_budget,
             interrupted,
             start: q.start,
             target: q.target,
-            offer_bits: q.t0.to_bits(),
+            offer_bits,
+            query_seal,
         })
     }
 
@@ -136,6 +236,7 @@ impl TripRestart {
     pub fn restart(&self, graph: &CertifiedTdspGraph, digest: &str, budget: SolveBudget)
         -> Result<TripSolveResult>
     {
+        self.verify_seal()?;
         require(self.input_digest == digest, "changed route inputs")?;
         require(
             self.graph_digest == graph.graph_digest(),
@@ -149,6 +250,24 @@ impl TripRestart {
         )?;
         let mut rows = graph.solve_batch(&[q], self.interrupted.domain, budget)?;
         Ok(rows.remove(0))
+    }
+}
+
+impl TryFrom<TripRestartRaw> for TripRestart {
+    type Error = String;
+    fn try_from(raw: TripRestartRaw) -> Result<Self> {
+        let tr = Self {
+            input_digest: raw.input_digest,
+            graph_digest: raw.graph_digest,
+            previous_budget: raw.previous_budget,
+            interrupted: raw.interrupted,
+            start: raw.start,
+            target: raw.target,
+            offer_bits: raw.offer_bits,
+            query_seal: raw.query_seal,
+        };
+        tr.verify_seal()?;
+        Ok(tr)
     }
 }
 
@@ -742,6 +861,7 @@ impl CertifiedTdspGraph {
     ) -> Result<f64> {
         require(!path.is_empty(), "empty path")?;
         require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
+        require(start < self.n_cells && target < self.n_cells, "endpoint out of bounds")?;
         require(path.iter().all(|&c| c < self.n_cells), "cell out of bounds")?;
         require(path[0] == start, "path start mismatch")?;
         require(*path.last().unwrap() == target, "path target mismatch")?;

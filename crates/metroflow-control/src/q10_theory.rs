@@ -300,6 +300,12 @@ impl ExPostGraph {
     ) -> Result<f64> {
         require(!path.is_empty(), "empty path")?;
         require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
+        require(
+            self.succ.len() == self.n_cells && self.car_free.len() == self.n_cells,
+            "invalid graph dimensions",
+        )?;
+        require(start < self.n_cells && target < self.n_cells, "endpoint out of bounds")?;
+        require(path.iter().all(|&c| c < self.n_cells), "cell out of bounds")?;
         require(path[0] == start, "path start mismatch")?;
         require(*path.last().unwrap() == target, "path target mismatch")?;
         if domain == PathDomain::SimpleCell {
@@ -310,13 +316,12 @@ impl ExPostGraph {
         }
         for w in path.windows(2) {
             require(
-                self.succ[w[0]].binary_search(&(w[1] as u32)).is_ok(),
+                self.succ[w[0]].contains(&(w[1] as u32)),
                 "disallowed turn in path",
             )?;
         }
         let mut t = t0;
         for &c in path {
-            require(c < self.n_cells, "cell out of bounds")?;
             t = self.through(c, t);
             require(t.is_finite(), "non-finite route time")?;
         }
