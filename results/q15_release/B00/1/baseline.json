@@ -1,0 +1,121 @@
+{
+  "attempt": 1,
+  "baseline_release": {
+    "commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+    "origin_main": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+    "plan_json_sha256": "d29205d21650dbe771c45129b5a47d249270a30142c68a8a1f3f0445e79776d4",
+    "tag": "v1.5.3",
+    "tag_object": "c9f4fdc547b71debcb2bc816f98934c6badc46c4",
+    "tree": "26e99f478da537906d4002ec7193297e6f8b108d"
+  },
+  "existing_q14_backup": {
+    "bundle_alias": "$Q14_BK/metroflow_q14.bundle",
+    "bundle_sha256": "bb5a5af2c97012867f84137eb6fc7fe082977c113989211772357976b937f389",
+    "bundle_verify": "OK",
+    "latest_zip_sha256": "a30ea67b8ba3e524f3b6469afb39b0cb80bfde842ab92aefcb819ff9b6c4ffd4",
+    "latest_zip_testzip": "OK"
+  },
+  "historical_authority_preservation": {
+    "coastal_amended_12h": "VERIFIED_SCOPED",
+    "coastal_initial_8h": "FAILED",
+    "original_exact_v03": "SUPERSEDED (25760 s, 0/9, 0/3)",
+    "q14_publication_evidence_commit": "4c43bb29f49776b022ca79205ff4661e2ab09c6a",
+    "v1_5_3_release_accepted": true
+  },
+  "implementation_branch": {
+    "branch": "research/metroflow-q15-v154",
+    "start_commit": "20f3edd7ef65254b57ad5d623eec680039aae9b4",
+    "worktree_alias": "$WT_Q15"
+  },
+  "node": "B00",
+  "plan": {
+    "branch": "research/metroflow-q15-release-plan-20261221",
+    "cargo_lock_sha256": "fb86f63e28c9d1f996b84b52447008f2e70ce760fc11e71cfe50c687a48a8813",
+    "cargo_toml_sha256": "03f14464f927f071b70187fcef1be37996b7755624afaf6c56edc6ea0f13bc50",
+    "check_rs_sha256": "ffc40ebecbfeabce5621a8462e9b0430b8aa3a1fa9444ea29aa14eb8a6690b5b",
+    "dag_tsv_sha256": "1fb43c3b99fad82d14a23bb548aa6ad104d70f0cd725a0f30132643bf036bd41",
+    "initial_plan_commit": "402003ec7bdb7035cf1c7c693a64461daadd16e3",
+    "issues_tsv_sha256": "47b40e31725aafbbd7b8b95662ae3510c91b74275e42a78df1f0ceb66d6d22c4",
+    "q14_review_rs_sha256": "347ed88029332b51960b5dae9e99a37f123b95ed109d67d2e9fe8368d267507f",
+    "revised_plan_commit": "20f3edd7ef65254b57ad5d623eec680039aae9b4",
+    "revised_plan_tree": "2e1ead1bd13fbc3426a4403e68f22148b01ab1ad",
+    "trace_plan_rs_sha256": "8ba5bd4da5319a03bb08a10877c995bb9c0850e59876f715604ba491f5da07ba"
+  },
+  "planner_status_initial": {
+    "check_tests": "22 passed, 0 failed",
+    "ready": [
+      "B00"
+    ],
+    "recorded": "0/30",
+    "release_verified_by_tool": false,
+    "trace_plan_tests": "5 passed, 0 failed"
+  },
+  "prepared_inputs": {
+    "closure0_manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+    "closure0_mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+    "feeder_2160_coarse_manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+    "feeder_2160_coarse_mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+    "feeder_2160_fine_manifest_sha256": "5862df511e8e531eee3e0ad44149dd2daecf70bb58f4cb3644f66da26e4b9b48",
+    "feeder_2160_fine_mm_sha256": "9a6e7160017863418625b26f0c90d5f3db6f5bf8440518a2d8fd99a2bacc29d3",
+    "platform_city_sha256": "44ca662be5d03a5dbeff0c5f2d017ec0e9153c00d40d4f5abf1223fd39c83b98"
+  },
+  "preserved_dedup_worktree": {
+    "archive_alias": "$EXT_WORK/preserved_dedup_worktree/dirty_and_untracked.tar",
+    "archive_sha256": "aa951793abd6a550f5ad9f476b59308b1942c1f92c53fd17fd1b273e7328a614",
+    "branch": "research/metroflow-artifact-dedup-20261221",
+    "files": {
+      ".cargo/config.toml": {
+        "bytes": 208,
+        "mode": "644",
+        "sha256": "6dbf694121215dd93ff5d4a3841f8a3a8c293b320b25f3a82235645d9060a5f7"
+      },
+      "AGENTS.md": {
+        "bytes": 24826,
+        "mode": "664",
+        "sha256": "d0232c6ef69d4ff8e3bc6554525bc4311956c071ef0a8e6252729c5900c97023"
+      },
+      "tests/test_artifact_dedup_runner.py": {
+        "bytes": 10556,
+        "mode": "644",
+        "sha256": "8033ec5ff3a1edb55bb1bfea51da24407acbc327e58aa1836bde4b8715b9fd4a"
+      },
+      "tools/build_external_audit_bundle.py": {
+        "bytes": 37377,
+        "mode": "664",
+        "sha256": "dceb87a3b0c9e1528130e251bc5810fc6e3826cbd0e0a4623ee0bdfae023a043"
+      },
+      "tools/build_map_evidence_bundle.py": {
+        "bytes": 32958,
+        "mode": "664",
+        "sha256": "00cfda93dcfebc25ce6096ef073d69bdb85e29f07c7ff0dc99025d0bbb6a2454"
+      },
+      "tools/metroflow_exec.py": {
+        "bytes": 35220,
+        "mode": "755",
+        "sha256": "f4693f0f990b247ba125074fa4466be68587d6d2753273c48f248c531b8d80c8"
+      }
+    },
+    "head": "4c43bb29f49776b022ca79205ff4661e2ab09c6a",
+    "matches_replay_audit_reference_5_of_5_tools": true,
+    "restore_verified_in_posix_tmpfs": true,
+    "staged_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unstaged_diff_sha256": "c42811b55896cd4a7b97a22382303a4129153d0a1a38ec16cfdc85ec89c62d95"
+  },
+  "repository": "cosmosapjw-quantum/urban_traffic_demo",
+  "schema": "metroflow_q15_b00_baseline_v1",
+  "status": "PASS",
+  "storage": {
+    "debian_backup_host_status": "UNREACHABLE_SSH_TIMEOUT_PORT_22",
+    "extdrive_available_bytes": 1492000051200,
+    "primary_independent_backup": "$EXT_WORK/backup",
+    "root_available_bytes": 154603745280,
+    "root_level": "watch",
+    "root_reserve_bytes": 150000000000,
+    "shm_available_bytes": 16427053056
+  },
+  "toolchain": {
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python": "Python 3.12.3",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  }
+}
