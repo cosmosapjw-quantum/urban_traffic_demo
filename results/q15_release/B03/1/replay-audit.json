@@ -1,0 +1,131 @@
+{
+  "bundle_tool_sha256": "dceb87a3b0c9e1528130e251bc5810fc6e3826cbd0e0a4623ee0bdfae023a043",
+  "exec_sha256": "f4693f0f990b247ba125074fa4466be68587d6d2753273c48f248c531b8d80c8",
+  "expected_terminal_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+  "items": {
+    "CACHE-SET": {
+      "cache_key": "3a59dd2988119f775845932a9a4df74eee27036509363bbbc47727877f5f6b54",
+      "expected_on_fix": "derive required artifact set independently from request and reject missing day.json",
+      "fresh_artifacts": [
+        "checkpoint.bin",
+        "day.json",
+        "save_receipt.json"
+      ],
+      "fresh_rc": 0,
+      "mutated_artifacts": [
+        "checkpoint.bin",
+        "save_receipt.json"
+      ],
+      "mutated_rc": 0,
+      "mutated_removed": "day.json file + index.json artifacts['day.json']",
+      "mutated_reused": true,
+      "status": "REPRODUCED"
+    },
+    "CACHE-SUM": {
+      "cache_key": "47326485ec6d12baf74e2384156435da886e02c1a0b8ee84dc6cc15232d30063",
+      "expected_on_fix": "reject mutated summary or recompute from verified raw day.json (never return 999)",
+      "fresh_completed": 0,
+      "fresh_offered": 0,
+      "fresh_rc": 0,
+      "fresh_reused": false,
+      "fresh_terminal_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+      "mutated_rc": 0,
+      "mutated_returned_completed": 999,
+      "mutated_reused": true,
+      "normal_hit_completed": 0,
+      "normal_hit_reused": true,
+      "raw_day_completed_sum": 0,
+      "status": "REPRODUCED"
+    },
+    "HTML": {
+      "artifacts": [
+        "day.json"
+      ],
+      "city_passed": false,
+      "expected_on_fix": "reject --render-html without --city before cache lookup or simulation",
+      "html_present": false,
+      "rc": 0,
+      "render_html_flag": true,
+      "status": "REPRODUCED",
+      "stderr": ""
+    },
+    "RESTART-TIME": {
+      "boundary_60_120_rc": 0,
+      "boundary_60_120_times": [
+        120.0
+      ],
+      "direct_digest_times": [
+        30.0,
+        90.0,
+        120.0
+      ],
+      "direct_last_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+      "direct_rc": 0,
+      "expected_on_fix": "merge pre/post checkpoint digests strictly in order with no duplicates or dropped times",
+      "missing_times_on_restart": [
+        30.0,
+        90.0
+      ],
+      "requested_digest_times": [
+        30.0,
+        90.0,
+        120.0
+      ],
+      "restart_digest_times": [
+        120.0
+      ],
+      "restart_last_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+      "restart_rc": 0,
+      "save_checkpoint_s": 60.0,
+      "status": "REPRODUCED",
+      "terminal_sha_equal": true
+    },
+    "RUST-LEDGER": {
+      "expected_on_fix": "move ledger/schema/conservation/aggregation/verdict entirely into Rust CLI; zero Python math",
+      "file": "tools/metroflow_exec.py",
+      "file_sha256": "f4693f0f990b247ba125074fa4466be68587d6d2753273c48f248c531b8d80c8",
+      "function": "_validate_day_receipt",
+      "lines": "383-411",
+      "python_math_lines": "398-403",
+      "source_excerpt": "383: def _validate_day_receipt(day_path: Path, until_s: float) -> dict[str, Any]:\n384:     day = json.loads(day_path.read_text(encoding=\"utf-8\"))\n385:     digests = day.get(\"state_digests\")\n386:     if not isinstance(digests, list) or not digests:\n387:         raise RuntimeError(\"simulation receipt missing state_digests\")\n388:     last = digests[-1]\n389:     last_t = float(last[\"time_s\"])\n390:     if abs(last_t - until_s) > 1e-6:\n391:         raise RuntimeError(f\"terminal digest time {last_t} != requested --until {until_s}\")\n392:     for col in (\"cells\", \"totals\", \"ledger\", \"sha256\", \"stuck_census\"):\n393:         if col not in last:\n394:             raise RuntimeError(f\"terminal digest missing required field {col}\")\n395:     veh = day.get(\"vehicles\")\n396:     if not isinstance(veh, dict):\n397:         raise RuntimeError(\"simulation receipt missing vehicles ledger\")\n398:     offered = sum(int(x) for x in veh.get(\"offered\", []))\n399:     completed = sum(int(x) for x in veh.get(\"completed\", []))\n400:     on_road = int(veh.get(\"on_road\", 0))\n401:     pending = int(veh.get(\"pending_entry\", 0))\n402:     residual = offered - (completed + on_road + pending)\n403:     if residual != 0:\n404:         raise RuntimeError(f\"vehicle conservation residual != 0: {residual}\")\n405:     cg = day.get(\"cycle_guard\") or {}\n406:     stuck = last.get(\"stuck_census\") or {}\n407:     return {\n408:         \"cycle_guard_holds\": int(cg.get(\"holds\", 0)),\n409:         \"cycle_guard_policy\": cg.get(\"policy\"),\n410:         \"last_state_sha256\": str(last[\"sha256\"]),\n411:         \"last_time_s\": last_t,",
+      "status": "REPRODUCED",
+      "vehicle_admissions_in_120s_baseline": 0
+    },
+    "TRIP-CSV": {
+      "expected_on_fix": "materialize requested METROFLOW_QIM_TRIP_TABLE atomically on cache hit too (matching isolated fresh run)",
+      "hit_csv_bytes": 0,
+      "hit_csv_exists": false,
+      "hit_rc": 0,
+      "hit_reused": true,
+      "isolated_csv_bytes": 2643252,
+      "isolated_csv_exists": true,
+      "isolated_csv_sha256": "e00b00c5209e1ac96c9750a00ee9f330319a236fd4fd673b1c1b7df95dd812c5",
+      "isolated_rc": 0,
+      "isolated_reused": false,
+      "status": "REPRODUCED",
+      "warm_rc": 0
+    },
+    "ZIP-LINK": {
+      "expected_on_fix": "preserve Git 100644/100755/120000 modes and symlink target bytes without dereferencing",
+      "invoked_command": "python3 tools/build_external_audit_bundle.py --output-dir $B03_OUT --allow-dirty (in disposable v1.5.3 checkout)",
+      "rc": 1,
+      "status": "REPRODUCED",
+      "stderr": "external audit bundle build failed: tracked symlinks, gitlinks, and non-regular files are not supported by audit packaging",
+      "stdout": "",
+      "tracked_symlinks_120000": [
+        "docs/adaptive_routing/execution/STATE_TRANSITION.json",
+        "results/A01/contracts.json",
+        "results/A05/decision_protocol.md",
+        "results/A08/native_integration_receipts.json",
+        "results/A10/stability_convergence.md",
+        "results/A12/visual/demo.mp4"
+      ]
+    }
+  },
+  "manifest_sha256": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+  "metroflow_bin_sha256": "4d75efa15d2c1885eda1ca4d460838a3babd9b34506ba978c2ab3091a0f9e761",
+  "mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+  "qim_run_bin_sha256": "1c57c31970293ecfd25223650adb631e4cd548895a77c8ddf79e303d4ea4c055",
+  "reference_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+  "schema": "metroflow_q15_b03_replay_audit_v1"
+}
