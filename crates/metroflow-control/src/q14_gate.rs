@@ -746,7 +746,11 @@ pub const SUPERSEDED_Q14_SOURCES: &[&str] = &[
     "crates/metroflow-rust/src/bin/metroflow-qim-run.rs",
     "crates/metroflow-rust/src/lib.rs",
     "crates/metroflow-rust/src/v1_engine.rs",
+    "crates/metroflow-rust/src/v1_qim_cycle_guard.rs",
     "crates/metroflow-rust/src/v1_qim_engine.rs",
+    "crates/metroflow-rust/src/v1_qim_mm.rs",
+    "crates/metroflow-rust/src/v1_qim_road.rs",
+    "crates/metroflow-rust/src/v1_qim_snapshot.rs",
 ];
 
 fn inventory_retained(root: &Path, path: &Path) -> Result<usize> {

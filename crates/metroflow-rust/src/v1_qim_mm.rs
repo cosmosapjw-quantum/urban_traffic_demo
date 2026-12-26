@@ -1412,13 +1412,23 @@ fn get_len(b: &[u8], at: &mut usize, max: usize) -> CoreResult<usize> {
 }
 
 fn quantiles(mut x: Vec<f64>) -> serde_json::Value {
+    let raw_len = x.len();
     x.retain(|v| v.is_finite());
+    let nonfinite = raw_len - x.len();
     if x.is_empty() {
-        return serde_json::json!({"n": 0});
+        return if nonfinite > 0 {
+            serde_json::json!({"n": 0, "nonfinite_dropped": nonfinite})
+        } else {
+            serde_json::json!({"n": 0})
+        };
     }
     x.sort_by(f64::total_cmp);
     let q = |p: f64| x[((x.len() - 1) as f64 * p).round() as usize];
-    serde_json::json!({"n": x.len(), "mean": x.iter().sum::<f64>() / x.len() as f64, "p50": q(0.5), "p90": q(0.9), "p95": q(0.95), "p99": q(0.99), "max": x[x.len() - 1]})
+    let mut out = serde_json::json!({"n": x.len(), "mean": x.iter().sum::<f64>() / x.len() as f64, "p50": q(0.5), "p90": q(0.9), "p95": q(0.95), "p99": q(0.99), "max": x[x.len() - 1]});
+    if nonfinite > 0 {
+        out["nonfinite_dropped"] = serde_json::json!(nonfinite);
+    }
+    out
 }
 
 impl<'a> QimEngine<'a> {

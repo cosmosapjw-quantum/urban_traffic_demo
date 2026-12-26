@@ -112,7 +112,7 @@ pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, pa
         law, admission, wave_speed, scale, extra_routes, holes_event, source_event,
         fair_merge, admit_offer, wait_from_offer, source_weighted, source_causal,
         adaptive_free, adaptive_entries: _, adaptive_passages: _, clock_events, clock_anchors,
-        cycle_guard_causal, cg_holds, cg_max_hold_s, cg_seq,
+        cycle_guard_causal, cg_holds, cg_max_hold_s, cg_diag_resolved, cg_diag_dur_sum_s, cg_diag_dur_max_s, cg_seq,
         up_node, up_routes, t, cells, totals, ledger,
     } = source;
     target.adaptive_free.clone_from(adaptive_free);
@@ -135,6 +135,9 @@ pub(super) fn refresh_state(target: &mut QimRoadState, source: &QimRoadState, pa
     target.cycle_guard_causal = *cycle_guard_causal;
     target.cg_holds = *cg_holds;
     target.cg_max_hold_s = *cg_max_hold_s;
+    target.cg_diag_resolved = *cg_diag_resolved;
+    target.cg_diag_dur_sum_s = *cg_diag_dur_sum_s;
+    target.cg_diag_dur_max_s = *cg_diag_dur_max_s;
     target.cg_seq = *cg_seq;
     target.up_node.clone_from(up_node);
     target.up_routes = *up_routes;
@@ -428,6 +431,9 @@ mod tests {
             source_causal: seed > 1., clock_events: seed > 1., clock_anchors: seed > 1.,
             cycle_guard_causal: seed > 1.,
             cg_holds: [seed as u64, seed as u64 + 1, seed as u64 + 2], cg_max_hold_s: seed + 0.5,
+            cg_diag_resolved: [seed as u64 + 4, seed as u64 + 5],
+            cg_diag_dur_sum_s: [seed + 1.0, seed + 2.0],
+            cg_diag_dur_max_s: [seed + 0.25, seed + 0.5],
             cg_seq: seed as u64 + 3,
             up_node: (0..cells).map(|i| i + seed as usize).collect(), up_routes: seed as usize,
             t: seed + 10., cells: (0..cells).map(|i| cell(seed + i as f64, atoms)).collect(),
@@ -442,7 +448,11 @@ mod tests {
             s.wait_from_offer as u64, s.source_weighted as u64, s.source_causal as u64,
             s.clock_events as u64, s.clock_anchors as u64,
             s.cycle_guard_causal as u64,
-            s.cg_holds[0], s.cg_holds[1], s.cg_holds[2], s.cg_max_hold_s.to_bits(), s.cg_seq,
+            s.cg_holds[0], s.cg_holds[1], s.cg_holds[2], s.cg_max_hold_s.to_bits(),
+            s.cg_diag_resolved[0], s.cg_diag_resolved[1],
+            s.cg_diag_dur_sum_s[0].to_bits(), s.cg_diag_dur_sum_s[1].to_bits(),
+            s.cg_diag_dur_max_s[0].to_bits(), s.cg_diag_dur_max_s[1].to_bits(),
+            s.cg_seq,
             s.up_routes as u64, s.t.to_bits()];
         out.push(s.up_node.len() as u64);
         out.extend(s.up_node.iter().map(|&x| x as u64));

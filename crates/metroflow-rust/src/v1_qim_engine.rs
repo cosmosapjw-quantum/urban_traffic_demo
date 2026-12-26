@@ -2732,6 +2732,12 @@ impl<'a> QimEngine<'a> {
                 "source_holds": self.road_state.cg_holds[1],
                 "holds": self.road_state.cg_holds[0] + self.road_state.cg_holds[1],
                 "resolved_holds": self.road_state.cg_holds[2],
+                "resolved_road_holds": self.road_state.cg_diag_resolved[0],
+                "resolved_source_holds": self.road_state.cg_diag_resolved[1],
+                "road_hold_duration_sum_s": self.road_state.cg_diag_dur_sum_s[0],
+                "source_hold_duration_sum_s": self.road_state.cg_diag_dur_sum_s[1],
+                "max_road_hold_s": self.road_state.cg_diag_dur_max_s[0],
+                "max_source_hold_s": self.road_state.cg_diag_dur_max_s[1],
                 "active_holds_end": self.road_state.cells.iter().filter(|c| !c.cg_road_held_since.is_nan()).count()
                     + self.road_state.cells.iter().filter(|c| !c.cg_src_held_since.is_nan()).count(),
                 "max_hold_s": self.road_state.cg_max_hold_s,
