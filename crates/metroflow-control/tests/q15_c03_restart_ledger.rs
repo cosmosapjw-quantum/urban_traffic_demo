@@ -76,6 +76,39 @@ fn trip_restart_rejects_domain_mutation_and_json_tamper_and_token_swap() {
     v["interrupted"]["domain"] = json!("Walk");
     assert!(serde_json::from_value::<TripRestart>(v).is_err());
 
+    // R02.1: transient interrupted bounds are discarded on restart (matches q13_budget contract).
+    let mut tok_bounds: TripRestart = serde_json::from_str(&ser).unwrap();
+    tok_bounds.interrupted.lower_s = 999.0;
+    tok_bounds.interrupted.upper_s = 999.0;
+    assert_eq!(tok_bounds.restart(&g, "case", full).unwrap().upper_s, 103.0);
+    let tok_bounds_rt: TripRestart =
+        serde_json::from_slice(&serde_json::to_vec(&tok_bounds).unwrap()).unwrap();
+    assert_eq!(tok_bounds_rt.restart(&g, "case", full).unwrap().upper_s, 103.0);
+
+    // Every field of immutable R02.1 tuple Q must reject single-field mutation.
+    let mut t_dig: TripRestart = serde_json::from_str(&ser).unwrap();
+    t_dig.input_digest = "other".into();
+    assert!(t_dig.restart(&g, "other", full).is_err());
+    let mut t_bud: TripRestart = serde_json::from_str(&ser).unwrap();
+    t_bud.previous_budget.max_expansions += 1;
+    assert!(t_bud.restart(&g, "case", full).is_err());
+    let mut t_tid: TripRestart = serde_json::from_str(&ser).unwrap();
+    t_tid.interrupted.trip_id += 1;
+    assert!(t_tid.restart(&g, "case", full).is_err());
+    let mut t_st: TripRestart = serde_json::from_str(&ser).unwrap();
+    t_st.interrupted.status = metroflow_control::q10_tdsp::SolveStatus::UnresolvedFrontierLimit;
+    assert!(t_st.restart(&g, "case", full).is_err());
+    for (field, bad_val) in [
+        ("graph_digest", json!("0".repeat(64))),
+        ("start", json!(1)),
+        ("target", json!(2)),
+        ("offer_bits", json!(1.0f64.to_bits())),
+    ] {
+        let mut jm: serde_json::Value = serde_json::from_str(&ser).unwrap();
+        jm[field] = bad_val;
+        assert!(serde_json::from_value::<TripRestart>(jm).is_err(), "expected {field} mutation rejected");
+    }
+
     // Valid Walk query solves directly to 61.0 s (Exact) or restarts identically if unresolved.
     let row_w = g.solve_batch(&[q], Walk, low).unwrap().remove(0);
     if row_w.status.is_unresolved() {

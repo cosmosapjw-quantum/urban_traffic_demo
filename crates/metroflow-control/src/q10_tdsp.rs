@@ -147,21 +147,6 @@ impl TripRestart {
             SolveStatus::UnresolvedFrontierLimit => 3u8,
             SolveStatus::UnresolvedTimeLimit => 4u8,
         }]);
-        for x in [
-            interrupted.lower_s,
-            interrupted.upper_s,
-            interrupted.env_lower_s,
-            interrupted.frontier_min_s,
-            interrupted.replay_cost_s,
-        ] {
-            h.update(x.to_bits().to_le_bytes());
-        }
-        h.update((interrupted.incumbent_path.len() as u64).to_le_bytes());
-        for &c in &interrupted.incumbent_path {
-            h.update((c as u64).to_le_bytes());
-        }
-        h.update((interrupted.expansions as u64).to_le_bytes());
-        h.update([u8::from(interrupted.used_fifo_fast_path)]);
         h.update((start as u64).to_le_bytes());
         h.update((target as u64).to_le_bytes());
         h.update(offer_bits.to_le_bytes());
