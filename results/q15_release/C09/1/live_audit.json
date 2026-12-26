@@ -1,0 +1,109 @@
+{
+  "default_vs_explicit_120s": {
+    "default_cache_key": "0a5452f3a36dc3afe4c2706402b9f6d2dd420a83f4cbb0493d009df8b5aa3b13",
+    "default_spec_sha256": "1f9c5c8a55bbf6d5f86850cbe893f77a796819a6243c5d828b2f6a0b43be9578",
+    "explicit_cache_key": "1dc814459fe4115a914ec8f899744511547e717afddeb53fe12eae5355ccdcc7",
+    "explicit_spec_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803"
+  },
+  "html": {
+    "artifact_name": "view.html",
+    "fresh_html_bytes": 2329084,
+    "fresh_html_sha256": "98e72c79d3a9ab60c2da319512946946f0d138bc8d61455f333ed55a9fd316a0",
+    "hit_reused": true,
+    "missing_city_rejected_rc": 2,
+    "staging_clean": true,
+    "vehicles": {
+      "cycle_guard_holds": 0,
+      "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+      "digest_times_s": [
+        900.0,
+        1800.0
+      ],
+      "last_state_sha256": "00255eb21934dda0e12e3a1dad203f4acb740939d344769abf5bfd67ab3209b2",
+      "last_time_s": 1800.0,
+      "physical_gridlock_cycles": 0,
+      "vehicle_conservation_residual": 0,
+      "vehicles_completed": 0,
+      "vehicles_exited": 0,
+      "vehicles_offered": 0,
+      "vehicles_on_road_end": 0,
+      "vehicles_pending_end": 0,
+      "vehicles_post_exit": 0
+    }
+  },
+  "items": {
+    "active_26400s": {
+      "cache_set_missing_day_rc": 2,
+      "cache_set_ok": true,
+      "cache_sum_999_rc": 2,
+      "cache_sum_ok": true,
+      "fresh_cache_key": "e8cb508cacc5d332161490bc862026dfccb44438e075b2781eda93bc1258d006",
+      "hit_reused": true,
+      "isolated_parity": true,
+      "move_trace_sha256": "5c48fcefe14d81e17b5621963e047b617d69038e390c2309a19aebad0d878f04",
+      "restart_time_boundary_ok": true,
+      "restart_time_ckpt_s": 25200,
+      "restart_time_dts": "10000,26400",
+      "restart_time_ok": true,
+      "rust_ledger_bad_residual_rejected": true,
+      "rust_ledger_cli_parity": true,
+      "trip_causes_sha256": "99f8b17f723d25174c24ce867726824438a4d06a8cba022669fc37793471af01",
+      "trip_csv_bytes": 2946595,
+      "trip_csv_hit_parity_ok": true,
+      "trip_csv_sha256": "5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d",
+      "vehicles": {
+        "cycle_guard_holds": 0,
+        "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+        "digest_times_s": [
+          26400.0
+        ],
+        "last_state_sha256": "732d62871cc4ff6b77665617995a8b1558260b9165866bdf127c475017455fa3",
+        "last_time_s": 26400.0,
+        "physical_gridlock_cycles": 0,
+        "vehicle_conservation_residual": 0,
+        "vehicles_completed": 1671,
+        "vehicles_exited": 1780,
+        "vehicles_offered": 3507,
+        "vehicles_on_road_end": 1663,
+        "vehicles_pending_end": 64,
+        "vehicles_post_exit": 109
+      }
+    },
+    "idle_120s": {
+      "cache_set_missing_day_rc": 2,
+      "cache_set_ok": true,
+      "cache_sum_999_rc": 2,
+      "cache_sum_ok": true,
+      "fresh_cache_key": "1dc814459fe4115a914ec8f899744511547e717afddeb53fe12eae5355ccdcc7",
+      "hit_reused": true,
+      "isolated_parity": true,
+      "restart_time_boundary_ok": true,
+      "restart_time_ckpt_s": 60,
+      "restart_time_dts": "30,90,120",
+      "restart_time_ok": true,
+      "rust_ledger_bad_residual_rejected": true,
+      "rust_ledger_cli_parity": true,
+      "trip_csv_bytes": 2643252,
+      "trip_csv_hit_parity_ok": true,
+      "trip_csv_sha256": "12334b5c7ed01951460305fcb6c46700c3a2a3fdcff74b57aed203c7149bf421",
+      "vehicles": {
+        "cycle_guard_holds": 0,
+        "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+        "digest_times_s": [
+          120.0
+        ],
+        "last_state_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+        "last_time_s": 120.0,
+        "physical_gridlock_cycles": 0,
+        "vehicle_conservation_residual": 0,
+        "vehicles_completed": 0,
+        "vehicles_exited": 0,
+        "vehicles_offered": 0,
+        "vehicles_on_road_end": 0,
+        "vehicles_pending_end": 0,
+        "vehicles_post_exit": 0
+      }
+    }
+  },
+  "schema": "metroflow_q15_c09_live_audit_v1"
+}

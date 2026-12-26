@@ -24,6 +24,7 @@ use metroflow_control::{
         r08_dyadic_dt_cfl, trip_regret_interval, ExPostGraph, OutwardCarTrip, PathDomain,
     },
     qim_acceptance::{count, equal_inputs, number, path, refinement, reseal, write, Harness},
+    qim_exec_replay::{verify_driver_seal, write_driver_seal},
     qim_grid, qim_plan, read_json, require, Result,
 };
 use rayon::prelude::*;
@@ -175,10 +176,6 @@ fn prepare_cfl_cell(
     Ok((man_p, mm_p))
 }
 
-fn is_verified_q10_solver_sha(sha: Option<&str>, current: &str) -> bool {
-    sha.is_some_and(|s| s == current)
-}
-
 fn run_cfl_cell_horizon(
     h: &Harness,
     solver_sha: &str,
@@ -192,18 +189,34 @@ fn run_cfl_cell_horizon(
     let dir = work.join("cfl").join(case).join(dt.to_string());
     let rec_p = dir.join(format!("{end}.cfl.json"));
     let phy_p = dir.join(format!("{end}.cfl.physics.json"));
-    let reuse_ok = if rec_p.exists() && phy_p.exists() {
-        read_json(&rec_p).ok().is_some_and(|r| {
-            is_verified_q10_solver_sha(r["executable_sha256"].as_str(), solver_sha)
-                && r["time_s"].as_f64() == Some(end as f64)
-        })
+    let seal_p = dir.join(format!("{end}.cfl.seal.json"));
+    let digest_ts: Vec<f64> = if end == 86400 {
+        vec![28800.0, 43200.0, 86400.0]
     } else {
-        false
+        vec![end as f64]
     };
+    let seal_in = [("manifest", man), ("mm", mm)];
+    let seal_out = [
+        ("rec", rec_p.as_path()),
+        ("phy", phy_p.as_path()),
+    ];
+    let reuse_ok = verify_driver_seal(
+        &seal_p,
+        solver_sha,
+        &seal_in,
+        SPEC_CFL,
+        1,
+        end as f64,
+        &digest_ts,
+        &seal_out,
+        Some(&rec_p),
+    )
+    .is_ok();
     if !reuse_ok {
         for p in [
             &rec_p,
             &phy_p,
+            &seal_p,
             &dir.join(format!("{end}.cfl.execution.json")),
             &dir.join(format!("{end}.cfl.stdout")),
             &dir.join(format!("{end}.cfl.stderr")),
@@ -233,6 +246,17 @@ fn run_cfl_cell_horizon(
             None,
             false,
             &[(OBS_PHYS, path(&phy_p)?)],
+        )?;
+        write_driver_seal(
+            &seal_p,
+            solver_sha,
+            &seal_in,
+            SPEC_CFL,
+            1,
+            end as f64,
+            &digest_ts,
+            &seal_out,
+            Some(&rec_p),
         )?;
         eprintln!("C07 CFL {case} dt={dt} end={end} wall={wall:.2}s OK");
     }
@@ -482,16 +506,34 @@ fn run_route_one(
     man: &Path,
     mm: &Path,
 ) -> Result<(Value, Value, PathBuf, PathBuf)> {
-    // Reuse verified C06 coarse simulation if executable SHA matches!
+    let canonical_spec = format!("{}{}", qim_plan::CANDIDATE_SPEC, suffix);
+    let digest_ts = [28800.0, 43200.0, 64800.0, 86400.0];
+    let seal_in = [("manifest", man), ("mm", mm)];
+    // Reuse verified policy-eval coarse simulation ONLY when driver_seal.json matches strictly.
     let dir = if grid == "coarse" {
         let c06_dir = c06_arms_dir.join(arm);
-        if c06_dir.join("day.json").exists()
-            && read_json(&c06_dir.join("day.json")).ok().is_some_and(|d| {
-                is_verified_q10_solver_sha(d["executable_sha256"].as_str(), solver_sha)
-                    && d["step_s"].as_f64() == Some(step)
-            })
+        let c06_out = [
+            ("day.json", c06_dir.join("day.json")),
+            ("day.locks.json", c06_dir.join("day.locks.json")),
+            ("trips.csv", c06_dir.join("trips.csv")),
+            ("link_traj.json", c06_dir.join("link_traj.json")),
+        ];
+        let c06_out_refs: Vec<(&str, &Path)> =
+            c06_out.iter().map(|(k, p)| (*k, p.as_path())).collect();
+        if verify_driver_seal(
+            &c06_dir.join("driver_seal.json"),
+            solver_sha,
+            &seal_in,
+            &canonical_spec,
+            1,
+            HORIZON,
+            &digest_ts,
+            &c06_out_refs,
+            Some(&c06_dir.join("day.json")),
+        )
+        .is_ok()
         {
-            eprintln!("C07 ROUTE reuse verified C06 {arm}/coarse");
+            eprintln!("C09 ROUTE reuse seal-verified policy-eval {arm}/coarse");
             c06_dir
         } else {
             work_dir.join("route/runs").join(arm).join(grid)
@@ -504,20 +546,32 @@ fn run_route_one(
     let locks_p = dir.join("day.locks.json");
     let trips_p = dir.join("trips.csv");
     let traj_p = dir.join("link_traj.json");
-    let reuse_ok = if day_p.exists() && locks_p.exists() && trips_p.exists() && traj_p.exists() {
-        read_json(&day_p).ok().is_some_and(|d| {
-            is_verified_q10_solver_sha(d["executable_sha256"].as_str(), solver_sha)
-                && d["time_s"] == HORIZON
-        })
-    } else {
-        false
-    };
+    let seal_p = dir.join("driver_seal.json");
+    let seal_out = [
+        ("day.json", day_p.as_path()),
+        ("day.locks.json", locks_p.as_path()),
+        ("trips.csv", trips_p.as_path()),
+        ("link_traj.json", traj_p.as_path()),
+    ];
+    let reuse_ok = verify_driver_seal(
+        &seal_p,
+        solver_sha,
+        &seal_in,
+        &canonical_spec,
+        1,
+        HORIZON,
+        &digest_ts,
+        &seal_out,
+        Some(&day_p),
+    )
+    .is_ok();
     if !reuse_ok {
         for p in [
             &day_p,
             &locks_p,
             &trips_p,
             &traj_p,
+            &seal_p,
             &dir.join("day.execution.json"),
             &dir.join("day.stdout"),
             &dir.join("day.stderr"),
@@ -543,6 +597,17 @@ fn run_route_one(
             (OBS_TRAJ, path(&traj_p)?),
         ];
         let wall = h.launch_recorded(SOLVER, &args, &dir.join("day"), None, false, &extras)?;
+        write_driver_seal(
+            &seal_p,
+            solver_sha,
+            &seal_in,
+            &canonical_spec,
+            1,
+            HORIZON,
+            &digest_ts,
+            &seal_out,
+            Some(&day_p),
+        )?;
         let day = read_json(&day_p)?;
         let locks = read_json(&locks_p)?;
         eprintln!(
@@ -793,19 +858,33 @@ fn run_service_one(
     let day_p = dir.join("day.json");
     let locks_p = dir.join("day.locks.json");
     let causes_p = dir.join("trip_causes.json");
-    let reuse_ok = if day_p.exists() && locks_p.exists() {
-        read_json(&day_p).ok().is_some_and(|d| {
-            is_verified_q10_solver_sha(d["executable_sha256"].as_str(), solver_sha)
-                && d["time_s"] == HORIZON
-        })
-    } else {
-        false
-    };
+    let seal_p = dir.join("driver_seal.json");
+    let canonical_spec = format!("{};source=causal;clock=anchors{}", qim_plan::CANDIDATE_SPEC, spec_extra);
+    let digest_ts = [28800.0, 43200.0, 64800.0, 86400.0];
+    let seal_in = [("manifest", man), ("mm", mm)];
+    let seal_out = [
+        ("day.json", day_p.as_path()),
+        ("day.locks.json", locks_p.as_path()),
+        ("trip_causes.json", causes_p.as_path()),
+    ];
+    let reuse_ok = verify_driver_seal(
+        &seal_p,
+        solver_sha,
+        &seal_in,
+        &canonical_spec,
+        1,
+        HORIZON,
+        &digest_ts,
+        &seal_out,
+        Some(&day_p),
+    )
+    .is_ok();
     if !reuse_ok {
         for p in [
             &day_p,
             &locks_p,
             &causes_p,
+            &seal_p,
             &dir.join("day.execution.json"),
             &dir.join("day.stdout"),
             &dir.join("day.stderr"),
@@ -831,6 +910,17 @@ fn run_service_one(
         ];
         let extras = vec![(OBS_CERT, path(&locks_p)?), (OBS_CAUSES, path(&causes_p)?)];
         let wall = h.launch_recorded(SOLVER, &args, &dir.join("day"), None, false, &extras)?;
+        write_driver_seal(
+            &seal_p,
+            solver_sha,
+            &seal_in,
+            &canonical_spec,
+            1,
+            HORIZON,
+            &digest_ts,
+            &seal_out,
+            Some(&day_p),
+        )?;
         let day = read_json(&day_p)?;
         let locks = read_json(&locks_p)?;
         eprintln!(
@@ -1013,14 +1103,32 @@ fn run_part3_service_factorial(
     let state_p = rst_dir.join("state_43200.bin");
     let save_p = rst_dir.join("save.json");
     let res_p = rst_dir.join("resume.json");
-    let rst_reuse = res_p.exists()
-        && save_p.exists()
-        && read_json(&res_p).ok().is_some_and(|r| r["executable_sha256"] == solver_sha);
+    let rst_seal_p = rst_dir.join("driver_seal.json");
+    let rst_spec_canon = format!("{};source=causal;clock=anchors;transit_row=dedicated", qim_plan::CANDIDATE_SPEC);
+    let rst_in = [("manifest", m_c_125.as_path()), ("mm", mm_c_125.as_path())];
+    let rst_out = [
+        ("state_43200.bin", state_p.as_path()),
+        ("save.json", save_p.as_path()),
+        ("resume.json", res_p.as_path()),
+    ];
+    let rst_reuse = verify_driver_seal(
+        &rst_seal_p,
+        solver_sha,
+        &rst_in,
+        &rst_spec_canon,
+        1,
+        86400.0,
+        &[86400.0],
+        &rst_out,
+        Some(&res_p),
+    )
+    .is_ok();
     if !rst_reuse {
         for p in [
             &state_p,
             &save_p,
             &res_p,
+            &rst_seal_p,
             &rst_dir.join("save.execution.json"),
             &rst_dir.join("save.stdout"),
             &rst_dir.join("save.stderr"),
@@ -1071,6 +1179,17 @@ fn run_part3_service_factorial(
             false,
             &[],
         )?;
+        write_driver_seal(
+            &rst_seal_p,
+            solver_sha,
+            &rst_in,
+            &rst_spec_canon,
+            1,
+            86400.0,
+            &[86400.0],
+            &rst_out,
+            Some(&res_p),
+        )?;
     }
     let save_j = read_json(&save_p)?;
     let res_j = read_json(&res_p)?;
@@ -1081,12 +1200,29 @@ fn run_part3_service_factorial(
     let mc_state_p = mc_rst_dir.join("state_43200.bin");
     let mc_save_p = mc_rst_dir.join("save.json");
     let mc_res_p = mc_rst_dir.join("resume.json");
-    let mc_rst_reuse = mc_res_p.exists()
-        && mc_save_p.exists()
-        && read_json(&mc_res_p).ok().is_some_and(|r| r["executable_sha256"] == solver_sha);
+    let mc_seal_p = mc_rst_dir.join("driver_seal.json");
+    let mc_spec_canon = format!("{};source=causal;clock=anchors", qim_plan::CANDIDATE_SPEC);
+    let mc_in = [("manifest", m_c_125.as_path()), ("mm", mm_c_125.as_path())];
+    let mc_out = [
+        ("state_43200.bin", mc_state_p.as_path()),
+        ("save.json", mc_save_p.as_path()),
+        ("resume.json", mc_res_p.as_path()),
+    ];
+    let mc_rst_reuse = verify_driver_seal(
+        &mc_seal_p,
+        solver_sha,
+        &mc_in,
+        &mc_spec_canon,
+        1,
+        86400.0,
+        &[86400.0],
+        &mc_out,
+        Some(&mc_res_p),
+    )
+    .is_ok();
     if !mc_rst_reuse {
         for p in [
-            &mc_state_p, &mc_save_p, &mc_res_p,
+            &mc_state_p, &mc_save_p, &mc_res_p, &mc_seal_p,
             &mc_rst_dir.join("save.execution.json"), &mc_rst_dir.join("save.stdout"),
             &mc_rst_dir.join("save.stderr"), &mc_rst_dir.join("save.rusage"),
             &mc_rst_dir.join("resume.execution.json"), &mc_rst_dir.join("resume.stdout"),
@@ -1108,6 +1244,17 @@ fn run_part3_service_factorial(
             SOLVER,
             &["--threads=1".into(), "--resume".into(), path(&m_c_125)?, path(&mc_state_p)?, "86400".into(), mc_spec, path(&mc_res_p)?],
             &mc_rst_dir.join("resume"), None, false, &[],
+        )?;
+        write_driver_seal(
+            &mc_seal_p,
+            solver_sha,
+            &mc_in,
+            &mc_spec_canon,
+            1,
+            86400.0,
+            &[86400.0],
+            &mc_out,
+            Some(&mc_res_p),
         )?;
     }
     let mc_save_j = read_json(&mc_save_p)?;
@@ -1266,21 +1413,66 @@ fn main() -> Result<()> {
         let mut rep_digs = Vec::new();
         let mut max_rep_wall = 0.0f64;
         let mut max_rep_rss = 0u64;
+        let tc_in = [("manifest", man_p.as_path()), ("mm", mm_p.as_path())];
+        let tc_dt = [28800.0, 43200.0, 86400.0];
+        let solver_bin_path = bins.join(SOLVER);
+        // Run 3 genuinely independent fresh processes under strict 8 GiB AS limit (`prlimit --as=8589934592`).
         for rep in 1..=3 {
-            let doc = if rep == 1 && base_86400["executable_sha256"] == solver_sha {
-                base_86400.clone()
-            } else {
-                let rp = rdir.join(format!("rep{rep}_86400.json"));
-                if !rp.exists() || read_json(&rp).ok().is_none_or(|d| d["executable_sha256"] != solver_sha || d["time_s"].as_f64() != Some(86400.0)) {
-                    let _ = fs::remove_file(&rp);
-                    h.launch_recorded(
-                        SOLVER,
-                        &["--threads=1".into(), path(&man_p)?, "86400".into(), path(&rp)?, "28800,43200,86400".into(), spec.clone()],
-                        &rdir.join(format!("rep{rep}_86400")), None, false, &[],
-                    )?;
-                }
-                read_json(&rp)?
-            };
+            let rp = rdir.join(format!("rep{rep}_86400.json"));
+            let seal_p = rdir.join(format!("rep{rep}_86400.seal.json"));
+            let rep_out = [("day.json", rp.as_path())];
+            if verify_driver_seal(
+                &seal_p,
+                &solver_sha,
+                &tc_in,
+                SPEC_CFL,
+                1,
+                86400.0,
+                &tc_dt,
+                &rep_out,
+                Some(&rp),
+            )
+            .is_err()
+            {
+                let _ = fs::remove_file(&rp);
+                let _ = fs::remove_file(&seal_p);
+                let out = Command::new("prlimit")
+                    .args([
+                        "--as=8589934592",
+                        "--",
+                        &path(&solver_bin_path)?,
+                        "--threads=1",
+                        &path(&man_p)?,
+                        "86400",
+                        &path(&rp)?,
+                        "28800,43200,86400",
+                        &spec,
+                    ])
+                    .env("RAYON_NUM_THREADS", "1")
+                    .env_remove("METROFLOW_QIM_EVENT_FAST")
+                    .output()
+                    .map_err(|e| format!("spawn prlimit 3-city {case} rep{rep}: {e}"))?;
+                require(
+                    out.status.success(),
+                    &format!(
+                        "3-city {case} rep{rep} failed rc={:?}: {}",
+                        out.status.code(),
+                        String::from_utf8_lossy(&out.stderr).trim()
+                    ),
+                )?;
+                write_driver_seal(
+                    &seal_p,
+                    &solver_sha,
+                    &tc_in,
+                    SPEC_CFL,
+                    1,
+                    86400.0,
+                    &tc_dt,
+                    &rep_out,
+                    Some(&rp),
+                )?;
+            }
+            let doc = read_json(&rp)?;
             let w = doc["wall_s"].as_f64().unwrap_or(f64::INFINITY);
             let rss = doc["peak_rss_bytes"].as_u64().unwrap_or(u64::MAX);
             max_rep_wall = max_rep_wall.max(w);
@@ -1291,22 +1483,57 @@ fn main() -> Result<()> {
                 digest_at(&doc, 86400.0)?,
             ));
         }
+        let cfl_match = rep_digs[0].2 == digest_at(&base_86400, 86400.0)?;
+        require(cfl_match, &format!("3-city rep1 diverged from CFL dt=5 for {case}"))?;
         let (sha_28800, sha_43200, target_86400) = rep_digs[0].clone();
         let rep_eq = rep_digs.iter().all(|d| d == &rep_digs[0]);
         let st_bin = rdir.join("state_28800.bin");
         let sv_p = rdir.join("save_28800.json");
         let rs_p = rdir.join("resume_28800.json");
-        if !rs_p.exists() || read_json(&rs_p).ok().is_none_or(|d| d["executable_sha256"] != solver_sha) {
-            for p in [&st_bin, &sv_p, &rs_p] { let _ = fs::remove_file(p); }
-            h.launch_recorded(
-                SOLVER,
-                &["--threads=1".into(), "--save".into(), path(&man_p)?, "28800".into(), spec.clone(), path(&st_bin)?, path(&sv_p)?],
-                &rdir.join("save"), None, false, &[],
-            )?;
-            h.launch_recorded(
-                SOLVER,
-                &["--threads=1".into(), "--resume".into(), path(&man_p)?, path(&st_bin)?, "86400".into(), spec, path(&rs_p)?],
-                &rdir.join("resume"), None, false, &[],
+        let rst_seal_p = rdir.join("restart_28800.seal.json");
+        let rst_out = [
+            ("state_28800.bin", st_bin.as_path()),
+            ("save_28800.json", sv_p.as_path()),
+            ("resume_28800.json", rs_p.as_path()),
+        ];
+        if verify_driver_seal(
+            &rst_seal_p,
+            &solver_sha,
+            &tc_in,
+            SPEC_CFL,
+            1,
+            86400.0,
+            &[86400.0],
+            &rst_out,
+            Some(&rs_p),
+        )
+        .is_err()
+        {
+            for p in [&st_bin, &sv_p, &rs_p, &rst_seal_p] { let _ = fs::remove_file(p); }
+            let out_s = Command::new("prlimit")
+                .args(["--as=8589934592", "--", &path(&solver_bin_path)?, "--threads=1", "--save", &path(&man_p)?, "28800", &spec, &path(&st_bin)?, &path(&sv_p)?])
+                .env("RAYON_NUM_THREADS", "1")
+                .env_remove("METROFLOW_QIM_EVENT_FAST")
+                .output()
+                .map_err(|e| format!("spawn 3-city save {case}: {e}"))?;
+            require(out_s.status.success(), &format!("3-city save failed {case}"))?;
+            let out_r = Command::new("prlimit")
+                .args(["--as=8589934592", "--", &path(&solver_bin_path)?, "--threads=1", "--resume", &path(&man_p)?, &path(&st_bin)?, "86400", &spec, &path(&rs_p)?])
+                .env("RAYON_NUM_THREADS", "1")
+                .env_remove("METROFLOW_QIM_EVENT_FAST")
+                .output()
+                .map_err(|e| format!("spawn 3-city resume {case}: {e}"))?;
+            require(out_r.status.success(), &format!("3-city resume failed {case}"))?;
+            write_driver_seal(
+                &rst_seal_p,
+                &solver_sha,
+                &tc_in,
+                SPEC_CFL,
+                1,
+                86400.0,
+                &[86400.0],
+                &rst_out,
+                Some(&rs_p),
             )?;
         }
         let sv_j = read_json(&sv_p)?;
@@ -1317,7 +1544,10 @@ fn main() -> Result<()> {
         three_city_checks[case] = json!({
             "step_s": 5.0,
             "horizon_s": 86400.0,
+            "prlimit_as_bytes": 8589934592u64,
+            "repeats_3_fresh_independent": true,
             "repeats_3_bit_identical": rep_eq,
+            "matches_cfl_dt5_86400": cfl_match,
             "max_repeat_wall_s": max_rep_wall,
             "max_repeat_peak_rss_bytes": max_rep_rss,
             "sha256_28800": sha_28800,

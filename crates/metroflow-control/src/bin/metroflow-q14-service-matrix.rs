@@ -1,7 +1,11 @@
 //! Pure-Rust C08 2x5 + 2-control service matrix and 108,000 s frozen-demand drain driver.
 //!
 //! usage: metroflow-q14-service-matrix SOLVER_BIN PREPARED_DIR OUT_DIR DESIGN_TSV SERVICE_TSV DRAIN_JSON [JOBS]
-use metroflow_control::{read_json, require, Result};
+use metroflow_control::{
+    file_sha,
+    qim_exec_replay::{validate_day_receipt, verify_driver_seal, write_driver_seal},
+    read_json, require, Result,
+};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::fs;
@@ -136,10 +140,30 @@ fn run_one(
     }
     let full_spec = format!("{spec_label};mm={}", mm_p.to_string_lossy());
 
-    let exit_code = if day_p.exists() && locks_p.exists() && (!want_drain || drain_p.exists()) {
+    let solver_sha = file_sha(solver)?;
+    let seal_p = dir.join("driver_seal.json");
+    let digest_ts = [28800.0, 43200.0, 64800.0, 86400.0];
+    let seal_in = [("manifest", man_p.as_path()), ("mm", mm_p.as_path())];
+    let mut seal_out: Vec<(&str, &Path)> = vec![("day.json", &day_p), ("locks.json", &locks_p)];
+    if want_drain {
+        seal_out.push(("drain.json", &drain_p));
+    }
+    let exit_code = if verify_driver_seal(
+        &seal_p,
+        &solver_sha,
+        &seal_in,
+        &spec_label,
+        1,
+        86400.0,
+        &digest_ts,
+        &seal_out,
+        Some(&day_p),
+    )
+    .is_ok()
+    {
         0i32
     } else {
-        for p in [&day_p, &locks_p, &drain_p] {
+        for p in [&day_p, &locks_p, &drain_p, &seal_p] {
             if p.exists() {
                 let _ = fs::remove_file(p);
             }
@@ -159,7 +183,22 @@ fn run_one(
         let status = cmd.output().map_err(|e| format!("spawn solver {}/{}: {e}", arm.arm, arm.grid))?;
         fs::write(dir.join("stdout.log"), &status.stdout).ok();
         fs::write(dir.join("stderr.log"), &status.stderr).ok();
-        status.status.code().unwrap_or(-1)
+        let rc = status.status.code().unwrap_or(-1);
+        if rc == 0 {
+            let _ = validate_day_receipt(&day_p, 86400.0, &digest_ts)?;
+            write_driver_seal(
+                &seal_p,
+                &solver_sha,
+                &seal_in,
+                &spec_label,
+                1,
+                86400.0,
+                &digest_ts,
+                &seal_out,
+                Some(&day_p),
+            )?;
+        }
+        rc
     };
     require(exit_code == 0, &format!("solver failed {}/{} rc={exit_code}", arm.arm, arm.grid))?;
 

@@ -1373,3 +1373,147 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     }
     Ok(result)
 }
+
+/// Writes a content-addressed driver seal JSON binding the executable SHA-256,
+/// every input file SHA-256, canonical spec, thread count, horizon, digest times,
+/// and every output file's byte count and SHA-256. Optionally validates `day.json`
+/// via the two-stage checked `u128` conservation verifier before sealing.
+#[allow(clippy::too_many_arguments)]
+pub fn write_driver_seal(
+    seal_path: &Path,
+    solver_sha: &str,
+    inputs: &[(&str, &Path)],
+    spec: &str,
+    threads: usize,
+    horizon_s: f64,
+    digest_times: &[f64],
+    outputs: &[(&str, &Path)],
+    validate_day_file: Option<&Path>,
+) -> Result<Value> {
+    require(is_hex64(solver_sha), "driver seal: invalid solver_sha")?;
+    require(horizon_s.is_finite() && horizon_s > 0.0, "driver seal: invalid horizon_s")?;
+    require(!outputs.is_empty(), "driver seal: empty outputs")?;
+    let ledger = if let Some(dp) = validate_day_file {
+        Some(validate_day_receipt(dp, horizon_s, digest_times)?)
+    } else {
+        None
+    };
+    let mut in_map = serde_json::Map::new();
+    for &(label, p) in inputs {
+        let meta = fs::metadata(p).map_err(|e| format!("driver seal input {label}: {e}"))?;
+        require(meta.is_file(), &format!("driver seal input {label} is not a regular file"))?;
+        in_map.insert(
+            label.to_owned(),
+            json!({"bytes": meta.len(), "sha256": file_sha(p)?}),
+        );
+    }
+    let mut out_map = serde_json::Map::new();
+    for &(label, p) in outputs {
+        let meta = fs::metadata(p).map_err(|e| format!("driver seal output {label}: {e}"))?;
+        require(meta.is_file(), &format!("driver seal output {label} is not a regular file"))?;
+        out_map.insert(
+            label.to_owned(),
+            json!({"bytes": meta.len(), "sha256": file_sha(p)?}),
+        );
+    }
+    let seal = json!({
+        "schema": "metroflow.driver_seal.v1",
+        "executable_sha256": solver_sha,
+        "inputs": Value::Object(in_map),
+        "canonical_spec": spec,
+        "threads": threads,
+        "horizon_s": horizon_s,
+        "digest_times_s": digest_times,
+        "outputs": Value::Object(out_map),
+        "ledger": ledger,
+    });
+    write_atomic_json(seal_path, &seal)?;
+    Ok(seal)
+}
+
+/// Strictly verifies a previously written `driver_seal.json`.
+/// Rejects missing seals, partial output directories, altered executable/inputs/spec/
+/// threads/horizon/digest_times, mismatched output byte lengths or SHA-256 digests,
+/// and invalid two-stage conservation ledgers.
+#[allow(clippy::too_many_arguments)]
+pub fn verify_driver_seal(
+    seal_path: &Path,
+    solver_sha: &str,
+    inputs: &[(&str, &Path)],
+    spec: &str,
+    threads: usize,
+    horizon_s: f64,
+    digest_times: &[f64],
+    outputs: &[(&str, &Path)],
+    validate_day_file: Option<&Path>,
+) -> Result<Value> {
+    require(seal_path.is_file(), "driver seal missing")?;
+    let seal = read_json(seal_path)?;
+    require(
+        seal["schema"] == "metroflow.driver_seal.v1",
+        "driver seal schema mismatch",
+    )?;
+    require(
+        seal["executable_sha256"].as_str() == Some(solver_sha),
+        "driver seal executable_sha256 mismatch",
+    )?;
+    require(
+        seal["canonical_spec"].as_str() == Some(spec),
+        "driver seal canonical_spec mismatch",
+    )?;
+    require(
+        seal["threads"].as_u64() == Some(threads as u64),
+        "driver seal threads mismatch",
+    )?;
+    require(
+        seal["horizon_s"].as_f64() == Some(horizon_s),
+        "driver seal horizon_s mismatch",
+    )?;
+    let sealed_dt = seal["digest_times_s"]
+        .as_array()
+        .ok_or("driver seal missing digest_times_s")?;
+    require(
+        sealed_dt.len() == digest_times.len()
+            && sealed_dt
+                .iter()
+                .zip(digest_times.iter())
+                .all(|(v, &w)| v.as_f64() == Some(w)),
+        "driver seal digest_times_s mismatch",
+    )?;
+    let in_obj = seal["inputs"].as_object().ok_or("driver seal missing inputs")?;
+    require(in_obj.len() == inputs.len(), "driver seal input count mismatch")?;
+    for &(label, p) in inputs {
+        let ent = in_obj
+            .get(label)
+            .ok_or_else(|| format!("driver seal missing input {label}"))?;
+        let meta = fs::metadata(p).map_err(|e| format!("missing input {label}: {e}"))?;
+        require(meta.is_file(), &format!("input {label} not regular file"))?;
+        require(
+            ent["bytes"].as_u64() == Some(meta.len())
+                && ent["sha256"].as_str() == Some(file_sha(p)?.as_str()),
+            &format!("driver seal input {label} mismatch"),
+        )?;
+    }
+    let out_obj = seal["outputs"].as_object().ok_or("driver seal missing outputs")?;
+    require(out_obj.len() == outputs.len(), "driver seal output count mismatch")?;
+    for &(label, p) in outputs {
+        let ent = out_obj
+            .get(label)
+            .ok_or_else(|| format!("driver seal missing output {label}"))?;
+        let meta = fs::metadata(p).map_err(|e| format!("missing output {label}: {e}"))?;
+        require(meta.is_file(), &format!("output {label} not regular file"))?;
+        require(
+            ent["bytes"].as_u64() == Some(meta.len())
+                && ent["sha256"].as_str() == Some(file_sha(p)?.as_str()),
+            &format!("driver seal output {label} mismatch"),
+        )?;
+    }
+    if let Some(dp) = validate_day_file {
+        let ledger = validate_day_receipt(dp, horizon_s, digest_times)?;
+        require(
+            seal["ledger"] == ledger,
+            "driver seal cached ledger diverges from recomputed Rust ledger",
+        )?;
+    }
+    Ok(seal)
+}

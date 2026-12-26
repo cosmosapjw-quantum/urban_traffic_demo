@@ -11,6 +11,7 @@ use metroflow_control::{
     file_sha,
     q10_theory::{r09_town_clustered_log_ratio_ci95, BoundMorphEstimand},
     qim_acceptance::path,
+    qim_exec_replay::{verify_driver_seal, write_driver_seal},
     read_json, require, Result,
 };
 use serde_json::{json, Value};
@@ -453,19 +454,29 @@ fn main() -> Result<()> {
     let sv_p = fl_dir.join("save_43200.json");
     let rs_p = fl_dir.join("resume_86400.json");
     let ckpt_p = fl_dir.join("mid_43200.qim");
-    let mut fl_reuse = r1_p.exists() && r2_p.exists() && sv_p.exists() && rs_p.exists();
-    if fl_reuse {
-        fl_reuse = read_json(&r1_p).ok().is_some_and(|d| {
-            d["executable_sha256"].as_str().is_some_and(|s| {
-                s == qim_sha
-                    || s == "d507645d1c9e4b0fbe1d97eabf3dbda9fa697f4538700028acb3fd38c96287c7"
-                    || s == "57d131c01ff5ea7590e8e22b8f6b87332d377cff84edaa988e76b1bb5dbe1e8b"
-                    || s == "dfa5620a85860d2acbfd2fdd6561b774d6d5197d7b86d824ad3132924af0b409"
-            })
-        });
-    }
+    let fl_seal_p = fl_dir.join("driver_seal.json");
+    let fl_in = [("manifest", man_p.as_path()), ("mm", mm_p.as_path())];
+    let fl_out = [
+        ("run1.json", r1_p.as_path()),
+        ("run2.json", r2_p.as_path()),
+        ("save_43200.json", sv_p.as_path()),
+        ("resume_86400.json", rs_p.as_path()),
+        ("mid_43200.qim", ckpt_p.as_path()),
+    ];
+    let fl_reuse = verify_driver_seal(
+        &fl_seal_p,
+        &qim_sha,
+        &fl_in,
+        &law,
+        1,
+        86400.0,
+        &[28800.0, 43200.0, 64800.0, 86400.0],
+        &fl_out,
+        Some(&r1_p),
+    )
+    .is_ok();
     if !fl_reuse {
-        for p in [&r1_p, &r2_p, &sv_p, &rs_p, &ckpt_p] {
+        for p in [&r1_p, &r2_p, &sv_p, &rs_p, &ckpt_p, &fl_seal_p] {
             if p.exists() {
                 let _ = fs::remove_file(p);
             }
@@ -518,11 +529,22 @@ fn main() -> Result<()> {
                 path(&man_p)?,
                 path(&ckpt_p)?,
                 "86400".into(),
-                law,
+                law.clone(),
                 path(&rs_p)?,
             ],
             Some("1"),
             &root,
+        )?;
+        write_driver_seal(
+            &fl_seal_p,
+            &qim_sha,
+            &fl_in,
+            &law,
+            1,
+            86400.0,
+            &[28800.0, 43200.0, 64800.0, 86400.0],
+            &fl_out,
+            Some(&r1_p),
         )?;
         eprintln!("C08 flagship 24h done: r1={w1:.1}s r2={w2:.1}s save={ws:.1}s resume={wr:.1}s");
     }

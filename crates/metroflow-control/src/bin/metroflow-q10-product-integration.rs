@@ -6,7 +6,11 @@
 //! Also verifies `TransitRowMode::Off` bit-identity against C04, `--threads=1` vs `--threads=8`
 //! parity, `43,200 s` save/resume parity, `qim_spatial` busrow folding conservation,
 //! `metroflow-qim-luti-step` next-demand coupling, and multi-resolution frontend rendering.
-use metroflow_control::{file_sha, qim_plan, read_json, require, Result};
+use metroflow_control::{
+    file_sha,
+    qim_exec_replay::{verify_driver_seal, write_driver_seal},
+    qim_plan, read_json, require, Result,
+};
 use rayon::prelude::*;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -247,17 +251,35 @@ fn run_or_reuse_sim(
     let day_p = dir.join("day.json");
     let phys_p = dir.join("physics.json");
     let acc_p = dir.join("access.json");
-    let reuse_ok = day_p.exists()
-        && (!with_physics || phys_p.exists())
-        && (!with_access || acc_p.exists())
-        && read_json(&day_p).ok().is_some_and(|d| {
-            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| s == solver_sha);
-            exe_ok
-                && d["time_s"].as_f64() == end_s.parse::<f64>().ok()
-                && d["threads"].as_u64() == Some(threads as u64)
-        });
+    let seal_p = dir.join("driver_seal.json");
+    let horizon_s: f64 = end_s.parse().map_err(|_| format!("invalid end_s {end_s}"))?;
+    let digest_ts: Vec<f64> = digests_csv
+        .split(',')
+        .filter(|s| !s.trim().is_empty())
+        .map(|s| s.trim().parse::<f64>().map_err(|_| format!("bad digest_t {s}")))
+        .collect::<Result<Vec<_>>>()?;
+    let seal_in = [("manifest", manifest)];
+    let mut seal_out: Vec<(&str, &Path)> = vec![("day.json", &day_p)];
+    if with_physics {
+        seal_out.push(("physics.json", &phys_p));
+    }
+    if with_access {
+        seal_out.push(("access.json", &acc_p));
+    }
+    let reuse_ok = verify_driver_seal(
+        &seal_p,
+        solver_sha,
+        &seal_in,
+        spec,
+        threads,
+        horizon_s,
+        &digest_ts,
+        &seal_out,
+        Some(&day_p),
+    )
+    .is_ok();
     if !reuse_ok {
-        for p in [&day_p, &phys_p, &acc_p] {
+        for p in [&day_p, &phys_p, &acc_p, &seal_p] {
             if p.exists() {
                 let _ = fs::remove_file(p);
             }
@@ -292,6 +314,17 @@ fn run_or_reuse_sim(
                 "METROFLOW_QIM_QUEUE_AUDIT",
             ],
             None,
+        )?;
+        write_driver_seal(
+            &seal_p,
+            solver_sha,
+            &seal_in,
+            spec,
+            threads,
+            horizon_s,
+            &digest_ts,
+            &seal_out,
+            Some(&day_p),
         )?;
         eprintln!("C09 SIM {} t={threads} wall={wall:.2}s OK", dir.display());
     }
@@ -755,14 +788,27 @@ fn main() -> Result<()> {
     let state_bin = rest_dir.join("state_43200.bin");
     let save_rec_p = rest_dir.join("save_43200.json");
     let resume_rec_p = rest_dir.join("resume_86400.json");
-    let rest_reuse = state_bin.exists()
-        && save_rec_p.exists()
-        && resume_rec_p.exists()
-        && read_json(&resume_rec_p)
-            .ok()
-            .is_some_and(|d| d["executable_sha256"] == solver_sha);
+    let rst_seal_p = rest_dir.join("driver_seal.json");
+    let rst_in = [("manifest", f_man.as_path()), ("mm", f_mm.as_path())];
+    let rst_out = [
+        ("state_43200.bin", state_bin.as_path()),
+        ("save_43200.json", save_rec_p.as_path()),
+        ("resume_86400.json", resume_rec_p.as_path()),
+    ];
+    let rest_reuse = verify_driver_seal(
+        &rst_seal_p,
+        &solver_sha,
+        &rst_in,
+        &spec_combined,
+        1,
+        86400.0,
+        &[86400.0],
+        &rst_out,
+        Some(&resume_rec_p),
+    )
+    .is_ok();
     if !rest_reuse {
-        for p in [&state_bin, &save_rec_p, &resume_rec_p] {
+        for p in [&state_bin, &save_rec_p, &resume_rec_p, &rst_seal_p] {
             if p.exists() {
                 let _ = fs::remove_file(p);
             }
@@ -796,6 +842,17 @@ fn main() -> Result<()> {
             &[],
             &["METROFLOW_QIM_EVENT_FAST"],
             None,
+        )?;
+        write_driver_seal(
+            &rst_seal_p,
+            &solver_sha,
+            &rst_in,
+            &spec_combined,
+            1,
+            86400.0,
+            &[86400.0],
+            &rst_out,
+            Some(&resume_rec_p),
         )?;
         eprintln!("C09 COMBINED SAVE/RESUME save={sw:.2}s resume={rw:.2}s OK");
     }
