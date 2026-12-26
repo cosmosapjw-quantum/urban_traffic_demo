@@ -149,5 +149,7 @@
   "q14_evidence_sha256": "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38",
   "q14_approval_sha256": "1a2d617998bcbc00baff3aa92469301272a69330131db2b554dd9e1290bae220",
   "q15_prior_plan": "artifacts/q15_release/PLAN_1_5_3.json",
-  "q15_prior_plan_sha256": "d29205d21650dbe771c45129b5a47d249270a30142c68a8a1f3f0445e79776d4"
+  "q15_prior_plan_sha256": "d29205d21650dbe771c45129b5a47d249270a30142c68a8a1f3f0445e79776d4",
+  "q15_evidence": "artifacts/q15_release/candidate.sha256",
+  "q15_evidence_sha256": "74f37367073a05f3a4e346d5a8f8b2a1422cb0116d4074e0d612a1e51426b29f"
 }

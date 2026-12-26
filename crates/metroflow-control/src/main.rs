@@ -477,6 +477,33 @@ fn run() -> Result<u8> {
             print(&metroflow_control::qim_exec_replay::qim_exec_replay_command(&dir, &a[1..])?)?;
             Ok(0)
         }
+        Some("q15") => {
+            let mut root = PathBuf::from(".");
+            let mut require_approved = false;
+            let mut i = 1usize;
+            while i < a.len() {
+                if a[i] == "--root" && i + 1 < a.len() {
+                    root = PathBuf::from(&a[i + 1]);
+                    i += 2;
+                } else if a[i] == "--require-approved" {
+                    require_approved = true;
+                    i += 1;
+                } else {
+                    return Err("usage: metroflow q15 [--root DIR] [--require-approved]".into());
+                }
+            }
+            let p = qim_plan::validate_repo(&root)?;
+            require(p["version"] == "1.5.4", "wrong plan version for q15 gate")?;
+            let items = metroflow_control::q15_gate::validate(&root, &p, require_approved)?;
+            print(&json!({
+                "version": p["version"],
+                "candidate": p["q15_evidence_sha256"],
+                "status": p["production_release_status"],
+                "release_accepted": p["release_accepted"],
+                "candidate_items": items
+            }))?;
+            Ok(0)
+        }
         Some("inventory") => {
             print(&inventory::audit(&root_arg(&a[1..])?)?)?;
             Ok(0)
