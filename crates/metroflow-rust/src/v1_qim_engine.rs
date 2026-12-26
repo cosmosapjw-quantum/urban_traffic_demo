@@ -429,10 +429,44 @@ impl QimRunConfig {
                     rkeys = true;
                 }
                 "route_spillback" => {
-                    rspec.spillback = match v {
-                        "causal" => true,
+                    match v {
+                        "causal" => {
+                            rspec.spillback = true;
+                            rspec.spillback_upstream = false;
+                        }
+                        "causal_upstream" => {
+                            rspec.spillback = true;
+                            rspec.spillback_upstream = true;
+                        }
+                        "off" => {
+                            rspec.spillback = false;
+                            rspec.spillback_upstream = false;
+                        }
+                        _ => return Err(bad("QIM spec route_spillback must be off, causal or causal_upstream")),
+                    }
+                    rkeys = true;
+                }
+                "enroute_hyst" => {
+                    rspec.enroute_hyst = match v {
+                        "on" => true,
                         "off" => false,
-                        _ => return Err(bad("QIM spec route_spillback must be off or causal")),
+                        _ => return Err(bad("QIM spec enroute_hyst must be on or off")),
+                    };
+                    rkeys = true;
+                }
+                "enroute_cap" => {
+                    rspec.enroute_cap = match v {
+                        "on" => true,
+                        "off" => false,
+                        _ => return Err(bad("QIM spec enroute_cap must be on or off")),
+                    };
+                    rkeys = true;
+                }
+                "dep_route" => {
+                    rspec.dep_route = match v {
+                        "on" => true,
+                        "off" => false,
+                        _ => return Err(bad("QIM spec dep_route must be on or off")),
                     };
                     rkeys = true;
                 }

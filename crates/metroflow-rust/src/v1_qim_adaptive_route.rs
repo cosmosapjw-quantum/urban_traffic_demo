@@ -45,6 +45,45 @@ struct AdaptivePassageMemoSlot {
     class: u8,
 }
 
+#[derive(Clone, Copy, Debug, Default)]
+struct AdaptiveGateDiag {
+    dep_skipped_disabled: u64,
+    gate_a_closure_wait_low: u64,
+    gate_a_no_active_closure: u64,
+    gate_b_in_closure_trunk: u64,
+    gate_b_origin_congested: u64,
+    gate_b_target_congested: u64,
+    gate_c_window_cap: u64,
+    search_candidates_found: u64,
+    search_no_path: u64,
+    post_gain_or_admissible_rejected: u64,
+    turn_or_closure_safety_rejected: u64,
+    safety_storage_rejected: u64,
+    actual_switches_departure: u64,
+    actual_switches_enroute: u64,
+}
+
+impl AdaptiveGateDiag {
+    fn to_json(self) -> serde_json::Value {
+        serde_json::json!({
+            "dep_skipped_disabled": self.dep_skipped_disabled,
+            "gate_a_closure_wait_low": self.gate_a_closure_wait_low,
+            "gate_a_no_active_closure": self.gate_a_no_active_closure,
+            "gate_b_in_closure_trunk": self.gate_b_in_closure_trunk,
+            "gate_b_origin_congested": self.gate_b_origin_congested,
+            "gate_b_target_congested": self.gate_b_target_congested,
+            "gate_c_window_cap": self.gate_c_window_cap,
+            "search_candidates_found": self.search_candidates_found,
+            "search_no_path": self.search_no_path,
+            "post_gain_or_admissible_rejected": self.post_gain_or_admissible_rejected,
+            "turn_or_closure_safety_rejected": self.turn_or_closure_safety_rejected,
+            "safety_storage_rejected": self.safety_storage_rejected,
+            "actual_switches_departure": self.actual_switches_departure,
+            "actual_switches_enroute": self.actual_switches_enroute,
+        })
+    }
+}
+
 pub(crate) struct AdaptiveRouter {
     wire: AdaptiveWire,
     turns: Vec<Vec<usize>>,
@@ -52,6 +91,7 @@ pub(crate) struct AdaptiveRouter {
     scratch: SearchScratch,
     td_scratch: QimSearchScratch,
     spillback: bool,
+    gate_diag: AdaptiveGateDiag,
     trunk_key: Vec<usize>,
     closure_trunk: Vec<bool>,
     cells_by_head: Vec<Vec<usize>>,
@@ -168,6 +208,7 @@ impl AdaptiveRouter {
             scratch: Default::default(),
             td_scratch: router.new_scratch(),
             spillback,
+            gate_diag: AdaptiveGateDiag::default(),
             trunk_key: Vec::new(),
             closure_trunk: vec![false; n],
             cells_by_head,
@@ -509,6 +550,10 @@ impl<'a> QimEngine<'a> {
         if k + 1 >= path.len() || (!departure && !r.spec.enroute) {
             return Ok(());
         }
+        if departure && !r.spec.dep_route {
+            a.gate_diag.dep_skipped_disabled += 1;
+            return Ok(());
+        }
         if !departure && !a.wire.memory.attempt(id, t).map_err(bad)? {
             r.counters[7] += 1;
             a.wire.decisions[4] += 1;
@@ -520,12 +565,16 @@ impl<'a> QimEngine<'a> {
         } else {
             r.counters[3] += 1;
         }
-        let activity = a.wire.memory.activity_at(id, t).map_err(bad)?;
+        let activity = if r.spec.enroute_hyst {
+            a.wire.memory.activity_at(id, t).map_err(bad)?
+        } else {
+            1.0
+        };
         let cfg = r.spec.adaptive.unwrap();
         let (old, free, closure_wait_s) =
             a.predict_detailed(self.road, router, &path[k..], class, speed, t)?;
         let fp = router.footprint.get(class).copied().unwrap_or(5.0).max(1.0);
-        let (eff_abs, eff_rel) = if a.spillback {
+        let (eff_abs, eff_rel) = if a.spillback && r.spec.enroute_hyst {
             // Deterministic driver-cohort dispersion to prevent synchronous herd switching.
             let u = splitmix_unit(
                 u64::from(id)
@@ -540,13 +589,19 @@ impl<'a> QimEngine<'a> {
         let target_cell = *path.last().unwrap();
         let mut active_closed = Vec::new();
         if a.spillback {
-            // Gate A: announced-closure exposure only (0 unexposed queue-chasing loops).
-            if closure_wait_s < eff_abs {
+            active_closed = active_closure_cells(router, t);
+            let delay_trigger = r.spec.spillback_upstream
+                && !departure
+                && !active_closed.is_empty()
+                && (old - free) >= 3.0 * eff_abs;
+            // Gate A: announced-closure exposure only (or severe spillback delay in opt-in causal_upstream).
+            if closure_wait_s < eff_abs && !delay_trigger {
+                a.gate_diag.gate_a_closure_wait_low += 1;
                 a.wire.decisions[0] += 1;
                 return Ok(());
             }
-            active_closed = active_closure_cells(router, t);
             if active_closed.is_empty() {
+                a.gate_diag.gate_a_no_active_closure += 1;
                 a.wire.decisions[0] += 1;
                 return Ok(());
             }
@@ -554,20 +609,35 @@ impl<'a> QimEngine<'a> {
             // Gate B: no cross-switching inside single-FIFO trunk or congested endpoints.
             let j_occ = a.wire.occ_ratio.get(j).copied().unwrap_or(0.0);
             let t_occ = a.wire.occ_ratio.get(target_cell).copied().unwrap_or(0.0);
-            if (!departure && a.closure_trunk[j])
-                || j_occ > 0.25
-                || a.wire.delays[j] > 10.0
-                || t_occ > 0.35
-                || a.wire.delays[target_cell] > 20.0
-            {
+            let (j_occ_cap, j_del_cap, t_occ_cap, t_del_cap) = if r.spec.spillback_upstream {
+                (0.55, 60.0, 0.70, 120.0)
+            } else {
+                (0.25, 10.0, 0.35, 20.0)
+            };
+            if !r.spec.spillback_upstream && !departure && a.closure_trunk[j] {
+                a.gate_diag.gate_b_in_closure_trunk += 1;
+                a.wire.decisions[0] += 1;
+                return Ok(());
+            }
+            if j_occ > j_occ_cap || a.wire.delays[j] > j_del_cap {
+                a.gate_diag.gate_b_origin_congested += 1;
+                a.wire.decisions[0] += 1;
+                return Ok(());
+            }
+            if t_occ > t_occ_cap || a.wire.delays[target_cell] > t_del_cap {
+                a.gate_diag.gate_b_target_congested += 1;
                 a.wire.decisions[0] += 1;
                 return Ok(());
             }
             // Gate C: per-window global cohort rate cap across active closures.
-            let max_win_switches = (3 * active_closed.len()) as u32;
-            if a.wire.window_switches >= max_win_switches {
-                a.wire.decisions[0] += 1;
-                return Ok(());
+            if r.spec.enroute_cap {
+                let mult = if r.spec.spillback_upstream { 16 } else { 3 };
+                let max_win_switches = (mult * active_closed.len()) as u32;
+                if a.wire.window_switches >= max_win_switches {
+                    a.gate_diag.gate_c_window_cap += 1;
+                    a.wire.decisions[0] += 1;
+                    return Ok(());
+                }
             }
         }
         let need = (eff_abs.max(eff_rel * old)) * (1. + cfg.kappa * (1. - activity));
@@ -596,8 +666,10 @@ impl<'a> QimEngine<'a> {
                     costs.push(1.0e9);
                     continue;
                 }
-                // Every interior cell MUST stay outside the causal static closure trunk.
-                if a.closure_trunk[c] {
+                // Every interior cell MUST stay outside active closures (and outside the 2.8 km trunk in default causal mode).
+                if active_closed.binary_search(&c).is_ok()
+                    || (!r.spec.spillback_upstream && a.closure_trunk[c])
+                {
                     admissible[c] = false;
                     costs.push(1.0e9);
                     continue;
@@ -679,19 +751,29 @@ impl<'a> QimEngine<'a> {
             found
         };
         let Some((_, new_path)) = best else {
+            a.gate_diag.search_no_path += 1;
             a.wire.decisions[2] += 1;
             return Ok(());
         };
+        a.gate_diag.search_candidates_found += 1;
         let (new, _) = a.predict(self.road, router, &new_path, class, speed, t)?;
         let information_t = a.wire.source.unwrap_or(0.);
         let mut accepted = new_path != path[k..]
             && gain_margin(old, new, activity, cfg.kappa, eff_abs, eff_rel) >= 0.;
+        let mut safety_turn_or_closure_fail = false;
+        if accepted {
+            let turns_ok = (k == 0 || a.turns[path[k - 1]].contains(&new_path[0]))
+                && new_path.windows(2).all(|w| a.turns[w[0]].contains(&w[1]));
+            if !turns_ok || new_path.last() != Some(&target_cell) {
+                accepted = false;
+                safety_turn_or_closure_fail = true;
+            }
+        }
         if accepted && a.spillback {
             // Post-search full-path check: zero closed cells, every interior cell admissible.
-            if new_path.last() != Some(&target_cell)
-                || new_path.iter().any(|&c| active_closed.binary_search(&c).is_ok())
-            {
+            if new_path.iter().any(|&c| active_closed.binary_search(&c).is_ok()) {
                 accepted = false;
+                safety_turn_or_closure_fail = true;
             } else if new_path.len() > 2 {
                 for &c in &new_path[1..(new_path.len() - 1)] {
                     if !admissible[c] {
@@ -744,11 +826,13 @@ impl<'a> QimEngine<'a> {
             if departure {
                 tr.departure = true;
                 r.counters[2] += 1;
+                a.gate_diag.actual_switches_departure += 1;
             } else {
                 a.wire.memory.propose(id, t, selected).map_err(bad)?;
                 a.wire.memory.accept_switch(id, t, selected).map_err(bad)?;
                 tr.enroute += 1;
                 r.counters[4] += 1;
+                a.gate_diag.actual_switches_enroute += 1;
                 let q_slot = slot.unwrap();
                 let old_atom = self.road_state.cells[j].queue[q_slot];
                 self.road_state.cells[j].queue[q_slot].tag = selected;
@@ -781,9 +865,15 @@ impl<'a> QimEngine<'a> {
             let r = self.route.as_mut().unwrap();
             let a = r.adaptive.as_mut().unwrap();
             if !fits && accepted {
+                a.gate_diag.safety_storage_rejected += 1;
                 a.wire.decisions[3] += 1;
                 r.counters[10] += 1;
             } else {
+                if safety_turn_or_closure_fail {
+                    a.gate_diag.turn_or_closure_safety_rejected += 1;
+                } else {
+                    a.gate_diag.post_gain_or_admissible_rejected += 1;
+                }
                 a.wire.decisions[0] += 1;
             }
         }

@@ -43,10 +43,31 @@ pub(crate) struct RoutingSpec {
     pub adaptive: Option<MemoryConfig>,
     /// Opt-in causal released-storage spillback-aware damped routing (`route_spillback=causal`).
     pub spillback: bool,
+    /// Opt-in upstream candidate en-route mode (`route_spillback=causal_upstream`).
+    pub spillback_upstream: bool,
+    /// Enable driver-cohort hysteresis/dispersion (`enroute_hyst=on|off`, default `true`).
+    pub enroute_hyst: bool,
+    /// Enable Gate C per-window global rate cap (`enroute_cap=on|off`, default `true`).
+    pub enroute_cap: bool,
+    /// Enable departure-time switching (`dep_route=on|off`, default `true`).
+    pub dep_route: bool,
 }
 impl Default for RoutingSpec {
     fn default() -> Self {
-        Self { update_s: 60., rel_gain: 0.15, abs_gain: 60., max_switch: 2, min_gap_s: 300., enroute: true, adaptive: None, spillback: false }
+        Self {
+            update_s: 60.,
+            rel_gain: 0.15,
+            abs_gain: 60.,
+            max_switch: 2,
+            min_gap_s: 300.,
+            enroute: true,
+            adaptive: None,
+            spillback: false,
+            spillback_upstream: false,
+            enroute_hyst: true,
+            enroute_cap: true,
+            dep_route: true,
+        }
     }
 }
 impl RoutingSpec {
@@ -62,6 +83,8 @@ impl RoutingSpec {
             && self.max_switch <= 64
             && self.adaptive.is_none_or(|c| InternalState::new(c).is_ok() && self.max_switch==2 && self.min_gap_s==300.)
             && (!self.spillback || self.adaptive.is_some())
+            && (!self.spillback_upstream || self.spillback)
+            && ((self.enroute_hyst && self.enroute_cap && self.dep_route) || self.adaptive.is_some())
     }
     pub(crate) fn canonical(&self) -> String {
         format!(
@@ -73,7 +96,10 @@ impl RoutingSpec {
             self.min_gap_s,
             if self.enroute { "on" } else { "off" }
         ) + &self.adaptive.map_or(String::new(), |c| format!(";adaptive={};activity_tau={};activity_kappa={};info_latency={};policy_seed={}",match c.mode{MemoryMode::Finite=>"finite",MemoryMode::Instant=>"instant",MemoryMode::Frozen=>"frozen"},c.tau_s,c.kappa,c.latency_s,c.seed))
-          + if self.spillback { ";route_spillback=causal" } else { "" }
+          + if self.spillback_upstream { ";route_spillback=causal_upstream" } else if self.spillback { ";route_spillback=causal" } else { "" }
+          + if !self.enroute_hyst { ";enroute_hyst=off" } else { "" }
+          + if !self.enroute_cap { ";enroute_cap=off" } else { "" }
+          + if !self.dep_route { ";dep_route=off" } else { "" }
     }
     pub(crate) fn identity(&self) -> String {
         format!(
@@ -85,7 +111,19 @@ impl RoutingSpec {
             self.min_gap_s,
             if self.enroute { "" } else { "-departure-only" }
         ) + &self.adaptive.map_or(String::new(), |_|format!("+adaptive-v1-{}", self.canonical()))
-          + if self.spillback { "+spillback-causal-v1" } else { "" }
+          + if self.spillback_upstream { "+spillback-causal-upstream-v1" } else if self.spillback { "+spillback-causal-v1" } else { "" }
+          + if !self.enroute_hyst { "+no-hyst" } else { "" }
+          + if !self.enroute_cap { "+no-cap" } else { "" }
+          + if !self.dep_route { "+no-dep" } else { "" }
+    }
+    fn wire_flags(&self) -> u64 {
+        ((self.max_switch as u64) << 1)
+            | self.enroute as u64
+            | ((self.spillback as u64) << 16)
+            | ((self.spillback_upstream as u64) << 17)
+            | ((!self.enroute_hyst as u64) << 18)
+            | ((!self.enroute_cap as u64) << 19)
+            | ((!self.dep_route as u64) << 20)
     }
 }
 
@@ -1078,7 +1116,7 @@ impl<'a> QimEngine<'a> {
         for x in [r.spec.update_s, r.spec.rel_gain, r.spec.abs_gain, r.spec.min_gap_s] {
             f(b, x);
         }
-        u(b, ((r.spec.max_switch as u64) << 1) | r.spec.enroute as u64 | ((r.spec.spillback as u64) << 16));
+        u(b, r.spec.wire_flags());
         f(b, r.next_update);
         f(b, r.last_update);
         u(b, r.cost.len() as u64);
@@ -1134,7 +1172,7 @@ impl<'a> QimEngine<'a> {
             || spec[1].to_bits() != r.spec.rel_gain.to_bits()
             || spec[2].to_bits() != r.spec.abs_gain.to_bits()
             || spec[3].to_bits() != r.spec.min_gap_s.to_bits()
-            || w != (((r.spec.max_switch as u64) << 1) | r.spec.enroute as u64 | ((r.spec.spillback as u64) << 16))
+            || w != r.spec.wire_flags()
         {
             return Err(bad("QIM routing state specification differs"));
         }
@@ -1258,6 +1296,11 @@ impl<'a> QimEngine<'a> {
                 "active_contexts":a.wire.positions.len(),"keep_switch_policy_no_path_storage_clock":a.wire.decisions,
                 "information_support": if r.spec.spillback { "global causal released delays and cell storage occupancy with per-window detour headroom dispersion" } else { "current link and successors within two legal turns" },
                 "spillback_causal": r.spec.spillback,
+                "spillback_upstream": r.spec.spillback_upstream,
+                "enroute_hyst": r.spec.enroute_hyst,
+                "enroute_cap": r.spec.enroute_cap,
+                "dep_route": r.spec.dep_route,
+                "gate_diag": a.gate_diag.to_json(),
                 "seed_consumed": r.spec.spillback})),
             "movement_delays": r.mov_diag.iter().map(|(&(i, j), m)| serde_json::json!({"from": i, "to": if j == u32::MAX { -1 } else { j as i64 },
                 "n": m[0], "mean_s": if m[0] > 0. { m[1] / m[0] } else { 0. }, "max_s": m[2]})).collect::<Vec<_>>(),
