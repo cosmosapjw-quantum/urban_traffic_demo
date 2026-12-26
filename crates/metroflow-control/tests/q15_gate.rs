@@ -87,6 +87,19 @@ fn q15_inventory_rejects_circular_duplicate_symlink_and_missing_required() {
     fs::write(&cand, format!("{prior_sha}  artifacts/q15_release/link_bad.json\n")).unwrap();
     assert!(q15_gate::inventory(&dst, &cand).is_err());
 
+    // Non-canonical relative paths (./, //, backslash) rejected
+    for bad_name in [
+        "./artifacts/q15_release/PLAN_1_5_3.json",
+        "artifacts//q15_release/PLAN_1_5_3.json",
+        "artifacts\\q15_release\\PLAN_1_5_3.json",
+    ] {
+        fs::write(&cand, format!("{prior_sha}  {bad_name}\n")).unwrap();
+        assert!(
+            q15_gate::inventory(&dst, &cand).is_err(),
+            "non-canonical path must fail: {bad_name}"
+        );
+    }
+
     // Subset missing required entries rejected (even when self-consistent)
     fs::write(&cand, format!("{prior_sha}  {}\n", q15_gate::PRIOR)).unwrap();
     assert!(q15_gate::inventory(&dst, &cand).is_err());
@@ -156,6 +169,29 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         dst
     };
 
+    // Helper: find active PASS attempt number for a node in events.tsv.
+    let active_att = |ev_path: &Path, target_id: &str| -> u64 {
+        let mut att = 0u64;
+        for line in fs::read_to_string(ev_path).unwrap().lines() {
+            let cols: Vec<&str> = line.split('\t').collect();
+            if cols.len() == 4 && cols[0] == target_id && cols[2] == "PASS" {
+                att = cols[1].parse().unwrap();
+            }
+        }
+        assert!(att > 0, "no PASS found for {target_id}");
+        att
+    };
+    let max_att = |ev_path: &Path, target_id: &str| -> u64 {
+        let mut att = 0u64;
+        for line in fs::read_to_string(ev_path).unwrap().lines() {
+            let cols: Vec<&str> = line.split('\t').collect();
+            if cols.len() == 4 && cols[0] == target_id {
+                att = att.max(cols[1].parse().unwrap());
+            }
+        }
+        att
+    };
+
     // 1. Positive control passes candidate gate
     let s_ok = make_stage("ok");
     let p_ok = read_strict_json(&s_ok.join("docs/qim/PLAN.json")).unwrap();
@@ -168,7 +204,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
     let kept: Vec<String> = fs::read_to_string(&c_p)
         .unwrap()
         .lines()
-        .filter(|l| !l.ends_with("  results/q15_release/C03/1/restart.json"))
+        .filter(|l| !l.ends_with("  crates/metroflow-control/src/q10_tdsp.rs"))
         .map(str::to_owned)
         .collect();
     fs::write(&c_p, kept.join("\n") + "\n").unwrap();
@@ -195,7 +231,9 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
 
     // 4. Audit.tsv missing row + re-hashed Q15-AUDIT -> must fail exact required issue set
     let s_aud = make_stage("aud_miss");
-    let a_p = s_aud.join("results/q15_release/C09/1/audit.tsv");
+    let ev_p = s_aud.join(q15_gate::EVENTS_FILE);
+    let c09_att = active_att(&ev_p, "C09");
+    let a_p = s_aud.join(format!("results/q15_release/C09/{c09_att}/audit.tsv"));
     let lines: Vec<String> = fs::read_to_string(&a_p)
         .unwrap()
         .lines()
@@ -204,7 +242,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         .collect();
     fs::write(&a_p, lines.join("\n") + "\n").unwrap();
     let new_asha = file_sha(&a_p).unwrap();
-    let rep_p = s_aud.join("results/q15_release/C09/1/report.md");
+    let rep_p = s_aud.join(format!("results/q15_release/C09/{c09_att}/report.md"));
     let rtxt = fs::read_to_string(&rep_p).unwrap();
     let new_rtxt: String = rtxt
         .lines()
@@ -214,11 +252,11 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         + "\n";
     fs::write(&rep_p, new_rtxt).unwrap();
     let new_rsha = file_sha(&rep_p).unwrap();
-    let ev_p = s_aud.join(q15_gate::EVENTS_FILE);
+    let prefix = format!("C09\t{c09_att}\tPASS\t");
     let ev_txt: String = fs::read_to_string(&ev_p)
         .unwrap()
         .lines()
-        .map(|l| if l.starts_with("C09\t1\tPASS\t") { format!("C09\t1\tPASS\t{new_rsha}") } else { l.to_owned() })
+        .map(|l| if l.starts_with(&prefix) { format!("{prefix}{new_rsha}") } else { l.to_owned() })
         .collect::<Vec<_>>()
         .join("\n")
         + "\n";
@@ -230,7 +268,8 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
     // 5. Skipped attempt in events.tsv -> must fail
     let s_sk = make_stage("skip_att");
     let ev_p = s_sk.join(q15_gate::EVENTS_FILE);
-    fs::write(&ev_p, format!("{}\nC09\t3\tPASS\t{}\n", fs::read_to_string(&ev_p).unwrap().trim(), sha(b"x"))).unwrap();
+    let skip_n = max_att(&ev_p, "C09") + 2;
+    fs::write(&ev_p, format!("{}\nC09\t{skip_n}\tPASS\t{}\n", fs::read_to_string(&ev_p).unwrap().trim(), sha(b"x"))).unwrap();
     let p_sk = read_strict_json(&s_sk.join("docs/qim/PLAN.json")).unwrap();
     assert!(q15_gate::validate(&s_sk, &p_sk, false).is_err());
     let _ = fs::remove_dir_all(&s_sk);
@@ -238,26 +277,29 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
     // 6. Parent reopen invalidates child -> must fail
     let s_re = make_stage("reopen");
     let ev_p = s_re.join(q15_gate::EVENTS_FILE);
-    let rr = s_re.join("results/q15_release/C08/2/report.md");
+    let next_c08 = max_att(&ev_p, "C08") + 1;
+    let rr = s_re.join(format!("results/q15_release/C08/{next_c08}/report.md"));
     fs::create_dir_all(rr.parent().unwrap()).unwrap();
-    fs::write(&rr, "# C08 2 REOPEN\n").unwrap();
+    fs::write(&rr, format!("# C08 {next_c08} REOPEN\n")).unwrap();
     let rsha = file_sha(&rr).unwrap();
-    fs::write(&ev_p, format!("{}\nC08\t2\tREOPEN\t{rsha}\n", fs::read_to_string(&ev_p).unwrap().trim())).unwrap();
+    fs::write(&ev_p, format!("{}\nC08\t{next_c08}\tREOPEN\t{rsha}\n", fs::read_to_string(&ev_p).unwrap().trim())).unwrap();
     let p_re = read_strict_json(&s_re.join("docs/qim/PLAN.json")).unwrap();
     assert!(q15_gate::validate(&s_re, &p_re, false).is_err());
     let _ = fs::remove_dir_all(&s_re);
 
     // 7. Host-path leak in active report -> must fail
     let s_hp = make_stage("host_path");
-    let rp = s_hp.join("results/q15_release/C04/1/report.md");
+    let ev_p = s_hp.join(q15_gate::EVENTS_FILE);
+    let c04_att = active_att(&ev_p, "C04");
+    let rp = s_hp.join(format!("results/q15_release/C04/{c04_att}/report.md"));
     let rtxt = fs::read_to_string(&rp).unwrap() + &format!("\nleaked {}user/file\n", concat!("/", "home/"));
     fs::write(&rp, rtxt).unwrap();
     let new_rsha = file_sha(&rp).unwrap();
-    let ev_p = s_hp.join(q15_gate::EVENTS_FILE);
+    let hp_prefix = format!("C04\t{c04_att}\tPASS\t");
     let ev_txt: String = fs::read_to_string(&ev_p)
         .unwrap()
         .lines()
-        .map(|l| if l.starts_with("C04\t1\tPASS\t") { format!("C04\t1\tPASS\t{new_rsha}") } else { l.to_owned() })
+        .map(|l| if l.starts_with(&hp_prefix) { format!("{hp_prefix}{new_rsha}") } else { l.to_owned() })
         .collect::<Vec<_>>()
         .join("\n")
         + "\n";

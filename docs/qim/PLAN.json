@@ -151,5 +151,5 @@
   "q15_prior_plan": "artifacts/q15_release/PLAN_1_5_3.json",
   "q15_prior_plan_sha256": "d29205d21650dbe771c45129b5a47d249270a30142c68a8a1f3f0445e79776d4",
   "q15_evidence": "artifacts/q15_release/candidate.sha256",
-  "q15_evidence_sha256": "74f37367073a05f3a4e346d5a8f8b2a1422cb0116d4074e0d612a1e51426b29f"
+  "q15_evidence_sha256": "8d3dd5670300a0dc3a7186769be6a6e17f173c3d90d421cbf004b8f10e2704d5"
 }

@@ -61,7 +61,7 @@ const PRE_FREEZE_NODES: &[&str] = &[
     "R10", "C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10",
 ];
 const APPROVAL_NODES: &[&str] = &["C10", "V01", "V02"];
-const REQUIRED_IN_CANDIDATE: &[&str] = &[
+const REQUIRED_STATIC_IN_CANDIDATE: &[&str] = &[
     "artifacts/q15_release/PLAN_1_5_3.json",
     "formal/metroflow_qim_theorems/MetroflowQim/Q15.lean",
     "tools/metroflow_exec.py",
@@ -76,30 +76,52 @@ const REQUIRED_IN_CANDIDATE: &[&str] = &[
     "crates/metroflow-control/tests/q15_c03_restart_ledger.rs",
     "crates/metroflow-control/tests/q15_c07_frames_and_outputs.rs",
     "crates/metroflow-control/tests/q15_c09_reuse_falsify.rs",
-    "results/q15_release/B00/1/baseline.json",
-    "results/q15_release/B01/1/red-api.json",
-    "results/q15_release/B03/1/red-frame.json",
-    "results/q15_release/C02/2/overflow.json",
-    "results/q15_release/C03/1/restart.json",
-    "results/q15_release/C04/1/oracle.tsv",
-    "results/q15_release/C05/1/transition.json",
-    "results/q15_release/C06/1/service.tsv",
-    "results/q15_release/C06/1/drain.json",
-    "results/q15_release/C07/1/frames.json",
-    "results/q15_release/C07/1/trip_csv.json",
-    "results/q15_release/C07/1/html.json",
-    "results/q15_release/C08/1/policy.json",
-    "results/q15_release/C08/1/switches.tsv",
-    "results/q15_release/C09/1/policy.json",
-    "results/q15_release/C09/1/matrix.json",
-    "results/q15_release/C09/1/loto.json",
-    "results/q15_release/C09/1/combined.json",
-    "results/q15_release/C09/1/live_audit.json",
-    "results/q15_release/C09/1/audit.tsv",
-    "results/q15_release/C10/1/profile.json",
-    "results/q15_release/C10/1/zip_link.json",
-    "results/q15_release/C10/1/audit.tsv",
 ];
+
+fn att_file(active_pass: &BTreeMap<String, (u64, String)>, id: &str, file: &str) -> Result<String> {
+    let (att, _) = active_pass
+        .get(id)
+        .ok_or_else(|| format!("missing active PASS for {id}"))?;
+    Ok(format!("{Q}/{id}/{att}/{file}"))
+}
+
+fn required_attempt_files(active_pass: &BTreeMap<String, (u64, String)>) -> Result<Vec<String>> {
+    let mut out = Vec::new();
+    for &id in PRE_FREEZE_NODES {
+        if id != "C10" {
+            out.push(att_file(active_pass, id, "report.md")?);
+        }
+    }
+    for (id, files) in [
+        ("B00", &["baseline.json"][..]),
+        ("B01", &["red-api.json"][..]),
+        ("B03", &["red-frame.json"][..]),
+        ("C02", &["overflow.json"][..]),
+        ("C03", &["restart.json"][..]),
+        ("C04", &["oracle.tsv"][..]),
+        ("C05", &["transition.json"][..]),
+        ("C06", &["service.tsv", "drain.json"][..]),
+        ("C07", &["frames.json", "trip_csv.json", "html.json"][..]),
+        ("C08", &["policy.json", "switches.tsv"][..]),
+        (
+            "C09",
+            &[
+                "policy.json",
+                "matrix.json",
+                "loto.json",
+                "combined.json",
+                "live_audit.json",
+                "audit.tsv",
+            ][..],
+        ),
+        ("C10", &["profile.json", "zip_link.json", "audit.tsv"][..]),
+    ] {
+        for f in files {
+            out.push(att_file(active_pass, id, f)?);
+        }
+    }
+    Ok(out)
+}
 
 fn is_hex64(s: &str) -> bool {
     s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
@@ -123,7 +145,16 @@ fn is_forbidden_candidate_entry(name: &str) -> bool {
         || (name.starts_with("results/q15_release/C10/") && name.ends_with("/report.md"))
 }
 
-pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
+fn is_canonical_rel_path(name: &str) -> bool {
+    !name.is_empty()
+        && !name.starts_with('/')
+        && !name.contains('\\')
+        && !name
+            .split('/')
+            .any(|seg| seg.is_empty() || seg == "." || seg == "..")
+}
+
+fn inventory_entries(root: &Path, path: &Path) -> Result<BTreeSet<String>> {
     let s = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let mut found = BTreeSet::new();
     for line in s.lines() {
@@ -133,11 +164,7 @@ pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
             &format!("circular/post-freeze entry forbidden in candidate.sha256: {name}"),
         )?;
         require(
-            is_hex64(sha)
-                && !name.is_empty()
-                && !name.starts_with('/')
-                && !name.contains("..")
-                && found.insert(name),
+            is_hex64(sha) && is_canonical_rel_path(name) && found.insert(name.to_owned()),
             &format!("duplicate or invalid Q15 inventory entry: {name}"),
         )?;
         let full = root.join(name);
@@ -153,13 +180,17 @@ pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
         )?;
     }
     require(!found.is_empty(), "empty Q15 inventory")?;
-    for req in REQUIRED_IN_CANDIDATE {
+    for &req in REQUIRED_STATIC_IN_CANDIDATE {
         require(
             found.contains(req),
             &format!("candidate.sha256 missing required entry: {req}"),
         )?;
     }
-    Ok(found.len())
+    Ok(found)
+}
+
+pub fn inventory(root: &Path, path: &Path) -> Result<usize> {
+    Ok(inventory_entries(root, path)?.len())
 }
 
 fn contains_leaked_host_path(text: &str) -> bool {
@@ -194,11 +225,22 @@ fn scan_host_paths_dir(dir: &Path, hits: &mut Vec<String>) -> Result<()> {
         if ft.is_dir() {
             scan_host_paths_dir(&p, hits)?;
         } else if ft.is_file() {
-            if let Ok(text) = fs::read_to_string(&p) {
-                if contains_leaked_host_path(&text) {
-                    hits.push(p.display().to_string());
-                }
+            let text = fs::read_to_string(&p)
+                .map_err(|e| format!("non-UTF-8 or unreadable Q15 artifact {}: {e}", p.display()))?;
+            if contains_leaked_host_path(&text) {
+                hits.push(p.display().to_string());
             }
+        }
+    }
+    Ok(())
+}
+
+fn scan_host_paths_file(p: &Path, hits: &mut Vec<String>) -> Result<()> {
+    if p.is_file() {
+        let text = fs::read_to_string(p)
+            .map_err(|e| format!("non-UTF-8 or unreadable Q15 artifact {}: {e}", p.display()))?;
+        if contains_leaked_host_path(&text) {
+            hits.push(p.display().to_string());
         }
     }
     Ok(())
@@ -207,22 +249,10 @@ fn scan_host_paths_dir(dir: &Path, hits: &mut Vec<String>) -> Result<()> {
 fn check_no_host_paths(root: &Path, active_pass: &BTreeMap<String, (u64, String)>) -> Result<()> {
     let mut hits = Vec::new();
     scan_host_paths_dir(&root.join(A), &mut hits)?;
-    let ev = root.join(EVENTS_FILE);
-    if ev.is_file() {
-        if let Ok(text) = fs::read_to_string(&ev) {
-            if contains_leaked_host_path(&text) {
-                hits.push(ev.display().to_string());
-            }
-        }
-    }
-    let rn = root.join(RELEASE_NOTES_FILE);
-    if rn.is_file() {
-        if let Ok(text) = fs::read_to_string(&rn) {
-            if contains_leaked_host_path(&text) {
-                hits.push(rn.display().to_string());
-            }
-        }
-    }
+    scan_host_paths_dir(&root.join("docs/qim/q15_release_20261221"), &mut hits)?;
+    scan_host_paths_file(&root.join("docs/qim/PLAN.json"), &mut hits)?;
+    scan_host_paths_file(&root.join(EVENTS_FILE), &mut hits)?;
+    scan_host_paths_file(&root.join(RELEASE_NOTES_FILE), &mut hits)?;
     // Scan every active attempt directory (skipping superseded historical R09/1 and R09/2).
     for (id, (att, _)) in active_pass {
         if id == "R09" && (*att == 1 || *att == 2) {
@@ -304,7 +334,10 @@ fn load_dag(
     Ok((nodes, deps_map, dependents))
 }
 
-fn load_required_issues(root: &Path) -> Result<BTreeMap<String, BTreeSet<String>>> {
+fn load_required_issues(
+    root: &Path,
+    node_set: &BTreeSet<&str>,
+) -> Result<BTreeMap<String, BTreeSet<String>>> {
     let text =
         fs::read_to_string(root.join(ISSUES_FILE)).map_err(|e| format!("read ISSUES.tsv: {e}"))?;
     let mut lines = text.lines().filter(|l| !l.trim().is_empty());
@@ -314,12 +347,21 @@ fn load_required_issues(root: &Path) -> Result<BTreeMap<String, BTreeSet<String>
         "unexpected ISSUES.tsv header",
     )?;
     let mut req: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let mut seen_issues = BTreeSet::new();
     for line in lines {
         let cols: Vec<&str> = line.split('\t').collect();
         require(cols.len() == 8, &format!("bad ISSUES.tsv row: {line}"))?;
         let issue = cols[0].to_owned();
+        require(
+            !issue.is_empty() && seen_issues.insert(issue.clone()),
+            &format!("duplicate or empty issue in ISSUES.tsv: {issue}"),
+        )?;
         for &node in &cols[1..] {
             if node != "-" && !node.is_empty() {
+                require(
+                    node_set.contains(node),
+                    &format!("unknown DAG node {node} referenced by ISSUES.tsv issue {issue}"),
+                )?;
                 req.entry(node.to_owned()).or_default().insert(issue.clone());
             }
         }
@@ -385,9 +427,14 @@ fn verify_audit_tsv(
     )?;
     let audit_sha = file_sha(&audit_p)?;
     let marker = format!("Q15-AUDIT {audit_sha}");
+    let audit_lines: Vec<&str> = report_txt
+        .lines()
+        .map(str::trim)
+        .filter(|l| l.starts_with("Q15-AUDIT "))
+        .collect();
     require(
-        report_txt.lines().any(|l| l.trim() == marker),
-        &format!("report.md missing matching '{marker}' for {id}/{att}"),
+        audit_lines.len() == 1 && audit_lines[0] == marker,
+        &format!("report.md must contain exactly one matching '{marker}' for {id}/{att}"),
     )?;
     Ok(())
 }
@@ -395,7 +442,7 @@ fn verify_audit_tsv(
 fn replay_events(root: &Path) -> Result<BTreeMap<String, (u64, String)>> {
     let (nodes, deps_map, dependents) = load_dag(root)?;
     let node_set: BTreeSet<&str> = nodes.iter().map(String::as_str).collect();
-    let req_issues = load_required_issues(root)?;
+    let req_issues = load_required_issues(root, &node_set)?;
     let ev_text =
         fs::read_to_string(root.join(EVENTS_FILE)).map_err(|e| format!("read events.tsv: {e}"))?;
     let mut next_attempt: BTreeMap<String, u64> = BTreeMap::new();
@@ -626,9 +673,12 @@ fn check_live_defects_and_audit_helpers() -> Result<()> {
     Ok(())
 }
 
-fn check_raw_artifacts(root: &Path) -> Result<()> {
+fn check_raw_artifacts(
+    root: &Path,
+    active_pass: &BTreeMap<String, (u64, String)>,
+) -> Result<()> {
     // B01
-    let b01 = read_strict_json(&root.join(format!("{Q}/B01/1/red-api.json")))?;
+    let b01 = read_strict_json(&root.join(att_file(active_pass, "B01", "red-api.json")?))?;
     require(
         b01["profiles"]["debug"]["passed"].as_u64() == Some(1)
             && b01["profiles"]["debug"]["failed"].as_u64() == Some(6)
@@ -638,7 +688,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C02
-    let c02 = read_strict_json(&root.join(format!("{Q}/C02/2/overflow.json")))?;
+    let c02 = read_strict_json(&root.join(att_file(active_pass, "C02", "overflow.json")?))?;
     require(
         c02["b01_witness"]["status"] == "Exact"
             && c02["b01_witness"]["lower_s"].as_f64() == Some(1e308)
@@ -647,7 +697,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C03
-    let c03 = read_strict_json(&root.join(format!("{Q}/C03/1/restart.json")))?;
+    let c03 = read_strict_json(&root.join(att_file(active_pass, "C03", "restart.json")?))?;
     let act3 = &c03["active_demand_26400s"];
     require(
         act3["offered"].as_u64().unwrap_or(0) > 0
@@ -663,7 +713,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C05
-    let c05 = read_strict_json(&root.join(format!("{Q}/C05/1/transition.json")))?;
+    let c05 = read_strict_json(&root.join(att_file(active_pass, "C05", "transition.json")?))?;
     require(
         c05["causal_verdict_r04"]["q14_single_event_26923_claim_retracted"] == true
             && c05["counterfactual_cycle_guard_causal_coarse"]["causal_40500_locked_cells"].as_u64() == Some(0),
@@ -671,8 +721,9 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C06
-    let svc_txt = fs::read_to_string(root.join(format!("{Q}/C06/1/service.tsv")))
-        .map_err(|e| format!("read C06/1/service.tsv: {e}"))?;
+    let svc_path = att_file(active_pass, "C06", "service.tsv")?;
+    let svc_txt = fs::read_to_string(root.join(&svc_path))
+        .map_err(|e| format!("read {svc_path}: {e}"))?;
     let mut slines = svc_txt.lines().filter(|l| !l.trim().is_empty());
     let hdr: Vec<&str> = slines.next().ok_or("empty C06 service.tsv")?.split('\t').collect();
     let col = |n: &str| -> Result<usize> {
@@ -694,6 +745,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     let mut legacy_locked = 0usize;
     for l in slines {
         let c: Vec<&str> = l.split('\t').collect();
+        require(c.len() == hdr.len(), &format!("malformed C06 service.tsv row: {l}"))?;
         if c[ia] == "mixed_closure" {
             seen_mixed.insert(c[ig].to_owned());
             require(
@@ -714,7 +766,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     require(seen_mixed.len() == 2 && legacy_locked == 2, "C06 mixed_closure/legacy_off incomplete")?;
 
     // C07
-    let c07f = read_strict_json(&root.join(format!("{Q}/C07/1/frames.json")))?;
+    let c07f = read_strict_json(&root.join(att_file(active_pass, "C07", "frames.json")?))?;
     require(
         c07f["q14_review_debug"]["passed"].as_u64() == Some(7)
             && c07f["q14_review_debug"]["failed"].as_u64() == Some(0)
@@ -724,7 +776,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C08
-    let c08 = read_strict_json(&root.join(format!("{Q}/C08/1/policy.json")))?;
+    let c08 = read_strict_json(&root.join(att_file(active_pass, "C08", "policy.json")?))?;
     require(
         c08["thread_parity_1t_vs_8t"]["pass"] == true
             && c08["promotion_gate"]["candidate_promoted_to_default"] == false
@@ -733,7 +785,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C09
-    let comb = read_strict_json(&root.join(format!("{Q}/C09/1/combined.json")))?;
+    let comb = read_strict_json(&root.join(att_file(active_pass, "C09", "combined.json")?))?;
     for view in ["combined_dyadic_causal_dedicated", "default_product"] {
         let pa = &comb["spatial_replay_and_python_frontend_audit"][view]["python_stdlib_audit"];
         require(
@@ -755,7 +807,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
         "C09 combined determinism/service/LUTI check failed",
     )?;
 
-    let mat = read_strict_json(&root.join(format!("{Q}/C09/1/matrix.json")))?;
+    let mat = read_strict_json(&root.join(att_file(active_pass, "C09", "matrix.json")?))?;
     for city in ["river_weekday_s17", "coastal_weekend_s41", "valley_weekday_s7"] {
         let c = &mat["three_city_original_contract"][city];
         require(
@@ -776,7 +828,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
         "C09 matrix check failed",
     )?;
 
-    let pol = read_strict_json(&root.join(format!("{Q}/C09/1/policy.json")))?;
+    let pol = read_strict_json(&root.join(att_file(active_pass, "C09", "policy.json")?))?;
     let uon = &pol["fresh_q10_c04_engine_evaluation"]["arms"]["uncontrolled_q08_enroute_on"];
     require(
         uon["locked_end"].as_u64() == Some(0)
@@ -784,7 +836,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
         "C09 policy check failed",
     )?;
 
-    let loto = read_strict_json(&root.join(format!("{Q}/C09/1/loto.json")))?;
+    let loto = read_strict_json(&root.join(att_file(active_pass, "C09", "loto.json")?))?;
     require(
         loto["sweep_50_prod"]["gate_pass"] == true
             && loto["loto_109x2_town_clustered"]["gate_pass"] == true
@@ -793,7 +845,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
         "C09 loto check failed",
     )?;
 
-    let live = read_strict_json(&root.join(format!("{Q}/C09/1/live_audit.json")))?;
+    let live = read_strict_json(&root.join(att_file(active_pass, "C09", "live_audit.json")?))?;
     let la = &live["items"]["active_26400s"];
     require(
         la["vehicles"]["vehicles_offered"].as_u64().unwrap_or(0) > 0
@@ -810,7 +862,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
     )?;
 
     // C10: ABBAAB+6P profile & ZIP-LINK
-    let prof = read_strict_json(&root.join(format!("{Q}/C10/1/profile.json")))?;
+    let prof = read_strict_json(&root.join(att_file(active_pass, "C10", "profile.json")?))?;
     let lanes = prof["lanes"].as_object().ok_or("C10 profile.json missing lanes")?;
     let want_slots = ["0A", "1B", "2B", "3A", "4A", "5B", "6P"];
     let rss_lim = 4u64 * 1024 * 1024 * 1024;
@@ -866,7 +918,7 @@ fn check_raw_artifacts(root: &Path) -> Result<()> {
         "C10 profile missing fresh_vs_cache_hit_verification_s",
     )?;
 
-    let zl = read_strict_json(&root.join(format!("{Q}/C10/1/zip_link.json")))?;
+    let zl = read_strict_json(&root.join(att_file(active_pass, "C10", "zip_link.json")?))?;
     for k in ["baseline_v1_5_3", "candidate_tree"] {
         let z = &zl[k];
         require(
@@ -974,7 +1026,7 @@ pub fn validate(root: &Path, p: &Value, require_approved: bool) -> Result<usize>
         p["q15_evidence"] == CANDIDATE_FILE && file_sha(&cand_path)? == pin,
         "wrong Q15 candidate pin",
     )?;
-    let n = inventory(root, &cand_path)?;
+    let found = inventory_entries(root, &cand_path)?;
     let active_pass = replay_events(root)?;
     for &id in PRE_FREEZE_NODES {
         require(
@@ -982,11 +1034,31 @@ pub fn validate(root: &Path, p: &Value, require_approved: bool) -> Result<usize>
             &format!("missing active PASS for pre-freeze node {id}"),
         )?;
     }
+    for req in required_attempt_files(&active_pass)? {
+        require(
+            found.contains(&req),
+            &format!("candidate.sha256 missing required active-attempt entry: {req}"),
+        )?;
+    }
+    for name in &found {
+        if let Some(rest) = name.strip_prefix(&format!("{Q}/")) {
+            let mut parts = rest.split('/');
+            if let (Some(id), Some(att_s)) = (parts.next(), parts.next()) {
+                if PRE_FREEZE_NODES.contains(&id) {
+                    let want_att = active_pass.get(id).map(|x| x.0);
+                    require(
+                        att_s.parse::<u64>().ok() == want_att,
+                        &format!("candidate.sha256 contains stale non-active attempt entry: {name}"),
+                    )?;
+                }
+            }
+        }
+    }
     check_no_host_paths(root, &active_pass)?;
     check_live_defects_and_audit_helpers()?;
-    check_raw_artifacts(root)?;
+    check_raw_artifacts(root, &active_pass)?;
     if require_approved {
         check_approval_reports(root, &active_pass)?;
     }
-    Ok(n)
+    Ok(found.len())
 }
