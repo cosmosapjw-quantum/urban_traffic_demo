@@ -1,0 +1,43 @@
+{
+  "active_attempts": {
+    "C10": {
+      "attempt": 2,
+      "report_sha256": "d52e2fd15036b2e64419f7874484579ad95c77bab98d4a0a84719588b8824bee"
+    },
+    "V01": {
+      "attempt": 2,
+      "report_sha256": "2111a9fad6ac4b0578a91b16611d628c749aceb06d87bafa8bd86a2cb46de481"
+    },
+    "V02": {
+      "attempt": 1,
+      "report_sha256": "efa0eed62e9c3459f0d5c3e74d014c22ca594b195219a3721d0e81150f6a4d01"
+    }
+  },
+  "approval_sha256": "d44d567aea507e7671b8d81284150f838c4860ff6ca643bb39f33fc91f22f516",
+  "candidate_sha256": "8d3dd5670300a0dc3a7186769be6a6e17f173c3d90d421cbf004b8f10e2704d5",
+  "plan_sha256": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+  "rollback_rehearsal_v153": {
+    "commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+    "plan_version": "1.5.3",
+    "q14_gate_require_approved_ok": true
+  },
+  "schema": "metroflow.q15.v03.audit.v1",
+  "signoff_issues": [
+    "CACHE-SET",
+    "CACHE-SUM",
+    "HTML",
+    "RESTART-TIME",
+    "RUST-LEDGER",
+    "TRIP-CSV",
+    "ZIP-LINK"
+  ],
+  "tamper_checks": {
+    "altered_approval_rejected_rc": 2,
+    "missing_v03_rejected_rc": 2,
+    "positive_require_approved_rc": 0,
+    "self_ref_approval_in_cand_rejected_rc": 2,
+    "stale_v02_in_approval_rejected_rc": 2,
+    "v03_audit_row_deleted_rejected_rc": 2
+  },
+  "version": "1.5.4"
+}

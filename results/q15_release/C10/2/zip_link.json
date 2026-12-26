@@ -1,0 +1,93 @@
+{
+  "baseline_v1_5_3": {
+    "executable_count": 96,
+    "extra_paths": 0,
+    "mismatches": 0,
+    "missing_paths": 0,
+    "packaged_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+    "symlink_count": 6,
+    "symlinks": [
+      {
+        "path": "docs/adaptive_routing/execution/STATE_TRANSITION.json",
+        "sha256": "274e6c57a63e157db3c6094d593ccfed37dbce8b7f2eddc7a52accc0ca0456e2",
+        "target": "../../../results/A12/claim_evidence.json"
+      },
+      {
+        "path": "results/A01/contracts.json",
+        "sha256": "d455246d20b48fe6d6a1549a6241f7c3711ca8f8b1554d53953952ecfb3505b3",
+        "target": "../../docs/adaptive_routing/execution/A01/contracts.json"
+      },
+      {
+        "path": "results/A05/decision_protocol.md",
+        "sha256": "e0609b6efc73a407c3cca51d4bd5790ae8192cdd1cd68e720a6d06a67c164a0b",
+        "target": "causal_proof.md"
+      },
+      {
+        "path": "results/A08/native_integration_receipts.json",
+        "sha256": "49918b9425cc64c28ef4c6e208468cb3880655d1993e4ff4e5e12c4546c42b73",
+        "target": "native_receipt.json"
+      },
+      {
+        "path": "results/A10/stability_convergence.md",
+        "sha256": "e8a84d4c176c541302844b91683d45acd88a0fec175b18e31cb28ccbbc424bf4",
+        "target": "SHORT_EXPERIMENTS.md"
+      },
+      {
+        "path": "results/A12/visual/demo.mp4",
+        "sha256": "337427b7a679a2871dd911851e00eac2605b17c5d75412a39eecc4f7d7ef9236",
+        "target": "metroflow_a12_review.mp4"
+      }
+    ],
+    "tracked_entries": 13853,
+    "unzip_restore_verified": true,
+    "world_writable_regular_files": 0,
+    "zip_bytes": 1727036971,
+    "zip_sha256": "9836eccc5cdc894f36f03a0384d93b48e92bfacb50e4987fb1b72298e3b98881"
+  },
+  "candidate_tree": {
+    "executable_count": 102,
+    "extra_paths": 0,
+    "mismatches": 0,
+    "missing_paths": 0,
+    "packaged_commit": "930e7eef84bd7f7aab781efb838f5c917cd1fc1d",
+    "symlink_count": 6,
+    "symlinks": [
+      {
+        "path": "docs/adaptive_routing/execution/STATE_TRANSITION.json",
+        "sha256": "274e6c57a63e157db3c6094d593ccfed37dbce8b7f2eddc7a52accc0ca0456e2",
+        "target": "../../../results/A12/claim_evidence.json"
+      },
+      {
+        "path": "results/A01/contracts.json",
+        "sha256": "d455246d20b48fe6d6a1549a6241f7c3711ca8f8b1554d53953952ecfb3505b3",
+        "target": "../../docs/adaptive_routing/execution/A01/contracts.json"
+      },
+      {
+        "path": "results/A05/decision_protocol.md",
+        "sha256": "e0609b6efc73a407c3cca51d4bd5790ae8192cdd1cd68e720a6d06a67c164a0b",
+        "target": "causal_proof.md"
+      },
+      {
+        "path": "results/A08/native_integration_receipts.json",
+        "sha256": "49918b9425cc64c28ef4c6e208468cb3880655d1993e4ff4e5e12c4546c42b73",
+        "target": "native_receipt.json"
+      },
+      {
+        "path": "results/A10/stability_convergence.md",
+        "sha256": "e8a84d4c176c541302844b91683d45acd88a0fec175b18e31cb28ccbbc424bf4",
+        "target": "SHORT_EXPERIMENTS.md"
+      },
+      {
+        "path": "results/A12/visual/demo.mp4",
+        "sha256": "337427b7a679a2871dd911851e00eac2605b17c5d75412a39eecc4f7d7ef9236",
+        "target": "metroflow_a12_review.mp4"
+      }
+    ],
+    "tracked_entries": 13995,
+    "unzip_restore_verified": true,
+    "world_writable_regular_files": 0,
+    "zip_bytes": 1727539119,
+    "zip_sha256": "623fef83427a05f7ecead7b05d022bd2dfad8a43a304ebc45d0c56ab177c4829"
+  },
+  "schema": "metroflow.q15.c10.zip_link.v1"
+}

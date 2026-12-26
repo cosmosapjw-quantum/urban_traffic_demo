@@ -164,6 +164,12 @@ pub fn closure_wait_legacy_32(windows: &[(f64, f64, f64)], t: f64) -> f64 {
 /// Half-open 60 s bin mapping `[60k, 60(k+1))`, clamped to `0` for `t < 0` and
 /// `1439` (post-86,400 s constant-last-bin extension) for `t >= 86400`.
 pub fn bin_index_clamped(t: f64) -> usize {
+    if t == f64::INFINITY {
+        return N_BINS - 1;
+    }
+    if !t.is_finite() || t <= 0.0 {
+        return 0;
+    }
     ((t / BIN_WIDTH_S).floor() as isize).clamp(0, (N_BINS - 1) as isize) as usize
 }
 
@@ -276,6 +282,9 @@ impl ExPostGraph {
         }
         let d = self.delay_at(c, u);
         let v = (u + self.car_free[c]) + d;
+        if !v.is_finite() {
+            return f64::INFINITY;
+        }
         self.open_at(c, v)
     }
 
@@ -291,6 +300,12 @@ impl ExPostGraph {
     ) -> Result<f64> {
         require(!path.is_empty(), "empty path")?;
         require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
+        require(
+            self.succ.len() == self.n_cells && self.car_free.len() == self.n_cells,
+            "invalid graph dimensions",
+        )?;
+        require(start < self.n_cells && target < self.n_cells, "endpoint out of bounds")?;
+        require(path.iter().all(|&c| c < self.n_cells), "cell out of bounds")?;
         require(path[0] == start, "path start mismatch")?;
         require(*path.last().unwrap() == target, "path target mismatch")?;
         if domain == PathDomain::SimpleCell {
@@ -301,13 +316,12 @@ impl ExPostGraph {
         }
         for w in path.windows(2) {
             require(
-                self.succ[w[0]].binary_search(&(w[1] as u32)).is_ok(),
+                self.succ[w[0]].contains(&(w[1] as u32)),
                 "disallowed turn in path",
             )?;
         }
         let mut t = t0;
         for &c in path {
-            require(c < self.n_cells, "cell out of bounds")?;
             t = self.through(c, t);
             require(t.is_finite(), "non-finite route time")?;
         }

@@ -1,0 +1,34 @@
+{
+  "candidate_commit": "b20b7eeeecc5a453ad32175540aec2dbab71f132",
+  "full_tree_c10_head": {
+    "executable_count": 102,
+    "extra_paths": 0,
+    "mismatches": 0,
+    "missing_paths": 0,
+    "packaged_commit": "b20b7eeeecc5a453ad32175540aec2dbab71f132",
+    "restored_metroflow_q15_ok": true,
+    "symlink_count": 6,
+    "tracked_entries": 13999,
+    "unzip_restore_verified": true,
+    "world_writable_regular_files": 0,
+    "zip_bytes": 1727545519,
+    "zip_sha256": "2f1de3384404388893250db5e30b348edaa6419e97960130e0c2f9d270bbc58a"
+  },
+  "git_bundle": {
+    "bundle_verify_ok": true,
+    "bytes": 874460360,
+    "clone_check_ok": true,
+    "clone_fsck_full_ok": true,
+    "clone_metroflow_q15_ok": true,
+    "sha256": "ccf7baf0a24065fac6ceac54bec12c43800a036c2862d3fc8a9906c7be83dd9c"
+  },
+  "schema": "metroflow.q15.v01.zip_restore.v1",
+  "synthetic_mini_repo": {
+    "exec_100755_restored": true,
+    "nested_sha256sums_restored": true,
+    "regular_100644_restored": true,
+    "symlink_120000_restored": true,
+    "zip_bytes": 14264,
+    "zip_sha256": "40f41d5d2c2763307cb41176634f3f21283a7d792d08e33e4953993573e3786c"
+  }
+}

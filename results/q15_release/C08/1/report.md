@@ -1,0 +1,22 @@
+# C08 1 PASS
+
+- 선행 노드와 의존성: `C04 1 PASS`(`f08f4ea90c113e964981e47d21fcf4098e7f54d79e3d37473f3fca8fd32937b6`), `C06 1 PASS`(`43c26dc337cf74848343e06c54959958a5ef71cdc78e679c1e5cbead995a25d3`), `C07 1 PASS`(`13b58159c9cfdcee69d069f29ac0487f4e15c81721a26847a01d039e82d2e154`). 변경 시 `C09`, `C10`, `V01`–`V03`, `P01`–`P03` 영향. `check required C08` 추가 감사 항목 없음.
+- 대상 변경 파일: `crates/metroflow-rust/src/{v1_qim_route,v1_qim_adaptive_route,v1_qim_engine}.rs`, `crates/metroflow-control/src/q14_gate.rs`(`SUPERSEDED_Q14_SOURCES` 등록), `crates/metroflow-control/examples/q15_c08_cert.rs`. 산출물: `policy.json`(`445cc8df52c836eb15131ad7385ea2060d24109dbc862a16b2877cf8b11adc1e`), `switches.tsv`(`1224e2d2d3b0adedf483d0e68030805f47dd372d1e7631543aad6fb54d1970d8`).
+- 병목 진단(`AdaptiveGateDiag`, 비-와이어 세그먼트 계수): 기존 `spillback_enroute_on`에서 `enroute_switches=0`(`spillback_enroute_off`와 `trips.csv` `959a1c254325...`·`link_traj.json` `cd3100502376...` 완전 동일 단일 실현)의 직접 원인은 `gate_a_closure_wait_low=173435` 이후 Gate A를 통과한 82건 전부가 `gate_b_in_closure_trunk=82`로 차단된 것이었다.
+- 재설계(`route_spillback=causal_upstream`, 명시적 선택 플래그) 및 안전 검사: 비폐쇄 출발·내부 셀에서 `closure_trunk` 차단 해제 + 활성 폐쇄 중 지연 트리거 `(old-free)>=3*eff_abs` 추가, 경로 태그 변경 직전 허용 회전·폐쇄·저장공간 안전 검사 강화(`turn_or_closure_safety_rejected=8`, `post_gain_or_admissible_rejected=5`), `enroute_hyst`·`enroute_cap`·`dep_route` 독립 토글 및 `wire_flags()` 비트 17..=20 바인딩.
+- 순수 Rust 비FIFO TDSP `[L, U]` 인증(`q15_c08_cert`, 10개 고유 암 × 28,613 = 286,130 경로 독립 재생 오차 `max=0.0`, 검열 0, 도달 불가 0, Q14 기준값 밀리초 일치):
+  - `fixed`: `dep=0, enr=0`, out `[4688.338, 4725.345]`, peak `[7217.965, 7291.340]`, transit `26723/30020`, `maxw=32743.292 s`, `cg_holds=4292`.
+  - `spillback_enroute_off/on`: `dep=13, enr=0`, out `[4688.401, 4725.229]`, peak `[7222.304, 7296.284]`, `fixed` 대비 `INCONCLUSIVE`.
+  - `uncontrolled_q08_enroute_off/on`: `off` `dep=10710, enr=0` out `[4672.352, 4729.843]`; `on` `dep=10634, enr=30929` out `[5600.820, 5675.561]`, `PROVEN_REGRESSION(-1003.210 s)`, `cg_holds=51409396`.
+  - `candidate_upstream_off`: `dep=152, enr=0`, out `[4588.349, 4626.395]`, peak `[7070.628, 7146.610]`, transit `26723/30020`, `maxw=32368.190 s`, `cg_holds=0`.
+  - `candidate_upstream_on`: `dep=110, enr=3623`, out `[3345.160, 3407.809]`(+1455.403 s`), ce(11245) `[4278.534, 4356.551]`, car mean `2927.641 s`/p95 `10583.638 s`, transit `26749/30020`(`+26`, `p95=23002.847 s`), **그러나 `transit.wait_incl_unfinished_max_s=33337.095 s`(`off` 대비 `+968.906 s`) 및 `cg_holds=559668` 증가**.
+  - `candidate_upstream_nodep_on`(`dep=0`, `fixed`와 출발 결정 정확 일치): `enr=3716`, out `[3331.362, 3392.346]`(+1620.818 s`), transit `26830/30020`, **그러나 `maxw=33039.268 s`(`fixed` 대비 `+295.976 s`) 및 `cg_holds=220792` 증가**.
+  - 절제 시험: `nohyst_on`(`dep=110`, `enr=3760`, out `PROVEN_REGRESSION -246.340 s`, `cg_holds=14275772` — 이력 억제가 진동 및 보류를 25.5배 억제), `nocap_on`(`dep=161`, `enr=4017`, out `PROVEN_REDUCTION +162.735 s`, `cg_holds=499009` — 창 상한은 전환 수를 394건 억제하는 대신 보수적 비용 페널티).
+- 승격 판정(`R06`/`R10:2`/`ACCEPTANCE_KO.md` §3): `KEEP_OPT_IN_NOT_PROMOTED`(`candidate_promoted_to_default=false`). 혼용 차로로 우회된 차량이 버스 최대 대기와 순환 방어 보류를 악화시키므로 안전 기본값(`fixed` / opt-in `route_spillback=causal`)을 유지하고 `route_spillback=causal_upstream` 및 `uncontrolled_q08`은 명시적 opt-in 연구 플래그로 격리한다.
+- 결정성·재시작·캐시·C06 회귀 검증:
+  - `adaptive` 단위 시험 `18 passed; 0 failed; 1 ignored`.
+  - `1t == 8t`(`candidate_upstream_on`): `end_state_sha256=f0070f9db5a4eabad3dcb9d1abbec1e580f7d25e2860eb9acc82af5804777a19`, `trips.csv=be845bc2...`, `link_traj.json=62eca252...`.
+  - `43,200 s` 저장/재개(`candidate_upstream_on`): `save@43200 == direct@43200 == ac7e2370b0a2070e779b0b36bd91a53a34437017db296068d574af6294cd7eb7`, `state_digests`·`vehicles`·`persons`·`multimodal`·와이어 `route_choice` 완전 일치(비와이어 `gate_diag`: 폐쇄가 36,000 s에 종료되어 재개 구간 `[43200,86400]` 전환 0·보류 0·`gate_a_closure_wait_low=61319`).
+  - 캐시 키 분리: `120 s`(`fixed=51951289...`, `spillback_on=50463636...`, `candidate_on=b54b80ac...`, hit `trips.csv=12334b5c...`), 활성 `26,400 s`(`spillback_on=3cc7c38e... off=3508 comp=1686`, `candidate_on=37931b74... off=3509 comp=1967`, hit `trips.csv=b5ce419f...`).
+  - `C06` 기본 `feeder_2160.coarse`(`86,400 s`) 비트 일치: `d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd`, `locked_end=0`, `transit=30020/30020`.
+- 한계: 후회비용 구간은 유한 탐색 예산 하의 최적성 불확실성이며 통계적 신뢰구간이 아니다.

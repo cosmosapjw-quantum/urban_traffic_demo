@@ -89,7 +89,10 @@ pub struct TripQuery {
 /// Restart one interrupted query from its original inputs. The search arena is
 /// thread-local and recycled. Its indices and bounds are never valid on disk.
 /// The caller binds the graph to the input manifest digest when saving/loading.
+/// All original query parameters and the interrupted snapshot are bound by
+/// `query_seal` (verified on both `Deserialize` and `restart`).
 #[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(try_from = "TripRestartRaw")]
 pub struct TripRestart {
     pub input_digest: String,
     graph_digest: String,
@@ -98,9 +101,79 @@ pub struct TripRestart {
     start: usize,
     target: usize,
     offer_bits: u64,
+    query_seal: String,
+}
+
+#[derive(Deserialize)]
+struct TripRestartRaw {
+    input_digest: String,
+    graph_digest: String,
+    previous_budget: SolveBudget,
+    interrupted: TripSolveResult,
+    start: usize,
+    target: usize,
+    offer_bits: u64,
+    query_seal: String,
 }
 
 impl TripRestart {
+    fn compute_seal(
+        input_digest: &str,
+        graph_digest: &str,
+        previous_budget: &SolveBudget,
+        interrupted: &TripSolveResult,
+        start: usize,
+        target: usize,
+        offer_bits: u64,
+    ) -> String {
+        let mut h = Sha256::new();
+        h.update(b"metroflow.trip_restart.v2\0");
+        h.update((input_digest.len() as u64).to_le_bytes());
+        h.update(input_digest.as_bytes());
+        h.update((graph_digest.len() as u64).to_le_bytes());
+        h.update(graph_digest.as_bytes());
+        h.update((previous_budget.max_expansions as u64).to_le_bytes());
+        h.update((previous_budget.max_frontier as u64).to_le_bytes());
+        h.update(previous_budget.max_time_ms.to_le_bytes());
+        h.update((interrupted.trip_id as u64).to_le_bytes());
+        h.update([match interrupted.domain {
+            PathDomain::SimpleCell => 0u8,
+            PathDomain::Walk => 1u8,
+        }]);
+        h.update([match interrupted.status {
+            SolveStatus::Exact => 0u8,
+            SolveStatus::Unreachable => 1u8,
+            SolveStatus::UnresolvedExpansionLimit => 2u8,
+            SolveStatus::UnresolvedFrontierLimit => 3u8,
+            SolveStatus::UnresolvedTimeLimit => 4u8,
+        }]);
+        h.update((start as u64).to_le_bytes());
+        h.update((target as u64).to_le_bytes());
+        h.update(offer_bits.to_le_bytes());
+        format!("{:x}", h.finalize())
+    }
+
+    fn verify_seal(&self) -> Result<()> {
+        let expected = Self::compute_seal(
+            &self.input_digest,
+            &self.graph_digest,
+            &self.previous_budget,
+            &self.interrupted,
+            self.start,
+            self.target,
+            self.offer_bits,
+        );
+        require(
+            !self.input_digest.is_empty()
+                && !self.graph_digest.is_empty()
+                && self.interrupted.status.is_unresolved()
+                && f64::from_bits(self.offer_bits).is_finite()
+                && f64::from_bits(self.offer_bits) >= 0.0
+                && self.query_seal == expected,
+            "TripRestart query_seal mismatch (mutated original query or domain)",
+        )
+    }
+
     pub fn capture(
         graph: &CertifiedTdspGraph,
         input_digest: String,
@@ -118,14 +191,26 @@ impl TripRestart {
                 && q.t0 >= 0.0,
             "invalid interrupted query",
         )?;
+        let graph_digest = graph.graph_digest().to_owned();
+        let offer_bits = q.t0.to_bits();
+        let query_seal = Self::compute_seal(
+            &input_digest,
+            &graph_digest,
+            &previous_budget,
+            &interrupted,
+            q.start,
+            q.target,
+            offer_bits,
+        );
         Ok(Self {
             input_digest,
-            graph_digest: graph.graph_digest().to_owned(),
+            graph_digest,
             previous_budget,
             interrupted,
             start: q.start,
             target: q.target,
-            offer_bits: q.t0.to_bits(),
+            offer_bits,
+            query_seal,
         })
     }
 
@@ -136,6 +221,7 @@ impl TripRestart {
     pub fn restart(&self, graph: &CertifiedTdspGraph, digest: &str, budget: SolveBudget)
         -> Result<TripSolveResult>
     {
+        self.verify_seal()?;
         require(self.input_digest == digest, "changed route inputs")?;
         require(
             self.graph_digest == graph.graph_digest(),
@@ -149,6 +235,24 @@ impl TripRestart {
         )?;
         let mut rows = graph.solve_batch(&[q], self.interrupted.domain, budget)?;
         Ok(rows.remove(0))
+    }
+}
+
+impl TryFrom<TripRestartRaw> for TripRestart {
+    type Error = String;
+    fn try_from(raw: TripRestartRaw) -> Result<Self> {
+        let tr = Self {
+            input_digest: raw.input_digest,
+            graph_digest: raw.graph_digest,
+            previous_budget: raw.previous_budget,
+            interrupted: raw.interrupted,
+            start: raw.start,
+            target: raw.target,
+            offer_bits: raw.offer_bits,
+            query_seal: raw.query_seal,
+        };
+        tr.verify_seal()?;
+        Ok(tr)
     }
 }
 
@@ -424,16 +528,36 @@ impl CertifiedTdspGraph {
 
         for c in 0..n {
             if tmp.delay_row_idx[c] == u32::MAX {
-                continue; // Zero delay + monotone closures => guaranteed FIFO!
+                let mut overflow_cell = false;
+                for b in 0..N_BINS {
+                    if !tmp.through_from_tin(c, (b as f64) * BIN_WIDTH_S).is_finite() {
+                        overflow_cell = true;
+                        break;
+                    }
+                }
+                if !overflow_cell {
+                    continue; // Zero delay + finite + monotone closures => guaranteed FIFO!
+                }
+                is_fifo_cell[c] = false;
+                non_fifo_cell_count += 1;
+                env_row_idx[c] = env_rows.len() as u32;
+                env_rows.push([f64::INFINITY; N_BINS]);
+                continue;
             }
             let ri = tmp.delay_row_idx[c] as usize;
             let row = &tmp.delay_rows[ri];
             let mut is_non_fifo = false;
-            for b in 1..N_BINS {
-                if row[b - 1] > row[b] {
-                    let tb = (b as f64) * BIN_WIDTH_S;
+            for b in 0..N_BINS {
+                let tb = (b as f64) * BIN_WIDTH_S;
+                if !tmp.through_from_tin(c, tb).is_finite() {
+                    is_non_fifo = true;
+                    break;
+                }
+                if b > 0 && row[b - 1] > row[b] {
                     let t_left = f64::from_bits(tb.to_bits() - 1);
-                    if tmp.through_from_tin(c, t_left) > tmp.through_from_tin(c, tb) {
+                    let out_l = tmp.through_from_tin(c, t_left);
+                    let out_r = tmp.through_from_tin(c, tb);
+                    if !out_l.is_finite() || !out_r.is_finite() || out_l > out_r {
                         is_non_fifo = true;
                         break;
                     }
@@ -616,9 +740,15 @@ impl CertifiedTdspGraph {
     /// even when the cell also has entry closures!
     #[inline]
     pub fn through_from_tin(&self, c: usize, t_in: f64) -> f64 {
+        if !t_in.is_finite() || t_in < 0.0 {
+            return f64::NAN;
+        }
         let b = bin_index_clamped(t_in);
         let d = self.delay_bin(c, b);
         let a = t_in + self.car_free[c] + d;
+        if !a.is_finite() {
+            return f64::INFINITY;
+        }
         self.open_exact(c, a)
     }
 
@@ -628,6 +758,9 @@ impl CertifiedTdspGraph {
             return f64::NAN;
         }
         let t_in = self.open_exact(c, t);
+        if !t_in.is_finite() {
+            return t_in;
+        }
         self.through_from_tin(c, t_in)
     }
 
@@ -636,6 +769,9 @@ impl CertifiedTdspGraph {
     #[inline]
     pub fn through_env(&self, c: usize, t: f64) -> f64 {
         let t_in = self.open_exact(c, t);
+        if !t_in.is_finite() {
+            return t_in;
+        }
         let cur = self.through_from_tin(c, t_in);
         let ei = self.env_row_idx[c];
         if ei == u32::MAX {
@@ -710,6 +846,7 @@ impl CertifiedTdspGraph {
     ) -> Result<f64> {
         require(!path.is_empty(), "empty path")?;
         require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
+        require(start < self.n_cells && target < self.n_cells, "endpoint out of bounds")?;
         require(path.iter().all(|&c| c < self.n_cells), "cell out of bounds")?;
         require(path[0] == start, "path start mismatch")?;
         require(*path.last().unwrap() == target, "path target mismatch")?;
@@ -787,6 +924,9 @@ impl CertifiedTdspGraph {
         let sid = scratch.next_sid();
         scratch.fheap.clear();
         let a0 = self.through(q.start, q.t0);
+        if !a0.is_finite() {
+            return;
+        }
         scratch.dist[q.start] = a0;
         scratch.seen[q.start] = sid;
         scratch.pred[q.start] = u32::MAX;
@@ -804,7 +944,7 @@ impl CertifiedTdspGraph {
                     continue;
                 }
                 let av = self.through(v, du);
-                if av >= cap_t {
+                if !av.is_finite() || av >= cap_t {
                     continue;
                 }
                 if scratch.seen[v] != sid || av < scratch.dist[v] {
@@ -900,6 +1040,12 @@ impl CertifiedTdspGraph {
             let mut t = scratch.dist[w];
             for &c in &suf {
                 t = self.through(c, t);
+                if !t.is_finite() {
+                    break;
+                }
+            }
+            if !t.is_finite() {
+                continue;
             }
             let cost = (t - q.t0).max(0.0);
             if cost < *best_u {
@@ -931,6 +1077,9 @@ impl CertifiedTdspGraph {
         // Start cell is ALWAYS entered at fixed exact `t0` (never voluntary waiting before `start`),
         // so even the FIFO lower envelope MUST start from exact `a0 = self.through(start, t0)`!
         let a0 = self.through(start, t0);
+        if !a0.is_finite() {
+            return None;
+        }
         scratch.dist[start] = a0;
         scratch.seen[start] = sid;
         scratch.pred[start] = u32::MAX;
@@ -965,6 +1114,9 @@ impl CertifiedTdspGraph {
                 } else {
                     self.through(v, du)
                 };
+                if !av.is_finite() {
+                    continue;
+                }
                 if scratch.seen[v] != sid || av < scratch.dist[v] {
                     scratch.seen[v] = sid;
                     scratch.dist[v] = av;
@@ -1120,7 +1272,7 @@ impl CertifiedTdspGraph {
         if self.all_fifo {
             let (_, path) = self
                 .forward_single_label(q.start, q.target, q.t0, h_free, false, scratch)
-                .ok_or("reachable trip failed FIFO Dijkstra")?;
+                .ok_or("reachable trip overflowed finite f64 range (all_fifo)")?;
             let cost = self.replay_path(&path, q.start, q.target, q.t0, domain)?;
             return Ok(TripSolveResult {
                 trip_id: q.trip_id,
@@ -1138,14 +1290,26 @@ impl CertifiedTdspGraph {
         }
 
         // 3. Stage 2a: Start-cell lower bound + incumbent upper bound U.
+        let a0 = self.through(q.start, q.t0);
+        require(a0.is_finite(), "non-finite route time at start cell (overflow)")?;
         let (relaxed_cost, env_path) = self
             .forward_single_label(q.start, q.target, q.t0, h_free, true, scratch)
-            .ok_or("reachable trip failed envelope Dijkstra")?;
+            .ok_or("reachable trip overflowed finite f64 range (envelope)")?;
         // Each relaxed cell is nondecreasing and never exits before entry.
         // Relaxed Dijkstra thus bounds every actual path by forward induction.
-        let env_lb = if potential.is_some() { relaxed_cost } else { self.through(q.start, q.t0) - q.t0 };
-        let mut best_path = env_path;
-        let mut best_u = self.replay_path(&best_path, q.start, q.target, q.t0, domain)?;
+        let env_lb = if potential.is_some() && relaxed_cost.is_finite() {
+            relaxed_cost
+        } else {
+            a0 - q.t0
+        };
+        let mut best_path: Vec<usize> = Vec::new();
+        let mut best_u = f64::INFINITY;
+        if let Ok(env_cost) = self.replay_path(&env_path, q.start, q.target, q.t0, domain) {
+            if env_cost.is_finite() {
+                best_u = env_cost;
+                best_path = env_path;
+            }
+        }
 
         // Also seed incumbent from forward single-label Dijkstra on true `through`.
         if let Some((_, sl_path)) =
@@ -1161,50 +1325,58 @@ impl CertifiedTdspGraph {
 
         // Quick 1-hop splice polish on `base_path` using the single-label tree currently in `scratch`
         // (strictly verified by `replay_path`, tightens `U` before enumeration!).
-        let cur_sid = scratch.sid;
-        let base_path = best_path.clone();
-        for j in 1..base_path.len() {
-            let target_j = base_path[j];
-            let prev_j = base_path[j - 1];
-            for &i_u32 in self.rev_neighbors(target_j) {
-                let i = i_u32 as usize;
-                if i == prev_j || scratch.seen[i] != cur_sid || scratch.dist[i] >= q.t0 + best_u {
-                    continue;
-                }
-                let mut cand_t = scratch.dist[i];
-                for &c in &base_path[j..] {
-                    cand_t = self.through(c, cand_t);
-                }
-                let cand_cost = (cand_t - q.t0).max(0.0);
-                if cand_cost < best_u {
-                    // Reconstruct prefix ending at `i`.
-                    let mut pref = vec![i];
-                    let mut cur = i;
-                    let mut ok = true;
-                    while cur != q.start {
-                        let p = scratch.pred[cur] as usize;
-                        if p >= self.n_cells || pref.len() > self.n_cells {
-                            ok = false;
+        if !best_path.is_empty() {
+            let cur_sid = scratch.sid;
+            let base_path = best_path.clone();
+            for j in 1..base_path.len() {
+                let target_j = base_path[j];
+                let prev_j = base_path[j - 1];
+                for &i_u32 in self.rev_neighbors(target_j) {
+                    let i = i_u32 as usize;
+                    if i == prev_j || scratch.seen[i] != cur_sid || scratch.dist[i] >= q.t0 + best_u {
+                        continue;
+                    }
+                    let mut cand_t = scratch.dist[i];
+                    for &c in &base_path[j..] {
+                        cand_t = self.through(c, cand_t);
+                        if !cand_t.is_finite() {
                             break;
                         }
-                        pref.push(p);
-                        cur = p;
                     }
-                    if !ok {
+                    if !cand_t.is_finite() {
                         continue;
                     }
-                    pref.reverse();
-                    if domain == PathDomain::SimpleCell
-                        && pref.iter().any(|x| base_path[j..].contains(x))
-                    {
-                        continue;
-                    }
-                    pref.extend_from_slice(&base_path[j..]);
-                    if let Ok(verified) = self.replay_path(&pref, q.start, q.target, q.t0, domain) {
-                        if verified < best_u {
-                            best_u = verified;
-                            best_path = pref;
-                            break;
+                    let cand_cost = (cand_t - q.t0).max(0.0);
+                    if cand_cost < best_u {
+                        // Reconstruct prefix ending at `i`.
+                        let mut pref = vec![i];
+                        let mut cur = i;
+                        let mut ok = true;
+                        while cur != q.start {
+                            let p = scratch.pred[cur] as usize;
+                            if p >= self.n_cells || pref.len() > self.n_cells {
+                                ok = false;
+                                break;
+                            }
+                            pref.push(p);
+                            cur = p;
+                        }
+                        if !ok {
+                            continue;
+                        }
+                        pref.reverse();
+                        if domain == PathDomain::SimpleCell
+                            && pref.iter().any(|x| base_path[j..].contains(x))
+                        {
+                            continue;
+                        }
+                        pref.extend_from_slice(&base_path[j..]);
+                        if let Ok(verified) = self.replay_path(&pref, q.start, q.target, q.t0, domain) {
+                            if verified < best_u {
+                                best_u = verified;
+                                best_path = pref;
+                                break;
+                            }
                         }
                     }
                 }
@@ -1246,7 +1418,7 @@ impl CertifiedTdspGraph {
         scratch.aheap.clear();
         let mut walk_seen: HashSet<(u32, u64)> = HashSet::new();
 
-        let reverse = potential.is_some() && env_lb < best_u;
+        let reverse = potential.is_some() && best_u.is_finite() && env_lb < best_u;
         if reverse {
             self.latest_exits(q, best_u, scratch);
         }
@@ -1347,7 +1519,28 @@ impl CertifiedTdspGraph {
             }
         }
 
-        // Verify final incumbent replay unconditionally.
+        // Verify final incumbent replay unconditionally when a candidate path was found.
+        if best_path.is_empty() {
+            return match stop_reason {
+                None => Err("reachable trip overflowed finite f64 range (no finite path)".into()),
+                Some((st, frontier_f)) => {
+                    let safe_l = next_down_pos(env_lb.max(frontier_f));
+                    Ok(TripSolveResult {
+                        trip_id: q.trip_id,
+                        domain,
+                        status: st,
+                        lower_s: safe_l,
+                        upper_s: f64::INFINITY,
+                        env_lower_s: env_lb,
+                        frontier_min_s: frontier_f,
+                        incumbent_path: Vec::new(),
+                        replay_cost_s: f64::INFINITY,
+                        expansions,
+                        used_fifo_fast_path: false,
+                    })
+                }
+            };
+        }
         let final_replay = self.replay_path(&best_path, q.start, q.target, q.t0, domain)?;
         best_u = final_replay;
 

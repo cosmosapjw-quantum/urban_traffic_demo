@@ -1,0 +1,11 @@
+# Suppress multi-GB DWARF debug executables and incremental caches across Q/AKM targets.
+[build]
+incremental = false
+
+[profile.dev]
+debug = 0
+strip = "debuginfo"
+
+[profile.test]
+debug = 0
+strip = "debuginfo"

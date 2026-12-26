@@ -1,0 +1,243 @@
+{
+  "attempt": 1,
+  "bus_detour_boundary_check": {
+    "actual_detour_legs_triggered": {
+      "coarse": 3,
+      "fine": 3
+    },
+    "art_01_b_leg7": {
+      "first_after_s": 36017.49,
+      "first_inside_s": 25217.49,
+      "last_before_s": 24917.49,
+      "last_inside_s": 35717.49,
+      "scheduled_in_window": 36
+    },
+    "art_01_f_leg7": {
+      "first_after_s": 36047.827,
+      "first_inside_s": 25247.827,
+      "last_before_s": 24947.827,
+      "last_inside_s": 35747.827,
+      "scheduled_in_window": 36
+    },
+    "supply_invariant": "identical 2160 runs, seats, stops, timetable, mixed ROW, 30020 demand",
+    "window_s": [
+      25161.504,
+      36000.0
+    ]
+  },
+  "diagnostic_noninterference_verified": {
+    "bus_detour_diag_on_equals_off_sha256": "bba8e890d44dee0294f2c341473b277134146448136a1c69a01757900a3757fb",
+    "mixed_closure_coarse_matches_q14": true,
+    "mixed_closure_fine_matches_q14": true
+  },
+  "drains": {
+    "mixed_closure_bus_detour_coarse": {
+      "cohort_86400_total": 6,
+      "cohort_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "conservation_ok": true,
+      "cycle_guard": {
+        "active_holds_end": 0,
+        "holds": 25405,
+        "max_hold_s": 1914.528791408753,
+        "max_road_hold_s": 760.3480337115543,
+        "max_source_hold_s": 1914.528791408753,
+        "policy": "causal-scc-pigeonhole-v1",
+        "resolved_holds": 84,
+        "resolved_road_holds": 54,
+        "resolved_source_holds": 30,
+        "road_hold_duration_sum_s": 1851.6402582381197,
+        "road_holds": 14721,
+        "source_hold_duration_sum_s": 5842.069171057177,
+        "source_holds": 10684
+      },
+      "exited_by_drain_end": 6,
+      "physical_cycles_at_drain_end": 0,
+      "qim_check_ok": true,
+      "still_on_road_at_drain_end": 0,
+      "still_pending_at_drain_end": 0,
+      "transit_completed_108000": 30020,
+      "transit_completed_86400": 30020
+    },
+    "mixed_closure_bus_detour_fine": {
+      "cohort_86400_total": 6,
+      "cohort_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "conservation_ok": true,
+      "cycle_guard": {
+        "active_holds_end": 0,
+        "holds": 26865,
+        "max_hold_s": 1907.862124742096,
+        "max_road_hold_s": 838.9973055691371,
+        "max_source_hold_s": 1907.862124742096,
+        "policy": "causal-scc-pigeonhole-v1",
+        "resolved_holds": 82,
+        "resolved_road_holds": 54,
+        "resolved_source_holds": 28,
+        "road_hold_duration_sum_s": 2103.3171409231,
+        "road_holds": 15635,
+        "source_hold_duration_sum_s": 5284.357550162247,
+        "source_holds": 11230
+      },
+      "exited_by_drain_end": 6,
+      "physical_cycles_at_drain_end": 0,
+      "qim_check_ok": true,
+      "still_on_road_at_drain_end": 0,
+      "still_pending_at_drain_end": 0,
+      "transit_completed_108000": 30020,
+      "transit_completed_86400": 30020
+    },
+    "mixed_closure_coarse": {
+      "cohort_86400_total": 6,
+      "cohort_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "conservation_ok": true,
+      "cycle_guard": {
+        "active_holds_end": 0,
+        "holds": 38943,
+        "max_hold_s": 1413.137903554314,
+        "max_road_hold_s": 269.8254485807265,
+        "max_source_hold_s": 1413.137903554314,
+        "policy": "causal-scc-pigeonhole-v1",
+        "resolved_holds": 176,
+        "resolved_road_holds": 119,
+        "resolved_source_holds": 57,
+        "road_hold_duration_sum_s": 2655.398294879218,
+        "road_holds": 24010,
+        "source_hold_duration_sum_s": 6276.767202259638,
+        "source_holds": 14933
+      },
+      "exited_by_drain_end": 6,
+      "physical_cycles_at_drain_end": 0,
+      "qim_check_ok": true,
+      "still_on_road_at_drain_end": 0,
+      "still_pending_at_drain_end": 0,
+      "transit_completed_108000": 30020,
+      "transit_completed_86400": 30020
+    },
+    "mixed_closure_fine": {
+      "cohort_86400_total": 6,
+      "cohort_by_mode": {
+        "bus": 6,
+        "car": 0,
+        "freight": 0
+      },
+      "conservation_ok": true,
+      "cycle_guard": {
+        "active_holds_end": 0,
+        "holds": 103586,
+        "max_hold_s": 2010.3673487218184,
+        "max_road_hold_s": 874.0889423369081,
+        "max_source_hold_s": 2010.3673487218184,
+        "policy": "causal-scc-pigeonhole-v1",
+        "resolved_holds": 293,
+        "resolved_road_holds": 202,
+        "resolved_source_holds": 91,
+        "road_hold_duration_sum_s": 6543.759906230291,
+        "road_holds": 62081,
+        "source_hold_duration_sum_s": 12723.01416735888,
+        "source_holds": 41505
+      },
+      "exited_by_drain_end": 6,
+      "physical_cycles_at_drain_end": 0,
+      "qim_check_ok": true,
+      "still_on_road_at_drain_end": 0,
+      "still_pending_at_drain_end": 0,
+      "transit_completed_108000": 30020,
+      "transit_completed_86400": 30020
+    },
+    "mixed_closure_legacy_off_coarse": {
+      "cohort_86400_total": 28029,
+      "cohort_by_mode": {
+        "bus": 1447,
+        "car": 26558,
+        "freight": 24
+      },
+      "conservation_ok": true,
+      "cycle_guard": {
+        "active_holds_end": 0,
+        "holds": 0,
+        "max_hold_s": 0.0,
+        "max_road_hold_s": 0.0,
+        "max_source_hold_s": 0.0,
+        "policy": "off",
+        "resolved_holds": 0,
+        "resolved_road_holds": 0,
+        "resolved_source_holds": 0,
+        "road_hold_duration_sum_s": 0.0,
+        "road_holds": 0,
+        "source_hold_duration_sum_s": 0.0,
+        "source_holds": 0
+      },
+      "exited_by_drain_end": 0,
+      "physical_cycles_at_drain_end": 1,
+      "qim_check_ok": true,
+      "still_on_road_at_drain_end": 11102,
+      "still_pending_at_drain_end": 16927,
+      "transit_completed_108000": 4813,
+      "transit_completed_86400": 4813
+    },
+    "mixed_closure_legacy_off_fine": {
+      "cohort_86400_total": 28029,
+      "cohort_by_mode": {
+        "bus": 1447,
+        "car": 26558,
+        "freight": 24
+      },
+      "conservation_ok": true,
+      "cycle_guard": {
+        "active_holds_end": 0,
+        "holds": 0,
+        "max_hold_s": 0.0,
+        "max_road_hold_s": 0.0,
+        "max_source_hold_s": 0.0,
+        "policy": "off",
+        "resolved_holds": 0,
+        "resolved_road_holds": 0,
+        "resolved_source_holds": 0,
+        "road_hold_duration_sum_s": 0.0,
+        "road_holds": 0,
+        "source_hold_duration_sum_s": 0.0,
+        "source_holds": 0
+      },
+      "exited_by_drain_end": 0,
+      "physical_cycles_at_drain_end": 1,
+      "qim_check_ok": true,
+      "still_on_road_at_drain_end": 11102,
+      "still_pending_at_drain_end": 16927,
+      "transit_completed_108000": 4813,
+      "transit_completed_86400": 4813
+    }
+  },
+  "node": "C06",
+  "promotion_decision": {
+    "default_policy": "causal-scc-pigeonhole-v1 (bus_detour opt-in only)",
+    "mandatory_safety_gates": "PASS",
+    "max_wait_improved_both_grids": true,
+    "p95_strictly_improved_both_grids": false,
+    "service_p95_target_status": "UNRESOLVED_NOT_PROMOTED"
+  },
+  "service_comparison_mixed_closure_vs_bus_detour": {
+    "coarse": {
+      "cg_holds_delta": -13538,
+      "d2d_mean_delta_s": 71.65442670948414,
+      "d2d_p95_delta_s": 21.16663672647701,
+      "max_wait_delta_s": -12.164548845903482
+    },
+    "fine": {
+      "cg_holds_delta": -76721,
+      "d2d_mean_delta_s": 60.084555914717384,
+      "d2d_p95_delta_s": 47.57379824497184,
+      "max_wait_delta_s": -18.777119610153022
+    }
+  }
+}

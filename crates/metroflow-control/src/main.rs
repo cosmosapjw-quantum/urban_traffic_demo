@@ -241,10 +241,11 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
             (Some(_), Some(_)) => return Err("QIM resume does not save a second checkpoint".into()),
             (Some(resume), None) => {
                 require(
-                    m.get("--digest-times").is_none() && m.get("--spec").is_none(),
-                    "QIM resume uses the prior receipt law and records final state digest",
+                    m.get("--spec").is_none(),
+                    "QIM resume uses the prior receipt law",
                 )?;
-                let previous = metroflow_control::read_json(Path::new(get("--prior-receipt")?))?;
+                let prior_path = get("--prior-receipt")?;
+                let previous = metroflow_control::read_json(Path::new(prior_path))?;
                 let sidecar = metroflow_control::read_json(Path::new(mm))?;
                 let original_save=previous["schema"]=="metroflow_qim_restart_receipt_v1"&&previous["mode"]=="--save";
                 let last=previous["state_digests"].as_array().and_then(|x|x.last());
@@ -273,18 +274,30 @@ fn manifest(dir: &Path, args: &[String]) -> Result<u8> {
                     "prior multimodal identity differs",
                 )?;
                 let resume_spec = format!("{law};mm={mm}");
-                ["--resume", manifest, resume, until, &resume_spec, out]
+                let mut v = ["--resume", manifest, resume, until, &resume_spec, out]
                     .map(str::to_owned)
-                    .to_vec()
+                    .to_vec();
+                if let Some(dt_csv) = m.get("--digest-times").copied().filter(|s| !s.trim().is_empty()) {
+                    // Validate strictly before launching resume
+                    let _ = metroflow_control::qim_exec_replay::parse_digest_times(dt_csv, end)?;
+                    v.push(dt_csv.to_owned());
+                    v.push(prior_path.to_owned());
+                }
+                v
             }
             (None, Some(checkpoint)) => {
-                require(
-                    m.get("--digest-times").is_none(),
-                    "QIM save records checkpoint digest",
-                )?;
-                ["--save", manifest, until, &spec, checkpoint, out]
+                let mut v = ["--save", manifest, until, &spec, checkpoint, out]
                     .map(str::to_owned)
-                    .to_vec()
+                    .to_vec();
+                if let Some(dt_csv) = m.get("--digest-times").copied().filter(|s| !s.trim().is_empty()) {
+                    let max_t = dt_csv
+                        .split(',')
+                        .map(|s| s.trim().parse::<f64>().unwrap_or(end))
+                        .fold(end, f64::max);
+                    let _ = metroflow_control::qim_exec_replay::parse_digest_times(dt_csv, max_t)?;
+                    v.push(dt_csv.to_owned());
+                }
+                v
             }
             (None, None) => [
                 manifest,
@@ -454,6 +467,41 @@ fn run() -> Result<u8> {
         }
         Some("qim-replay") => {
             print(&metroflow_control::qim_replay::command(&a[1..])?)?;
+            Ok(0)
+        }
+        Some("qim-ledger") => {
+            print(&metroflow_control::qim_exec_replay::qim_ledger_command(&a[1..])?)?;
+            Ok(0)
+        }
+        Some("qim-exec-replay") => {
+            print(&metroflow_control::qim_exec_replay::qim_exec_replay_command(&dir, &a[1..])?)?;
+            Ok(0)
+        }
+        Some("q15") => {
+            let mut root = PathBuf::from(".");
+            let mut require_approved = false;
+            let mut i = 1usize;
+            while i < a.len() {
+                if a[i] == "--root" && i + 1 < a.len() {
+                    root = PathBuf::from(&a[i + 1]);
+                    i += 2;
+                } else if a[i] == "--require-approved" {
+                    require_approved = true;
+                    i += 1;
+                } else {
+                    return Err("usage: metroflow q15 [--root DIR] [--require-approved]".into());
+                }
+            }
+            let p = qim_plan::validate_repo(&root)?;
+            require(p["version"] == "1.5.4", "wrong plan version for q15 gate")?;
+            let items = metroflow_control::q15_gate::validate(&root, &p, require_approved)?;
+            print(&json!({
+                "version": p["version"],
+                "candidate": p["q15_evidence_sha256"],
+                "status": p["production_release_status"],
+                "release_accepted": p["release_accepted"],
+                "candidate_items": items
+            }))?;
             Ok(0)
         }
         Some("inventory") => {

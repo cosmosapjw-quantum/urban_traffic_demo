@@ -2629,6 +2629,11 @@ pub(super) fn on_source_admit(
         let dur = (now - s.cells[j].cg_src_held_since).max(0.0);
         s.cells[j].cg_src_held_since = f64::NAN;
         s.cg_holds[2] += 1;
+        s.cg_diag_resolved[1] += 1;
+        s.cg_diag_dur_sum_s[1] += dur;
+        if dur > s.cg_diag_dur_max_s[1] {
+            s.cg_diag_dur_max_s[1] = dur;
+        }
         if dur > s.cg_max_hold_s {
             s.cg_max_hold_s = dur;
         }
@@ -2708,6 +2713,11 @@ pub(super) fn on_road_move(
         let dur = (now - s.cells[i].cg_road_held_since).max(0.0);
         s.cells[i].cg_road_held_since = f64::NAN;
         s.cg_holds[2] += 1;
+        s.cg_diag_resolved[0] += 1;
+        s.cg_diag_dur_sum_s[0] += dur;
+        if dur > s.cg_diag_dur_max_s[0] {
+            s.cg_diag_dur_max_s[0] = dur;
+        }
         if dur > s.cg_max_hold_s {
             s.cg_max_hold_s = dur;
         }

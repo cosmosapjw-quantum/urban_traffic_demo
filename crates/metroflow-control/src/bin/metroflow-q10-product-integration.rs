@@ -6,7 +6,11 @@
 //! Also verifies `TransitRowMode::Off` bit-identity against C04, `--threads=1` vs `--threads=8`
 //! parity, `43,200 s` save/resume parity, `qim_spatial` busrow folding conservation,
 //! `metroflow-qim-luti-step` next-demand coupling, and multi-resolution frontend rendering.
-use metroflow_control::{file_sha, qim_plan, read_json, require, Result};
+use metroflow_control::{
+    file_sha,
+    qim_exec_replay::{verify_driver_seal, write_driver_seal},
+    qim_plan, read_json, require, Result,
+};
 use rayon::prelude::*;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -247,17 +251,35 @@ fn run_or_reuse_sim(
     let day_p = dir.join("day.json");
     let phys_p = dir.join("physics.json");
     let acc_p = dir.join("access.json");
-    let reuse_ok = day_p.exists()
-        && (!with_physics || phys_p.exists())
-        && (!with_access || acc_p.exists())
-        && read_json(&day_p).ok().is_some_and(|d| {
-            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| s == solver_sha);
-            exe_ok
-                && d["time_s"].as_f64() == end_s.parse::<f64>().ok()
-                && d["threads"].as_u64() == Some(threads as u64)
-        });
+    let seal_p = dir.join("driver_seal.json");
+    let horizon_s: f64 = end_s.parse().map_err(|_| format!("invalid end_s {end_s}"))?;
+    let digest_ts: Vec<f64> = digests_csv
+        .split(',')
+        .filter(|s| !s.trim().is_empty())
+        .map(|s| s.trim().parse::<f64>().map_err(|_| format!("bad digest_t {s}")))
+        .collect::<Result<Vec<_>>>()?;
+    let seal_in = [("manifest", manifest)];
+    let mut seal_out: Vec<(&str, &Path)> = vec![("day.json", &day_p)];
+    if with_physics {
+        seal_out.push(("physics.json", &phys_p));
+    }
+    if with_access {
+        seal_out.push(("access.json", &acc_p));
+    }
+    let reuse_ok = verify_driver_seal(
+        &seal_p,
+        solver_sha,
+        &seal_in,
+        spec,
+        threads,
+        horizon_s,
+        &digest_ts,
+        &seal_out,
+        Some(&day_p),
+    )
+    .is_ok();
     if !reuse_ok {
-        for p in [&day_p, &phys_p, &acc_p] {
+        for p in [&day_p, &phys_p, &acc_p, &seal_p] {
             if p.exists() {
                 let _ = fs::remove_file(p);
             }
@@ -293,6 +315,17 @@ fn run_or_reuse_sim(
             ],
             None,
         )?;
+        write_driver_seal(
+            &seal_p,
+            solver_sha,
+            &seal_in,
+            spec,
+            threads,
+            horizon_s,
+            &digest_ts,
+            &seal_out,
+            Some(&day_p),
+        )?;
         eprintln!("C09 SIM {} t={threads} wall={wall:.2}s OK", dir.display());
     }
     let day = read_json(&day_p)?;
@@ -313,175 +346,7 @@ fn run_or_reuse_sim(
 // Reconstruct the displayed link stocks independently of the HTML renderer.
 // Compare every observed frame (all 5 columns + state_sha256), including every folded dedicated bus cell.
 fn audit_frames(sp: &Value, day: &Value, folded: bool, legacy_95: bool) -> Result<Value> {
-    let index = |v: &Value| {
-        v.as_u64()
-            .and_then(|x| usize::try_from(x).ok())
-            .ok_or("invalid link index")
-    };
-    let n = index(&sp["link_count"])?;
-    let parents = if folded {
-        let p = day["transit_row_parent_links"]
-            .as_array()
-            .ok_or("missing parents")?;
-        require(
-            !p.is_empty() && day["transit_row_orig_cells"] == n,
-            "invalid fold",
-        )?;
-        p.iter()
-            .map(index)
-            .collect::<std::result::Result<Vec<_>, _>>()?
-    } else {
-        require(
-            day.get("transit_row_parent_links").is_none(),
-            "unexpected fold",
-        )?;
-        vec![]
-    };
-    require(
-        n > 0 && parents.iter().all(|&p| p < n),
-        "invalid physical links",
-    )?;
-    let frames = sp["frames"].as_array().ok_or("missing frames")?;
-    if legacy_95 {
-        require(
-            frames.len() == 95 && sp["unobserved_digest_times_s"] == json!([86400.0]),
-            "observation horizon",
-        )?;
-    } else {
-        require(
-            frames.len() == 96 && sp["unobserved_digest_times_s"] == json!([]),
-            "observation horizon",
-        )?;
-    }
-    let mut current = Vec::<[f64; 5]>::new();
-    let mut checks = json!({});
-    let number = |v: &Value| {
-        v.as_f64()
-            .filter(|x| x.is_finite() && *x >= 0.)
-            .ok_or("invalid stock")
-    };
-    let row = |v: &Value| -> Result<[f64; 5]> {
-        require(v.as_array().is_some_and(|a| a.len() == 5), "invalid row")?;
-        let spd = number(&v[4])?;
-        Ok([
-            number(&v[0])?,
-            number(&v[1])?,
-            number(&v[2])?,
-            number(&v[3])?,
-            if spd == 0. { 0. } else { spd },
-        ])
-    };
-    let minutes = day["series_per_minute"]
-        .as_array()
-        .ok_or("missing minutes")?;
-    for (i, frame) in frames.iter().enumerate() {
-        let time = 900. * (i + 1) as f64;
-        let raw = &day["state_digests"][i];
-        require(
-            frame["time_s"] == time && raw["time_s"] == time,
-            "wrong frame time",
-        )?;
-        if let Some(raw_sha) = raw.get("sha256").and_then(Value::as_str) {
-            require(
-                frame.get("state_sha256").and_then(Value::as_str) == Some(raw_sha),
-                &format!("frame {i} state_sha256 mismatch"),
-            )?;
-        }
-        let rows = frame["rows"].as_array().ok_or("missing rows")?;
-        match frame["encoding"].as_str() {
-            Some("dense") if rows.len() == n => {
-                current = rows.iter().map(row).collect::<Result<_>>()?
-            }
-            Some("delta") if current.len() == n => {
-                let mut seen = vec![false; n];
-                for entry in rows {
-                    let link = index(&entry[0])?;
-                    require(link < n && !seen[link], "duplicate or missing link")?;
-                    seen[link] = true;
-                    current[link] = row(&entry[1])?;
-                }
-            }
-            _ => return Err("invalid spatial encoding".into()),
-        }
-        let minute = minutes
-            .iter()
-            .find(|m| m[0].as_f64() == Some(time))
-            .ok_or("missing minute")?;
-        let mut expected_cols = Vec::with_capacity(5);
-        for key in ["mass", "pending", "entered", "exited", "speed"] {
-            let values = raw["cells"][key].as_array().ok_or("missing cells")?;
-            require(values.len() == n + parents.len(), "wrong cell count")?;
-            let vals = values
-                .iter()
-                .map(number)
-                .collect::<std::result::Result<Vec<_>, _>>()?;
-            expected_cols.push(vals);
-        }
-        let mut exp_rows: Vec<[f64; 5]> = (0..n)
-            .map(|c| {
-                let v = expected_cols[4][c];
-                [
-                    expected_cols[0][c],
-                    expected_cols[1][c],
-                    expected_cols[2][c],
-                    expected_cols[3][c],
-                    if v == 0. { 0. } else { v },
-                ]
-            })
-            .collect();
-        for (j, &parent) in parents.iter().enumerate() {
-            let ri = n + j;
-            let m0 = exp_rows[parent][0];
-            let v0 = exp_rows[parent][4];
-            let mb = expected_cols[0][ri];
-            let vb = expected_cols[4][ri];
-            let m_sum = m0 + mb;
-            let v_fold = if m_sum > 0. {
-                (m0 * v0 + mb * vb) / m_sum
-            } else {
-                v0.max(vb)
-            };
-            exp_rows[parent] = [
-                m_sum,
-                exp_rows[parent][1] + expected_cols[1][ri],
-                exp_rows[parent][2] + expected_cols[2][ri],
-                exp_rows[parent][3] + expected_cols[3][ri],
-                if v_fold == 0. { 0. } else { v_fold },
-            ];
-        }
-        for (k, key) in ["mass", "pending", "entered", "exited", "speed"]
-            .iter()
-            .enumerate()
-        {
-            require(
-                current
-                    .iter()
-                    .zip(&exp_rows)
-                    .all(|(r, e)| r[k].to_bits() == e[k].to_bits()),
-                &format!("frame {i} ledger mismatch {key}"),
-            )?;
-            if k < 2 {
-                let total = exp_rows.iter().map(|e| e[k]).sum::<f64>();
-                require(
-                    number(&frame[["total_atoms", "total_pending"][k]])? == total
-                        && number(&minute[k + 1])? == total,
-                    "minute total mismatch",
-                )?;
-            }
-        }
-        if let Some(label) = match i {
-            0 => Some("first_900s"),
-            47 => Some("middle_43200s"),
-            94 => Some("penultimate_85500s"),
-            95 => Some("last_86400s"),
-            _ => None,
-        } {
-            checks[label] = json!({"frame_index":i,"time_s":time,"total_atoms":frame["total_atoms"],"total_pending":frame["total_pending"],"links_checked":n,"nonempty_links":current.iter().filter(|r|r[0]>0.).count(),"raw_ledger_mismatches":0});
-        }
-    }
-    Ok(
-        json!({"checked_frames":checks,"ledger_frames_verified":frames.len(),"busrow_folded_count":parents.len()}),
-    )
+    metroflow_control::qim_frame_audit::audit_frames_strict(sp, day, folded, legacy_95)
 }
 
 fn run_spatial_replay_frontend_audit(
@@ -923,14 +788,27 @@ fn main() -> Result<()> {
     let state_bin = rest_dir.join("state_43200.bin");
     let save_rec_p = rest_dir.join("save_43200.json");
     let resume_rec_p = rest_dir.join("resume_86400.json");
-    let rest_reuse = state_bin.exists()
-        && save_rec_p.exists()
-        && resume_rec_p.exists()
-        && read_json(&resume_rec_p)
-            .ok()
-            .is_some_and(|d| d["executable_sha256"] == solver_sha);
+    let rst_seal_p = rest_dir.join("driver_seal.json");
+    let rst_in = [("manifest", f_man.as_path()), ("mm", f_mm.as_path())];
+    let rst_out = [
+        ("state_43200.bin", state_bin.as_path()),
+        ("save_43200.json", save_rec_p.as_path()),
+        ("resume_86400.json", resume_rec_p.as_path()),
+    ];
+    let rest_reuse = verify_driver_seal(
+        &rst_seal_p,
+        &solver_sha,
+        &rst_in,
+        &spec_combined,
+        1,
+        86400.0,
+        &[86400.0],
+        &rst_out,
+        Some(&resume_rec_p),
+    )
+    .is_ok();
     if !rest_reuse {
-        for p in [&state_bin, &save_rec_p, &resume_rec_p] {
+        for p in [&state_bin, &save_rec_p, &resume_rec_p, &rst_seal_p] {
             if p.exists() {
                 let _ = fs::remove_file(p);
             }
@@ -964,6 +842,17 @@ fn main() -> Result<()> {
             &[],
             &["METROFLOW_QIM_EVENT_FAST"],
             None,
+        )?;
+        write_driver_seal(
+            &rst_seal_p,
+            &solver_sha,
+            &rst_in,
+            &spec_combined,
+            1,
+            86400.0,
+            &[86400.0],
+            &rst_out,
+            Some(&resume_rec_p),
         )?;
         eprintln!("C09 COMBINED SAVE/RESUME save={sw:.2}s resume={rw:.2}s OK");
     }

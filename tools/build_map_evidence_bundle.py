@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 from pathlib import PurePosixPath
+import platform
 import re
 import subprocess
 import tempfile
@@ -21,6 +23,7 @@ _BUNDLE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _PYTHON_312_VERSION = re.compile(r"3\.12\.\d+(?:[a-z0-9.+-]*)?")
 _PACKAGE_VERSION = re.compile(r"\d+\.\d+\.\d+(?:[a-z0-9.+-]*)?")
 _MANIFEST_NAME = "PAYLOAD_MANIFEST.json"
+_CACHE_INDEX_NAME = ".map_evidence_cache_index.json"
 _IN_PROCESS_REPLAY_STATUS = "IN_PROCESS_SERIALIZATION_MATCH_ONLY"
 _FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 _INTEGRITY_WRAPPER_NAMES = {
@@ -350,6 +353,64 @@ def verify_map_evidence_bundle(zip_path: Path, digest_path: Path) -> dict[str, o
     return manifest
 
 
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.parent / f".{path.name}.tmp-{os.getpid()}"
+    try:
+        tmp_path.write_bytes(data)
+        with tmp_path.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.replace(tmp_path, path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def _load_cache_index(output_dir: Path) -> dict[str, object]:
+    path = output_dir / _CACHE_INDEX_NAME
+    if not path.is_file():
+        return {"entries": {}, "schema": "metroflow.map-evidence-cache-index.v1"}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return {"entries": {}, "schema": "metroflow.map-evidence-cache-index.v1"}
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), dict):
+        return {"entries": {}, "schema": "metroflow.map-evidence-cache-index.v1"}
+    return data
+
+
+def _compute_map_cache_keys(
+    *,
+    repo_root: Path,
+    audited_base: str,
+    producer: str,
+    entries: list[dict[str, object]],
+    environment_lock_sha256: str,
+    bundle_name: str,
+) -> tuple[str, str]:
+    lock_path = repo_root / "Cargo.lock"
+    content_payload = {
+        "audited_base_commit": audited_base,
+        "builder_sha256": _sha256_file(Path(__file__).resolve()),
+        "cargo_lock_sha256": _sha256_file(lock_path) if lock_path.is_file() else "",
+        "environment_lock_sha256": environment_lock_sha256,
+        "payloads": entries,
+        "producer_source_commit": producer,
+        "python_version": platform.python_version(),
+        "schema": "metroflow.map-evidence-cache-key.v1",
+    }
+    content_key = hashlib.sha256(_canonical_json(content_payload)).hexdigest()
+    target_key = hashlib.sha256(f"{content_key}:{bundle_name}".encode("utf-8")).hexdigest()
+    return content_key, target_key
+
+
 def build_map_evidence_bundle(
     output_dir: Path,
     *,
@@ -359,7 +420,9 @@ def build_map_evidence_bundle(
     payload_paths: Sequence[str],
     environment_lock_path: str,
     bundle_name: str,
-) -> dict[str, str | int]:
+    reuse_verified: bool = False,
+    reference_identical: bool = False,
+) -> dict[str, str | int | bool]:
     """Build a map evidence ZIP from an explicit committed producer tree."""
 
     repo_root = repo_root.resolve()
@@ -370,7 +433,7 @@ def build_map_evidence_bundle(
     output_dir = output_dir.resolve()
     output_zip = output_dir / f"{bundle_name}.zip"
     digest_path = output_zip.with_suffix(output_zip.suffix + ".sha256")
-    if output_zip.exists() or digest_path.exists():
+    if not reuse_verified and (output_zip.exists() or digest_path.exists()):
         raise FileExistsError("evidence builder refuses to overwrite an existing target")
 
     audited_base = _resolve_explicit_commit(
@@ -443,60 +506,178 @@ def build_map_evidence_bundle(
         "schema_version": "metroflow.map-evidence-manifest.v2",
     }
     members = {**payloads, _MANIFEST_NAME: _canonical_json(manifest)}
+    content_key, target_key = _compute_map_cache_keys(
+        repo_root=repo_root,
+        audited_base=audited_base,
+        producer=producer,
+        entries=entries,
+        environment_lock_sha256=str(manifest["environment_lock"]["sha256"]),
+        bundle_name=bundle_name,
+    )
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="metroflow-map-evidence-") as first_dir:
-        first_zip = Path(first_dir) / output_zip.name
-        _write_canonical_zip(first_zip, root_name=bundle_name, members=members)
-        first_bytes = first_zip.read_bytes()
-    with tempfile.TemporaryDirectory(prefix="metroflow-map-evidence-") as second_dir:
-        second_zip = Path(second_dir) / output_zip.name
-        _write_canonical_zip(second_zip, root_name=bundle_name, members=members)
-        second_bytes = second_zip.read_bytes()
-    if first_bytes != second_bytes:
-        raise RuntimeError("in-process canonical serializations produced different ZIP bytes")
-    if _repository_state(repo_root) != initial_state:
-        raise RuntimeError("repository state changed during evidence build")
-    digest = hashlib.sha256(first_bytes).hexdigest()
-    sidecar_bytes = f"{digest}  {output_zip.name}\n".encode("ascii")
-    with tempfile.NamedTemporaryFile(
-        dir=output_dir,
-        prefix=f".{bundle_name}.zip.tmp-",
-        delete=False,
-    ) as zip_stream:
-        zip_stream.write(first_bytes)
-        temporary_zip = Path(zip_stream.name)
-    with tempfile.NamedTemporaryFile(
-        dir=output_dir,
-        prefix=f".{bundle_name}.zip.sha256.tmp-",
-        delete=False,
-    ) as sidecar_stream:
-        sidecar_stream.write(sidecar_bytes)
-        temporary_sidecar = Path(sidecar_stream.name)
-    published_paths: list[Path] = []
-    try:
-        os.link(temporary_zip, output_zip)
-        published_paths.append(output_zip)
-        os.link(temporary_sidecar, digest_path)
-        published_paths.append(digest_path)
-        verify_map_evidence_bundle(output_zip, digest_path)
+    lock_path = output_dir / f"{_CACHE_INDEX_NAME}.lock"
+    with lock_path.open("a+b") as lock_stream:
+        fcntl.flock(lock_stream.fileno(), fcntl.LOCK_EX)
+        cache_index = _load_cache_index(output_dir)
+        index_entries = cache_index["entries"]
+        assert isinstance(index_entries, dict)
+
+        if reuse_verified and (output_zip.exists() or digest_path.exists()):
+            if not (output_zip.is_file() and digest_path.is_file()):
+                raise FileExistsError("existing target does not match verified requested inputs")
+            try:
+                existing_manifest = verify_map_evidence_bundle(output_zip, digest_path)
+            except (OSError, RuntimeError, ValueError, zipfile.BadZipFile) as exc:
+                raise FileExistsError(
+                    "existing target does not match verified requested inputs"
+                ) from exc
+            if existing_manifest != manifest:
+                raise FileExistsError("existing target does not match verified requested inputs")
+            existing_sha = _sha256_file(output_zip)
+            existing_bytes = output_zip.stat().st_size
+            index_entries[output_zip.name] = {
+                "bytes": existing_bytes,
+                "content_key": content_key,
+                "producer_source_commit": producer,
+                "sha256": existing_sha,
+                "target_key": target_key,
+            }
+            _atomic_write_bytes(output_dir / _CACHE_INDEX_NAME, _canonical_json(cache_index))
+            return {
+                "bytes": existing_bytes,
+                "bytes_written": 0,
+                "cache_key": target_key,
+                "content_key": content_key,
+                "in_process_serialization_count": 0,
+                "producer_source_commit": producer,
+                "reused": True,
+                "sha256": existing_sha,
+                "sha256_file": str(digest_path),
+                "zip": str(output_zip),
+            }
+
+        if reference_identical:
+            for existing_name, meta in sorted(index_entries.items()):
+                if not isinstance(meta, dict) or meta.get("content_key") != content_key:
+                    continue
+                ref_zip = output_dir / existing_name
+                ref_sidecar = ref_zip.with_suffix(ref_zip.suffix + ".sha256")
+                if not (ref_zip.is_file() and ref_sidecar.is_file()):
+                    continue
+                try:
+                    ref_manifest = verify_map_evidence_bundle(ref_zip, ref_sidecar)
+                except (OSError, RuntimeError, ValueError, zipfile.BadZipFile):
+                    continue
+                # For cross-name referencing, every manifest field except the sibling detached_digest filename must match.
+                norm_ref = dict(ref_manifest)
+                norm_cur = dict(manifest)
+                norm_ref["integrity_boundary"] = {
+                    k: v
+                    for k, v in dict(ref_manifest.get("integrity_boundary", {})).items()
+                    if k != "detached_digest"
+                }
+                norm_cur["integrity_boundary"] = {
+                    k: v
+                    for k, v in dict(manifest.get("integrity_boundary", {})).items()
+                    if k != "detached_digest"
+                }
+                if norm_ref != norm_cur:
+                    continue
+                ref_sha = _sha256_file(ref_zip)
+                ref_path = output_dir / f"{bundle_name}.ref.json"
+                ref_payload = {
+                    "cache_key": target_key,
+                    "content_key": content_key,
+                    "producer_source_commit": producer,
+                    "referenced_zip": ref_zip.name,
+                    "referenced_zip_path": str(ref_zip),
+                    "schema_version": "metroflow.map-evidence-reference.v1",
+                    "sha256": ref_sha,
+                }
+                _atomic_write_bytes(ref_path, _canonical_json(ref_payload))
+                return {
+                    "bytes": ref_zip.stat().st_size,
+                    "bytes_written": ref_path.stat().st_size,
+                    "cache_key": target_key,
+                    "content_key": content_key,
+                    "in_process_serialization_count": 0,
+                    "producer_source_commit": producer,
+                    "reference_file": str(ref_path),
+                    "referenced": True,
+                    "reused": True,
+                    "sha256": ref_sha,
+                    "sha256_file": str(ref_sidecar),
+                    "zip": str(ref_zip),
+                }
+
+        if output_zip.exists() or digest_path.exists():
+            raise FileExistsError("evidence builder refuses to overwrite an existing target")
+
+        with tempfile.TemporaryDirectory(prefix="metroflow-map-evidence-") as first_dir:
+            first_zip = Path(first_dir) / output_zip.name
+            _write_canonical_zip(first_zip, root_name=bundle_name, members=members)
+            first_bytes = first_zip.read_bytes()
+        with tempfile.TemporaryDirectory(prefix="metroflow-map-evidence-") as second_dir:
+            second_zip = Path(second_dir) / output_zip.name
+            _write_canonical_zip(second_zip, root_name=bundle_name, members=members)
+            second_bytes = second_zip.read_bytes()
+        if first_bytes != second_bytes:
+            raise RuntimeError("in-process canonical serializations produced different ZIP bytes")
         if _repository_state(repo_root) != initial_state:
-            raise RuntimeError("repository state changed during evidence publication")
-    except Exception:
-        for published in reversed(published_paths):
-            published.unlink(missing_ok=True)
-        raise
-    finally:
-        temporary_zip.unlink(missing_ok=True)
-        temporary_sidecar.unlink(missing_ok=True)
-    return {
-        "bytes": len(first_bytes),
-        "in_process_serialization_count": 2,
-        "producer_source_commit": producer,
-        "sha256": digest,
-        "sha256_file": str(digest_path),
-        "zip": str(output_zip),
-    }
+            raise RuntimeError("repository state changed during evidence build")
+        digest = hashlib.sha256(first_bytes).hexdigest()
+        sidecar_bytes = f"{digest}  {output_zip.name}\n".encode("ascii")
+        with tempfile.NamedTemporaryFile(
+            dir=output_dir,
+            prefix=f".{bundle_name}.zip.tmp-",
+            delete=False,
+        ) as zip_stream:
+            zip_stream.write(first_bytes)
+            temporary_zip = Path(zip_stream.name)
+        with tempfile.NamedTemporaryFile(
+            dir=output_dir,
+            prefix=f".{bundle_name}.zip.sha256.tmp-",
+            delete=False,
+        ) as sidecar_stream:
+            sidecar_stream.write(sidecar_bytes)
+            temporary_sidecar = Path(sidecar_stream.name)
+        published_paths: list[Path] = []
+        try:
+            os.link(temporary_zip, output_zip)
+            published_paths.append(output_zip)
+            os.link(temporary_sidecar, digest_path)
+            published_paths.append(digest_path)
+            verify_map_evidence_bundle(output_zip, digest_path)
+            if _repository_state(repo_root) != initial_state:
+                raise RuntimeError("repository state changed during evidence publication")
+        except Exception:
+            for published in reversed(published_paths):
+                published.unlink(missing_ok=True)
+            raise
+        finally:
+            temporary_zip.unlink(missing_ok=True)
+            temporary_sidecar.unlink(missing_ok=True)
+        index_entries[output_zip.name] = {
+            "bytes": len(first_bytes),
+            "content_key": content_key,
+            "producer_source_commit": producer,
+            "sha256": digest,
+            "target_key": target_key,
+        }
+        _atomic_write_bytes(output_dir / _CACHE_INDEX_NAME, _canonical_json(cache_index))
+        return {
+            "bytes": len(first_bytes),
+            "bytes_written": len(first_bytes),
+            "cache_key": target_key,
+            "content_key": content_key,
+            "in_process_serialization_count": 2,
+            "producer_source_commit": producer,
+            "reused": False,
+            "sha256": digest,
+            "sha256_file": str(digest_path),
+            "zip": str(output_zip),
+        }
 
 
 def write_independent_replay_receipt(
@@ -571,6 +752,8 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--environment-lock-path", required=True)
     parser.add_argument("--bundle-name", required=True)
     parser.add_argument("--payload", action="append", dest="payload_paths", required=True)
+    parser.add_argument("--reuse-verified", action="store_true")
+    parser.add_argument("--reference-identical", action="store_true")
     return parser.parse_args(argv)
 
 
@@ -584,6 +767,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         payload_paths=args.payload_paths,
         environment_lock_path=args.environment_lock_path,
         bundle_name=args.bundle_name,
+        reuse_verified=args.reuse_verified,
+        reference_identical=args.reference_identical,
     )
     print(result)
     return 0

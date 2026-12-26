@@ -1,0 +1,13 @@
+suite	profile	passed	failed	filtered	notes
+q15_independent_oracle	debug	3	0	0	40 random non-FIFO graphs (SimpleCell+Walk+low-budget bracket) + Q13 54s/76.5s & Q14 62s/160s/200s witnesses + 1t==8t & TripRestart JSON roundtrip
+q13_bounds	debug	2	0	0	last feasible representable entry + chain suffix relaxation
+q13_input	debug	1	0	0	invalid raw delays and turns rejected
+q13_oracle	debug	8	0	0	4-cell exhaustive non-FIFO + minute boundary + stale reverse table
+metroflow_q14_audit	debug	4	0	0	atomic rebuild + privacy E0616 + ULP boundary + 3-way bit parity
+q14_review_api_4	debug	4	0	3	overflow, unsorted turns, bad start no-panic, TripRestart domain seal (3 frame tests deferred to C07)
+q15_independent_oracle	release	3	0	0	40 random non-FIFO graphs + Q13/Q14 witnesses + 1t==8t & TripRestart JSON roundtrip
+q13_bounds	release	2	0	0	pass
+q13_input	release	1	0	0	pass
+q13_oracle	release	8	0	0	pass
+metroflow_q14_audit	release	4	0	0	pass
+q14_review_api_4	release	4	0	3	overflow, unsorted turns, bad start no-panic, TripRestart domain seal (3 frame tests deferred to C07)

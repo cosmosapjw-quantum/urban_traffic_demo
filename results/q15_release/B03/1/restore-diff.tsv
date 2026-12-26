@@ -1,0 +1,21 @@
+category	count	detail
+bundle_total_entries	13861	regular+symlink (excluding .git)
+zip_total_entries	13856	regular+symlink (excluding .git)
+missing_in_zip_symlinks	6	docs/adaptive_routing/execution/STATE_TRANSITION.json,results/A01/contracts.json,results/A05/decision_protocol.md,results/A08/native_integration_receipts.json,results/A10/stability_convergence.md,results/A12/visual/demo.mp4
+missing_in_zip_other	0	post-V03/other
+extra_in_zip	1	SHA256SUMS.json(attr=0o600)
+regular_byte_mismatch	0	SHA-256 content mismatch on common regular files
+type_mismatch	0	regular vs symlink mismatch on common paths
+mode_mismatch_unzip_stat	13855	POSIX mode mismatch after /usr/bin/unzip -q (umask applied)
+world_writable_regular_in_zip_attr	13855	ZipInfo.external_attr>>16 & 0o002 != 0 (0o100777 on NTFS-sourced regular repo files)
+world_writable_regular_in_zip_unzip_stat	13855	stat mode & 0o002 != 0 after /usr/bin/unzip -q (umask 0o002 masked other-write)
+exec_100755_bundle	96	bundle regular files with mode & 0o111 != 0
+exec_regular_in_zip_attr	13855	ZipInfo.external_attr>>16 & 0o111 != 0 (common repo files)
+exec_regular_in_zip_unzip_stat	13855	stat mode & 0o111 != 0 after /usr/bin/unzip -q (common repo files)
+spurious_exec_on_100644	13759	bundle non-exec regular files marked executable in ZipInfo.external_attr
+symlink_120000	1	docs/adaptive_routing/execution/STATE_TRANSITION.json->../../../results/A12/claim_evidence.json (in_zip=False)
+symlink_120000	1	results/A01/contracts.json->../../docs/adaptive_routing/execution/A01/contracts.json (in_zip=False)
+symlink_120000	1	results/A05/decision_protocol.md->causal_proof.md (in_zip=False)
+symlink_120000	1	results/A08/native_integration_receipts.json->native_receipt.json (in_zip=False)
+symlink_120000	1	results/A10/stability_convergence.md->SHORT_EXPERIMENTS.md (in_zip=False)
+symlink_120000	1	results/A12/visual/demo.mp4->metroflow_a12_review.mp4 (in_zip=False)

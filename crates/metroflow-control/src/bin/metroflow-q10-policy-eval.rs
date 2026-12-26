@@ -22,6 +22,7 @@ use metroflow_control::{
         PolicyDominanceVerdict, RegretInterval,
     },
     qim_acceptance::{path, Harness},
+    qim_exec_replay::{verify_driver_seal, write_driver_seal},
     qim_plan, read_json, require, Result,
 };
 use rayon::prelude::*;
@@ -73,20 +74,35 @@ fn run_sim_arm(
     let locks_p = dir.join("day.locks.json");
     let trips_p = dir.join("trips.csv");
     let traj_p = dir.join("link_traj.json");
-    let reuse_ok = if day_p.exists() && locks_p.exists() && trips_p.exists() && traj_p.exists() {
-        read_json(&day_p).ok().is_some_and(|d| {
-            let exe_ok = d["executable_sha256"].as_str().is_some_and(|s| s == solver_sha);
-            exe_ok && d["time_s"] == HORIZON
-        })
-    } else {
-        false
-    };
+    let seal_p = dir.join("driver_seal.json");
+    let canonical_spec = format!("{}{}", qim_plan::CANDIDATE_SPEC, suffix);
+    let digest_ts = [28800.0, 43200.0, 64800.0, 86400.0];
+    let seal_in = [("manifest", man), ("mm", mm)];
+    let seal_out = [
+        ("day.json", day_p.as_path()),
+        ("day.locks.json", locks_p.as_path()),
+        ("trips.csv", trips_p.as_path()),
+        ("link_traj.json", traj_p.as_path()),
+    ];
+    let reuse_ok = verify_driver_seal(
+        &seal_p,
+        solver_sha,
+        &seal_in,
+        &canonical_spec,
+        1,
+        HORIZON,
+        &digest_ts,
+        &seal_out,
+        Some(&day_p),
+    )
+    .is_ok();
     if !reuse_ok {
         for p in [
             &day_p,
             &locks_p,
             &trips_p,
             &traj_p,
+            &seal_p,
             &dir.join("day.execution.json"),
             &dir.join("day.stdout"),
             &dir.join("day.stderr"),
@@ -112,6 +128,17 @@ fn run_sim_arm(
             (OBS_TRAJ, path(&traj_p)?),
         ];
         let wall = h.launch_recorded(SOLVER, &args, &dir.join("day"), None, false, &extras)?;
+        write_driver_seal(
+            &seal_p,
+            solver_sha,
+            &seal_in,
+            &canonical_spec,
+            1,
+            HORIZON,
+            &digest_ts,
+            &seal_out,
+            Some(&day_p),
+        )?;
         let day = read_json(&day_p)?;
         let locks = read_json(&locks_p)?;
         eprintln!(
@@ -119,7 +146,7 @@ fn run_sim_arm(
             day["peak_rss_bytes"], locks["locked_end"], day["vehicles"]["on_road"]
         );
     } else {
-        eprintln!("C06 reuse verified sim {arm}");
+        eprintln!("C06 reuse seal-verified sim {arm}");
     }
     Ok((day_p, locks_p, trips_p, traj_p))
 }

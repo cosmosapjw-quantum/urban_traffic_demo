@@ -1,0 +1,366 @@
+{
+  "browser_4_viewport_audit": {
+    "console_errors": 0,
+    "engine": "google-chrome --headless=new (isolated profile via CDP)",
+    "frames_checked": [
+      0,
+      47,
+      95
+    ],
+    "horizontal_overflow_any_viewport": false,
+    "nan_or_undefined_tokens": false,
+    "png_screenshots_sha256": {
+      "v01_combined_1920x1080_f95.png": "9947785bb79594403394620158ff7a50539b5cd738139c1f462046f7c0548c58",
+      "v01_combined_2560x1440_f47.png": "43a4957123daf1b2957a4f10c5081c71de55e2fea00fd7ef13fb40f5a4d725d4",
+      "v01_combined_390x844_f95.png": "51593445d8374d4bee98bf3a77d8e235774f34eb6be83ef92e44b67b776b2203",
+      "v01_default_1280x720_f95.png": "0b0c53e9c231776d55fc426ce7405b1211ff643a304c5210f29167cfae44e602"
+    },
+    "uncaught_exceptions": 0,
+    "viewports": [
+      "1280x720",
+      "1920x1080",
+      "2560x1440",
+      "390x844"
+    ],
+    "views": {
+      "combined_dyadic_causal_dedicated.html": {
+        "checks": [
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1280x720"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1280x720"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1280x720"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1920x1080"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1920x1080"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1920x1080"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "2560x1440"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "2560x1440"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "2560x1440"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "390x844"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "390x844"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "390x844"
+          }
+        ],
+        "console_errors": 0,
+        "first_option": "00:15:00 \u00b7 900 s",
+        "frame_select_options_count": 96,
+        "html_bytes": 4490300,
+        "html_sha256": "7c0389b076d0fead79d17cd6123ab94bca1d02d1bd6c78273fb70b6af532232b",
+        "last_option": "24:00:00 \u00b7 86400 s",
+        "terminal_86400_contains_6_on_road": true,
+        "uncaught_exceptions": 0
+      },
+      "default_product.html": {
+        "checks": [
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1280x720"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1280x720"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1280x720"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1920x1080"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1920x1080"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "1920x1080"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "2560x1440"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "2560x1440"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "2560x1440"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 0,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "390x844"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 47,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "390x844"
+          },
+          {
+            "bad_token": false,
+            "clipped_controls": [],
+            "frame": 95,
+            "overflow": false,
+            "svg_or_canvas_nodes": 5438,
+            "viewport": "390x844"
+          }
+        ],
+        "console_errors": 0,
+        "first_option": "00:15:00 \u00b7 900 s",
+        "frame_select_options_count": 96,
+        "html_bytes": 4425174,
+        "html_sha256": "8a318fe3007d28baaa81635f283b1d1249c5b1bce90a6b8d8b7294299ba06baf",
+        "last_option": "24:00:00 \u00b7 86400 s",
+        "terminal_86400_contains_6_on_road": true,
+        "uncaught_exceptions": 0
+      }
+    }
+  },
+  "candidate_commit": "b20b7eeeecc5a453ad32175540aec2dbab71f132",
+  "candidate_inventory_sha256": "8d3dd5670300a0dc3a7186769be6a6e17f173c3d90d421cbf004b8f10e2704d5",
+  "candidate_tree": "b0bac0ca074c089b3b9e543eeb2e3ced7158f183",
+  "cargo_build_jobs": 4,
+  "empty_home_install_smoke": {
+    "diamond9_witness_sha256": {
+      "off_csv": "3908dfada21006070b44147c4cb03e9ce3199aab988e88ee9e96717c04a693b1",
+      "off_json": "de367c6c976ac73a02c80acf8482a44812340bfca2c1bc05fe907388d4db0870",
+      "on_csv": "3908dfada21006070b44147c4cb03e9ce3199aab988e88ee9e96717c04a693b1",
+      "on_json": "1a2cf03ec9f4b091a3d63bb58c353c08d67a1cbd2a11a4f194172769f8e89af2"
+    },
+    "installed_sha256_verified": true,
+    "plan_validate_status": "ACTIVE_CONTRACT_VALIDATED",
+    "pyo3_import_ok": true,
+    "q15_gate_status": "CANDIDATE_READY"
+  },
+  "logs_sha256": {
+    "atlas.log": "9ff915ea03c8c71bef96cda588ca3e860671cb6f29e7faa222d6fe9a49dc40d3",
+    "build_bins_ctrl.log": "0810376d0b3b8650b365d6d21941d313dcdff389a97f5659c95c2a6b6632b57d",
+    "build_bins_rust.log": "90c8a1a69c0155761cff4bfe0e61bbee007961d2b96729d2127c2e0c291489dd",
+    "build_pyo3.log": "c91ce6abda50b0c80e39e4ef4edd3a33c517f29e2c86d65ee8b2c1acd5a33beb",
+    "bundle_verify.log": "cfb5a05269aeb37504c1c9e530519a069272237fb71538d0ba34e15731db03cc",
+    "clone_check.log": "731064cc905f99a320b2060ceaec30a700a016cdc736e2f38fd35969d98faf29",
+    "clone_fsck.log": "4669898147a3eb385061ddd07b3bf39bba5c9c9ec545285fd164895bf11448a4",
+    "clone_q15.json": "ea6282f4b1be89715b066f2c98a4e9354e1854f5345c22c5561cbb4954b7676e",
+    "d9_off.log": "e9b2f2e90ff4c1bafaa1bbe07dc31c905854db3964683bfd3f65574b9f87aa82",
+    "d9_on.log": "9400216f03d8a896d0601180dc8b4cec8951367806e999b987146c630dfca057",
+    "dedup_pytest.log": "b81ef39fd5db920dc6eec7a425638a2c27c6ceceb98208d0b35c56068fd8ca4d",
+    "diamond9_witness.sha256": "927d4b5a038a392322913b14a4dabb056b2e108ee19216e51334a5b233e51bb3",
+    "frontend.log": "6e506b57d8e4af16389151e8cf95aedb01331682af473416dc795383fb2f76db",
+    "installed_check.log": "d826a411c1835e9a09ce4f2d050c8abe7d9ff62ea13cdd166ba2a2238bfe6a83",
+    "lean_CheckAxioms.log": "539113595e810b523e9a7c59782c0c8fe31d93760190e04c226dcdd2057e0fba",
+    "lean_Q10CheckAxioms.log": "dbbb8c134f3e7419a90ab2006fe449608e8f1a88d09b4f12398145abd418a17e",
+    "lean_Q13CheckAxioms.log": "4072918e7cdff07fe025a9a134317a6667e26ede299c42439246e94c617a2b44",
+    "lean_Q14CheckAxioms.log": "6db0d72bebce3cfb8d2c04a9dcb7c61709adf65197215aa9034bfcd4cc90264f",
+    "lean_Q15CheckAxioms.log": "28f53dbaee2c66e764156453ddfc4bf887ef4621e582667f7cad45acef4efce9",
+    "lean_axioms.log": "f140780b53ab5db0cdb3e842c9ee474a2746f4c2bc09289ab3787559bf3b3a22",
+    "lean_build.log": "ccedf8f58834edbcc9ca48ea0814e06a6ec0fa4453b499eccdaa0a7c37030487",
+    "leanchecker_base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leanchecker_q10.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leanchecker_q13.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leanchecker_q14.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leanchecker_q15.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pip_install.log": "35d3884303bcaa556e71a23444cf5ec602e816e4d058f009060dfeee7c10c839",
+    "plan_validate.json": "ebddd220d79ce52e4acf539f0e5af1defacee5f2fa833a80c00b173a877f40a0",
+    "pyo3_import.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "q15_bin_gate.json": "08ebc3c57b18494bd1714da3bf7476c633b83c8150b8632f52a56ab15835b243",
+    "q15_gate.json": "ea6282f4b1be89715b066f2c98a4e9354e1854f5345c22c5561cbb4954b7676e",
+    "rust_debug.log": "27acd6f5f39a4726ff46188c334d0fedfa952803c123cbf1f1f243ef02020ffc",
+    "rust_release.log": "b92e134de96c28751382537b8b1efa720ed249f1ec3f1df294d0aefdb94baad6",
+    "v01_combined_1920x1080_f95.png": "9947785bb79594403394620158ff7a50539b5cd738139c1f462046f7c0548c58",
+    "v01_combined_2560x1440_f47.png": "43a4957123daf1b2957a4f10c5081c71de55e2fea00fd7ef13fb40f5a4d725d4",
+    "v01_combined_390x844_f95.png": "51593445d8374d4bee98bf3a77d8e235774f34eb6be83ef92e44b67b776b2203",
+    "v01_default_1280x720_f95.png": "0b0c53e9c231776d55fc426ce7405b1211ff643a304c5210f29167cfae44e602",
+    "venv.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zip_restored_q15.json": "ea6282f4b1be89715b066f2c98a4e9354e1854f5345c22c5561cbb4954b7676e"
+  },
+  "offline_rust_cargo": true,
+  "packages": {
+    "cli_tar_zst": {
+      "bytes": 7484022,
+      "name": "metroflow-v1.5.4-x86_64-linux-cli.tar.zst",
+      "sha256": "5f45a539670544b69900bf161aa9c47f407d3cbf9412469184cfbfbba17fd387"
+    },
+    "installed_sha256": {
+      "entry_count": 24,
+      "exact_disjoint_union": true,
+      "name": "installed.sha256",
+      "sha256": "f001febd4c41afe063d83f51b911dee37a9de53ffd3eec06a9ae7b3a9016896c"
+    },
+    "python_frontend_tar_zst": {
+      "bytes": 1587867,
+      "name": "metroflow-v1.5.4-x86_64-linux-python-frontend.tar.zst",
+      "sha256": "89372b836a27440c0d0100c2bdae16fb8370b1680bd50182016b00766e49d7fc"
+    }
+  },
+  "plan_sha256": "a112959cd6439e22aaba291677eff6e5f4c8d1b95ed098a588193e0b3a35d199",
+  "platform": "Ubuntu 24.04 x86_64, CPython 3.12",
+  "rayon_num_threads": 1,
+  "schema": "metroflow.q15.v01.build.v1",
+  "test_threads": 4,
+  "tests": {
+    "atlas_fabric_prod_release": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 13
+    },
+    "dedup_pytest": ".....                                                                    [100%]\n5 passed in 5.79s",
+    "lean4": {
+      "lake_build_passed": true,
+      "leanchecker_base_passed": true,
+      "leanchecker_q15_passed": true,
+      "modules": {
+        "CheckAxioms": 19,
+        "Q10CheckAxioms": 17,
+        "Q13CheckAxioms": 4,
+        "Q14CheckAxioms": 9,
+        "Q15CheckAxioms": 8
+      },
+      "sorry_count": 0,
+      "standard_axioms_only": true,
+      "total_theorems": 57
+    },
+    "python_frontend": {
+      "failed": 0,
+      "passed": 42,
+      "ran": 45,
+      "skipped": 3
+    },
+    "rust_workspace_debug": {
+      "failed": 0,
+      "ignored": 22,
+      "passed": 1415
+    },
+    "rust_workspace_release": {
+      "failed": 0,
+      "ignored": 22,
+      "passed": 1415
+    }
+  },
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\ncargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "version": "1.5.4"
+}

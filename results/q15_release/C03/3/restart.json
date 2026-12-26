@@ -1,0 +1,85 @@
+{
+  "active_demand_26400s": {
+    "cache_set_missing_day_rejected_rc": 2,
+    "cache_sum_999_rejected_rc": 2,
+    "completed": 1671,
+    "exited": 1780,
+    "normal_hit_reused": true,
+    "offered": 3507,
+    "on_road_end": 1663,
+    "pending_end": 64,
+    "post_exit": 109,
+    "residual": 0,
+    "restart_all_sha_equal": true,
+    "restart_time_25500_26100_26400_all_sha_equal": true,
+    "restart_time_25500_26100_26400_times": [
+      25500.0,
+      26100.0,
+      26400.0
+    ],
+    "restart_times": [
+      25500.0,
+      26100.0,
+      26400.0
+    ],
+    "standalone_rust_ledger_bad_residual_rc": 2,
+    "standalone_rust_ledger_ok_rc": 0,
+    "standalone_rust_ledger_over_completed_rc": 2,
+    "terminal_sha256": "732d62871cc4ff6b77665617995a8b1558260b9165866bdf127c475017455fa3"
+  },
+  "baseline_120s": {
+    "bad_digest_times_preflight_rc": [
+      2,
+      2
+    ],
+    "cache_set_missing_day_rejected_rc": 2,
+    "cache_sum_999_rejected_rc": 2,
+    "completed": 0,
+    "exited": 0,
+    "normal_hit_reused": true,
+    "offered": 0,
+    "on_road_end": 0,
+    "pending_end": 0,
+    "post_exit": 0,
+    "residual": 0,
+    "restart_all_sha_equal": true,
+    "restart_time_30_90_120_all_sha_equal": true,
+    "restart_time_30_90_120_times": [
+      30.0,
+      90.0,
+      120.0
+    ],
+    "restart_time_60_120_times": [
+      60.0,
+      120.0
+    ],
+    "restart_times": [
+      30.0,
+      90.0,
+      120.0
+    ],
+    "standalone_rust_ledger_bad_residual_rc": 2,
+    "standalone_rust_ledger_ok_rc": 0,
+    "standalone_rust_ledger_over_completed_rc": 2,
+    "standalone_rust_ledger_rc": 0,
+    "terminal_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803"
+  },
+  "conservation_law": "offered == exited + on_road + pending_entry; completed[k] <= exited[k] <= offered[k]; post_exit = sum(exited - completed)",
+  "html_preflight": {
+    "rc": 2,
+    "stderr": "HTML pre-flight rejected: --render-html requires --city"
+  },
+  "python_math_removed": true,
+  "q13_budget_rs_sha256": "dc7f0a89ffab2c839c834a4d3e5a20d0f50b363e0e4ed6d25c78e45992bf38ac",
+  "remediation_note": "Aligned TripRestart::compute_seal strictly to R02.1 tuple Q (excluding transient interrupted bounds discarded on restart); q13_budget.rs unmodified.",
+  "schema": "metroflow_q15_c03_restart_ledger_v3",
+  "unit_tests": {
+    "metroflow_q14_audit": "4 passed, 0 failed (debug & release)",
+    "q13_budget": "3 passed, 0 failed (debug & release)",
+    "q13_gate": "2 passed, 0 failed (debug & release)",
+    "q14_gate": "10 passed, 0 failed (debug & release)",
+    "q14_review": "7 passed, 0 failed (debug & release)",
+    "q15_c02_overflow": "6 passed, 0 failed (debug & release)",
+    "q15_c03_restart_ledger": "4 passed, 0 failed (debug & release)"
+  }
+}

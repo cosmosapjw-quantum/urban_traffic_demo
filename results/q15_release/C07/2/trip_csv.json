@@ -1,0 +1,31 @@
+{
+  "closure0_26400s_active": {
+    "cold_no_csv_reused": false,
+    "csv_bytes": 2946595,
+    "csv_sha256": "f3852f1f646358c87156826db65e9109d59e77b9d1ebfbce951d803bd2e66fed",
+    "first_csv_reused": false,
+    "first_csv_sha256": "f3852f1f646358c87156826db65e9109d59e77b9d1ebfbce951d803bd2e66fed",
+    "hit_equals_fresh": true,
+    "second_new_path_hit_reused": true,
+    "sim": {
+      "cycle_guard_holds": 0,
+      "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+      "digest_times_s": [
+        26400.0
+      ],
+      "last_state_sha256": "732d62871cc4ff6b77665617995a8b1558260b9165866bdf127c475017455fa3",
+      "last_time_s": 26400.0,
+      "physical_gridlock_cycles": 0,
+      "vehicle_conservation_residual": 0,
+      "vehicles_completed": 1671,
+      "vehicles_exited": 1780,
+      "vehicles_offered": 3507,
+      "vehicles_on_road_end": 1663,
+      "vehicles_pending_end": 64,
+      "vehicles_post_exit": 109
+    }
+  },
+  "issue": "TRIP-CSV",
+  "schema": "metroflow_q15_c07_trip_csv_v2",
+  "status": "PASS"
+}

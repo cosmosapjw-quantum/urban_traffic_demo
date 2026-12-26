@@ -1,0 +1,74 @@
+{
+  "schema": "metroflow_q15_b03_red_frame_v1",
+  "target_commit": "aa040e1f1f1ed56d0d20d559c25b12f7802604a8",
+  "profile": "release",
+  "cases": [
+    {
+      "case": "ok",
+      "description": "positive control: valid 96-frame dense fixture",
+      "exit_code": 0,
+      "accepted": true,
+      "expected_accept": true,
+      "matches_contract": true,
+      "stderr": ""
+    },
+    {
+      "case": "wrong",
+      "description": "negative control: frame[95].state_sha256 != raw[95].sha256",
+      "exit_code": 1,
+      "accepted": false,
+      "expected_accept": false,
+      "matches_contract": true,
+      "stderr": "Error: \"frame 95 state_sha256 mismatch\""
+    },
+    {
+      "case": "raw_sha_removed_only",
+      "description": "remove day.state_digests[95].sha256 only",
+      "exit_code": 0,
+      "accepted": true,
+      "expected_accept": false,
+      "matches_contract": false,
+      "stderr": ""
+    },
+    {
+      "case": "raw_sha_removed_and_display_forged",
+      "description": "remove day.state_digests[95].sha256 and forge sp.frames[95].state_sha256=fff...",
+      "exit_code": 0,
+      "accepted": true,
+      "expected_accept": false,
+      "matches_contract": false,
+      "stderr": ""
+    },
+    {
+      "case": "max_atoms_888_only",
+      "description": "set sp.frames[95].max_atoms=888 only (actual=2)",
+      "exit_code": 0,
+      "accepted": true,
+      "expected_accept": false,
+      "matches_contract": false,
+      "stderr": ""
+    },
+    {
+      "case": "nonempty_links_888_only",
+      "description": "set sp.frames[95].nonempty_links=888 only (actual=1)",
+      "exit_code": 0,
+      "accepted": true,
+      "expected_accept": false,
+      "matches_contract": false,
+      "stderr": ""
+    },
+    {
+      "case": "both_summary_888",
+      "description": "set both max_atoms=888 and nonempty_links=888",
+      "exit_code": 0,
+      "accepted": true,
+      "expected_accept": false,
+      "matches_contract": false,
+      "stderr": ""
+    }
+  ],
+  "summary": {
+    "controls_matched": 2,
+    "defects_reproduced": 5
+  }
+}

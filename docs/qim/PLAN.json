@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "plan_id": "METROFLOW-QIM-KW-PRIMARY",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "basis_commit": "174cffac10ac83b1ddcb0551d2b33ba12d190d61",
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "scientific_authority": "docs/qim/RESEARCH_SSOT_KO.md",
@@ -147,5 +147,10 @@
   "q14_prior_plan_sha256": "3716cc3a0000babb2a0e1cd4cc8dd944be93ebda725800dbe197eaaa12b58a5e",
   "q14_evidence": "artifacts/q14_release/candidate.sha256",
   "q14_evidence_sha256": "de9a03b0fd1064d7e0221f046395eaeb704248a9d152490dc210d7d62bfe5f38",
-  "q14_approval_sha256": "1a2d617998bcbc00baff3aa92469301272a69330131db2b554dd9e1290bae220"
+  "q14_approval_sha256": "1a2d617998bcbc00baff3aa92469301272a69330131db2b554dd9e1290bae220",
+  "q15_prior_plan": "artifacts/q15_release/PLAN_1_5_3.json",
+  "q15_prior_plan_sha256": "d29205d21650dbe771c45129b5a47d249270a30142c68a8a1f3f0445e79776d4",
+  "q15_evidence": "artifacts/q15_release/candidate.sha256",
+  "q15_evidence_sha256": "8d3dd5670300a0dc3a7186769be6a6e17f173c3d90d421cbf004b8f10e2704d5",
+  "q15_approval_sha256": "d44d567aea507e7671b8d81284150f838c4860ff6ca643bb39f33fc91f22f516"
 }

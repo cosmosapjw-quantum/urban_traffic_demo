@@ -525,6 +525,10 @@ pub(crate) struct QimRoadState {
     /// [road_holds, source_holds, resolved_holds].
     pub cg_holds: [u64; 3],
     pub cg_max_hold_s: f64,
+    /// Read-only hold-resolution breakdown [road, source] (never serialized on wire).
+    pub cg_diag_resolved: [u64; 2],
+    pub cg_diag_dur_sum_s: [f64; 2],
+    pub cg_diag_dur_max_s: [f64; 2],
     /// Ephemeral execution nonce matching `CgScratch::cached_seq` (never serialized).
     pub cg_seq: u64,
     /// Weighted sources: node (index into the incoming lists) whose approaches feed each cell,
@@ -615,6 +619,9 @@ impl V1Road {
             cycle_guard_causal: cfg.admission == QimAdmission::WholeFootprint && cfg.cycle_guard_causal,
             cg_holds: [0; 3],
             cg_max_hold_s: 0.,
+            cg_diag_resolved: [0; 2],
+            cg_diag_dur_sum_s: [0.; 2],
+            cg_diag_dur_max_s: [0.; 2],
             cg_seq: 0,
             up_node: Vec::new(),
             up_routes: 0,
