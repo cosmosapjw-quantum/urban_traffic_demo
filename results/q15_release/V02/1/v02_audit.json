@@ -1,0 +1,30 @@
+{
+  "all_7_issues_challenged": [
+    "CACHE-SET",
+    "CACHE-SUM",
+    "HTML",
+    "RESTART-TIME",
+    "RUST-LEDGER",
+    "TRIP-CSV",
+    "ZIP-LINK"
+  ],
+  "attacks_failed": 0,
+  "attacks_passed": 30,
+  "attacks_total": 30,
+  "candidate_commit": "b20b7eeeecc5a453ad32175540aec2dbab71f132",
+  "schema": "metroflow.q15.v02.audit.v1",
+  "subagent_independent_reaudit": {
+    "agent_id": "9b0b3e1a-18ee-4794-82b1-dfb4b667b709",
+    "blockers": 0,
+    "majors": 0,
+    "minor_notes": [
+      "q10_tdsp.rs domain separator uses underscore vs R02/1/identity.md hyphen (pure notation)",
+      "q15_gate.rs:1050 parse::<u64>() vs exact canonical string equality (non-exploitable)",
+      "C10/2/profile.json omits prose note clarifying hit_verify_s is verification only",
+      "AGENTS.md has pre-existing uncommitted local storage reserve block outside candidate.sha256"
+    ],
+    "minors_non_blocking": 4,
+    "mode": "read-only adversarial"
+  },
+  "v01_commit": "fb48900f74bd"
+}
