@@ -1,0 +1,41 @@
+{
+  "asset_count": 6,
+  "installed_entries_diff_vs_v01_2": [],
+  "isDraft": false,
+  "isLatest": true,
+  "isPrerelease": false,
+  "peeled_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+  "publishedAt": "2026-12-26T17:48:03Z",
+  "remote_redownload_sha256": {
+    "Q15_RELEASE_MANIFEST.json": {
+      "bytes": 1566,
+      "sha256": "4318c8826f37147b5dac29b9785550dfddeb68b46a9d8df177b9c12556067f20"
+    },
+    "RELEASE_NOTES_v1.5.4_KO.md": {
+      "bytes": 6965,
+      "sha256": "33c5effc6393011cadaa52b01b88014e68a6705b6f332b748644941d5095102b"
+    },
+    "SHA256SUMS": {
+      "bytes": 496,
+      "sha256": "f91ec9d3d6a2a6e49e851c8018b4ccf39a58029a85a6130883606708c080e0d3"
+    },
+    "installed.sha256": {
+      "bytes": 2368,
+      "sha256": "f001febd4c41afe063d83f51b911dee37a9de53ffd3eec06a9ae7b3a9016896c"
+    },
+    "metroflow-v1.5.4-x86_64-linux-cli.tar.zst": {
+      "bytes": 7484098,
+      "sha256": "7eabe11dd1d472cb73a18e1422ee18327713a747b7a6d7f2d923a55775ac7fe7"
+    },
+    "metroflow-v1.5.4-x86_64-linux-python-frontend.tar.zst": {
+      "bytes": 1588025,
+      "sha256": "05bd6342a5096f7a24de663ce8a7f71d21a544b05300f7c4acb3fb0c63de1374"
+    }
+  },
+  "remote_redownload_unauthenticated_https_verified": true,
+  "schema": "metroflow.q15.p02.release.v1",
+  "tag": "v1.5.4",
+  "tag_object": "19fe467adc19e0c7086094fd0fd80ac5d59f5669",
+  "tree": "0b53bb3267e6c62f1f44d822876157fef2711e4a",
+  "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/tag/v1.5.4"
+}
