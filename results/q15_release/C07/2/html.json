@@ -1,0 +1,14 @@
+{
+  "feeder_2160_1800s": {
+    "fresh_reused": false,
+    "hit_equals_fresh": true,
+    "hit_reused": true,
+    "html_bytes": 2329075,
+    "html_sha256": "6c5d617cab2cb83703acb04853f72925c701e27bbafe9d43afc742c7caf16223"
+  },
+  "issue": "HTML",
+  "missing_city_preflight": "HTML pre-flight rejected: --render-html requires --city",
+  "missing_city_preflight_rc": 2,
+  "schema": "metroflow_q15_c07_html_v2",
+  "status": "PASS"
+}
