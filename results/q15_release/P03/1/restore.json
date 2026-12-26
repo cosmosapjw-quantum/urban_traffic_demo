@@ -1,0 +1,21 @@
+{
+  "ledger_nodes_total": 30,
+  "peeled_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+  "post_p03_external_backup_policy": "Immediately after P03 push, create metroflow_q15.bundle + latest.zip including P03 commit, verify independent restore (git fsck --full, unzip mode/link parity, 30/30 check, q15 --require-approved), and record FINAL_ACK.json outside repository.",
+  "schema": "metroflow.q15.p03.restore.v1",
+  "tag": "v1.5.4",
+  "tag_object": "19fe467adc19e0c7086094fd0fd80ac5d59f5669",
+  "tree": "0b53bb3267e6c62f1f44d822876157fef2711e4a",
+  "v154_zip_link_restore": {
+    "execs": 102,
+    "extra": 0,
+    "mismatches": 0,
+    "missing": 0,
+    "symlinks": 6,
+    "v154_tracked": 14012,
+    "world_writable": 0,
+    "zip_bytes": 1727609892,
+    "zip_sha256": "4351f223e29f0acdf2a662ec11f8025295a04da857abe87c5b019971629b542b"
+  },
+  "version": "1.5.4"
+}

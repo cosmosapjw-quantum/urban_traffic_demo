@@ -1,0 +1,74 @@
+{
+  "audit_items_verified": {
+    "CACHE-SET": {
+      "diag": "CACHE-SET artifact set mismatch: missing=[\"day.json\"], extra=[]",
+      "in_place_missing_day_rejected_rc": 2
+    },
+    "CACHE-SUM": {
+      "diag": "CACHE-SUM mismatch on vehicles_completed: index=999 != raw_ledger=1671",
+      "in_place_999_rejected_rc": 2
+    },
+    "HTML": {
+      "feeder_2160_1800s_hit_sha256": "df655a956ee7d801b776f11352a876c0e60ff30fc8518c350fa42f174854685e",
+      "missing_city_rejected_rc": 2
+    },
+    "RESTART-TIME": {
+      "active_10000_26400_ckpt25200_ok": true,
+      "idle_30_90_120_ckpt60_ok": true
+    },
+    "RUST-LEDGER": {
+      "bad_residual_rejected_rc": 2,
+      "cli_parity_ok": true,
+      "python_sci_imports": 0
+    },
+    "TRIP-CSV": {
+      "active_26400s_hit_reused": true,
+      "csv_bytes": 2946595,
+      "csv_sha256": "f3852f1f646358c87156826db65e9109d59e77b9d1ebfbce951d803bd2e66fed"
+    },
+    "ZIP-LINK": {
+      "execs": 102,
+      "extra": 0,
+      "mismatches": 0,
+      "missing": 0,
+      "symlinks": 6,
+      "v154_tracked": 14012,
+      "world_writable": 0,
+      "zip_bytes": 1727609892,
+      "zip_sha256": "4351f223e29f0acdf2a662ec11f8025295a04da857abe87c5b019971629b542b"
+    }
+  },
+  "capabilities_ok": true,
+  "diamond9_csv_matches_v01_2": true,
+  "diamond9_on_off_cycle_guard_separated": true,
+  "diamond9_on_off_vehicles_equal": true,
+  "diamond9_sha256": {
+    "off_csv": "3908dfada21006070b44147c4cb03e9ce3199aab988e88ee9e96717c04a693b1",
+    "off_json": "52539b460668bdc87bae5994cbc1bc0ed0be9b78037ae23c0ac23ac75cb35f3e",
+    "on_csv": "3908dfada21006070b44147c4cb03e9ce3199aab988e88ee9e96717c04a693b1",
+    "on_json": "6583b5bb000d101745eb3711304aa787102ad840318a7d7a9bf5f19b1a3c4d3a"
+  },
+  "empty_home_cleanroom_venv": true,
+  "example_96_frame_html": {
+    "bad_tokens": false,
+    "bytes": 4425174,
+    "chrome_options_count": 96,
+    "console_errors": 0,
+    "last_option": "24:00:00 \u00b7 86400 s",
+    "sha256": "8a318fe3007d28baaa81635f283b1d1249c5b1bce90a6b8d8b7294299ba06baf",
+    "terminal_total_atoms": "6",
+    "uncaught_exceptions": 0
+  },
+  "installed_entry_count": 24,
+  "no_cache_dir_pip_install": true,
+  "peeled_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+  "plan_validate_status": "ACTIVE_CONTRACT_VALIDATED",
+  "q14_misuse_rejected_rc": 2,
+  "q15_bin_require_approved_ok": true,
+  "q15_require_approved_status": "APPROVED",
+  "schema": "metroflow.q15.p03.reinstall.v1",
+  "tag": "v1.5.4",
+  "tag_object": "19fe467adc19e0c7086094fd0fd80ac5d59f5669",
+  "tree": "0b53bb3267e6c62f1f44d822876157fef2711e4a",
+  "version": "1.5.4"
+}
