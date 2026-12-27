@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R04",
+  "attempt": 1,
+  "issue": "D05",
+  "scope": "입력 스냅샷 고정 및 여정 CSV 대수",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R03@1@855c412fe67dcc656e0412d408d246a22ddbd3e37c23e109d79fbefefa13470b",
+  "inputs": {
+    "r03": "R03@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "Pre-run snapshot pinning + TOCTOU barrier and tri-state trip event timestamp algebra.",
+  "expected": "Covers D05_P01-P02 and D05_N01-N07 cleanly.",
+  "observed": {
+    "theorems": [
+      "r04_trip_event_chain"
+    ],
+    "rules": 9
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "identity.md",
+      "bytes": 1705,
+      "sha256": "451f6b509825abefe40a7b64092aa8c6f7817fe2c7854c53f109786bb70a3488",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "trip_rules.tsv",
+      "bytes": 584,
+      "sha256": "5fc2bce142aa2735a0a6d45472bf925a01140eb1d44a885c4da6c66451146754",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "rules"
+    }
+  ]
+}
