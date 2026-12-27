@@ -1,0 +1,5 @@
+phase	workers	est_wall_min	est_rss_total_gib	per_run_rss_cap_gib	per_run_wall_cap_s	est_disk_gib	storage_target	stop_condition
+C08_coarse_256_plus_drain	12	35	3.0	8	7200	8	ext4_managed_hdd	boundary_ambiguous_or_ram_lt_16gib
+C08_fine_256_plus_drain	12	65	3.0	8	7200	12	ext4_managed_hdd	boundary_ambiguous_or_ram_lt_16gib
+C09_sensitivity_and_cities	1	90	1.5	8	7200	5	ext4_managed_hdd	wall_gt_7200_or_rss_gt_8gib
+C10_ABBAAB_6P_dual_grid	1	100	0.5	4	600	2	ext4_managed_hdd	idle_lt_075_retry_max_8

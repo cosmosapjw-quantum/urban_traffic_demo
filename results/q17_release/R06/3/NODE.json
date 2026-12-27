@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R06",
+  "attempt": 3,
+  "issue": "NODE",
+  "scope": "R06 profiler identifiability & compute budget (rev 3)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "B02@1@00e07881481cf1250717f338162128aba7e8fb6d55f75001c6cef66482ca79ba",
+  "inputs": [
+    "results/q16_release/C10/4/profile.json",
+    "results/q17_release/B02/1/report.md"
+  ],
+  "method": "Q16 C10/4 empirical calibration",
+  "expected": "7 canonical slots per grid (matching Q16 14 acc / 2 disc), exact 4 timestamps, RAM/disk budgets",
+  "observed": "Slot parser generalized to <digits><arm>; realistic dual-grid budget frozen",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "cost.md",
+      "bytes": 2604,
+      "sha256": "dbe84a9fb6be682dedf47e2477188f5fec29c4db3a4817834c3136616130e759",
+      "producer_attempt": "R06/3",
+      "verifier_attempt": "R06/3",
+      "logical_type": "theory"
+    },
+    {
+      "file": "budget.tsv",
+      "bytes": 493,
+      "sha256": "2735e2b696159010e54f0fa87b6b7c071f496c5ddf5b766d69a626f32e010963",
+      "producer_attempt": "R06/3",
+      "verifier_attempt": "R06/3",
+      "logical_type": "budget"
+    }
+  ]
+}
