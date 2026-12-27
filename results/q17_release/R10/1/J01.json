@@ -1,0 +1,58 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R10",
+  "attempt": 1,
+  "issue": "J01",
+  "scope": "R10 pre-registration freeze (J01)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "R01@3@ff2e2c0c0618f9c469db35b74c51262d27d712b912dcc57df0334a5877f30860,R02@2@280d7fc497069b70f1674f26a25336d12d61921b696744ba36915eba18a786ee,R05@2@182e72436f33e15703f541cd87925658871b1ed3eb863aa1993653e5fc16ccf2,R06@3@ec01fc9d6cc789b369754836a9a9860be3c90723ad1ef1c3ee3fcf3197500651,R09@2@4e880bae00043930d1bf43781eb7ce9a85a1fb1f5def410302233e17d754c201",
+  "inputs": [
+    "docs/qim/q17_release_20261228/CASES.tsv",
+    "results/q16_release/V02/2/mutations.tsv",
+    "results/q17_release/R01/3/reason_schema.tsv",
+    "results/q17_release/R09/2/duality.md"
+  ],
+  "method": "Independent read-only subagent theory refutation (2 rounds) + automated 125-row schema check",
+  "expected": "0 BLOCKER, 0 MAJOR; 89 CASES.tsv + 36 M01..M36 exact (code, stage, field, rc) parity",
+  "observed": "125/125 rows exact match; 22 Lean theorems calibrated; all R01/3..R09/2 active",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "preregister.tsv",
+      "bytes": 20578,
+      "sha256": "a2083bf4f299202c17b1e85e2386de996f75f36ed60ff7b5903b0b936a46da6f",
+      "producer_attempt": "R10/1",
+      "verifier_attempt": "R10/1",
+      "logical_type": "preregistration"
+    },
+    {
+      "file": "extended_reason_codes.tsv",
+      "bytes": 1313,
+      "sha256": "0aa8f967cd0f810b3a9ee2b7b5ee58ebb176368bc2b804bd19c70248fd053357",
+      "producer_attempt": "R10/1",
+      "verifier_attempt": "R10/1",
+      "logical_type": "schema"
+    },
+    {
+      "file": "claims.tsv",
+      "bytes": 4280,
+      "sha256": "16e3422561e0dac185d1a1d1def0c249f55a7a6c9d16612b61b1717c340e6d2a",
+      "producer_attempt": "R10/1",
+      "verifier_attempt": "R10/1",
+      "logical_type": "claim_calibration"
+    },
+    {
+      "file": "review.md",
+      "bytes": 4054,
+      "sha256": "d4c3c798d5f59677d37ae04a4b6040fda2b66eeb0d1756420be08355dd906561",
+      "producer_attempt": "R10/1",
+      "verifier_attempt": "R10/1",
+      "logical_type": "audit_review"
+    }
+  ]
+}
