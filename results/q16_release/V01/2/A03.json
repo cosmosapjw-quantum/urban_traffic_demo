@@ -1,0 +1,55 @@
+{
+  "artifacts": [
+    {
+      "file": "build.json",
+      "producer_attempt": 2,
+      "sha256": "ddda1026943a8b9ef1908f87268e6392807a7bb9c3ab52c45a4592cea9a246a8",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "install.tsv",
+      "producer_attempt": 2,
+      "sha256": "60e3d58fb17ac0950f736e998cfaec7d7e8413b763961229920dec5ba5b0b5b9",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "viewport.tsv",
+      "producer_attempt": 2,
+      "sha256": "441f0aca24cc43f14903e52d4ccf46b7482b061f40d4e214e75eed2e1a035f42",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "restore.json",
+      "producer_attempt": 2,
+      "sha256": "fa29cf5de0f8e2d59e43d3543110e564cfa679d6dcfde50a39ae4f08ee7c6360",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "q16_c05_frames_and_html pass; 24/24 Chrome CDP pass; 0 console/page errors",
+  "inputs": {
+    "build_json_sha256": "ddda1026943a8b9ef1908f87268e6392807a7bb9c3ab52c45a4592cea9a246a8",
+    "candidate_commit": "1d4c084e2c014c7c4bf95830f13512b298a1b9da",
+    "candidate_sha256": "2893a547554e255400f13ac10b98e6870890e314d1e8a5f093d249d0a76738ff",
+    "install_tsv_sha256": "60e3d58fb17ac0950f736e998cfaec7d7e8413b763961229920dec5ba5b0b5b9",
+    "installed_sha256_file_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+    "restore_json_sha256": "fa29cf5de0f8e2d59e43d3543110e564cfa679d6dcfde50a39ae4f08ee7c6360",
+    "viewport_tsv_sha256": "441f0aca24cc43f14903e52d4ccf46b7482b061f40d4e214e75eed2e1a035f42"
+  },
+  "issue": "A03",
+  "method": "cleanroom cargo test + headless Chrome CDP 4 viewports",
+  "node": "V01",
+  "observed": {
+    "chrome_fails": 0,
+    "chrome_rows": 24,
+    "inst_view_html_bytes": 4425163
+  },
+  "parents": "C10@3@0a1addaa9296017b64fb0ccbc138e468057d7dff352481b209da29e602514d9a",
+  "schema": "metroflow.q16.v01.a03.v1",
+  "scope": "Verify HTML two-phase tests and rendered 96-frame view.html in headless Chrome",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "1d4c084e2c014c7c4bf95830f13512b298a1b9da"
+  },
+  "verdict": "PASS"
+}
