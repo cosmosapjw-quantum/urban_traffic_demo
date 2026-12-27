@@ -1,0 +1,45 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R07",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "반환 파동과 탈출 불능의 물리적 충분조건",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B03@1@34d0d6b29498c499eb542e22a6d8b28dc35aa5887942a4dcb11499a6e15fa335,R03@1@855c412fe67dcc656e0412d408d246a22ddbd3e37c23e109d79fbefefa13470b",
+  "inputs": {
+    "b03": "B03@1",
+    "r03": "R03@1"
+  },
+  "method": "Derive B>=A absorption theorem and counterexamples.",
+  "expected": "Verified in Lean 4.36.0.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "trap.md",
+      "bytes": 2141,
+      "sha256": "206fc3380b2f806741780ccd682bf9dddb7e4578c348eaae99d22247f0e88b5a",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "escapes.tsv",
+      "bytes": 502,
+      "sha256": "f946a02800a1249fc5648fca1ec9c2961da7416941d41fad2ab14a3998502b44",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "counterexamples"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1818,
+      "sha256": "a67756cd8cf03ac2d5487b13821c51ef39229a757107761ab4c126b3a5f266ba",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}
