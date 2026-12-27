@@ -1,0 +1,119 @@
+{
+  "schema": "metroflow.q16.evidence.j01.v1",
+  "node": "C07",
+  "attempt": 1,
+  "issue": "J01",
+  "scope": "Read-only 12-edge chronological cycle observer, HoldRule hook (outside QIMSTAT5), and dual-grid (1.25s, 0.625s) 40191.25s prefix reconstruction for feeder_2160 mixed-lane closure (cycle_guard=off).",
+  "source": {
+    "prior_commit": "97256b9c58214dfe0a9ded3a892afc2626aeaf87",
+    "c07_rust_diff_sha256": "a3c805dc9a821df7cc474869a83371227a5bea70b52870e41b856618340dac20"
+  },
+  "parents": "C03@1@f96a3b743b37f56b4fd860c1f17d3209b78566aa18643e78aa8945cea926c691,C04@1@f9590156bc2520afb69cfe2718efb4fd37c287c5ffddddf1f467aa75e2603490,C06@1@609883b81c9aec366f2f1466511928ffe0c95b8555cc0cfbfc945dbd065620c3",
+  "inputs": {
+    "coarse_manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+    "coarse_mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+    "fine_manifest_sha256": "5862df511e8e531eee3e0ad44149dd2daecf70bb58f4cb3644f66da26e4b9b48",
+    "fine_mm_sha256": "9a6e7160017863418625b26f0c90d5f3db6f5bf8440518a2d8fd99a2bacc29d3",
+    "executable_sha256": "e71a5385b8d0b4de14f6e4e5baa128edb5ba1a7afa77894475437d10669f9700"
+  },
+  "method": "Chronological Phase-0 hole maturation + Phase-1 crossings/admissions/rejects/holds on C12 from t=0 to 40500s; cross-checked every slab against post-slab road_state.cells; verified observer ON==OFF and resume(40191.25)==uninterrupted(86400) bit-identically on both grids; independently checked by metroflow-q16-causal verify-trace.",
+  "expected": "P_B(40191.25)==false, dropped_snapshots==0, crosscheck_ok==true, boundary_ambiguous_count==0, all 12 edges incl. 113->589 captured on both grids, ON==OFF and resume==uninterrupted bit-exact, |U|<=20.",
+  "observed": {
+    "prefix_t_s": 40191.25,
+    "coarse_p_b_at_prefix": false,
+    "fine_p_b_at_prefix": false,
+    "coarse_first_p_b_flip": {
+      "t_s": 40199.773282028014,
+      "t_bits": 4675757828352897949,
+      "trigger": "road_move",
+      "phase": 1,
+      "seq": 52,
+      "detail": {
+        "fp_m": 5.0,
+        "from": 3464,
+        "hole_mat_t_s": 40213.45251079901,
+        "offset": 21,
+        "ready_s": 40186.699575102364,
+        "tag": 271147,
+        "to": 589,
+        "vehicle_id": 6870
+      }
+    },
+    "fine_first_p_b_flip": {
+      "t_s": 40199.773282028014,
+      "t_bits": 4675757828352897949,
+      "trigger": "road_move",
+      "phase": 1,
+      "seq": 52,
+      "detail": {
+        "fp_m": 5.0,
+        "from": 3464,
+        "hole_mat_t_s": 40213.45251079901,
+        "offset": 21,
+        "ready_s": 40186.699575102364,
+        "tag": 271147,
+        "to": 589,
+        "vehicle_id": 6870
+      }
+    },
+    "coarse_first_p_h0_flip": {
+      "t_s": 40201.901065110374,
+      "t_bits": 4675758120793178004,
+      "trigger": "hole_mature",
+      "phase": 0,
+      "seq": 57,
+      "detail": {
+        "cell": 113,
+        "len_m": 5.0,
+        "mat_t_s": 40201.901065110374
+      }
+    },
+    "fine_first_p_h0_flip": {
+      "t_s": 40201.901065110374,
+      "t_bits": 4675758120793178004,
+      "trigger": "hole_mature",
+      "phase": 0,
+      "seq": 57,
+      "detail": {
+        "cell": 113,
+        "len_m": 5.0,
+        "mat_t_s": 40201.901065110374
+      }
+    },
+    "coarse_p_b_reversions": 0,
+    "fine_p_b_reversions": 0,
+    "u_size_coarse": 8,
+    "u_size_fine": 8,
+    "u_identical_across_grids": true,
+    "coarse_parity_all_true": true,
+    "fine_parity_all_true": true,
+    "note": "This reconstructs onset and freezes domain U; C08 performs counterfactual HoldUntil branching and minimality proof."
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "coarse_domain.json",
+      "sha256": "276b7506d85021637c9dac9d3f6f554d46621fcebaf1b8e238951072240b8892"
+    },
+    {
+      "file": "coarse_edges.tsv",
+      "sha256": "001662374ada1cc7cb0803fee6800db6af44aed5c0093c5d092205575e34a62a"
+    },
+    {
+      "file": "coarse_prefix.json",
+      "sha256": "59094d2d2ffebb333f236cc4a7f6183fcccfae44711e6487f91cc3aed309d6a3"
+    },
+    {
+      "file": "fine_domain.json",
+      "sha256": "80e12588d2f8ade1bcafdca88ad28a586de110a9c127fa7451bebb9e6e074e83"
+    },
+    {
+      "file": "fine_edges.tsv",
+      "sha256": "001662374ada1cc7cb0803fee6800db6af44aed5c0093c5d092205575e34a62a"
+    },
+    {
+      "file": "fine_prefix.json",
+      "sha256": "c81eddb6c84db05fc148635b601afa961738e17494f3ee00225b413acc7357ca"
+    }
+  ]
+}

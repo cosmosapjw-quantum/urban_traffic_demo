@@ -1,0 +1,65 @@
+{
+  "schema": "metroflow.q16.node.v1",
+  "node": "C07",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "C07 dual-grid 12-edge reconstruction and 40191.25s checkpoint baseline",
+  "source": {
+    "prior_commit": "97256b9c58214dfe0a9ded3a892afc2626aeaf87",
+    "c07_rust_diff_sha256": "a3c805dc9a821df7cc474869a83371227a5bea70b52870e41b856618340dac20"
+  },
+  "parents": "C03@1@f96a3b743b37f56b4fd860c1f17d3209b78566aa18643e78aa8945cea926c691,C04@1@f9590156bc2520afb69cfe2718efb4fd37c287c5ffddddf1f467aa75e2603490,C06@1@609883b81c9aec366f2f1466511928ffe0c95b8555cc0cfbfc945dbd065620c3",
+  "inputs": {
+    "coarse_prefix_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "fine_prefix_sha256": "49d9e9bcad8cc2afc071855691aa0b14cd6822406e2dac007259cec3125889bf",
+    "executable_sha256": "e71a5385b8d0b4de14f6e4e5baa128edb5ba1a7afa77894475437d10669f9700"
+  },
+  "method": "See J01.json; verify-trace passed on prefix_trace.json and trace_40500_on.json for both coarse (1.25s) and fine (0.625s).",
+  "expected": "All C07 deliverables complete, bit-exact parity, P_B(40191.25)=false, zero dropped/ambiguous snapshots, |U|<=20.",
+  "observed": {
+    "coarse_committed_slabs_40500": 467802,
+    "fine_committed_slabs_40500": 565002,
+    "coarse_86400_sha256": "27317f98858e9e833471423b220fc9ef1f3bae171f28df7b04c8e77d02330b16",
+    "fine_86400_sha256": "215ac345d4aedaeefa41935da4e4cd52fc8e1e22fdefae7a5b3b2b582f101acb",
+    "u_size": 8
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "coarse_domain.json",
+      "sha256": "276b7506d85021637c9dac9d3f6f554d46621fcebaf1b8e238951072240b8892",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "coarse_edges.tsv",
+      "sha256": "001662374ada1cc7cb0803fee6800db6af44aed5c0093c5d092205575e34a62a",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "coarse_prefix.json",
+      "sha256": "59094d2d2ffebb333f236cc4a7f6183fcccfae44711e6487f91cc3aed309d6a3",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "fine_domain.json",
+      "sha256": "80e12588d2f8ade1bcafdca88ad28a586de110a9c127fa7451bebb9e6e074e83",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "fine_edges.tsv",
+      "sha256": "001662374ada1cc7cb0803fee6800db6af44aed5c0093c5d092205575e34a62a",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "fine_prefix.json",
+      "sha256": "c81eddb6c84db05fc148635b601afa961738e17494f3ee00225b413acc7357ca",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    }
+  ]
+}

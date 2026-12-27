@@ -8,7 +8,7 @@
 //! law from t=0 to END_S and writes a JSON receipt. It never writes an original
 //! checkpoint and never touches the original acceptance lane.
 use _metroflow_rust::{
-    active_ablation_flags, configure_qim_threads, qim_resume_state_with_digests,
+    active_ablation_flags, configure_qim_threads, qim_resume_state_with_digests_and_drain,
     qim_save_state_with_digests, run_qim_native, run_qim_native_with_drain,
     run_qim_stream_checkpointed,
 };
@@ -153,82 +153,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     // --save MANIFEST AT_S LAW STATE_OUT RECEIPT [DIGEST_TIMES_CSV]
-    // --resume MANIFEST STATE_IN END_S LAW RECEIPT [DIGEST_TIMES_CSV PRIOR_RECEIPT]
-    if a.get(1).is_some_and(|x| x == "--save" || x == "--resume") {
-        let valid_len = (a[1] == "--save" && (a.len() == 7 || a.len() == 8))
-            || (a[1] == "--resume" && (a.len() == 7 || a.len() == 9));
-        if !valid_len {
-            return Err("usage: --save MANIFEST AT_S LAW STATE_OUT RECEIPT [DIGEST_TIMES_CSV] | --resume MANIFEST STATE_IN END_S LAW RECEIPT [DIGEST_TIMES_CSV PRIOR_RECEIPT]".into());
-        }
-        let started = Instant::now();
-        if Path::new(&a[6]).exists() {
-            return Err("output exists".into());
-        }
-        let manifest_hash = digest(Path::new(&a[2]))?;
-        let input: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
-        let parse_csv = |s: &str| -> Result<Vec<f64>, Box<dyn std::error::Error>> {
-            if s.trim().is_empty() {
-                return Ok(Vec::new());
-            }
-            s.split(',')
-                .map(|x| x.trim().parse::<f64>().map_err(|e| -> Box<dyn std::error::Error> { e.into() }))
-                .collect()
-        };
-        let mut out = if a[1] == "--save" {
-            if Path::new(&a[5]).exists() {
-                return Err("state output exists".into());
-            }
-            let times = a.get(7).map(|s| parse_csv(s)).transpose()?.unwrap_or_default();
-            qim_save_state_with_digests(input, a[3].parse()?, &a[4], &a[5], &times)
-                .map_err(|e| e.to_string())?
-        } else {
-            let times = a.get(7).map(|s| parse_csv(s)).transpose()?.unwrap_or_default();
-            let prior_digests: Option<Vec<serde_json::Value>> = if let Some(pp) = a.get(8) {
-                let pd: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(pp)?))?;
-                Some(
-                    pd["state_digests"]
-                        .as_array()
-                        .ok_or("prior receipt missing state_digests")?
-                        .clone(),
-                )
-            } else {
-                None
-            };
-            qim_resume_state_with_digests(
-                input,
-                &a[3],
-                a[4].parse()?,
-                &a[5],
-                &times,
-                prior_digests.as_deref(),
-            )
-            .map_err(|e| e.to_string())?
-        };
-        out["schema"] = json!("metroflow_qim_restart_receipt_v1");
-        out["mode"] = json!(a[1]);
-        out["manifest_sha256"] = json!(manifest_hash);
-        out["executable_sha256"] = json!(digest(&std::env::current_exe()?)?);
-        out["peak_rss_bytes"] = json!(rss());
-        out["wall_s"] = json!(started.elapsed().as_secs_f64());
-        out["threads"] = json!(active_threads);
-        if !ablate_flags.is_empty() {
-            out["ablation_flags"] = json!(ablate_flags);
-        }
-        serde_json::to_writer_pretty(
-            OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&a[6])?,
-            &out,
-        )?;
-        println!(
-            "{}",
-            serde_json::to_string(
-                &json!({"mode": a[1], "state_digests": out["state_digests"], "sha256": out["sha256"], "wall_s": out["wall_s"]})
-            )?
-        );
-        return Ok(());
-    }
+    // [--drain-to DRAIN_END_S DRAIN_JSON] --resume MANIFEST STATE_IN END_S LAW RECEIPT [DIGEST_TIMES_CSV PRIOR_RECEIPT]
     let mut drain_to: Option<(f64, String)> = None;
     let mut pos_args = Vec::with_capacity(a.len());
     let mut idx = 0usize;
@@ -250,6 +175,98 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         idx += 1;
     }
     let a = pos_args;
+    if a.get(1).is_some_and(|x| x == "--save" || x == "--resume") {
+        let valid_len = (a[1] == "--save" && drain_to.is_none() && (a.len() == 7 || a.len() == 8))
+            || (a[1] == "--resume" && (a.len() == 7 || a.len() == 9));
+        if !valid_len {
+            return Err("usage: --save MANIFEST AT_S LAW STATE_OUT RECEIPT [DIGEST_TIMES_CSV] | [--drain-to DRAIN_END_S DRAIN_JSON] --resume MANIFEST STATE_IN END_S LAW RECEIPT [DIGEST_TIMES_CSV PRIOR_RECEIPT]".into());
+        }
+        let started = Instant::now();
+        if Path::new(&a[6]).exists() {
+            return Err("output exists".into());
+        }
+        let manifest_hash = digest(Path::new(&a[2]))?;
+        let input: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(&a[2])?))?;
+        let parse_csv = |s: &str| -> Result<Vec<f64>, Box<dyn std::error::Error>> {
+            if s.trim().is_empty() {
+                return Ok(Vec::new());
+            }
+            s.split(',')
+                .map(|x| x.trim().parse::<f64>().map_err(|e| -> Box<dyn std::error::Error> { e.into() }))
+                .collect()
+        };
+        let (mut out, drain_doc) = if a[1] == "--save" {
+            if Path::new(&a[5]).exists() {
+                return Err("state output exists".into());
+            }
+            let times = a.get(7).map(|s| parse_csv(s)).transpose()?.unwrap_or_default();
+            (
+                qim_save_state_with_digests(input, a[3].parse()?, &a[4], &a[5], &times)
+                    .map_err(|e| e.to_string())?,
+                None,
+            )
+        } else {
+            let times = a.get(7).map(|s| parse_csv(s)).transpose()?.unwrap_or_default();
+            let prior_digests: Option<Vec<serde_json::Value>> = if let Some(pp) = a.get(8) {
+                let pd: serde_json::Value = serde_json::from_reader(BufReader::new(File::open(pp)?))?;
+                Some(
+                    pd["state_digests"]
+                        .as_array()
+                        .ok_or("prior receipt missing state_digests")?
+                        .clone(),
+                )
+            } else {
+                None
+            };
+            qim_resume_state_with_digests_and_drain(
+                input,
+                &a[3],
+                a[4].parse()?,
+                &a[5],
+                &times,
+                prior_digests.as_deref(),
+                drain_to.as_ref().map(|(d, _)| *d),
+            )
+            .map_err(|e| e.to_string())?
+        };
+        let exe_sha = digest(&std::env::current_exe()?)?;
+        out["schema"] = json!("metroflow_qim_restart_receipt_v1");
+        out["mode"] = json!(a[1]);
+        out["manifest_sha256"] = json!(manifest_hash);
+        out["executable_sha256"] = json!(exe_sha);
+        out["peak_rss_bytes"] = json!(rss());
+        out["wall_s"] = json!(started.elapsed().as_secs_f64());
+        out["threads"] = json!(active_threads);
+        if !ablate_flags.is_empty() {
+            out["ablation_flags"] = json!(ablate_flags);
+        }
+        serde_json::to_writer_pretty(
+            OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&a[6])?,
+            &out,
+        )?;
+        if let (Some((_, d_out)), Some(mut d)) = (drain_to, drain_doc) {
+            d["manifest_sha256"] = json!(manifest_hash);
+            d["executable_sha256"] = json!(exe_sha);
+            d["receipt_sha256"] = json!(digest(Path::new(&a[6]))?);
+            serde_json::to_writer_pretty(
+                OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&d_out)?,
+                &d,
+            )?;
+        }
+        println!(
+            "{}",
+            serde_json::to_string(
+                &json!({"mode": a[1], "state_digests": out["state_digests"], "sha256": out["sha256"], "wall_s": out["wall_s"]})
+            )?
+        );
+        return Ok(());
+    }
     if !(4..=6).contains(&a.len()) {
         return Err(
             "usage: metroflow-qim-run [--threads N] [--drain-to DRAIN_END_S DRAIN_JSON] MANIFEST END_S RECEIPT [DIGEST_TIMES_CSV] [SPEC]".into(),

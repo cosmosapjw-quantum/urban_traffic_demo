@@ -3448,7 +3448,7 @@ mod v1_qim_engine;
 #[cfg(feature="native-cli")]
 pub use v1_qim_engine::{
     active_ablation_flags, active_qim_threads, configure_qim_threads, qim_resume_state,
-    qim_resume_state_with_digests, qim_save_state, qim_save_state_with_digests, qim_spec_binding,
+    qim_resume_state_with_digests, qim_resume_state_with_digests_and_drain, qim_save_state, qim_save_state_with_digests, qim_spec_binding,
     run_qim_native, run_qim_native_with_drain, run_qim_stream_checkpointed,
     run_qim_stream_native,
 };
