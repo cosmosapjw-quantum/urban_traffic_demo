@@ -1,0 +1,55 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B03",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "혼용차로 사실 이력과 허위 증명 대조",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "baseline_node": "B00@1"
+  },
+  "method": "Complete inventory of Q16 C07/C08/C09 causal artifacts, D02 7-case repro, D03 26702 trace, minima.rs, and p32 foundry control.",
+  "expected": "All discrepancies and Q16 baselines accurately separated from Q17 proof obligations.",
+  "observed": {
+    "d02_7_of_7_both_grids": true,
+    "d03_premature_hold_confirmed": true,
+    "q16_minima_exact": true,
+    "p32_synthetic_ok": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "inventory.tsv",
+      "bytes": 1063,
+      "sha256": "e26e488919c1211a1e33dc8a451ef74e2df0241b288c34d207cce9783eb22c6e",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "inventory"
+    },
+    {
+      "file": "before.tsv",
+      "bytes": 1392,
+      "sha256": "48caad371c02dd7b03896108ccbc2babc16426fe2a69f6dfb9e4c51e924b04e2",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "repro_matrix"
+    },
+    {
+      "file": "q16_minima.tsv",
+      "bytes": 289,
+      "sha256": "483525e8fea3b1601e4b2806398101ba7394891cbc9f174a221dd3fe09362447",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "minima_q16"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1843,
+      "sha256": "50bba03ae2548ccc44c1eee07ab0ef91e7a6eb941f43dd9f6e7ba670201e40d3",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

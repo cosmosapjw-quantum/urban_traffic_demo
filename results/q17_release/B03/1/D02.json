@@ -1,0 +1,47 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B03",
+  "attempt": 1,
+  "issue": "D02",
+  "scope": "허위 교착 증명 7종 양 격자 오승인 재현",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "q16_c08_coarse_sha": "52124de3369c21f01fd6e57de7b5b04abcd1131e28c1cccc08b814e6f33b9221",
+    "q16_c08_fine_sha": "b595adc39bce5be9a630eefbd288bae6c3cb8877113b99b48addd6a27fef6d40"
+  },
+  "method": "Replay metroflow-q16-causal verify/verify-trace on N01-N06, N09, N11 across both grids; inspect vehicle 26702 traces; run minima.rs and foundry.rs.",
+  "expected": "Reproduce D02 false accepts, D03 premature hold, Q16 table minima, executable gap, and sensitivity omission.",
+  "observed": {
+    "coarse_false_accepts": 7,
+    "fine_false_accepts": 7,
+    "n11_rejected_both": true
+  },
+  "verdict": "REPRODUCED",
+  "artifacts": [
+    {
+      "file": "inventory.tsv",
+      "bytes": 1063,
+      "sha256": "e26e488919c1211a1e33dc8a451ef74e2df0241b288c34d207cce9783eb22c6e",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "inventory"
+    },
+    {
+      "file": "before.tsv",
+      "bytes": 1392,
+      "sha256": "48caad371c02dd7b03896108ccbc2babc16426fe2a69f6dfb9e4c51e924b04e2",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "repro_matrix"
+    },
+    {
+      "file": "q16_minima.tsv",
+      "bytes": 289,
+      "sha256": "483525e8fea3b1601e4b2806398101ba7394891cbc9f174a221dd3fe09362447",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "minima_q16"
+    }
+  ]
+}
