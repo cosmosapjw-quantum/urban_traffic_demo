@@ -1,0 +1,16 @@
+{
+  "asset_count": 6,
+  "installed_sha256_parity_vs_v01": true,
+  "is_draft": false,
+  "is_prerelease": false,
+  "peeled_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+  "published_at": "2026-12-27T22:19:16Z",
+  "release_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/tag/v1.5.5",
+  "schema": "metroflow.q16.p02.release.v1",
+  "sha256sums_file_sha256": "b3a7752827acfb539ec04570e00ad73b24317504062c32721c28de554c01db49",
+  "tag": "v1.5.5",
+  "tag_object_sha": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7",
+  "tarball_sha256_parity_vs_v01": true,
+  "tree_sha": "74f35523589012d710d330162fad74089e04a408",
+  "unauthenticated_https_download_ok": true
+}

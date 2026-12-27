@@ -1,0 +1,46 @@
+{
+  "artifacts": [
+    {
+      "file": "release.json",
+      "producer_attempt": 1,
+      "sha256": "b3434c68282cde6f41f01544a8d0d7eb12ec4303013d22089d4e3ad3a1285d21",
+      "verifier_attempt": 1
+    },
+    {
+      "file": "assets.tsv",
+      "producer_attempt": 1,
+      "sha256": "4d01cade74e691170bd4e640541aa633802a796529a07c9d1264bc2d0149d006",
+      "verifier_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "v1.5.5 tag peels to merge commit, 27/27 + tarballs byte-exact vs V01, 6 assets published non-draft",
+  "inputs": {
+    "assets_tsv_sha256": "4d01cade74e691170bd4e640541aa633802a796529a07c9d1264bc2d0149d006",
+    "merge_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+    "p01_commit": "9177248bbc790cb5175f08cc1d0231d5be05631a",
+    "release_json_sha256": "b3434c68282cde6f41f01544a8d0d7eb12ec4303013d22089d4e3ad3a1285d21",
+    "sha256sums_file_sha256": "b3a7752827acfb539ec04570e00ad73b24317504062c32721c28de554c01db49",
+    "tag_object_sha": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7"
+  },
+  "issue": "A05",
+  "method": "cleanroom git archive v1.5.5 rebuild + draft inspect + publish + unauthenticated curl SHA256SUMS",
+  "node": "P02",
+  "observed": {
+    "asset_count": 6,
+    "installed_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+    "is_draft": false,
+    "is_prerelease": false,
+    "peeled_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+    "sha256sums_sha256": "b3a7752827acfb539ec04570e00ad73b24317504062c32721c28de554c01db49",
+    "tag_object_sha": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7"
+  },
+  "parents": "P01@2@2f32e7ecc2cf457e55ce94fdc6fdf2e3b24293b9b051f0bce4e34be150b8b0fe",
+  "schema": "metroflow.q16.p02.a05.v1",
+  "scope": "Verify official v1.5.5 annotated tag, byte-exact packages, and GitHub Release for A05",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "9177248bbc790cb5175f08cc1d0231d5be05631a"
+  },
+  "verdict": "PASS"
+}
