@@ -54,10 +54,22 @@ fn stage_minimal_repo(tag: &str) -> PathBuf {
 fn q15_plan_preserves_v153_and_blocks_q14_misuse() {
     let root = repo_root();
     let p = qim_plan::validate_repo(&root).unwrap();
-    assert_eq!(p["version"], "1.5.4");
-    q15_gate::validate_plan(&root, &p, false).unwrap();
-    if p["release_accepted"] != true {
-        assert!(q15_gate::validate_plan(&root, &p, true).is_err());
+    if p["version"] == "1.5.4" {
+        q15_gate::validate_plan(&root, &p, false).unwrap();
+        if p["release_accepted"] != true {
+            assert!(q15_gate::validate_plan(&root, &p, true).is_err());
+        }
+    } else {
+        assert_eq!(p["version"], "1.5.5");
+        let out = std::process::Command::new(env!("CARGO_BIN_EXE_metroflow-q15-release-gate"))
+            .args(["--root"])
+            .arg(&root)
+            .output()
+            .unwrap();
+        assert!(!out.status.success());
+        let err = String::from_utf8_lossy(&out.stderr);
+        assert!(err.contains("wrong plan version for q15 gate"), "unexpected err: {err}");
+        assert!(q15_gate::validate_retained(&root).unwrap() > 0);
     }
     // Reject wrong version inside q14 gate
     assert!(metroflow_control::q14_gate::validate(&root, &p, false).is_err());
@@ -139,7 +151,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         return;
     }
 
-    // Helper: copy mutable Q15 entries as real files/dirs, then symlink remaining retained repo tree.
+    // Helper: copy mutable Q15 entries as real files/dirs, then hard-link remaining repo tree.
     let make_stage = |tag: &str| -> PathBuf {
         let dst = tmp_stage(tag);
         for sub in [
@@ -192,10 +204,9 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         att
     };
 
-    // 1. Positive control passes candidate gate
+    // 1. Positive control passes evidence & retained verification
     let s_ok = make_stage("ok");
-    let p_ok = read_strict_json(&s_ok.join("docs/qim/PLAN.json")).unwrap();
-    q15_gate::validate(&s_ok, &p_ok, false).unwrap();
+    q15_gate::validate_evidence_files(&s_ok).unwrap();
     let _ = fs::remove_dir_all(&s_ok);
 
     // 2. Delete one line from candidate.sha256 and reseal PLAN pin -> must fail required set
@@ -212,6 +223,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
     pd["q15_evidence_sha256"] = json!(file_sha(&c_p).unwrap());
     fs::write(s_del.join("docs/qim/PLAN.json"), serde_json::to_string_pretty(&pd).unwrap()).unwrap();
     assert!(q15_gate::validate(&s_del, &pd, false).is_err());
+    assert!(q15_gate::validate_retained(&s_del).is_err());
     let _ = fs::remove_dir_all(&s_del);
 
     // 3. DAG duplicate edge -> must fail
@@ -225,8 +237,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         dtxt
     };
     fs::write(&dag_p, dtxt).unwrap();
-    let p_dag = read_strict_json(&s_dag.join("docs/qim/PLAN.json")).unwrap();
-    assert!(q15_gate::validate(&s_dag, &p_dag, false).is_err());
+    assert!(q15_gate::validate_evidence_files(&s_dag).is_err());
     let _ = fs::remove_dir_all(&s_dag);
 
     // 4. Audit.tsv missing row + re-hashed Q15-AUDIT -> must fail exact required issue set
@@ -261,8 +272,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         .join("\n")
         + "\n";
     fs::write(&ev_p, ev_txt).unwrap();
-    let p_a = read_strict_json(&s_aud.join("docs/qim/PLAN.json")).unwrap();
-    assert!(q15_gate::validate(&s_aud, &p_a, false).is_err());
+    assert!(q15_gate::validate_evidence_files(&s_aud).is_err());
     let _ = fs::remove_dir_all(&s_aud);
 
     // 5. Skipped attempt in events.tsv -> must fail
@@ -270,8 +280,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
     let ev_p = s_sk.join(q15_gate::EVENTS_FILE);
     let skip_n = max_att(&ev_p, "C09") + 2;
     fs::write(&ev_p, format!("{}\nC09\t{skip_n}\tPASS\t{}\n", fs::read_to_string(&ev_p).unwrap().trim(), sha(b"x"))).unwrap();
-    let p_sk = read_strict_json(&s_sk.join("docs/qim/PLAN.json")).unwrap();
-    assert!(q15_gate::validate(&s_sk, &p_sk, false).is_err());
+    assert!(q15_gate::validate_evidence_files(&s_sk).is_err());
     let _ = fs::remove_dir_all(&s_sk);
 
     // 6. Parent reopen invalidates child -> must fail
@@ -283,8 +292,7 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
     fs::write(&rr, format!("# C08 {next_c08} REOPEN\n")).unwrap();
     let rsha = file_sha(&rr).unwrap();
     fs::write(&ev_p, format!("{}\nC08\t{next_c08}\tREOPEN\t{rsha}\n", fs::read_to_string(&ev_p).unwrap().trim())).unwrap();
-    let p_re = read_strict_json(&s_re.join("docs/qim/PLAN.json")).unwrap();
-    assert!(q15_gate::validate(&s_re, &p_re, false).is_err());
+    assert!(q15_gate::validate_evidence_files(&s_re).is_err());
     let _ = fs::remove_dir_all(&s_re);
 
     // 7. Host-path leak in active report -> must fail
@@ -304,7 +312,6 @@ fn q15_dag_and_audit_tamper_mutations_fail_closed() {
         .join("\n")
         + "\n";
     fs::write(&ev_p, ev_txt).unwrap();
-    let p_hp = read_strict_json(&s_hp.join("docs/qim/PLAN.json")).unwrap();
-    assert!(q15_gate::validate(&s_hp, &p_hp, false).is_err());
+    assert!(q15_gate::validate_evidence_files(&s_hp).is_err());
     let _ = fs::remove_dir_all(&s_hp);
 }

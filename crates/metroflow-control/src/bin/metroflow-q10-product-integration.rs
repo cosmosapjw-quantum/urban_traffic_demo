@@ -42,6 +42,17 @@ fn checkpoints_96_csv() -> String {
         .join(",")
 }
 
+fn checkpoints_48_csv() -> String {
+    (1..=48)
+        .map(|k| (k * 900).to_string())
+        .collect::<Vec<_>>()
+        .join(",")
+}
+
+fn checkpoints_96_vec() -> Vec<f64> {
+    (1..=96).map(|k| (k * 900) as f64).collect()
+}
+
 fn run_cmd(
     bin: &Path,
     args: &[String],
@@ -762,13 +773,13 @@ fn main() -> Result<()> {
                 .collect::<Result<BTreeMap<_, _>>>()
         })?;
 
-    // Batch 2: combined_t8 (8 threads; reuses verified cache when present)
+    // Batch 2: combined_t8 (8 threads; full 96-frame parity against t1 and restart)
     let batch2_specs = vec![(
         "combined_t8",
         8usize,
         f_man.clone(),
         f_mm.clone(),
-        ck4.clone(),
+        ck96.clone(),
         spec_combined.clone(),
         false,
         false,
@@ -796,7 +807,9 @@ fn main() -> Result<()> {
                 .collect::<Result<BTreeMap<_, _>>>()
         })?;
 
-    // Combined 43,200s save + fresh-process resume to 86,400s
+    // Combined 43,200s save + fresh-process resume to 86,400s (all 96 timestamps merged)
+    let ck48 = checkpoints_48_csv();
+    let ck96_ts = checkpoints_96_vec();
     let rest_dir = work_dir.join("combined_restart_43200");
     fs::create_dir_all(&rest_dir).map_err(|e| e.to_string())?;
     let state_bin = rest_dir.join("state_43200.bin");
@@ -816,7 +829,7 @@ fn main() -> Result<()> {
         &spec_combined,
         1,
         86400.0,
-        &[86400.0],
+        &ck96_ts,
         &rst_out,
         Some(&resume_rec_p),
     )
@@ -837,6 +850,7 @@ fn main() -> Result<()> {
                 spec_combined.clone(),
                 pstr(&state_bin)?,
                 pstr(&save_rec_p)?,
+                ck48,
             ],
             &[],
             &["METROFLOW_QIM_EVENT_FAST"],
@@ -852,6 +866,8 @@ fn main() -> Result<()> {
                 "86400".into(),
                 spec_combined.clone(),
                 pstr(&resume_rec_p)?,
+                ck96.clone(),
+                pstr(&save_rec_p)?,
             ],
             &[],
             &["METROFLOW_QIM_EVENT_FAST"],
@@ -864,11 +880,11 @@ fn main() -> Result<()> {
             &spec_combined,
             1,
             86400.0,
-            &[86400.0],
+            &ck96_ts,
             &rst_out,
             Some(&resume_rec_p),
         )?;
-        eprintln!("C09 COMBINED SAVE/RESUME save={sw:.2}s resume={rw:.2}s OK");
+        eprintln!("C09 COMBINED SAVE/RESUME 96-frame save={sw:.2}s resume={rw:.2}s OK");
     }
     let save_rec = read_json(&save_rec_p)?;
     let resume_rec = read_json(&resume_rec_p)?;
@@ -891,6 +907,21 @@ fn main() -> Result<()> {
         .ok_or("save_rec.sha256")?
         .to_owned();
     let resume_sha_86400 = digest_at_time(&resume_rec, 86400.0)?;
+
+    // Q16 full 96-timestamp parity check across t1 == t8 == 43,200s restart.
+    for (label, d) in [("combined_t1", cmb_day), ("combined_t8", t8_day), ("combined_restart", &resume_rec)] {
+        let arr = d["state_digests"].as_array().ok_or("missing state_digests")?;
+        require(arr.len() == 96, &format!("{label} expected 96 state_digests, got {}", arr.len()))?;
+    }
+    for &t_s in &ck96_ts {
+        let s1 = digest_at_time(cmb_day, t_s)?;
+        let s8 = digest_at_time(t8_day, t_s)?;
+        let sr = digest_at_time(&resume_rec, t_s)?;
+        require(
+            s1 == s8 && s1 == sr,
+            &format!("96-frame parity mismatch at t={t_s}: t1={s1} t8={s8} restart={sr}"),
+        )?;
+    }
 
     require(
         cmb_sha_43200 == t8_sha_43200 && cmb_sha_86400 == t8_sha_86400,
@@ -1119,6 +1150,8 @@ fn main() -> Result<()> {
                     "t8_86400s_sha256": t8_sha_86400,
                     "t8_wall_s": t8_day["wall_s"],
                     "t8_peak_rss_bytes": t8_day["peak_rss_bytes"],
+                    "digest_count": 96,
+                    "all_96_digests_matched": true,
                     "bit_identical": true
                 },
                 "restart_43200s_parity": {
@@ -1128,6 +1161,8 @@ fn main() -> Result<()> {
                     "resume_simulation_s": resume_rec["timing_s"]["simulation"],
                     "resume_transit_row_metadata_verified": true,
                     "resume_transit_row_orig_cells": resume_rec["transit_row_orig_cells"],
+                    "digest_count": 96,
+                    "all_96_digests_matched": true,
                     "bit_identical": true
                 }
             }

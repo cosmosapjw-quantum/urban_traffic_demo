@@ -1,0 +1,18 @@
+# C09 1 PASS
+
+Q16-PARENTS C02@1@cb132a3808ac293041738921b0666be0e2a245bb6320988ad8bcf7709cda9f36,C05@1@4b0118a92566e915050248c66e798785f75c810a22381192c71432fb339642f4,C06@1@609883b81c9aec366f2f1466511928ffe0c95b8555cc0cfbfc945dbd065620c3,C08@1@fc678f4d708523d301ce35b9608871f95eca4e74585fa802694a6dc164199011
+Q16-AUDIT ea17ccc48855e08524ee94f97b7f110cbff1387e3f8b1ee28448e42465a30e2b
+
+- 선행 커밋: `a04982fcce9ff236cd6f6578a016f459850d721b` (`C08 1 PASS`, `22/30`).
+- 동결 stripped RC 패키지(`c09_pkgs`, 27항목, `rustc 1.100.1`, `Cargo.lock` `fb86f63e28c9d1f996b84b52447008f2e70ce760fc11e71cfe50c687a48a8813`, `RUSTFLAGS --remap-path-prefix`): `bin/metroflow-qim-run` `569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd`, `bin/metroflow` `465fcd3ad3e69e344231670b1065d7238f3cd4ede2407fcaa14cea976b7dea95`, `bin/metroflow-q16-release-gate` `3f2c34dd355295e99e2d6f4f8823e718fee184485a14456f40e9b9aa184aae6f`, `bin/metroflow-q16-perf` `fde5457a25f380afc99e1ec202061aa8543a5d0d9ad3eb599939e409cefa03be`, `bin/metroflow-q16-causal` `2458e7ae3c2f2628558eb0636f59fd0fbc171d2ed3877daf3d0c6de286e03c82`, `_metroflow_rust.so` `7a3b139a493f5fe0effcfec47820b45f8b1cdf248fa0030be43b9f69b9fb1f03`.
+- `C07`/`C08` 동결 RC 동치 검증(6/6 비트 일치, 기본 환경 관찰기/홀드 비활성):
+  - `coarse`: `mask=0` `27317f98858e9e833471423b220fc9ef1f3bae171f28df7b04c8e77d02330b16`(`on_road=11102`, `transit=4813`), `mask=34` `62fabfcc28eb1d8548c3d96fd3eafd3ae618def1435fa55cde52fbd1d6b7f953`(`on_road=6`, `transit=30020`), `mask=160` `629b5a4ebaf44610b3920b7fdd9b22a600a6775672d9bcbb6c6937d13a7fff0f`(`on_road=6`, `transit=30020`).
+  - `fine`: `mask=0` `215ac345d4aedaeefa41935da4e4cd52fc8e1e22fdefae7a5b3b2b582f101acb`(`on_road=11102`, `transit=4813`), `mask=34` `c1848c0f2030609471e0a4119e1190c27622e6fbae826c23407c129bd39a0267`(`on_road=6`, `transit=30020`), `mask=160` `f81ee8309dfa40956229c20eb02f82b49f5818e489b1e2ab81cd48b1e92e1dbd`(`on_road=6`, `transit=30020`).
+- 6개 통합 캠페인 전체 순수 Rust 드라이버 및 순수 Rust 근거 조립기(`mf-q16-asm`)로 수행:
+  1. `city_matrix.json`: `15/15 CFL`, 3도시(`river_weekday_s17`, `coastal_weekend_s41`, `valley_weekday_s7`) × 3회 독립 새 프로세스(`prlimit --as=8589934592`) + `28,800 s` 저장·재개 일치, 3격자 경로 `locked_end=0`, 형태 `50` 스윕 & `109x2=218` LOTO & 24h flagship 통과.
+  2. `service.tsv`: `mixed_closure`(`1.25 s`, `0.625 s`) `30,020/30,020`, `locked_end=0`, `on_road_end=6`, `cons_viol=0`, `fifo_viol=0`, `108,000 s` 배출 `0`, Q15 `C06/2` 대비 P95/최대 대기 악화 없음; `legacy_off` `locked_end=11,102` 교착 대조 재현.
+  3. `policy.tsv`: 10개 arm(`63,884/63,884`, `locked_end=0`), `1t vs 8t` 일치, `uncontrolled_q08_enroute_on` `enr_sw=30,929` 악화 재현, `candidate_upstream_on` `KEEP_OPT_IN_NOT_PROMOTED` 유지(`bus_detour`, `route_spillback=causal_upstream` 기본 비활성).
+  4. `integrated.json`: `prior_8` 8건 전체 `mm` 해시 재봉인, `default_product` 및 `combined_dyadic_causal_dedicated` 96프레임 일대일 대조 및 원시 셀 보존 위반 `0`, `combined_t1 == combined_t8 == combined_restart_43200` 96시각 전수 일치, LUTI `APPLIED`.
+  5. 라이브 재생: `120 s`(`ckpt=60`)·`26,400 s`(`ckpt=25,200`, `3,507 = 1,671 + 109 + 1,663 + 64`, `residual=0`) 직접·재개·적중·격리 일치, `TRIP-CSV` 적중 새 경로 바이트 일치, `HTML` `--city` 누락(`rc=2`)·동시요청(`rc=2`)·단독 `--render-html` 사전 거부 및 2단계 게시·적중 재사용 통과.
+- `q16_gate.rs`, `metroflow-q16-release-gate`, `q16_c09_release_gate`(debug 4/4, release 4/4), `q15_gate`(debug/release 3/3), `q14_gate`(10/10), `q13_gate`(2/2) 통과.
+- 산출물 SHA-256: `rc_inputs.json` `a511af457b5c017f741c088f44788ae9a8ca91d043f6ac34c956476d71ce4062`, `city_matrix.json` `25022b13cada1f59d0b2419b80775c5e17334f2a1d593ad9e0d0dc7d0b582b07`, `service.tsv` `c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db`, `policy.tsv` `2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc`, `integrated.json` `741bf9e1ae7005e8237041e27b9b8d46bdfc74fc4df035007f0c3f64a5b27f94`.
