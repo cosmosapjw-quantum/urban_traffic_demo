@@ -1,0 +1,61 @@
+{
+  "artifacts": [
+    {
+      "file": "rc_inputs.json",
+      "producer_attempt": 5,
+      "sha256": "f77b0f4dfb9fa249cfce498515533f9d7aec3ea190e2a688895d9727e7460245",
+      "verifier_attempt": 5
+    },
+    {
+      "file": "city_matrix.json",
+      "producer_attempt": 5,
+      "sha256": "04f35afc40070839bf69a74c06d4b40ffd7e8f783e7475470dc75ce32ae6279b",
+      "verifier_attempt": 5
+    },
+    {
+      "file": "service.tsv",
+      "producer_attempt": 1,
+      "sha256": "c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db",
+      "verifier_attempt": 5
+    },
+    {
+      "file": "policy.tsv",
+      "producer_attempt": 1,
+      "sha256": "2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc",
+      "verifier_attempt": 5
+    },
+    {
+      "file": "integrated.json",
+      "producer_attempt": 5,
+      "sha256": "e2a8b2edf86b36c16bbf839a34ba70f0af6b845df453ce9dfee8983e3793366b",
+      "verifier_attempt": 5
+    }
+  ],
+  "attempt": 5,
+  "expected": "All 9 issues, 3-city repeats, CFL, routing, morphology LOTO, service, policy, 96-frame parity, live replay PASS",
+  "inputs": {
+    "city_matrix_sha256": "04f35afc40070839bf69a74c06d4b40ffd7e8f783e7475470dc75ce32ae6279b",
+    "integrated_json_sha256": "e2a8b2edf86b36c16bbf839a34ba70f0af6b845df453ce9dfee8983e3793366b",
+    "policy_tsv_sha256": "2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc",
+    "rc_inputs_sha256": "f77b0f4dfb9fa249cfce498515533f9d7aec3ea190e2a688895d9727e7460245",
+    "service_tsv_sha256": "c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db"
+  },
+  "issue": "NODE",
+  "method": "Sequential pure-Rust campaign drivers executed with frozen stripped RC",
+  "node": "C09",
+  "observed": {
+    "cfl_pairs": 15,
+    "installed_entries": 27,
+    "mixed_closure_transit": 30020,
+    "policy_decision": "KEEP_OPT_IN_NOT_PROMOTED",
+    "rc_parity_6_of_6": true
+  },
+  "parents": "C02@1@cb132a3808ac293041738921b0666be0e2a245bb6320988ad8bcf7709cda9f36,C05@1@4b0118a92566e915050248c66e798785f75c810a22381192c71432fb339642f4,C06@1@609883b81c9aec366f2f1466511928ffe0c95b8555cc0cfbfc945dbd065620c3,C08@1@fc678f4d708523d301ce35b9608871f95eca4e74585fa802694a6dc164199011",
+  "schema": "metroflow.q16.c09.node.v1",
+  "scope": "C09 complete frozen-RC 6-campaign integration matrix and 27-entry candidate package",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "64d5e90af9c7d82bd15753bf9837bb323c9fff84"
+  },
+  "verdict": "PASS"
+}
