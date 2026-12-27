@@ -1,0 +1,46 @@
+{
+  "artifacts": [
+    {
+      "file": "merge.json",
+      "producer_attempt": 2,
+      "sha256": "935b9d14d37d2eacc575839218e468878095920048e7a775dfb984f6c2dd15ea",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "checks.tsv",
+      "producer_attempt": 2,
+      "sha256": "82efcabb6a25bd47d2140cfd73088ebd1fe7b71467668a2c20cb5b42323e429c",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "PR #46 CI 3/3 success, main CI 3/3 success, V03 tree == merge tree, no bypass",
+  "inputs": {
+    "checks_tsv_sha256": "82efcabb6a25bd47d2140cfd73088ebd1fe7b71467668a2c20cb5b42323e429c",
+    "main_ci_run_id": 52178038456,
+    "merge_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+    "merge_json_sha256": "935b9d14d37d2eacc575839218e468878095920048e7a775dfb984f6c2dd15ea",
+    "merge_tree": "74f35523589012d710d330162fad74089e04a408",
+    "pr_ci_run_id": 52176403501,
+    "v03_commit": "916d711fa36a6845c5c22e0dc700a4707fc05e5b"
+  },
+  "issue": "A03",
+  "method": "GitHub Actions API inspection + git rev-parse tree comparison + q16-release-gate --require-approved",
+  "node": "P01",
+  "observed": {
+    "bypass_used": false,
+    "main_ci_run_id": 52178038456,
+    "merge_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+    "pr_ci_run_id": 52176403501,
+    "pr_number": 46,
+    "tree_match": true
+  },
+  "parents": "V03@2@76bde4f9f46d7f42aa3ff823001995617f43db9da183b1b41f6686a2ef6cd5ae",
+  "schema": "metroflow.q16.p01.a03.v1",
+  "scope": "Verify PR #46 protected merge and main CI parity for A03",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "c5c0d05700439e42a7357c37483432f77e813c29"
+  },
+  "verdict": "PASS"
+}

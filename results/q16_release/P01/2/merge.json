@@ -1,0 +1,22 @@
+{
+  "bypass_used": false,
+  "force_push_used": false,
+  "main_ci_conclusion": "success",
+  "main_ci_run_id": 52178038456,
+  "main_ci_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52178038456",
+  "merge_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+  "merge_tree": "74f35523589012d710d330162fad74089e04a408",
+  "pr_ci_conclusion": "success",
+  "pr_ci_run_id": 52176403501,
+  "pr_ci_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52176403501",
+  "pr_number": 46,
+  "pr_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/pull/46",
+  "publication_branch": "research/metroflow-q16-publication-evidence",
+  "schema": "metroflow.q16.p01.merge.v1",
+  "source_branch": "research/metroflow-q16-v155",
+  "source_branch_deleted": false,
+  "target_branch": "main",
+  "tree_match": true,
+  "v03_commit": "916d711fa36a6845c5c22e0dc700a4707fc05e5b",
+  "v03_tree": "74f35523589012d710d330162fad74089e04a408"
+}
