@@ -1,0 +1,11 @@
+case	category	target	intended_reason	observed_rc	first_actual_reason	note
+M26	j01	unexplored_qmark_row	(empty)	1	UNSPECIFIED_EXPECT	empty expected_substr in Q16 V02/2/mutations.tsv
+M27	j01	injected_smaller_legal_sol_32	(empty)	1	UNSPECIFIED_EXPECT	empty expected_substr in Q16 V02/2/mutations.tsv
+M28	j01	omitted_tied_opt_160	(empty)	1	UNSPECIFIED_EXPECT	empty expected_substr in Q16 V02/2/mutations.tsv
+M29	j01	prefix_sha_mismatch	(empty)	1	UNSPECIFIED_EXPECT	empty expected_substr in Q16 V02/2/mutations.tsv
+M30	j01	min_sufficient_33_in_gate	(empty)	1	UNSPECIFIED_EXPECT	empty expected_substr in Q16 V02/2/mutations.tsv
+M32_2t	a07_cli	completed[0]=999_times_3600,7200	COMPLETED_GT_EXITED	2	vehicles.completed[0] 999 > ledger[0][1] exited 8	reaches true ledger check
+M32_3t	a07_cli	completed[0]=999_times_1800,3600,7200	COMPLETED_GT_EXITED	2	RESTART-TIME mismatch: observed 2 digest(s) vs 3	D08 reproduced: shadowed by earlier RESTART-TIME
+M33_2t	a07_cli	delete_last_stuck_census_times_3600,7200	CENSUS_MISSING	2	digest[1] missing stuck_census	reaches true census check
+M33_3t	a07_cli	delete_last_stuck_census_times_1800,3600,7200	CENSUS_MISSING	2	digest[1] missing stuck_census	checked per-digest before RESTART-TIME check
+pos_3t	control	valid_diamond9_times_1800,3600,7200	DIGEST_TIMES	2	RESTART-TIME mismatch: observed 2 digest(s) vs 3	time-order control

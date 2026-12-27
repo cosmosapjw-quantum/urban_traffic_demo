@@ -1,0 +1,34 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B01",
+  "attempt": 1,
+  "issue": "D01",
+  "scope": "발행 승인 허위 통과 재현",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "gate_binary_sha256": "81816160d24a6f575f1f4375e519b75b9ebe0c06c7ef8f34e531955a4a81423a",
+    "q16_post_commit": "3d895b500c0ee739732936fe2c372d1e5de26567"
+  },
+  "method": "Isolated clean archive copy of v1.5.5 POST; positive -> mutate V02/2/mutations.tsv (all 36 and single row) -> restore -> mutate C08/1/coarse_branches.tsv -> mutate approval.json installed_sha256.",
+  "expected": "Gate should reject FAIL mutations and mismatched approval payload.",
+  "observed": {
+    "pos_rc": 0,
+    "all_36_fail_rc": 0,
+    "one_fail_rc": 0,
+    "c08_nl_rc": 1,
+    "appr_installed_rc": 1,
+    "pos_restored_rc": 0
+  },
+  "verdict": "REPRODUCED",
+  "artifacts": [
+    {
+      "file": "gate_baseline.tsv",
+      "bytes": 762,
+      "sha256": "26088479b8d59bf760a3d353e9c78659b2e9443728ff30f8efcd9a9a7a8d2685",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "gate_matrix"
+    }
+  ]
+}

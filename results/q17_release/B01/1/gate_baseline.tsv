@@ -1,0 +1,7 @@
+case	mutation	expect	observed_rc	observed_status	note
+pos_control	v1.5.5_approved_copy	OK	0	APPROVED	positive baseline passes
+d01_all_36_fail	V02/2/mutations.tsv_all_36_PASS_to_FAIL	REJECT	0	APPROVED_FALSE_ACCEPT	D01 reproduced: gate never parses mutations.tsv
+d01_one_row_fail	V02/2/mutations.tsv_row1_PASS_to_FAIL	REJECT	0	APPROVED_FALSE_ACCEPT	D01 reproduced: single FAIL row ignored
+c08_trailing_newline	C08/1/coarse_branches.tsv_append_LF	REJECT	1	changed_Q16_evidence_SHA256	control: candidate.sha256 rejects byte tamper
+approval_installed_sha	approval.json_installed_sha256_zeroed	REJECT	1	PLAN_diverged_from_PLAN_1_5_4	fails on approval hash mismatch before installed check
+pos_restored	restored_v1.5.5_approved_copy	OK	0	APPROVED	restore control passes
