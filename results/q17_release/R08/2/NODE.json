@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R08",
+  "attempt": 2,
+  "issue": "NODE",
+  "scope": "R08 first-lawful-grant hold semantics (rev 2)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "R07@2@df78e696455811a897f21dcc6c772b1a232fc3b6d2b49710669c1c022b442422",
+  "inputs": [
+    "results/q17_release/R07/2/trap.md",
+    "crates/metroflow-rust/src/v1_qim_road.rs"
+  ],
+  "method": "Exact line-level engine alignment",
+  "expected": "No unearned share credit, intra-slab release_t, 40191.875s fine prefix, prefix expansion rule",
+  "observed": "Frozen in intervention.md and event_order.tsv; Lean expired theorem added",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "intervention.md",
+      "bytes": 3932,
+      "sha256": "7859b93be5af960cb07c1ac63038524f3a35029ef84e9224c52faef874e73ee4",
+      "producer_attempt": "R08/2",
+      "verifier_attempt": "R08/2",
+      "logical_type": "theory"
+    },
+    {
+      "file": "event_order.tsv",
+      "bytes": 630,
+      "sha256": "c9ad013688f2e1915e4c010859a83a5d3a72802ef3282423e26b70fea86e7e67",
+      "producer_attempt": "R08/2",
+      "verifier_attempt": "R08/2",
+      "logical_type": "schema"
+    }
+  ]
+}
