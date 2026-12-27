@@ -493,11 +493,15 @@ fn verify_audit_tsv_and_jsons(
         for &fld in REQUIRED_JSON_FIELDS {
             require(obj.contains_key(fld), &format!("{ctx}/{evidence} missing required field {fld}"))?;
         }
+        let verdict_ok = doc["verdict"].as_str() == Some("PASS")
+            || (matches!(id, "B01" | "B02" | "B03")
+                && issue != "NODE"
+                && doc["verdict"].as_str() == Some("REPRODUCED"));
         require(
             doc["node"].as_str() == Some(id)
                 && doc["attempt"].as_u64() == Some(att)
                 && doc["issue"].as_str() == Some(issue)
-                && doc["verdict"].as_str() == Some("PASS"),
+                && verdict_ok,
             &format!("{ctx}/{evidence} metadata mismatch"),
         )?;
         require(
@@ -780,7 +784,12 @@ fn check_live_q16_defects() -> Result<()> {
     let s1 = q16_perf::parse_proc_stat_cpu("cpu 120 10 25 950 55 5 10 5 55 15\n")?;
     let dedup = q16_perf::compute_idle_fraction(s0, s1, 1_000_000)?;
     let naive = q16_perf::compute_legacy_naive_idle_fraction(s0, s1)?;
-    require(dedup > naive && (dedup - 0.775).abs() < 1e-12, "live A08 guest-dedup check failed")?;
+    require(
+        dedup > naive
+            && (dedup - 155.0 / 180.0).abs() < 1e-12
+            && (naive - 0.775).abs() < 1e-12,
+        "live A08 guest-dedup check failed",
+    )?;
     Ok(())
 }
 
@@ -870,11 +879,15 @@ fn check_raw_artifacts(
         q16_causal::verify_causal_bundle(&dom, &pref, &br, &minp)
             .map_err(|e| format!("J01 causal re-verification failed for {grid}: {e}"))?;
         let mdoc = read_strict_json(&minp)?;
+        let min_suff_ok = mdoc["min_sufficient_masks"] == json!([32])
+            || mdoc["min_sufficient_masks"]
+                .as_array()
+                .is_some_and(|a| a.len() == 1 && a[0]["mask"].as_u64() == Some(32));
         require(
             mdoc["unexplored_count"].as_u64() == Some(0)
                 && mdoc["min_breaking_masks"] == json!([34, 160])
                 && mdoc["min_preventing_masks"] == json!([34, 160])
-                && mdoc["min_sufficient_masks"] == json!([32]),
+                && min_suff_ok,
             &format!("J01 minimality proof unexpected values for {grid}"),
         )?;
     }

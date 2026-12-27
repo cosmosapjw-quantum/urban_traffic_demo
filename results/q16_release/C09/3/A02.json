@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "file": "rc_inputs.json",
+      "producer_attempt": 3,
+      "sha256": "4dcf57e91b73a1c2d5079ea65d2112232a57c34f87737ccc5a8b903aa2e279c2",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "city_matrix.json",
+      "producer_attempt": 3,
+      "sha256": "183ba814bc845cce023778042b41d64270266d78ec3b4999a12086919c309d7d",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "service.tsv",
+      "producer_attempt": 1,
+      "sha256": "c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "policy.tsv",
+      "producer_attempt": 1,
+      "sha256": "2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "integrated.json",
+      "producer_attempt": 3,
+      "sha256": "fabcbc89beeddb5a7b17e5d1aebe34fe0b6e5a2783d96ab84d6a777ffcde3a48",
+      "verifier_attempt": 3
+    }
+  ],
+  "attempt": 3,
+  "expected": "Finite/UnboundedUpper/Unreachable/ArithFailure separated; no null emitted",
+  "inputs": {
+    "city_matrix_sha256": "183ba814bc845cce023778042b41d64270266d78ec3b4999a12086919c309d7d",
+    "integrated_json_sha256": "fabcbc89beeddb5a7b17e5d1aebe34fe0b6e5a2783d96ab84d6a777ffcde3a48",
+    "policy_tsv_sha256": "2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc",
+    "rc_inputs_sha256": "4dcf57e91b73a1c2d5079ea65d2112232a57c34f87737ccc5a8b903aa2e279c2",
+    "service_tsv_sha256": "c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db"
+  },
+  "issue": "A02",
+  "method": "Executed q16_c09_release_gate and frozen RC live check",
+  "node": "C09",
+  "observed": {
+    "rc_gate_sha256": "0d80e54cdaf95de64a36f05665f72297e35312aa2dbd7da76241af8f5403a48a"
+  },
+  "parents": "C02@1@cb132a3808ac293041738921b0666be0e2a245bb6320988ad8bcf7709cda9f36,C05@1@4b0118a92566e915050248c66e798785f75c810a22381192c71432fb339642f4,C06@1@609883b81c9aec366f2f1466511928ffe0c95b8555cc0cfbfc945dbd065620c3,C08@1@fc678f4d708523d301ce35b9608871f95eca4e74585fa802694a6dc164199011",
+  "schema": "metroflow.q16.c09.a02.v1",
+  "scope": "Verify TripRestart WireBound v3 with frozen C09 RC release gate and binary",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "0560175de4727f9f3c37353eb80181231b59e2b4"
+  },
+  "verdict": "PASS"
+}
