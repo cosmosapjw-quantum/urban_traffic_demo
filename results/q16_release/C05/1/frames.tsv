@@ -1,0 +1,12 @@
+case	surface	expected	observed	result
+folded_96_valid_control	debug+release	PASS_96	PASS_96	PASS
+duplicate_digest_97th_distinct_sha	debug+release	REJECT	Err_bijection	PASS
+duplicate_digest_97th_same_sha	debug+release	REJECT	Err_bijection	PASS
+raw_balance_0_0_2_folded_unchanged	debug+release	REJECT	Err_raw_conservation	PASS
+raw_fraction_0_0.5_1.5_folded_unchanged	debug+release	REJECT	Err_raw_non_integer	PASS
+non_monotonic_cumulative_across_frames	debug+release	REJECT	Err_raw_non_monotonic	PASS
+swapped_timestamps_10_11	debug+release	REJECT	Err_wrong_frame_time	PASS
+simultaneous_raw_disp_sha_forgery	debug+release	REJECT	Err_external_terminal_sha	PASS
+short_horizon_120s_zero_occ_bijection	debug+release	PASS_2	PASS_2	PASS
+q15_c07_frames_and_outputs_25_muts	debug+release	2/2_PASS	2/2_PASS	PASS
+q14_review_all_7	debug+release	7/7_PASS	7/7_PASS	PASS

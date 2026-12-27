@@ -17,6 +17,9 @@ fn base_pair(count: usize, legacy_95: bool, folded: bool) -> (Value, Value) {
         day["transit_row_parent_links"] = json!([1]);
         day["transit_row_orig_cells"] = json!(2);
     }
+    let mut ent1 = 0.0_f64;
+    let mut ex1 = 0.0_f64;
+    let mut prev_m1 = 0.0_f64;
     for i in 1..=count {
         let t = i as f64 * 900.0;
         let sha = format!("{i:064x}");
@@ -28,11 +31,17 @@ fn base_pair(count: usize, legacy_95: bool, folded: bool) -> (Value, Value) {
             (r, c, 2, 1, 2, 0)
         } else {
             let m1 = if i % 3 == 0 { 1.0 } else { 0.0 };
+            if m1 > prev_m1 {
+                ent1 += m1 - prev_m1;
+            } else if m1 < prev_m1 {
+                ex1 += prev_m1 - m1;
+            }
+            prev_m1 = m1;
             let rows_val = if use_delta && i > 2 {
                 // Always emit both links if changed, otherwise just link 1 when toggled
-                json!([[1, [m1, 0.0, 1.0, 0.0, 5.0]]])
+                json!([[1, [m1, 0.0, ent1, ex1, 5.0]]])
             } else {
-                json!([[2.0, 0.0, 2.0, 0.0, 6.0], [m1, 0.0, 1.0, 0.0, 5.0]])
+                json!([[2.0, 0.0, 2.0, 0.0, 6.0], [m1, 0.0, ent1, ex1, 5.0]])
             };
             let enc_rows = (if use_delta && i > 2 { "delta" } else { "dense" }, rows_val);
             sp["frames"].as_array_mut().unwrap().push(json!({
@@ -49,7 +58,7 @@ fn base_pair(count: usize, legacy_95: bool, folded: bool) -> (Value, Value) {
             day["state_digests"].as_array_mut().unwrap().push(json!({
                 "time_s": t,
                 "sha256": sha,
-                "cells": {"mass":[2.0, m1],"pending":[0.0,0.0],"entered":[2.0,1.0],"exited":[0.0,0.0],"speed":[6.0,5.0]}
+                "cells": {"mass":[2.0, m1],"pending":[0.0,0.0],"entered":[2.0,ent1],"exited":[0.0,ex1],"speed":[6.0,5.0]}
             }));
             continue;
         };

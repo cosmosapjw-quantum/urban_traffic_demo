@@ -576,39 +576,15 @@ pub fn validate_day_receipt(
     }))
 }
 
-fn validate_spatial_summary(spatial_path: &Path, until_s: f64, expected_sha: &str) -> Result<Value> {
-    let doc = read_json(spatial_path)?;
-    let frames = doc["frames"]
-        .as_array()
-        .filter(|a| !a.is_empty())
-        .ok_or("qim-spatial produced 0 frames")?;
-    let last = frames.last().unwrap();
-    let last_t = last["time_s"]
-        .as_f64()
-        .filter(|x| x.is_finite())
-        .ok_or("spatial last frame invalid time_s")?;
-    require((last_t - until_s).abs() <= 1e-6, "spatial last_time_s != --until")?;
-    let last_sha = last["state_sha256"]
-        .as_str()
-        .ok_or("spatial last frame missing state_sha256")?;
-    require(
-        is_hex64(last_sha) && last_sha == expected_sha,
-        "spatial last_state_sha256 != simulation terminal digest",
-    )?;
-    let unobserved = doc["unobserved_digest_times_s"]
-        .as_array()
-        .map(Vec::len)
-        .unwrap_or(0);
-    require(unobserved == 0, "spatial projection has unobserved digest times")?;
-    Ok(json!({
-        "frames": frames.len(),
-        "last_state_sha256": last_sha,
-        "last_time_s": last_t,
-        "model_identity": doc.get("model_identity").cloned().unwrap_or(Value::Null),
-        "total_atoms": last["total_atoms"],
-        "total_pending": last["total_pending"],
-        "unobserved_digest_times_s": doc.get("unobserved_digest_times_s").cloned().unwrap_or(json!([])),
-    }))
+fn validate_spatial_summary(
+    spatial_path: &Path,
+    day_path: &Path,
+    until_s: f64,
+    expected_sha: &str,
+) -> Result<Value> {
+    let sp = read_json(spatial_path)?;
+    let day = read_json(day_path)?;
+    crate::qim_frame_audit::audit_spatial_any_horizon(&sp, &day, until_s, expected_sha)
 }
 
 /// Independent required artifact set `R(req)` determined solely from request parameters.
@@ -1321,6 +1297,7 @@ pub fn verify_cache_entry_with_inputs(
     if required.contains("spatial.json") {
         let sp_sum = validate_spatial_summary(
             &entry_dir.join("spatial.json"),
+            &entry_dir.join("day.json"),
             until_s,
             recomputed_sim["last_state_sha256"].as_str().unwrap(),
         )?;
@@ -1339,10 +1316,16 @@ pub fn verify_cache_entry_with_inputs(
         summary["rust_trip_table"] = csv_sum;
     }
     if required.contains("view.html") {
-        let html_bytes = fs::metadata(entry_dir.join("view.html"))
-            .map_err(|e| e.to_string())?
+        let html_path = entry_dir.join("view.html");
+        let html_bytes = fs::metadata(&html_path)
+            .map_err(|e| format!("HTML cached view.html missing: {e}"))?
             .len();
         require(html_bytes > 0, "HTML cached view.html is empty")?;
+        audit_html_against_receipts(
+            &html_path,
+            &entry_dir.join("spatial.json"),
+            &entry_dir.join("temporal.json"),
+        )?;
     }
     Ok(Some((index, summary)))
 }
@@ -1644,6 +1627,42 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     // Handle seal-html second phase: audit & seal strictly from staging/pending-<key> -> entries/<key>.
     if let Some(html_in) = html_stage_in {
         require(render_html && city_p.is_some(), "--html-file requires --render-html and --city")?;
+        // Concurrent seal safety (`A03`): if another worker already published a verified entry
+        // while we waited on `flock`, verify & reuse it cleanly without overwriting `entries/`.
+        if entry_dir.exists() {
+            let (existing_idx, summary) = verify_cache_entry_with_inputs(
+                &entry_dir,
+                &cache_key,
+                &required,
+                until,
+                &digest_times,
+                Some((&manifest_p, &mm_p, &trip_cells_vec)),
+            )?
+            .ok_or("concurrent HTML entry vanished")?;
+            if pending_dir.exists() {
+                let _ = fs::remove_dir_all(&pending_dir);
+            }
+            materialize_side_outputs(
+                &entry_dir,
+                trip_table_out.as_deref(),
+                trip_causes_out.as_deref(),
+                move_trace_out.as_deref(),
+            )?;
+            let mut result = json!({
+                "artifacts": existing_idx["artifacts"],
+                "cache_files_written": 0,
+                "cache_key": cache_key,
+                "new_large_copies": 0,
+                "reused": true,
+                "summary": summary,
+            });
+            if let Some(od) = out_dir {
+                let ref_p = od.join("artifact_ref.json");
+                write_atomic_json(&ref_p, &result)?;
+                result["artifact_ref"] = json!(ref_p.to_string_lossy());
+            }
+            return Ok(result);
+        }
         require(pending_dir.is_dir(), "HTML seal staging directory missing")?;
         let mut index = read_json(&pending_dir.join("index.json"))?;
         require(
@@ -1744,6 +1763,16 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
             }
             return Ok(result);
         }
+    }
+
+    // Pre-flight `A03`: on a cache miss (or --isolated), direct CLI `--render-html` without
+    // `--pending-html` or `--html-file` cannot produce `view.html` and must NEVER publish an
+    // incomplete cache entry.
+    if render_html && !pending_html {
+        return Err(
+            "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)"
+                .into(),
+        );
     }
 
     if isolated && entry_dir.exists() {
@@ -1898,6 +1927,7 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         fs::write(&sp_path, &sp_out.stdout).map_err(|e| e.to_string())?;
         let sp_sum = validate_spatial_summary(
             &sp_path,
+            &day_path,
             until,
             sim_summary["last_state_sha256"].as_str().unwrap(),
         )?;

@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "bytes": 853,
+      "path": "results/q16_release/C05/1/frames.tsv",
+      "produced_attempt": 1,
+      "sha256": "9eed2f5da56de236830e3ebc54979ab69140aef04c745e6254991dde367bf5fb",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "duplicate_digest, raw_balance, raw_fraction, monotonicity, timestamp swap, and simultaneous raw+display SHA forgery all rejected; valid 96-frame and short-horizon zero-occ pass.",
+  "inputs": {
+    "b01_graph": "results/q16_release/B01/1/graph_baseline.tsv",
+    "r05_proj": "results/q16_release/R05/1/projection.md"
+  },
+  "issue": "A04",
+  "method": "Debug+release tests across q14_review (7/7), q15_c07_frames_and_outputs (2/2, base_pair cumulative step fix preserving all assertions), and q16_c05_frames_and_html (2/2), wired into qim_exec_replay validate_spatial_summary.",
+  "node": "C05",
+  "observed": "11/11 frame matrix checks passed in both debug and release.",
+  "parents": "C04@1@f9590156bc2520afb69cfe2718efb4fd37c287c5ffddddf1f467aa75e2603490",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A04 1-to-1 frame/digest bijection and pre-fold raw cell integer/conservation/monotonicity checks in audit_frames_strict and audit_spatial_any_horizon.",
+  "source": {
+    "c05_diff_sha256": "169b58c73f49120efc9bfdd6295a7226c0b58191f3608d2ae485a45351a07632",
+    "preceding_commit": "cbb8cb2e93a1884ac665a7fa57664cce7275158d",
+    "test_file": "crates/metroflow-control/tests/q16_c05_frames_and_html.rs",
+    "test_sha256": "af9c3128bab4c50d5ad7866f8955bfae14277171eec5d35e891cea9f2a68cf57"
+  },
+  "verdict": "PASS"
+}
