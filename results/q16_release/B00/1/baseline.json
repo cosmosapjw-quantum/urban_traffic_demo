@@ -1,0 +1,45 @@
+{
+  "existing_q16_prs_or_tags": false,
+  "git_objects": {
+    "origin_main": "0486d21fcf94148e279e7f0398934113624830c7",
+    "q15_events_tsv_sha256": "5c43a834331972383cce330b3ef500947b3914664a65add0ffe010f9a8308e11",
+    "q15_publication_commit": "7f12728c67dceff70a9e02f5eb1fd4a1dcfd9d2d",
+    "q15_v154_branch_commit": "636e57ee2fd3b073fd2fac9c0caf482126449a52",
+    "q16_plan_pin": "a695ca787f1525dbf525992cf0266f8f013131a2",
+    "v1_5_4_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+    "v1_5_4_tag_object": "19fe467adc19e0c7086094fd0fd80ac5d59f5669",
+    "v1_5_4_tree": "0b53bb3267e6c62f1f44d822876157fef2711e4a"
+  },
+  "mode": "fresh_q16_execution",
+  "preserved_file_count": 8,
+  "prior_worktrees_preserved": true,
+  "q15_c09_seals_summary": {
+    "mm_path_only_seals": 8,
+    "output_entries": 176,
+    "seal_files": 71
+  },
+  "repository": "cosmosapjw-quantum/urban_traffic_demo",
+  "schema": "metroflow.q16.b00.baseline.v1",
+  "v1_5_4_executables": {
+    "c09_unstripped_metroflow_qim_run_sha256": "c8696ba0d86bcf49db0bee471100b0d4851f403de5e7dab391845461d2000c0a",
+    "installed_sha256_count": 24,
+    "installed_stripped_metroflow_qim_run_sha256": "6e99f69a3d047340d6c6ae4075525a2f198b2b9ae6c92e4692b31e676a90cd95",
+    "installed_stripped_metroflow_sha256": "93a4fab61b68749ab1577a5e164a22c7cd2355d4d6f202b4f305b88889fe9c50",
+    "note": "C09 unstripped vs packaged stripped binary SHA-256 recorded distinctly; Q16 C09 will freeze packaged stripped RC binaries before campaigns."
+  },
+  "verified_pins": {
+    "crates/metroflow-control/tests/q13_budget.rs": "dc7f0a89ffab2c839c834a4d3e5a20d0f50b363e0e4ed6d25c78e45992bf38ac",
+    "crates/metroflow-control/tests/q14_review.rs": "347ed88029332b51960b5dae9e99a37f123b95ed109d67d2e9fe8368d267507f",
+    "docs/qim/PLAN.json": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+    "docs/qim/q16_release_20261227/fixtures/cities.rs": "1d716ab0c4d7ead632b8ee1d602bb849fdc0c639a03f2a67ff59d9d3d82f1270",
+    "docs/qim/q16_release_20261227/fixtures/extra.patch": "804f3a96e4692ff1c82f45f5978635aa36412d245f7226d9f7b92c3a7b7fac13",
+    "docs/qim/q16_release_20261227/fixtures/q15_seal.rs": "d0468b6405f3aaab39df8e06c52fd43869b0b9990d0eddc01105b18722195c5a",
+    "formal/metroflow_qim_theorems/MetroflowQim.lean": "011809b14097ad9791169b5eb0922c757f0d1742e6ec3f932ca4632231d9adb4",
+    "logical:q09_raw/connected/closure0.manifest.sparse.json": "844fa3b71d2347240312e8d1db6bd01b2ecbdb9548dfb082cbbcc68bd2928b4e",
+    "logical:q09_raw/connected/closure0.mm.json": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+    "logical:q09_raw/fine-standard/closure0.manifest.sparse.json": "918a0b0a79b10ad6be58c7b26b5259615fc2c314e44f5e39de30c0eadfc2b0bf",
+    "logical:q09_raw/fine-standard/closure0.mm.json": "ce2c4efe291cbff828fb8c2508511b04d8b7efe8377b1d07f1285905b83f7d01",
+    "logical:q15_external/run_c10_profile.py": "4e890f591d876953721b3200440dcf2e77f026928ff59780c022a4b0614c7119",
+    "results/q15_release/C05/2/transition.json": "f4a7d72dadd099d925f391e90740bb31fd48c3c9b4eaf5fa43bcffe042f4b370"
+  }
+}
