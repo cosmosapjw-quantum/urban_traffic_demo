@@ -1,0 +1,12 @@
+state	src_enter_active	entered	exit	verdict	code
+UnsupportedNaN	false	NaN	any	LEGAL	OK
+PendingNaN	true	NaN	NaN	LEGAL_IF_UNADMITTED	OK
+ObservedFinite	true	finite>=0	NaN_or_>=entered	LEGAL_IF_RAW_MATCH	OK
+NegativeEntered	any	<0	any	REJECT	ENTERED_NEGATIVE
+NonFiniteInf	any	±Inf/-0.0	any	REJECT	ENTERED_NEGATIVE
+MissingObserved	true	NaN	finite	REJECT	TRIP_EVENT_MISSING
+OrderBroken	any	>exit	finite	REJECT	TRIP_EVENT_ORDER
+RawValueDrift	true	!=raw_t	finite	REJECT	TRIP_EVENT_MISMATCH
+StaticMismatch	any	any	any	REJECT	LEG_MISMATCH
+RowCountMismatch	any	any	any	REJECT	TRIP_ROW_COUNT
+InputChanged	any	any	any	REJECT	INPUT_CHANGED
