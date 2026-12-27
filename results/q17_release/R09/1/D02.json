@@ -1,0 +1,43 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R09",
+  "attempt": 1,
+  "issue": "D02",
+  "scope": "최소성 증인 완전성 기준",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R08@1@f8401ff017caef81ff3942c5bf9f0cbec9859868ecfdc89d2364a4edbe97afbc,R02@1@ec460406b34ecd91877f68a2ae462e80448f3fe27317b3a2b9a4f7350996881f,R06@1@0dbfa5c24a8f6215a65b21922c0df4b4baf1fa072697448dca8a1860384df182",
+  "inputs": {
+    "r08": "R08@1",
+    "r02": "R02@1",
+    "r06": "R06@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "SOS DP h(S) duality and witness verification matching minima.rs.",
+  "expected": "Detects dropped inclusion-minimal solutions such as 130.",
+  "observed": {
+    "theorems": [
+      "r09_iff_hitting_set",
+      "r09_deletion_witness_unhit",
+      "r09_nonmonotone_breaking_and_sufficient"
+    ]
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "duality.md",
+      "bytes": 1671,
+      "sha256": "723a10e6f2b8e9cfdc4703e6a7b634fdf32d0e6f9f61bce1381b50fed00025b4",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "witnesses.tsv",
+      "bytes": 399,
+      "sha256": "2fc1011c0ae0e8b76c07b25cf362ea73aa92ad13ca79e8900530a9e97f86ffd6",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "witness_spec"
+    }
+  ]
+}
