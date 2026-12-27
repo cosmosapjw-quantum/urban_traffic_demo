@@ -1,0 +1,61 @@
+node	query	returned_k8
+B00	MetroFlow	0
+B00	reproducibility provenance	0
+B01	test oracle	8
+B01	false positive rejection	8
+B02	cache integrity	2
+B02	replica consistency	5
+B03	traffic gridlock	0
+B03	deadlock side exit	8
+R01	in-toto	0
+R01	supply chain verification	8
+R02	causal inference	8
+R02	counterfactual witness	8
+R03	traffic conservation	8
+R03	queue accounting	8
+R04	snapshot isolation	0
+R04	causal consistency	8
+R05	spatial projection	8
+R05	temporal alignment	8
+R06	benchmark design	8
+R06	measurement bias	8
+R07	Daganzo	0
+R07	spillback gridlock	0
+R08	Tampere	0
+R08	counterfactual interference	8
+R09	hypergraph transversal	2
+R09	minimal hitting set	8
+R10	falsification	0
+R10	test oracle	8
+C01	evidence verification	8
+C01	reason codes	6
+C02	counterfactual replay	8
+C02	missing evidence	8
+C03	queue conservation	8
+C03	vehicle accounting	4
+C04	deterministic replay	8
+C04	cache invalidation	1
+C05	frame validation	8
+C05	atomic publication	8
+C06	benchmark reproducibility	3
+C06	sampling bias	8
+C07	merge priority	6
+C07	first legal grant	8
+C08	minimal transversal	8
+C08	exhaustive enumeration	4
+C09	traffic model validation	8
+C09	reproducible build	8
+C10	performance regression	8
+C10	censoring	0
+V01	reproducible build	8
+V01	viewport	0
+V02	mutation testing	8
+V02	independent replication	8
+V03	approval evidence	8
+V03	rollback	0
+P01	provenance	0
+P01	source tree	8
+P02	artifact identity	8
+P02	release manifest	8
+P03	reproduction	0
+P03	archival restore	4
