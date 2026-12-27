@@ -1,0 +1,41 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R03",
+  "attempt": 1,
+  "issue": "D06",
+  "scope": "차량·원자·배율·순환 보존 정리",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B02@1@00e07881481cf1250717f338162128aba7e8fb6d55f75001c6cef66482ca79ba",
+  "inputs": {
+    "b02": "B02@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "Unit table from B02 r=1,2,64 runs, per-digest invariants, empty-road-first cycle check, and D06_N06 residual masking proof.",
+  "expected": "All D06_P01-P03 and D06_N01-N09 have exact mathematical checks.",
+  "observed": {
+    "theorems": [
+      "r03_per_cell_conservation_sum",
+      "r03_post_exit_residual_masks_decrement",
+      "r03_replica_bounds_exclude_0_and_65"
+    ]
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "units.md",
+      "bytes": 1172,
+      "sha256": "336a2a35ea97fc2bd01aef41bcf03752f1c5de776eb549f3ad0f917f5e7afbf0",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "units"
+    },
+    {
+      "file": "conservation.md",
+      "bytes": 1984,
+      "sha256": "aadc063a005098dede683308ce9f8418a86cf96aa6af5c999b827af1e554b235",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    }
+  ]
+}

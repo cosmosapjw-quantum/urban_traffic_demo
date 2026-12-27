@@ -1,0 +1,58 @@
+{
+  "node": "R03",
+  "attempt": 1,
+  "source_snapshot": {
+    "foundry_snapshot": "67860e86fde21e911e54e99fb970c58fc94b7b37d911ae22b26c241cdca1544d",
+    "ledger_head": "7e23dc5003e59ec73f6662741464cce4e463711726a191c891cd799c9e7a001b",
+    "ledger_revision": 276,
+    "project_id": "p32",
+    "science_run": "7244ff3e73333a4fc198850ac81a27c165890a6d1ffa1f8a0670cff84a8e755d",
+    "record_sha256": "40037202bf08a3bacc8dfb5bf61cf5f530dc781d7e90a423940a998b4296741b",
+    "transport_sha256": "9a2f1e6ae7728d497074f1f16390f3f12fe21ac647d4371cc3c86fd4d3d1a08f"
+  },
+  "freshness": {
+    "stale": false,
+    "science_health_stale": false,
+    "source_verified": true,
+    "release": "HOLD"
+  },
+  "scope": "metadata_and_bm25_literature_survey_only_not_product_proof",
+  "wiki_queries": [
+    {
+      "op": "wiki_search",
+      "query": "traffic conservation",
+      "mode": "bm25",
+      "count": 8
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "traffic conservation",
+      "mode": "bm25",
+      "count": 0
+    },
+    {
+      "op": "wiki_search",
+      "query": "queue accounting",
+      "mode": "bm25",
+      "count": 8
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "queue accounting",
+      "mode": "bm25",
+      "count": 0
+    }
+  ],
+  "source_ids": [
+    "p32",
+    "docs/qim/q17_release_20261228/LITERATURE_KO.md"
+  ],
+  "locator": "cosmo-lab:p32;cosmo-wiki:bm25_k8",
+  "claim": "Theory formulation for R03 grounded in primary literature and Q17 baselines.",
+  "counterclaim": "Secondary wiki notes and synthetic controls cannot substitute for formal proofs or real-city checks.",
+  "test_changed": "formalized_contract_and_counterexamples_R03",
+  "result": "metadata_matched=true;science_accepted=false",
+  "adoption": "literature_context_only",
+  "rein_generation": 1,
+  "sync_state": "PENDING_NO_WRITER"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R03",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "차량·원자·승객과 교착 조사의 보존식",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B02@1@00e07881481cf1250717f338162128aba7e8fb6d55f75001c6cef66482ca79ba",
+  "inputs": {
+    "b02": "B02@1"
+  },
+  "method": "Derive dimensional table and per-digest conservation rules.",
+  "expected": "No double-scaling, no residual hiding, empty-road check ordered first.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "units.md",
+      "bytes": 1172,
+      "sha256": "336a2a35ea97fc2bd01aef41bcf03752f1c5de776eb549f3ad0f917f5e7afbf0",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "units"
+    },
+    {
+      "file": "conservation.md",
+      "bytes": 1984,
+      "sha256": "aadc063a005098dede683308ce9f8418a86cf96aa6af5c999b827af1e554b235",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1840,
+      "sha256": "398aba96bc9090f1cffe5cc0de2ab3b4d49cdcc85c911dfbb9e8ee0065955f46",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}
