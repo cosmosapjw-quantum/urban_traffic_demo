@@ -1,0 +1,15 @@
+cli	priority	rule	error_code	cases
+verify-trace	1	snapshots_len_eq_0	TRACE_EMPTY	D02_N07,D02_N09
+verify-trace	2	boundary_ambiguous_eq_0	BOUNDARY_UNRESOLVED	D02_N08
+verify-trace	3	dropped_eq_0_and_final_snapshot_present	TRACE_END_MISSING	D02_N10
+verify-trace	4	all_12_ordered_edges_incl_113_589	RING_INCOMPLETE	D02_N12
+verify-trace	5	t_bits_exact_and_hole_mature_phase0_lt_merge_phase1	EVENT_ORDER	D02_N13
+verify	1	header_cols_3_5_7_and_decisions_nonempty	DECISIONS_MISSING	D02_N11
+verify	2	decision_vehicle_id_matches_factual_entry	DECISION_IDENTITY	D02_N01
+verify	3	release_gt_prefix	RELEASE_BEFORE_PREFIX	D02_N02
+verify	4	edge_keyed_12_blocked_heads_nonempty	HEADS_MISSING	D02_N03
+verify	5	fired_subset_of_selected	FIRED_NOT_SELECTED	D02_N04
+verify	6	not_Y0_PH0_and_not_Y1_prev1	PREDICATE_CONTRADICTION	D02_N05
+verify	7	state_40500_sha256_hex64	STATE_SHA_INVALID	D02_N06
+verify	8	prev1_requires_86400_108000_drain_else_missing_HOLD	DRAIN_EVIDENCE_MISSING	D02_N15
+verify	9	exact_minimal_and_tied_families	MINIMAL_FAMILY_INCOMPLETE	D02_N14
