@@ -86,13 +86,60 @@ pub struct TripQuery {
     pub t0: f64,
 }
 
+/// Tagged disjoint wire representation for `f64` cost bounds (`R02`, `A02`).
+/// Never emits JSON `null`; strictly separates finite IEEE-754 bits, unbounded upper,
+/// unreachable, and arithmetic failure states.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum WireBound {
+    Finite { bits: u64 },
+    UnboundedUpper,
+    Unreachable,
+    ArithFailure,
+}
+
+impl WireBound {
+    pub fn from_f64_bound(x: f64, is_unreachable: bool) -> Result<Self> {
+        if is_unreachable {
+            return Ok(WireBound::Unreachable);
+        }
+        if x.is_finite() {
+            require(x >= 0.0, "negative bound not allowed in WireBound")?;
+            let canon = if x == 0.0 { 0.0_f64 } else { x };
+            return Ok(WireBound::Finite {
+                bits: canon.to_bits(),
+            });
+        }
+        if x == f64::INFINITY {
+            return Ok(WireBound::UnboundedUpper);
+        }
+        Ok(WireBound::ArithFailure)
+    }
+
+    pub fn to_f64_nonneg(self, label: &str) -> Result<f64> {
+        match self {
+            WireBound::Finite { bits } => {
+                let x = f64::from_bits(bits);
+                require(
+                    x.is_finite() && x >= 0.0 && (x != 0.0 || bits == 0),
+                    &format!("{label}: non-canonical or invalid finite bits"),
+                )?;
+                Ok(x)
+            }
+            WireBound::UnboundedUpper => Ok(f64::INFINITY),
+            WireBound::Unreachable => Err(format!("{label}: unexpected Unreachable wire bound")),
+            WireBound::ArithFailure => Err(format!("{label}: ArithFailure wire bound")),
+        }
+    }
+}
+
 /// Restart one interrupted query from its original inputs. The search arena is
 /// thread-local and recycled. Its indices and bounds are never valid on disk.
-/// The caller binds the graph to the input manifest digest when saving/loading.
-/// All original query parameters and the interrupted snapshot are bound by
-/// `query_seal` (verified on both `Deserialize` and `restart`).
-#[derive(Clone, Debug, Serialize, Deserialize)]
-#[serde(try_from = "TripRestartRaw")]
+/// Serializes strictly under `metroflow.trip_restart.v3` with tagged `WireBound`
+/// fields (zero JSON `null` emission) and supports read-only compatibility for
+/// finite legacy `v2` tokens while rejecting ambiguous `null` fields.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(try_from = "serde_json::Value")]
 pub struct TripRestart {
     pub input_digest: String,
     graph_digest: String,
@@ -102,10 +149,43 @@ pub struct TripRestart {
     target: usize,
     offer_bits: u64,
     query_seal: String,
+    seal_version: u8,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TripSolveResultV3Wire {
+    trip_id: usize,
+    domain: PathDomain,
+    status: SolveStatus,
+    lower: WireBound,
+    upper: WireBound,
+    env_lower: WireBound,
+    frontier_min: WireBound,
+    incumbent_path: Vec<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    replay_cost: Option<WireBound>,
+    expansions: usize,
+    used_fifo_fast_path: bool,
+}
+
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct TripRestartV3Wire {
+    schema: String,
+    input_digest: String,
+    graph_digest: String,
+    previous_budget: SolveBudget,
+    interrupted: TripSolveResultV3Wire,
+    start: usize,
+    target: usize,
+    offer_bits: u64,
+    query_seal: String,
 }
 
 #[derive(Deserialize)]
-struct TripRestartRaw {
+#[serde(deny_unknown_fields)]
+struct TripRestartV2Raw {
     input_digest: String,
     graph_digest: String,
     previous_budget: SolveBudget,
@@ -116,8 +196,11 @@ struct TripRestartRaw {
     query_seal: String,
 }
 
+const TRIP_RESTART_V3_SCHEMA: &str = "metroflow.trip_restart.v3";
+
 impl TripRestart {
-    fn compute_seal(
+    fn compute_seal_v(
+        version: u8,
         input_digest: &str,
         graph_digest: &str,
         previous_budget: &SolveBudget,
@@ -127,7 +210,12 @@ impl TripRestart {
         offer_bits: u64,
     ) -> String {
         let mut h = Sha256::new();
-        h.update(b"metroflow.trip_restart.v2\0");
+        let tag: &[u8] = if version == 2 {
+            b"metroflow.trip_restart.v2\0"
+        } else {
+            b"metroflow.trip_restart.v3\0"
+        };
+        h.update(tag);
         h.update((input_digest.len() as u64).to_le_bytes());
         h.update(input_digest.as_bytes());
         h.update((graph_digest.len() as u64).to_le_bytes());
@@ -154,7 +242,8 @@ impl TripRestart {
     }
 
     fn verify_seal(&self) -> Result<()> {
-        let expected = Self::compute_seal(
+        let expected = Self::compute_seal_v(
+            self.seal_version,
             &self.input_digest,
             &self.graph_digest,
             &self.previous_budget,
@@ -174,6 +263,33 @@ impl TripRestart {
         )
     }
 
+    fn check_result_bounds_consistent(r: &TripSolveResult) -> Result<()> {
+        require(r.status.is_unresolved(), "TripRestart requires unresolved status")?;
+        if r.incumbent_path.is_empty() {
+            require(
+                r.upper_s == f64::INFINITY && r.replay_cost_s == f64::INFINITY,
+                "TripRestart state contradiction: empty incumbent_path requires UnboundedUpper",
+            )?;
+        } else {
+            require(
+                r.upper_s.is_finite()
+                    && r.upper_s >= 0.0
+                    && r.replay_cost_s.is_finite()
+                    && r.replay_cost_s.to_bits() == r.upper_s.to_bits(),
+                "TripRestart state contradiction: non-empty incumbent_path requires finite upper==replay_cost",
+            )?;
+        }
+        require(
+            r.lower_s.is_finite() && r.lower_s >= 0.0 && r.env_lower_s.is_finite() && r.env_lower_s >= 0.0,
+            "TripRestart requires finite nonnegative lower and env_lower",
+        )?;
+        require(
+            (r.frontier_min_s.is_finite() && r.frontier_min_s >= 0.0) || r.frontier_min_s == f64::INFINITY,
+            "TripRestart invalid frontier_min",
+        )?;
+        Ok(())
+    }
+
     pub fn capture(
         graph: &CertifiedTdspGraph,
         input_digest: String,
@@ -191,9 +307,11 @@ impl TripRestart {
                 && q.t0 >= 0.0,
             "invalid interrupted query",
         )?;
+        Self::check_result_bounds_consistent(&interrupted)?;
         let graph_digest = graph.graph_digest().to_owned();
-        let offer_bits = q.t0.to_bits();
-        let query_seal = Self::compute_seal(
+        let offer_bits = if q.t0 == 0.0 { 0.0_f64 } else { q.t0 }.to_bits();
+        let query_seal = Self::compute_seal_v(
+            3,
             &input_digest,
             &graph_digest,
             &previous_budget,
@@ -211,6 +329,7 @@ impl TripRestart {
             target: q.target,
             offer_bits,
             query_seal,
+            seal_version: 3,
         })
     }
 
@@ -238,9 +357,152 @@ impl TripRestart {
     }
 }
 
-impl TryFrom<TripRestartRaw> for TripRestart {
+impl Serialize for TripRestart {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {
+        let r = &self.interrupted;
+        Self::check_result_bounds_consistent(r).map_err(serde::ser::Error::custom)?;
+        let lower = WireBound::from_f64_bound(r.lower_s, false).map_err(serde::ser::Error::custom)?;
+        let upper = WireBound::from_f64_bound(r.upper_s, false).map_err(serde::ser::Error::custom)?;
+        let env_lower = WireBound::from_f64_bound(r.env_lower_s, false).map_err(serde::ser::Error::custom)?;
+        let frontier_min = WireBound::from_f64_bound(r.frontier_min_s, false).map_err(serde::ser::Error::custom)?;
+        if matches!(lower, WireBound::ArithFailure | WireBound::UnboundedUpper)
+            || matches!(env_lower, WireBound::ArithFailure | WireBound::UnboundedUpper)
+            || matches!(upper, WireBound::ArithFailure)
+            || matches!(frontier_min, WireBound::ArithFailure)
+        {
+            return Err(serde::ser::Error::custom("TripRestart cannot serialize invalid/ArithFailure bound"));
+        }
+        let replay_cost = if r.incumbent_path.is_empty() {
+            None
+        } else {
+            Some(WireBound::from_f64_bound(r.replay_cost_s, false).map_err(serde::ser::Error::custom)?)
+        };
+        let v3_seal = if self.seal_version == 3 {
+            self.query_seal.clone()
+        } else {
+            Self::compute_seal_v(
+                3,
+                &self.input_digest,
+                &self.graph_digest,
+                &self.previous_budget,
+                &self.interrupted,
+                self.start,
+                self.target,
+                self.offer_bits,
+            )
+        };
+        let wire = TripRestartV3Wire {
+            schema: TRIP_RESTART_V3_SCHEMA.to_owned(),
+            input_digest: self.input_digest.clone(),
+            graph_digest: self.graph_digest.clone(),
+            previous_budget: self.previous_budget,
+            interrupted: TripSolveResultV3Wire {
+                trip_id: r.trip_id,
+                domain: r.domain,
+                status: r.status,
+                lower,
+                upper,
+                env_lower,
+                frontier_min,
+                incumbent_path: r.incumbent_path.clone(),
+                replay_cost,
+                expansions: r.expansions,
+                used_fifo_fast_path: r.used_fifo_fast_path,
+            },
+            start: self.start,
+            target: self.target,
+            offer_bits: self.offer_bits,
+            query_seal: v3_seal,
+        };
+        wire.serialize(serializer)
+    }
+}
+
+impl TryFrom<serde_json::Value> for TripRestart {
     type Error = String;
-    fn try_from(raw: TripRestartRaw) -> Result<Self> {
+    fn try_from(val: serde_json::Value) -> Result<Self> {
+        let obj = val
+            .as_object()
+            .ok_or("TripRestart JSON must be an object")?;
+        if let Some(schema_val) = obj.get("schema") {
+            let schema = schema_val
+                .as_str()
+                .ok_or("TripRestart schema must be string")?;
+            require(
+                schema == TRIP_RESTART_V3_SCHEMA,
+                &format!("unsupported TripRestart schema: {schema}"),
+            )?;
+            if let Some(iw_obj) = obj.get("interrupted").and_then(|v| v.as_object()) {
+                for (k, v) in iw_obj {
+                    require(!v.is_null(), &format!("TripRestart v3 forbids null field: {k}"))?;
+                }
+            }
+            let wire: TripRestartV3Wire =
+                serde_json::from_value(val).map_err(|e| format!("TripRestart v3 parse: {e}"))?;
+            let iw = wire.interrupted;
+            require(
+                !matches!(iw.lower, WireBound::UnboundedUpper | WireBound::Unreachable | WireBound::ArithFailure),
+                "TripRestart v3 lower must be Finite",
+            )?;
+            require(
+                !matches!(iw.env_lower, WireBound::UnboundedUpper | WireBound::Unreachable | WireBound::ArithFailure),
+                "TripRestart v3 env_lower must be Finite",
+            )?;
+            let lower_s = iw.lower.to_f64_nonneg("lower")?;
+            let upper_s = iw.upper.to_f64_nonneg("upper")?;
+            let env_lower_s = iw.env_lower.to_f64_nonneg("env_lower")?;
+            let frontier_min_s = iw.frontier_min.to_f64_nonneg("frontier_min")?;
+            let replay_cost_s = match (iw.incumbent_path.is_empty(), iw.upper, iw.replay_cost) {
+                (true, WireBound::UnboundedUpper, None) => f64::INFINITY,
+                (false, WireBound::Finite { bits: ub }, Some(WireBound::Finite { bits: rb })) => {
+                    require(ub == rb, "TripRestart v3 contradiction: upper != replay_cost")?;
+                    f64::from_bits(rb)
+                }
+                _ => return Err("TripRestart v3 state contradiction between incumbent_path, upper, and replay_cost".into()),
+            };
+            let interrupted = TripSolveResult {
+                trip_id: iw.trip_id,
+                domain: iw.domain,
+                status: iw.status,
+                lower_s,
+                upper_s,
+                env_lower_s,
+                frontier_min_s,
+                incumbent_path: iw.incumbent_path,
+                replay_cost_s,
+                expansions: iw.expansions,
+                used_fifo_fast_path: iw.used_fifo_fast_path,
+            };
+            Self::check_result_bounds_consistent(&interrupted)?;
+            let tr = Self {
+                input_digest: wire.input_digest,
+                graph_digest: wire.graph_digest,
+                previous_budget: wire.previous_budget,
+                interrupted,
+                start: wire.start,
+                target: wire.target,
+                offer_bits: wire.offer_bits,
+                query_seal: wire.query_seal,
+                seal_version: 3,
+            };
+            tr.verify_seal()?;
+            return Ok(tr);
+        }
+
+        // Legacy v2 compatibility: strictly finite JSON numbers only (reject ambiguous null!).
+        let raw: TripRestartV2Raw = serde_json::from_value(val).map_err(|e| {
+            format!("TripRestart legacy v2 rejected (ambiguous null or malformed): {e}")
+        })?;
+        require(
+            !raw.interrupted.incumbent_path.is_empty()
+                && raw.interrupted.lower_s.is_finite()
+                && raw.interrupted.upper_s.is_finite()
+                && raw.interrupted.env_lower_s.is_finite()
+                && raw.interrupted.frontier_min_s.is_finite()
+                && raw.interrupted.replay_cost_s.is_finite(),
+            "TripRestart legacy v2 requires strictly finite bounds and non-empty incumbent_path",
+        )?;
+        Self::check_result_bounds_consistent(&raw.interrupted)?;
         let tr = Self {
             input_digest: raw.input_digest,
             graph_digest: raw.graph_digest,
@@ -250,6 +512,7 @@ impl TryFrom<TripRestartRaw> for TripRestart {
             target: raw.target,
             offer_bits: raw.offer_bits,
             query_seal: raw.query_seal,
+            seal_version: 2,
         };
         tr.verify_seal()?;
         Ok(tr)
@@ -417,19 +680,10 @@ pub struct CertifiedTdspGraph {
 
 impl CertifiedTdspGraph {
     pub fn from_expost(g: &ExPostGraph) -> Result<Self> {
+        g.validate()?;
         let n = g.n_cells;
-        require(n > 0, "empty graph")?;
-        require(n < u32::MAX as usize && g.car_free.len() == n && g.windows.len() == n
-            && g.succ.len() == n && g.bin_delays.len() == N_BINS, "invalid graph dimensions")?;
-        require(g.succ.iter().map(Vec::len).sum::<usize>() <= u32::MAX as usize
-            && g.succ.iter().flatten().all(|&v| (v as usize) < n), "invalid turn")?;
-        require(g.bin_delays.iter().flatten().all(|(&c, &d)|
-            (c as usize) < n && d.is_finite() && d >= 0.0), "invalid delay")?;
-        require(g.windows.iter().flatten().all(|&(a,b,k)|
-            a.is_finite() && b.is_finite() && a < b && k.is_finite()), "invalid window")?;
         let mut min_free_s = f64::INFINITY;
         for &f in &g.car_free {
-            require(f.is_finite() && f > 0.0, "all cells must have finite positive free time")?;
             min_free_s = min_free_s.min(f);
         }
 

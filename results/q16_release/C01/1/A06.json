@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    {
+      "bytes": 476,
+      "path": "results/q16_release/C01/1/graph_tests.tsv",
+      "produced_attempt": 1,
+      "sha256": "43b8f9b069f3d3aec34835bdc542c90ef2f9cd01df3a794c5b6951c3e042931a",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "14 structural/numeric mutations plus 4 query-bound errors return Err without panic in raw and compiled APIs; valid unsorted turns and Walk match.",
+  "inputs": {
+    "b01_baseline": "results/q16_release/B01/1/graph_baseline.tsv",
+    "r01_domain": "results/q16_release/R01/1/graph_domain.md"
+  },
+  "issue": "A06",
+  "method": "cargo test -p metroflow-control (debug+release) across q13_budget, q14_review, q15_c02_overflow, q16_c01_graph_domain.",
+  "node": "C01",
+  "observed": "debug and release passed 3/3 q16_c01_graph_domain, 7/7 q14_review, 6/6 q15_c02_overflow, 3/3 q13_budget.",
+  "parents": "R10@1@782f46e7460ad7cd1f7a6fda830be245a513ddf86506ba222517fce9d0d3566f",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A06 public ExPostGraph::replay_path domain validation eliminates missing_windows and missing_bins panics without rejecting valid unsorted turns or Walk paths.",
+  "source": {
+    "preceding_commit": "ef5a315bc7537af4a4c7f1d6285d4ceeca1b5b15",
+    "q10_theory_diff_sha256": "623ddd83f660081b06cf2d2dce8258d87eaa0317cda2b9787bb61cb0a87ba3b8",
+    "test_file": "crates/metroflow-control/tests/q16_c01_graph_domain.rs",
+    "test_sha256": "21afaf613be80340a01171d5a38ac0b5bdd9ebdac694c0ff0c7ecccd4cc66ed4"
+  },
+  "verdict": "PASS"
+}

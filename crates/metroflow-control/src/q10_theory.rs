@@ -256,6 +256,57 @@ impl ExPostGraph {
         })
     }
 
+    /// Validate the complete `ExPostGraph` domain contract (`R01`) before any indexing.
+    /// Guarantees zero-panic error propagation for directly constructed or mutated structs.
+    pub fn validate(&self) -> Result<()> {
+        let n = self.n_cells;
+        require(n > 0 && n < u32::MAX as usize, "invalid graph cell count")?;
+        require(
+            self.succ.len() == n
+                && self.car_free.len() == n
+                && self.windows.len() == n
+                && self.bin_delays.len() == N_BINS,
+            "invalid graph dimensions",
+        )?;
+        require(
+            self.v_car.is_finite() && self.v_car > 0.0,
+            "invalid v_car",
+        )?;
+        for &f in &self.car_free {
+            require(
+                f.is_finite() && f > 0.0,
+                "all cells must have finite positive free time",
+            )?;
+        }
+        let total_turns: usize = self
+            .succ
+            .iter()
+            .try_fold(0usize, |acc, row| acc.checked_add(row.len()))
+            .ok_or("turn count overflow")?;
+        require(total_turns <= u32::MAX as usize, "turn count exceeds u32")?;
+        for row in &self.succ {
+            require(
+                row.iter().all(|&v| (v as usize) < n),
+                "turn destination out of bounds",
+            )?;
+        }
+        for wrow in &self.windows {
+            require(
+                wrow.iter()
+                    .all(|&(a, b, k)| a.is_finite() && b.is_finite() && k.is_finite() && a < b),
+                "invalid closure window",
+            )?;
+        }
+        for bin in &self.bin_delays {
+            require(
+                bin.iter()
+                    .all(|(&c, &d)| (c as usize) < n && d.is_finite() && d >= 0.0),
+                "invalid delay entry",
+            )?;
+        }
+        Ok(())
+    }
+
     pub fn open_at(&self, c: usize, t: f64) -> f64 {
         closure_open_exact(&self.windows[c], t)
     }
@@ -289,7 +340,8 @@ impl ExPostGraph {
     }
 
     /// Replay a sequence of cells `[c_0, c_1, ..., c_k]` from `t0 = offer`, validating
-    /// start, target, allowed turns, and path-domain admissibility (`SimpleCell` vs `Walk`).
+    /// full graph domain, start, target, allowed turns, and path-domain admissibility
+    /// (`SimpleCell` vs `Walk`) before any slice indexing.
     pub fn replay_path(
         &self,
         path: &[usize],
@@ -298,12 +350,9 @@ impl ExPostGraph {
         t0: f64,
         domain: PathDomain,
     ) -> Result<f64> {
+        self.validate()?;
         require(!path.is_empty(), "empty path")?;
         require(t0.is_finite() && t0 >= 0.0, "invalid offer time")?;
-        require(
-            self.succ.len() == self.n_cells && self.car_free.len() == self.n_cells,
-            "invalid graph dimensions",
-        )?;
         require(start < self.n_cells && target < self.n_cells, "endpoint out of bounds")?;
         require(path.iter().all(|&c| c < self.n_cells), "cell out of bounds")?;
         require(path[0] == start, "path start mismatch")?;

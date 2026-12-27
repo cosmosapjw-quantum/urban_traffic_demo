@@ -1,0 +1,38 @@
+{
+  "artifacts": [
+    {
+      "bytes": 780,
+      "path": "results/q16_release/C02/1/restart_matrix.tsv",
+      "produced_attempt": 1,
+      "sha256": "636d1869f35ab6fe20d9e32217a45cf2f28d0e74f4039ab7f2fc1ab23382fae0",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 720,
+      "path": "results/q16_release/C02/1/tiny_paths.json",
+      "produced_attempt": 1,
+      "sha256": "19a63fbe0f8c4fd10254fe9dd6348e759a8b6c61de52af4a054a3c7b9fc30ee8",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Zero JSON null emission, child OS process restart matches RAM bit-for-bit at 1e308 via [0,2,1,3,4], all malformed/null/contradictory tokens rejected.",
+  "inputs": {
+    "b01_restart": "results/q16_release/B01/1/restart_baseline.json",
+    "r02_restart": "results/q16_release/R02/1/restart.md"
+  },
+  "issue": "A02",
+  "method": "Cross-process child executable file roundtrip plus finite v2 compat, brute-force simple-path enumeration, and 8 negative wire-format cases in debug and release.",
+  "node": "C02",
+  "observed": "debug and release passed 2/2 q16_c02_restart_wire, 3/3 q13_budget, 7/7 q14_review, 6/6 q15_c02_overflow.",
+  "parents": "C01@1@0876229b6c63f0033bd7d4d5aba5aba7d161a224eb3f178727173b3212fa0b0c",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A02 TripRestart v3 tagged WireBound eliminates JSON null failure on unbounded upper bounds while keeping finite legacy v2 read compat and rejecting ambiguous/contradictory tokens.",
+  "source": {
+    "preceding_commit": "ef5a315bc7537af4a4c7f1d6285d4ceeca1b5b15",
+    "q10_tdsp_diff_sha256": "fa8498156c2465112609e6e513d3da29e67614c4c6e61837bb5eee1966fcec53",
+    "test_file": "crates/metroflow-control/tests/q16_c02_restart_wire.rs",
+    "test_sha256": "48bd403c60f5c498fdfab5a1c5d747120b0fa8e31c9d370a027f0c0705c0f4da"
+  },
+  "verdict": "PASS"
+}

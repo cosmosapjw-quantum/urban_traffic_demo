@@ -1,0 +1,16 @@
+{
+  "debug": {
+    "compiled_ns_per_call": 24658,
+    "raw_ns_per_call": 78433,
+    "raw_over_compiled": 3.1808
+  },
+  "iters": 200,
+  "n_cells": 100,
+  "note": "ExPostGraph::replay_path validates full domain before indexing; CertifiedTdspGraph::from_expost validates once at construction.",
+  "release": {
+    "compiled_ns_per_call": 2871,
+    "raw_ns_per_call": 4513,
+    "raw_over_compiled": 1.5719
+  },
+  "schema": "metroflow.q16.c01.graph_cost.v1"
+}

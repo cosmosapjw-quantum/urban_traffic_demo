@@ -1,0 +1,11 @@
+case	profile	expected	observed	result
+unbounded_v3_ram_vs_child_process_disk	debug+release	Exact_1e308_path_0_2_1_3_4_no_null	Exact_1e308_bits_match_child_os_process	PASS
+finite_legacy_v2_read_compat_upgrade_v3	debug+release	Exact_8.0_upgraded_to_v3	Exact_8.0_schema_v3	PASS
+truncated_json_rejected	debug+release	Err	Err	PASS
+ambiguous_v2_null_rejected	debug+release	Err	Err	PASS
+explicit_v3_replay_cost_null_rejected	debug+release	Err	Err	PASS
+contradictory_v3_empty_path_finite_upper	debug+release	Err	Err	PASS
+contradictory_v3_nonempty_path_unbounded_upper	debug+release	Err	Err	PASS
+neg_zero_bits_and_unreachable_arith_failure_variants	debug+release	Err	Err	PASS
+domain_and_input_digest_tamper	debug+release	Err	Err	PASS
+unknown_schema_v99_rejected	debug+release	Err	Err	PASS

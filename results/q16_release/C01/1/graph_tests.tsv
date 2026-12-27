@@ -1,0 +1,6 @@
+case	profile	expected	observed	result
+valid_unsorted_turns_and_walk_match_compiled	debug+release	Ok(6.0),Walk_Ok,bad_dir_Err	matched	PASS
+invalid_graph_shapes_and_values_14_mutations	debug+release	Err_no_panic_both_raw_and_compiled	14/14_Err_no_panic	PASS
+empty_path_oob_start_neg_t0_nan_t0	debug+release	Err_no_panic	4/4_Err_no_panic	PASS
+q14_review_public_replay_and_bad_start	debug+release	7/7_PASS	7/7_PASS	PASS
+q15_c02_overflow_all_6	debug+release	6/6_PASS	6/6_PASS	PASS
