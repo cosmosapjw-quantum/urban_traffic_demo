@@ -1,0 +1,41 @@
+{
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "producer_attempt": 3,
+      "sha256": "b6bc5c97d663dbe8139f2bc33415e8ba45f0f22ea5df43e0523d5970e1fa2811",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "package_tree.tsv",
+      "producer_attempt": 3,
+      "sha256": "60e3d58fb17ac0950f736e998cfaec7d7e8413b763961229920dec5ba5b0b5b9",
+      "verifier_attempt": 3
+    }
+  ],
+  "attempt": 3,
+  "expected": "Q16.lean, v1_q16_causal.rs, q16_causal.rs, C07/C08 bound; frozen RC preserved",
+  "inputs": {
+    "candidate_entry_count": 199,
+    "candidate_sha256": "2893a547554e255400f13ac10b98e6870890e314d1e8a5f093d249d0a76738ff",
+    "package_tree_tsv_sha256": "60e3d58fb17ac0950f736e998cfaec7d7e8413b763961229920dec5ba5b0b5b9",
+    "plan_json_sha256": "c905b59a3a96320a342429ae932461b7bdd594f8048033ccb79ad80e0b1768db",
+    "prior_plan_sha256": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+    "profile_json_sha256": "b6bc5c97d663dbe8139f2bc33415e8ba45f0f22ea5df43e0523d5970e1fa2811"
+  },
+  "issue": "J01",
+  "method": "Non-circular pure-Rust sealing",
+  "node": "C10",
+  "observed": {
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "q16_causal_sha256": "1c79e3840308d74843883280d44e0f3556cb11f95a0e96b2b0d167e6c3d6c4d3"
+  },
+  "parents": "C09@5@49ec5b6ab8a7e023f72748ad8c95ae8d59508e1c2f9c7b297ac21ba44a1f3d72",
+  "schema": "metroflow.q16.c10.j01.v1",
+  "scope": "Freeze dual-grid C07/C08 J01 certificates and Lean Q16.lean inside candidate.sha256",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "69085ad7984a70e41bdea7f5b13ed695e8e1b369"
+  },
+  "verdict": "PASS"
+}
