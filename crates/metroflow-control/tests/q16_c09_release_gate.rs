@@ -216,9 +216,26 @@ fn q16_dag_audit_and_host_path_tamper_fail_closed() {
     q16_gate::validate(&s_ok, &p_ok, false).unwrap();
     let _ = fs::remove_dir_all(&s_ok);
 
-    // Duplicate JSON key in active C09/1/NODE.json
+    // Resolve active C09 PASS attempt from events.tsv (avoid hardcoded stale C09/1).
+    let active_c09_att = {
+        let ev = fs::read_to_string(root.join(q16_gate::EVENTS_FILE)).unwrap();
+        let mut cur = None;
+        for line in ev.lines() {
+            let cols: Vec<&str> = line.split('\t').collect();
+            if cols.len() == 4 && cols[0] == "C09" {
+                if cols[2] == "PASS" {
+                    cur = Some(cols[1].to_owned());
+                } else {
+                    cur = None;
+                }
+            }
+        }
+        cur.expect("active C09 PASS required in events.tsv")
+    };
+
+    // Duplicate JSON key in active C09 NODE.json
     let s_dup = make_stage("dupkey");
-    let np = s_dup.join("results/q16_release/C09/1/NODE.json");
+    let np = s_dup.join(format!("results/q16_release/C09/{active_c09_att}/NODE.json"));
     let ntxt = fs::read_to_string(&np).unwrap();
     let mutated = ntxt.replacen("\"verdict\": \"PASS\"", "\"verdict\": \"PASS\", \"verdict\": \"PASS\"", 1);
     assert_ne!(ntxt, mutated);
@@ -227,9 +244,9 @@ fn q16_dag_audit_and_host_path_tamper_fail_closed() {
     assert!(q16_gate::validate(&s_dup, &p_d, false).is_err());
     let _ = fs::remove_dir_all(&s_dup);
 
-    // Host path leak (/media/)
+    // Host path leak (/media/) in active C09 attempt directory
     let s_hp = make_stage("hp");
-    let hp_file = s_hp.join("results/q16_release/C09/1/note.txt");
+    let hp_file = s_hp.join(format!("results/q16_release/C09/{active_c09_att}/note.txt"));
     fs::write(&hp_file, format!("leak {}disk/x\n", concat!("/", "media/"))).unwrap();
     let p_hp = read_strict_json(&s_hp.join("docs/qim/PLAN.json")).unwrap();
     assert!(q16_gate::validate(&s_hp, &p_hp, false).is_err());

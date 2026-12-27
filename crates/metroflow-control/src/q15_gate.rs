@@ -1098,6 +1098,7 @@ pub const SUPERSEDED_Q15_SOURCES: &[&str] = &[
     "crates/metroflow-control/tests/q08_convergence_dag.rs",
     "crates/metroflow-control/tests/q15_c03_restart_ledger.rs",
     "crates/metroflow-control/tests/q15_c07_frames_and_outputs.rs",
+    "crates/metroflow-control/tests/q15_c09_reuse_falsify.rs",
     "crates/metroflow-control/tests/q15_gate.rs",
     "crates/metroflow-rust/src/bin/metroflow-qim-run.rs",
     "crates/metroflow-rust/src/lib.rs",
