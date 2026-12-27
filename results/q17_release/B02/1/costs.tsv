@@ -1,0 +1,8 @@
+workload	count	note	horizon_s	discarded
+city120	1	fresh_and_tamper_hits	120	0
+q09_26400	1	30297_csv_rows_3507_offered	26400	0
+diamond9_mid_r1	1	offered_6_on_road_5_mass_5	300	0
+diamond9_mid_r2	1	offered_9_on_road_8_mass_8_cars_scaled_bus_fixed_2	300	0
+diamond9_mid_r64	1	offered_230_on_road_229_mass_229_cars_scaled_bus_fixed_2	300	0
+q16_c10_coarse	7	7_accepted_0_discarded	86400	0
+q16_c10_fine	9	7_accepted_2_discarded	86400	2

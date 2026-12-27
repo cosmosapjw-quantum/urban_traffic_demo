@@ -1,0 +1,43 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B02",
+  "attempt": 1,
+  "issue": "D05",
+  "scope": "캐시·이동표 재봉인 반례 재현",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "baseline_bin": "v1.5.5_c09_rc_install"
+  },
+  "method": "Run isolated v1.5.5 CLI against city120, Q09 26400s, diamond9 (incl. r=1,2,64), and Q16 C10 summaries.",
+  "expected": "v1.5.5 exhibits documented false acceptances / missing validations.",
+  "observed": {
+    "trip_rows": 30297,
+    "veh45_orig_entered": 25922.51546111904,
+    "neg_entered_rc": 0,
+    "neg_entered_reused": true,
+    "bad_leg_rc": 0,
+    "bad_leg_reused": true,
+    "nan_entered_rc": 0,
+    "nan_entered_reused": true
+  },
+  "verdict": "REPRODUCED",
+  "artifacts": [
+    {
+      "file": "fixtures.tsv",
+      "bytes": 865,
+      "sha256": "2a0a7c0c3549e5ff8a7fa5593bc585d70618cceb224d8c0b29717ef1a1513375",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "fixtures"
+    },
+    {
+      "file": "actual.tsv",
+      "bytes": 1828,
+      "sha256": "8e3a313a32d93395d9264a402d3d7cad5827f78e693c45906a41c5510d16cc72",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "actual_outcomes"
+    }
+  ]
+}
