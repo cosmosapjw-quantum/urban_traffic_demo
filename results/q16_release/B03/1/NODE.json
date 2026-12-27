@@ -1,0 +1,35 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2357,
+      "path": "results/q16_release/B03/1/traffic_baseline.json",
+      "produced_attempt": 1,
+      "sha256": "53ce6407c59c541f8bf4e5daf481c83b0146128a2e11e558f9345ea87247ef20",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 3512,
+      "path": "results/q16_release/B03/1/missing_edges.tsv",
+      "produced_attempt": 1,
+      "sha256": "41daf8f7896ce2659f3751c771961d2d82cf571832136f49d77efbf00959879a",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Both grids mapped with control digests, cycle order, key vehicles, and missing edges.",
+  "inputs": {
+    "q15_transition_sha256": "f4a7d72dadd099d925f391e90740bb31fd48c3c9b4eaf5fa43bcffe042f4b370"
+  },
+  "issue": "NODE",
+  "method": "Static cross-check of Q15 C05/2 and C06/2 records.",
+  "node": "B03",
+  "observed": "All baseline controls and observation gaps recorded in traffic_baseline.json and missing_edges.tsv.",
+  "parents": "B00@1@d3347b4bc685b25ba0d1a048c18c086dc3b5b814ff2c6ad7982941a74d2301c5",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Complete B03 mixed-closure baseline and observation gap inventory (not a causal proof).",
+  "source": {
+    "base_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+    "plan_pin": "a695ca787f1525dbf525992cf0266f8f013131a2"
+  },
+  "verdict": "PASS"
+}

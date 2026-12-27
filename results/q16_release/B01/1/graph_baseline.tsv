@@ -1,0 +1,17 @@
+suite	profile	test	expected	observed	location_or_detail
+q14_review	debug	all_7_controls	PASS_7	PASS_7	0_failed_rc=0
+q14_review	release	all_7_controls	PASS_7	PASS_7	0_failed_rc=0
+q15_extra	debug	existing_7_controls	PASS_7	PASS_7	rc=101_overall
+q15_extra	release	existing_7_controls	PASS_7	PASS_7	rc=101_overall
+q15_extra	debug	missing_windows	ERR_NO_PANIC	PANIC	q10_theory.rs:260:41_compiled_rejects=true
+q15_extra	release	missing_windows	ERR_NO_PANIC	PANIC	q10_theory.rs:260:41_compiled_rejects=true
+q15_extra	debug	missing_bins	ERR_NO_PANIC	PANIC	q10_theory.rs:269:24_compiled_rejects=true
+q15_extra	release	missing_bins	ERR_NO_PANIC	PANIC	q10_theory.rs:269:24_compiled_rejects=true
+q15_extra	debug	unbounded_restart	JSON_ROUNDTRIP_OK	ERR_NULL_F64	ram=Exact_1e308_wire_null_col_309
+q15_extra	release	unbounded_restart	JSON_ROUNDTRIP_OK	ERR_NULL_F64	ram=Exact_1e308_wire_null_col_309
+q15_extra	debug	duplicate_digest	REJECT	ACCEPTED_RC0	cross_ref_B02_A04
+q15_extra	release	duplicate_digest	REJECT	ACCEPTED_RC0	cross_ref_B02_A04
+q15_extra	debug	raw_balance	REJECT	ACCEPTED_RC0	cross_ref_B02_A04
+q15_extra	release	raw_balance	REJECT	ACCEPTED_RC0	cross_ref_B02_A04
+q15_extra	debug	raw_fraction	REJECT	ACCEPTED_RC0	cross_ref_B02_A04
+q15_extra	release	raw_fraction	REJECT	ACCEPTED_RC0	cross_ref_B02_A04
