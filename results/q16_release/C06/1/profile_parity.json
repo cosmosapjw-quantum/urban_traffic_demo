@@ -1,0 +1,25 @@
+{
+  "historical_reconciliation": {
+    "conclusion": "Exact parity with legacy 10-col total when guest+guest_nice==0 (this bare-metal host); guest double-count bias (+0.086111 on synthetic fixture) eliminated in Rust q16_perf.",
+    "executed_in_q16": false,
+    "host_guest_ticks": 0,
+    "source_script_logical_id": "logical:q15_external/run_c10_profile.py",
+    "source_script_sha256": "4e890f591d876953721b3200440dcf2e77f026928ff59780c022a4b0614c7119"
+  },
+  "schema": "metroflow.q16.c06.profile_parity.v1",
+  "selftest_pythonless": {
+    "dedup_idle": 0.8611111111111112,
+    "guest_double_count_bias": 0.08611111111111114,
+    "host_proc_stat_guest_total": 0,
+    "host_proc_stat_total": 201620228,
+    "naive_10col_idle": 0.775,
+    "python_used": false,
+    "schema": "metroflow.q16.perf_selftest.v1"
+  },
+  "thresholds": {
+    "pre_quiet_min_idle": 0.77,
+    "rss_bytes_lt": 4294967296,
+    "sample_min_idle": 0.75,
+    "wall_s_lt": 600.0
+  }
+}

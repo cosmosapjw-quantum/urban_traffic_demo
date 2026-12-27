@@ -1,0 +1,45 @@
+{
+  "artifacts": [
+    {
+      "bytes": 805,
+      "path": "results/q16_release/C06/1/profile_inputs.tsv",
+      "produced_attempt": 1,
+      "sha256": "8e8887abbfcfe4d23e13fdeadb6a72498298fa98ad1d588d0b2a3dbde6ad037c",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 954,
+      "path": "results/q16_release/C06/1/profile_parity.json",
+      "produced_attempt": 1,
+      "sha256": "9d46452bb42f5864098e6b363a841999f6a30a84b1c3ff3374704dde1fd05b03",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 907,
+      "path": "results/q16_release/C06/1/python_boundary.tsv",
+      "produced_attempt": 1,
+      "sha256": "3b350f1dfe479eaa4004fb72359a4d8f5d23dfadeaf296120751e6b44a609e35",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Zero Python dependency, guest double-count eliminated, strict boundary/rollback/denom/parity rejections, exact host guest==0 historical parity.",
+  "inputs": {
+    "b02_timing_inventory": "results/q16_release/B02/1/timing_inventory.json",
+    "r06_measurement": "results/q16_release/R06/1/measurement.md"
+  },
+  "issue": "A08",
+  "method": "Debug+release q16_c06_rust_profiler tests plus env -i PATH=/nonexistent-no-python metroflow-q16-perf selftest and static scan of Q16 Rust backend files.",
+  "node": "C06",
+  "observed": "11/11 profile_inputs cases PASS; zero Python subprocesses in Q16 backend; host /proc/stat guest_total=0.",
+  "parents": "R10@1@782f46e7460ad7cd1f7a6fda830be245a513ddf86506ba222517fce9d0d3566f",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A08 migration of profiling, CPU idle accounting (guest-deduplicated), quiet gate, ABBAAB+6P scheduler, sample discard/accept judgement, medians, ratios, and state parity into pure Rust.",
+  "source": {
+    "c06_diff_sha256": "8297c703fd774fde3f41e8c5f8472ea6545cc483f68eb8090e5a7c09b95df7db",
+    "preceding_commit": "b6babcf4f72fe43508151954648272f162d542b2",
+    "test_file": "crates/metroflow-control/tests/q16_c06_rust_profiler.rs",
+    "test_sha256": "e658efaf923bf5c3072b6c00401d1985908024e550bf94ccd8325ef58a13c25c"
+  },
+  "verdict": "PASS"
+}

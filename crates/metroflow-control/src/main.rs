@@ -477,6 +477,10 @@ fn run() -> Result<u8> {
             print(&metroflow_control::qim_exec_replay::qim_exec_replay_command(&dir, &a[1..])?)?;
             Ok(0)
         }
+        Some("qim-profile") => {
+            print(&metroflow_control::q16_perf::cli_main(&a[1..])?)?;
+            Ok(0)
+        }
         Some("q15") => {
             let mut root = PathBuf::from(".");
             let mut require_approved = false;

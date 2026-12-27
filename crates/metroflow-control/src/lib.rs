@@ -157,3 +157,4 @@ pub mod q14_gate;
 pub mod q15_gate;
 pub mod qim_exec_replay;
 pub mod qim_frame_audit;
+pub mod q16_perf;

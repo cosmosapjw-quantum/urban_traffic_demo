@@ -1,0 +1,10 @@
+component	role	invokes_python_calc	run_c10_profile_exec	status
+crates/metroflow-control/src/q16_perf.rs	profiler_scheduler_judge	false	false	PASS
+crates/metroflow-control/src/bin/metroflow-q16-perf.rs	standalone_rust_cli	false	false	PASS
+crates/metroflow-control/src/main.rs:qim-profile	control_cli_dispatch	false	false	PASS
+crates/metroflow-control/src/qim_exec_replay.rs	ledger_cache_html_verifier	false	false	PASS
+crates/metroflow-control/src/qim_frame_audit.rs	frame_bijection_auditor	false	false	PASS
+crates/metroflow-control/src/bin/metroflow-{package-synth,q09-production-audit,release-audit}.rs	legacy_packaging_or_frontend_test_only	false	false	FRONTEND_TEST_ONLY
+tools/metroflow_exec.py	frontend_io_wrapper_and_html_bridge	false	false	PASS
+frontend/src/metroflow_frontend/*.py	display_html_only	false	false	PASS
+logical:q15_external/run_c10_profile.py	retired_never_executed	retired	false	RETIRED
