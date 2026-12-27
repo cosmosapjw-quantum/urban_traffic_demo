@@ -1,0 +1,47 @@
+{
+  "artifacts": [
+    {
+      "file": "reinstall.json",
+      "producer_attempt": 1,
+      "sha256": "6b709ed2b780f12be9473e3986c05791d42820f7cfed5e5f0720737d1e284af5",
+      "verifier_attempt": 1
+    },
+    {
+      "file": "restore.json",
+      "producer_attempt": 1,
+      "sha256": "d12e1547e09679c372c95a263c0495dd7cf4c0ebe32741ab8f5437e64b10e431",
+      "verifier_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Unauthenticated v1.5.5 assets + tag source verify cleanly with zero errors",
+  "inputs": {
+    "merge_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+    "p02_commit": "b749508da00f9202162b757f6339f5e064fdfbd1",
+    "reinstall_json_sha256": "6b709ed2b780f12be9473e3986c05791d42820f7cfed5e5f0720737d1e284af5",
+    "restore_json_sha256": "d12e1547e09679c372c95a263c0495dd7cf4c0ebe32741ab8f5437e64b10e431",
+    "sha256sums_file_sha256": "b3a7752827acfb539ec04570e00ad73b24317504062c32721c28de554c01db49",
+    "tag_object_sha": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7"
+  },
+  "issue": "A07",
+  "method": "Empty-HOME --no-cache-dir curl reinstall + negative counterexamples + Chrome CDP 24/24 + source-only cargo tests + bundle/ZIP restore",
+  "node": "P03",
+  "observed": {
+    "chrome_cdp_24_of_24": true,
+    "installed_entries": 27,
+    "j01_dual_grid_verify_ok": true,
+    "pre_restore_errors": 0,
+    "pre_restore_symlinks": 6,
+    "pre_restore_tracked": 14445,
+    "source_tests_failed": 0,
+    "source_tests_passed": 26
+  },
+  "parents": "P02@1@c4183674631b32a74cf87e869258f29e29c250677e90f577c1beb2ea5c756ba1",
+  "schema": "metroflow.q16.p03.a07.v1",
+  "scope": "Public-only unauthenticated reinstall and pre-P03 restore verification for A07",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "b749508da00f9202162b757f6339f5e064fdfbd1"
+  },
+  "verdict": "PASS"
+}

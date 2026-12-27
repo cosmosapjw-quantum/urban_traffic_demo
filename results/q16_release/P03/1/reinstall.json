@@ -1,0 +1,39 @@
+{
+  "audit_disclosure_v02_m32_m33": "In V02/1 and V02/2, M32/M33 ran with empty expected_substr against a 3-digest cache entry [10000,25200,26400] using --digest-times 10000,26400, so they tripped RESTART-TIME mismatch. Here in P03/1 and in q16_c03_vehicle_ledger.rs both exact completed>exited and missing stuck_census errors are asserted directly by exact substring. Note for future v1.5.6: cross-check vehicles.completed against terminal trip records when completed < exited.",
+  "chrome_cdp_24_of_24_ok": true,
+  "diamond9_4_combos_ok": true,
+  "dual_grid_j01_causal_verify_ok": true,
+  "ext_so_import_ok": true,
+  "ib_import_ok": true,
+  "installed_entries_verified": 27,
+  "installed_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+  "negative_counterexamples_ok": {
+    "a01_tampered_mm_rejected_rc": 2,
+    "a03_direct_render_html_rc": 2,
+    "a03_missing_city_rc": 2,
+    "a05_dup_json_key_rc": 2,
+    "a07_c120_completed_999_gt_exited_0_rc": 2,
+    "a07_c26400_completed_9999_gt_exited_1291_rc": 2,
+    "a07_missing_census_rc": 2,
+    "a08_path_nonexistent_selftest_ok": true,
+    "q15_gate_rejected_rc": 2,
+    "v154_approval_misuse_rejected": true
+  },
+  "pip_no_cache_dir_ok": true,
+  "q09_120s_fresh_hit_ok": true,
+  "q09_26400s_conservation": "3507=1671+109+1663+64 (residual=0)",
+  "q09_26400s_restart_25200s_parity": true,
+  "schema": "metroflow.q16.p03.reinstall.v1",
+  "sha256sums_file_sha256": "b3a7752827acfb539ec04570e00ad73b24317504062c32721c28de554c01db49",
+  "source_only_q15_q16_cargo_tests": {
+    "failed": 0,
+    "passed": 26
+  },
+  "tag": "v1.5.5",
+  "tag_object_sha": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7",
+  "tag_tarball_sha256": "38b55184c686d401f3166e7617f6f12d49d057184ff3b4f9c816180f634fefd7",
+  "tag_tree_q16_require_approved_ok": true,
+  "trip_csv_30297_hit_parity_sha256": "f3852f1f646358c87156826db65e9109d59e77b9d1ebfbce951d803bd2e66fed",
+  "two_phase_html_and_hit_ok": true,
+  "unauthenticated_public_download_only": true
+}
