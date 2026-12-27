@@ -1,0 +1,12 @@
+field	unit	type_domain	constraint	mutation_counterexample
+vehicles.modes	label	[car,freight,bus]	exact_order_and_uniqueness	[car,car,car]
+vehicles.offered[m]	veh	u128	eq_ledger[m][0]	offered!=ledger
+vehicles.completed[m]	veh	u128	le_exited[m]	completed[0]=999
+vehicles.on_road	veh	u128	eq_sum_mass_over_replica	mass[0]=12345
+vehicles.pending_entry	veh	u128	eq_sum_pending_over_replica	pending_mismatch
+cells.mass[c]	atom	u64<=2^53-1	eq_entered-exited	mass[0]=12345
+cells.entered[c]	atom	u64<=2^53-1	non_decreasing_across_t	[0,2]_vs_[1,1]
+cells.exited[c]	atom	u64<=2^53-1	le_entered_and_non_decreasing	exited>entered
+cells.pending[c]	atom	u64<=2^53-1	nonneg_exact_int	fraction_0.5
+stuck_census.*	count/m/enum	strict_schema	no_empty_or_unknown_as_zero	{}
+persons.*	pax	u64	separate_from_veh	confuse_bus_run_and_pax

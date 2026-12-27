@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2317,
+      "path": "results/q16_release/R09/1/minimum.md",
+      "produced_attempt": 1,
+      "sha256": "947badeef271977e79c9614706493950958703a5e285291c613f9a02426ae37f",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 725,
+      "path": "results/q16_release/R09/1/bounds.tsv",
+      "produced_attempt": 1,
+      "sha256": "9274f551104fd6b535d4152768eba4c2cb26f9794182f75e5ec39d090c473bb0",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Exhaustive proof obligation and independent verifier spec fixed.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "NODE",
+  "method": "Bidirectional proof + DP complexity + tie/empty reporting rules.",
+  "node": "R09",
+  "observed": "minimum.md and bounds.tsv complete and bound to Q16.lean.",
+  "parents": "R08@1@36f91cb9c2c2ea66e39cdbe1cc75c9d4ca8c1ee49ded4ff5d4fcf24ef1963898,R06@1@10d6116f720d3566665fc5c5cc632a26013323eb04c8f22f80fd5b7a4bd09c42",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "R09 theory node covering J01 minimality proof contract.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

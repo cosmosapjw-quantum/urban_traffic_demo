@@ -1,0 +1,11 @@
+case	schema	status	upper_wire	replay_wire	path_len	expected
+finite_v3_unresolved	v3	UnresolvedExpansionLimit	Finite(103.0)	Some(Finite(103.0))	3	ROUNDTRIP_OK
+unbounded_v3_unresolved	v3	UnresolvedExpansionLimit	UnboundedUpper	None	0	ROUNDTRIP_OK_RESTART_1e308
+legacy_v2_finite_compat	v2	UnresolvedExpansionLimit	103.0	103.0	3	READ_COMPAT_OK
+legacy_v2_null_ambiguous	v2	UnresolvedExpansionLimit	null	null	0	REJECT_AMBIGUOUS_NULL
+contradictory_empty_with_finite	v3	UnresolvedExpansionLimit	Finite(10.0)	None	0	REJECT_STATE_CONTRADICTION
+contradictory_path_with_unbounded	v3	UnresolvedExpansionLimit	UnboundedUpper	None	2	REJECT_STATE_CONTRADICTION
+negative_zero_norm	v3	UnresolvedExpansionLimit	Finite(-0.0)	None	0	CANONICALIZE_POS_ZERO_OR_REJECT
+nan_bits	v3	UnresolvedExpansionLimit	Finite(NaN)	None	0	REJECT_NONFINITE
+mutated_domain_seal	v3	UnresolvedExpansionLimit	UnboundedUpper	None	0	REJECT_QUERY_SEAL
+truncated_json	v3	UnresolvedExpansionLimit	<EOF>	<EOF>	0	REJECT_TRUNCATED

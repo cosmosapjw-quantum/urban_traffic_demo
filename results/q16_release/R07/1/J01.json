@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 3063,
+      "path": "results/q16_release/R07/1/trap.md",
+      "produced_attempt": 1,
+      "sha256": "a9b70fae523570e0dba5fdc916a301352b047aba8916aff3c655ae45616510b6",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 719,
+      "path": "results/q16_release/R07/1/event_order.tsv",
+      "produced_attempt": 1,
+      "sha256": "89ada29d7b7dd8a0b7531f68649ef13f52c6b637b1a93fe386e0ebb76f92045b",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Distinguish P_B, P_H0 (Q15 40201.901s), and true earliest no-escape.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "J01",
+  "method": "Contradiction proof on earliest exit + Lean 4 theorems r07_immediate_le_upper_space, r07_cycle_storage_impossibility, r07_no_exit_monotone_occupancy.",
+  "node": "R07",
+  "observed": "Formal absorbing condition, 2 negative controls, and C07 12-edge instrumentation spec complete; Lean 4 verified with 0 sorry.",
+  "parents": "B03@1@b2e01d9b58801ef4f2bb65b30ab89280074392427152bd830d44cb6f70b23aa6,R03@1@e0eae21c9fc1695e29f55ba0c3ef22cb9664457283d9fb81189d552251509b53",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Absorbing cycle theorem separating A=max(0,S-O-R-H) from B=max(0,S-O).",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

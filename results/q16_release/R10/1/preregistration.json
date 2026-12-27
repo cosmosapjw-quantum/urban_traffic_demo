@@ -1,0 +1,71 @@
+{
+  "base_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+  "frozen_obligations": {
+    "A01": {
+      "c_node": "C04",
+      "r_node": "R04",
+      "rule": "Spec-parsed auxiliary input binding on write and verify; audit all 71 Q15 seals / 8 missing-mm seals."
+    },
+    "A02": {
+      "c_node": "C02",
+      "r_node": "R02",
+      "rule": "metroflow.trip_restart.v3 disjoint WireBound; reject null/NaN/contradictions; finite v2 compat; RAM==disk==enum at 1e308."
+    },
+    "A03": {
+      "c_node": "C05",
+      "r_node": "R05",
+      "rule": "Reject direct --render-html pre-flight; atomic pending->verified->reused HTML state machine; re-audit on hit."
+    },
+    "A04": {
+      "c_node": "C05",
+      "r_node": "R05",
+      "rule": "Exact 96==96 ordered frame bijection; pre-fold u64 integer, balance entered-exited==mass, cross-frame monotonicity."
+    },
+    "A05": {
+      "c_node": "C04",
+      "r_node": "R04",
+      "rule": "Pre-map duplicate JSON key Visitor (incl. nested & unicode escapes); manifest/mm/day-derived trip_table.csv validation."
+    },
+    "A06": {
+      "c_node": "C01",
+      "r_node": "R01",
+      "rule": "ExPostGraph::validate before indexing (0 panics); CertifiedTdspGraph validated once at construction."
+    },
+    "A07": {
+      "c_node": "C03",
+      "r_node": "R03",
+      "rule": "Exact modes [car,freight,bus], per-cell balance, monotonicity, unit consistency, complete stuck_census schema."
+    },
+    "A08": {
+      "c_node": "C06",
+      "r_node": "R06",
+      "rule": "Pure-Rust profiler (q16_perf) with /proc/stat guest dedup, 0.77/0.75 thresholds, error guards, zero Python execution."
+    },
+    "J01": {
+      "c_node": "C07,C08",
+      "r_node": "R09",
+      "rule": "Both 1.25s and 0.625s grids: 12-edge pre/post trace, P_B vs P_H0 onset, [40192,40202) U, HoldUntil(40205.91841669115), exact min breaking/preventing/sufficient + independent verifier."
+    }
+  },
+  "lean_q16_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+  "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+  "no_conflicts_verified": true,
+  "opt_in_not_promoted": [
+    "bus_detour",
+    "route_spillback=causal_upstream"
+  ],
+  "plan_pin": "a695ca787f1525dbf525992cf0266f8f013131a2",
+  "release_budgets": {
+    "c10_candidate_rss_bytes_lt": 4294967296,
+    "c10_candidate_wall_s_lt": 600.0,
+    "c10_idle_fraction_ge": 0.75,
+    "integrated_full_digest_count": 96,
+    "service_on_road_end_le": 6,
+    "service_transit_completed": 30020,
+    "three_city_as_bytes_le": 8589934592,
+    "three_city_rss_bytes_le": 8589934592,
+    "three_city_wall_s_le": 7200.0
+  },
+  "schema": "metroflow.q16.r10.preregistration.v1",
+  "version": "1.5.5"
+}

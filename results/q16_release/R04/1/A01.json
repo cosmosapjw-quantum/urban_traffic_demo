@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2357,
+      "path": "results/q16_release/R04/1/reuse.md",
+      "produced_attempt": 1,
+      "sha256": "20a1f12abcef8f84b8a37161a76ba3a9eadc3032d1c833b42c4351a850750a45",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 840,
+      "path": "results/q16_release/R04/1/failures.tsv",
+      "produced_attempt": 1,
+      "sha256": "9b8f9991b5f32181f185634c2a47d644fc58bc23bf0cb779af3cd677a28e195a",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Every mm= file bound in seal inputs on both write and verify; 8 prior seals audited individually.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "A01",
+  "method": "Completeness proof over I(spec) and open-fd hashing.",
+  "node": "R04",
+  "observed": "reuse.md and failures.tsv define full write/verify binding and retroactive audit rule.",
+  "parents": "R03@1@e0eae21c9fc1695e29f55ba0c3ef22cb9664457283d9fb81189d552251509b53",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Spec-derived auxiliary input binding and TOCTOU-free equivalence.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2331,
+      "path": "results/q16_release/R03/1/ledger.md",
+      "produced_attempt": 1,
+      "sha256": "faae2522149e4c7f42cf7135800b15afa400c7a00ab15dee0e66fac02927c6c4",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 813,
+      "path": "results/q16_release/R03/1/units.tsv",
+      "produced_attempt": 1,
+      "sha256": "087641e73a9ed9a5b44e6370061270f3e33918335333369d4eb6c97745a07bac",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "All units, modes, per-cell equations, complexity, and counterexamples documented.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "NODE",
+  "method": "Algebraic derivation + Lean 4 kernel check.",
+  "node": "R03",
+  "observed": "ledger.md and units.tsv complete and bound to Q16.lean.",
+  "parents": "B02@1@9c0f4699b7be2bdf5d965df2eb8a00644a563349e47e30de774f5923c542eaa5",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "R03 theory node covering A07 ledger invariants and units.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

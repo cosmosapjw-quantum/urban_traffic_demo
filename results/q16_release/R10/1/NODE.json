@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2737,
+      "path": "results/q16_release/R10/1/preregistration.json",
+      "produced_attempt": 1,
+      "sha256": "093e9bded35a10cf04ff5c9820c451ade144410ef890e0be0ed142609e4fea3d",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 1012,
+      "path": "results/q16_release/R10/1/challenges.tsv",
+      "produced_attempt": 1,
+      "sha256": "eee45bb2967f75f588f9f712491c0c8c53c29a6ec893935ea321313de200bf79",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Consistent thresholds and independent test registered for NODE.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "NODE",
+  "method": "Cross-audit R01-R09 assumptions, units, Lean 4 axioms, and falsifiable challenges.",
+  "node": "R10",
+  "observed": "NODE frozen in preregistration.json and challenges.tsv with zero contradictions.",
+  "parents": "R02@1@0c58e65c55f194deae552649c2a287cfa9e7ca897f7df0883f0c253c44e185d4,R04@1@0929fa489409c01b29659523cae2f03ff331de5341d5e6f369b7584b59315ecc,R05@1@1ecd4704acc88866910409627d41e57596d08589def5de5c9e298f4a8b5fcc89,R06@1@10d6116f720d3566665fc5c5cc632a26013323eb04c8f22f80fd5b7a4bd09c42,R09@1@39e8d0760c8d822417fbf1814d48c0ad92b8889855ed6e402324b6cbdee1633a",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Freeze R10 contract for NODE.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

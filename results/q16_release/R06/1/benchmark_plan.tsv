@@ -1,0 +1,12 @@
+parameter_or_case	value_or_input	expected_behavior
+pre_quiet_windows	2x5s_ge_0.77	sleep_30s_on_dip
+accept_boundary_below	0.749999	DISCARD_concurrent_host_activity
+accept_boundary_exact	0.750000	ACCEPT
+accept_boundary_above	0.750001	ACCEPT
+guest_nonzero_fixture	user=100,idle=300,guest=50	delta_total=400_idle=0.75_not_0.6667
+zero_denominator	delta_total=0	ERR_zero_denominator
+clock_regression	c_1<c_0	ERR_counter_regression
+state_mismatch_AB	A_sha!=B_sha	ERR_incomparable_states
+missing_slot	2_A_samples	ERR_incomplete_schedule
+wall_limit_candidate	<600.0_s	gate_pass_limit
+rss_limit_candidate	<4294967296_B	gate_pass_limit

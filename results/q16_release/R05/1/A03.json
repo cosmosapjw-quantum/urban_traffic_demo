@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2173,
+      "path": "results/q16_release/R05/1/projection.md",
+      "produced_attempt": 1,
+      "sha256": "95d8daedf03b46a1a0f75209274343708a9918ca869d4f1111a21636bf471d94",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 789,
+      "path": "results/q16_release/R05/1/publish.tsv",
+      "produced_attempt": 1,
+      "sha256": "c45334670999707df808a44ffb4ab27519d5fde28434f10d86b77c83a6718579",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Direct --render-html rejected pre-flight; published/reused HTML verified against receipts.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "A03",
+  "method": "State-transition contract under crash/retry/concurrency.",
+  "node": "R05",
+  "observed": "projection.md and publish.tsv specify all 8 state/failure transitions.",
+  "parents": "R03@1@e0eae21c9fc1695e29f55ba0c3ef22cb9664457283d9fb81189d552251509b53,R04@1@0929fa489409c01b29659523cae2f03ff331de5341d5e6f369b7584b59315ecc",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Atomic HTML publication state machine and pre-flight rejection.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

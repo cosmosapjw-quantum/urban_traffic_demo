@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2304,
+      "path": "results/q16_release/R01/1/graph_domain.md",
+      "produced_attempt": 1,
+      "sha256": "f9491dd56808dfe388b6b9f16d808e37294b4b3b8412936d0a2f2844bbf368d7",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 716,
+      "path": "results/q16_release/R01/1/invalid_inputs.tsv",
+      "produced_attempt": 1,
+      "sha256": "f710ae1f716c01597f8001303b940e171a0a5dbc8a490d7f5bf49e396e3bd920",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Complete definition, assumptions, units, proof, counterexamples, complexity, and mapping.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "NODE",
+  "method": "Manual derivation + Lean 4 kernel check.",
+  "node": "R01",
+  "observed": "graph_domain.md and invalid_inputs.tsv complete and bound to Q16.lean.",
+  "parents": "B01@1@fb647efc6b2fc8fa5664eac1fb8dc71a4eda41ad3dd3ec30a53fcbf779950225",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "R01 theory node covering A06 graph domain and complexity separation.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

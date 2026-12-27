@@ -1,0 +1,8 @@
+metric	definition	complexity_or_limit	cross_check
+min_breaking	argmin_{|D|: D in F}	2^n_branches_max	small_domain_breaking
+min_preventing	argmin_{|D|: D in E}	full_86400_and_drain_for_D_in_F	small_domain_preventing
+min_sufficient_K	argmin_{|K|: forall D in F, K cap D != empty}	O(n*2^n)_SOS_DP	small_domain_sufficient
+inclusion_minimal_proof	for each k in K: D_k in F with K cap D_k == {k}	O(|K|*|F|)	independent_rust_verifier
+global_min_exclusion	for all |K'|<|K*|: witness D in F disjoint from K'	exhaustive_or_proven_lb	independent_rust_verifier
+nonmonotone_example	F=[1,6],E=[6]	breaking=[1],preventing=[6],sufficient=[3,5]	Lean4_and_small_domain
+large_U_rule	if_|U|>20	require_proven_pruning_or_replan	no_unproven_prune

@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2250,
+      "path": "results/q16_release/R06/1/measurement.md",
+      "produced_attempt": 1,
+      "sha256": "f30242ec6af16bbcd8610163258b24d49c2a344baa3cf2166fd3ac4708b79f6e",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 625,
+      "path": "results/q16_release/R06/1/benchmark_plan.tsv",
+      "produced_attempt": 1,
+      "sha256": "ba956ba234c820f3194c3140715f995c2523d232456c5d6e6e325174bc3675ea",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Zero Python execution; exact guest-deduplicated idle, strict error guards, separated cache verify timing.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "A08",
+  "method": "Pre-registered thresholds, /proc/stat derivation, and synthetic boundary plan.",
+  "node": "R06",
+  "observed": "measurement.md and benchmark_plan.tsv freeze all boundaries before C06 implementation.",
+  "parents": "B02@1@9c0f4699b7be2bdf5d965df2eb8a00644a563349e47e30de774f5923c542eaa5",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Pure-Rust profiling contract, guest deduplication, and deterministic sample acceptance.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}
