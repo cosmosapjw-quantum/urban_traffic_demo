@@ -241,6 +241,7 @@ fn run_or_reuse_sim(
     dir: &Path,
     threads: usize,
     manifest: &Path,
+    mm: Option<&Path>,
     end_s: &str,
     digests_csv: &str,
     spec: &str,
@@ -258,7 +259,10 @@ fn run_or_reuse_sim(
         .filter(|s| !s.trim().is_empty())
         .map(|s| s.trim().parse::<f64>().map_err(|_| format!("bad digest_t {s}")))
         .collect::<Result<Vec<_>>>()?;
-    let seal_in = [("manifest", manifest)];
+    let mut seal_in: Vec<(&str, &Path)> = vec![("manifest", manifest)];
+    if let Some(mmp) = mm {
+        seal_in.push(("mm", mmp));
+    }
     let mut seal_out: Vec<(&str, &Path)> = vec![("day.json", &day_p)];
     if with_physics {
         seal_out.push(("physics.json", &phys_p));
@@ -606,6 +610,7 @@ fn main() -> Result<()> {
         &work_dir.join("smoke_trow_off_3600s"),
         1,
         &smoke_man,
+        Some(&smoke_mm),
         "3600",
         "3600",
         &smoke_spec,
@@ -677,6 +682,7 @@ fn main() -> Result<()> {
             "default_product",
             1usize,
             f_man.clone(),
+            f_mm.clone(),
             ck96.clone(),
             spec_default.clone(),
             true,
@@ -686,6 +692,7 @@ fn main() -> Result<()> {
             "individual_cfl_dyadic",
             1usize,
             f_man.clone(),
+            f_mm.clone(),
             ck4.clone(),
             spec_cfl.clone(),
             true,
@@ -695,6 +702,7 @@ fn main() -> Result<()> {
             "individual_route_spillback",
             1usize,
             f_man.clone(),
+            f_mm.clone(),
             ck4.clone(),
             spec_route.clone(),
             true,
@@ -704,6 +712,7 @@ fn main() -> Result<()> {
             "combined_t1",
             1usize,
             f_man.clone(),
+            f_mm.clone(),
             ck96.clone(),
             spec_combined.clone(),
             true,
@@ -713,6 +722,7 @@ fn main() -> Result<()> {
             "individual_transit_row",
             1usize,
             f_man.clone(),
+            f_mm.clone(),
             ck4.clone(),
             spec_trow.clone(),
             true,
@@ -722,6 +732,7 @@ fn main() -> Result<()> {
             "river_luti_combined",
             1usize,
             r_man.clone(),
+            r_mm.clone(),
             ck4.clone(),
             spec_river_combined.clone(),
             true,
@@ -732,13 +743,14 @@ fn main() -> Result<()> {
         .install(|| {
             batch1_specs
                 .par_iter()
-                .map(|(name, th, man, ck, sp, ph, ac)| {
+                .map(|(name, th, man, mm, ck, sp, ph, ac)| {
                     let res = run_or_reuse_sim(
                         &solver_bin,
                         &solver_sha,
                         &work_dir.join(name),
                         *th,
                         man,
+                        Some(mm.as_path()),
                         "86400",
                         ck,
                         sp,
@@ -755,6 +767,7 @@ fn main() -> Result<()> {
         "combined_t8",
         8usize,
         f_man.clone(),
+        f_mm.clone(),
         ck4.clone(),
         spec_combined.clone(),
         false,
@@ -764,13 +777,14 @@ fn main() -> Result<()> {
         .install(|| {
             batch2_specs
                 .par_iter()
-                .map(|(name, th, man, ck, sp, ph, ac)| {
+                .map(|(name, th, man, mm, ck, sp, ph, ac)| {
                     let res = run_or_reuse_sim(
                         &solver_bin,
                         &solver_sha,
                         &work_dir.join(name),
                         *th,
                         man,
+                        Some(mm.as_path()),
                         "86400",
                         ck,
                         sp,
@@ -1022,6 +1036,7 @@ fn main() -> Result<()> {
         &work_dir.join("luti_next_demand_smoke_3600s"),
         1,
         &next_man,
+        None,
         "3600",
         "3600",
         &next_spec,

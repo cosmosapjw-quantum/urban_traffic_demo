@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1462,
+      "path": "results/q16_release/C04/1/reuse_matrix.tsv",
+      "produced_attempt": 1,
+      "sha256": "abab4ad2335949d39de6114cc2b60bfcf457a910762d0ac22d61a72f0bbab9e0",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 723,
+      "path": "results/q16_release/C04/1/csv_check.json",
+      "produced_attempt": 1,
+      "sha256": "933e666c547423119e660459cbbfc1a906790c615116c07c0e75545267e3eb42",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "All dup-key and resealed CSV mutations rejected with rc!=0; clean hit produces byte-identical 28614-line CSV; staging leftovers do not corrupt entries/.",
+  "inputs": {
+    "b02_io": "results/q16_release/B02/1/io_baseline.tsv",
+    "r04_failures": "results/q16_release/R04/1/failures.tsv"
+  },
+  "issue": "A05",
+  "method": "Custom DeserializeSeed/Visitor wired into read_json and HTML #native-data; validate_trip_table_csv called on fresh publish and cache hit; tested 10 CLI mutations and crash-mid-publish leftover staging.",
+  "node": "C04",
+  "observed": "All 8 CLI mutations rejected rc=2 with no output written; clean hit byte-identical (2643252 B); crash recovery verified.",
+  "parents": "C03@1@f96a3b743b37f56b4fd860c1f17d3209b78566aa18643e78aa8945cea926c691",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A05 strict duplicate-key JSON rejection (incl. nested and Unicode escapes) and independent validate_trip_table_csv enforcement even when index.json is resealed.",
+  "source": {
+    "c04_diff_sha256": "0bacf4b809f6734806679e5d682950436a48174047203f71cf9fc5e1c247f855",
+    "preceding_commit": "45ffe8497cbc9a548656213ff2bb6a695312c2aa",
+    "test_file": "crates/metroflow-control/tests/q16_c04_reuse_and_csv.rs"
+  },
+  "verdict": "PASS"
+}
