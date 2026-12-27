@@ -1,0 +1,32 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R01",
+  "attempt": 1,
+  "issue": "D08",
+  "scope": "구조화된 오류 코드·단계 스키마",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B01@1@b9a7298aedb94328b46c42a73bbf6b4673af7e8a85d2610070f60c00278e296b",
+  "inputs": {
+    "b01": "B01@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "Define (code, stage, field, rc, side_effect=0) equality requirement.",
+  "expected": "D08_N01-N09 and M26-M33 unambiguously distinguished.",
+  "observed": {
+    "theorems": [
+      "r01_reason_mismatch_rejected"
+    ],
+    "codes_defined": 19
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "reason_schema.tsv",
+      "bytes": 1536,
+      "sha256": "28977a1abe9ae5d2ebfb17f9ce06aaf6bcc54088abeee239aed1b9f9858cd502",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "schema"
+    }
+  ]
+}
