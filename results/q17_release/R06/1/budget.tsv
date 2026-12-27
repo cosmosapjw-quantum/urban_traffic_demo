@@ -1,0 +1,5 @@
+phase	workers	max_wall_per_run_s	max_rss_gib	storage_target	stop_condition
+C08_coarse_256	12	7200	8	ext4_managed_hdd	boundary_ambiguous_or_budget_exceeded
+C08_fine_256	12	7200	8	ext4_managed_hdd	boundary_ambiguous_or_budget_exceeded
+C09_3city_9runs	1	7200	8	ext4_managed_hdd	wall_gt_7200_or_rss_gt_8gib
+C10_ABBAAB_6P	1	600	4	ext4_managed_hdd	idle_lt_075_retry_max_8

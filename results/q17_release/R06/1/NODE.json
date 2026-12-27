@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R06",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "성능 관측의 식별성 및 비용 상한",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B02@1@00e07881481cf1250717f338162128aba7e8fb6d55f75001c6cef66482ca79ba",
+  "inputs": {
+    "b02": "B02@1"
+  },
+  "method": "Formalize profiler identifiability and compute/disk budgets.",
+  "expected": "Zero false parity on empty states or missing arms.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "cost.md",
+      "bytes": 1847,
+      "sha256": "43d4dac2bd778e8f47fca3faaf4fe655cf9969eec4a43b664d0107a5d4bdcc5a",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "budget.tsv",
+      "bytes": 366,
+      "sha256": "6aa45aa5fe499e0e488567cd616021567970c6162f180dd41cac5fd9fb6be393",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "budget"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1832,
+      "sha256": "3c49030f3624b2ec516d4a6ecb3f5aa075aea33d85119d996ebe228c7b479974",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}
