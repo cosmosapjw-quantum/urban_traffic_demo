@@ -1,0 +1,32 @@
+{
+  "approval_misuse_rejections": {
+    "missing_v03_row": {
+      "err": "Error: \"approved release requires active V03 PASS\"",
+      "rc": 1
+    },
+    "reuse_v154_approval": {
+      "err": "Error: \"invalid Q16 approval record\"",
+      "rc": 1
+    },
+    "stale_c10_attempt_3": {
+      "err": "Error: \"approval.json stale or mismatched active attempt for C10\"",
+      "rc": 1
+    },
+    "stale_v01_attempt_2": {
+      "err": "Error: \"approval.json stale or mismatched active attempt for V01\"",
+      "rc": 1
+    },
+    "wrong_rollback_version_153": {
+      "err": "Error: \"invalid Q16 approval record\"",
+      "rc": 1
+    }
+  },
+  "rollback_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+  "rollback_version": "1.5.4",
+  "schema": "metroflow.q16.v03.rollback.v1",
+  "v154_compatibility_note": "TripRestart v3 UnboundedUpper tokens and two-phase HTML caches are incompatible with v1.5.4 and must not be mixed across versions.",
+  "v154_diamond9_7200s_ok": true,
+  "v154_metroflow_qim_run_sha256": "6e99f69a3d047340d6c6ae4075525a2f198b2b9ae6c92e4692b31e676a90cd95",
+  "v154_q15_require_approved_ok": true,
+  "v154_rejects_q16_subcommand_rc": 2
+}

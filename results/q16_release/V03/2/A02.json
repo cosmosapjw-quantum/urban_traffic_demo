@@ -1,0 +1,35 @@
+{
+  "artifacts": [
+    {
+      "file": "rollback.json",
+      "producer_attempt": 2,
+      "sha256": "7348d347ad685dd7821efd0f28e0adbbf44225561fa3703e0c17bc262e5278ca",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "approved; rollback note written",
+  "inputs": {
+    "approval_json_sha256": "4761e77d97db7372da4c9cd516b7e68f66b7a441e39ae4c0c585fb6f87b02ce5",
+    "candidate_sha256": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+    "plan_json_sha256": "20daaa924e22e012dcb90421061a52bddbe1d0bdb0c6acd7ffa5a9ad7bef29b7",
+    "release_notes_sha256": "1099e83e718a1b090c0e4defb3549582794bd3f00235df6fc6a0a3b486a8ac22",
+    "rollback_json_sha256": "7348d347ad685dd7821efd0f28e0adbbf44225561fa3703e0c17bc262e5278ca",
+    "v02_commit": "a19bb12577ca1405b8b5094c8b1292a234313d40"
+  },
+  "issue": "A02",
+  "method": "RELEASE_NOTES_v1.5.5_KO.md + rollback rehearsal",
+  "node": "V03",
+  "observed": {
+    "approved": true,
+    "v154_rejects_q16": true
+  },
+  "parents": "V02@2@80116738cf60b5ba3d835eaa80d9df49ba6d9c2cb0a375cc4c7841f84c449949",
+  "schema": "metroflow.q16.v03.a02.v1",
+  "scope": "Approve A02 WireBound/TripRestart v3 and document v1.5.4 incompatibility",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "a19bb12577ca1405b8b5094c8b1292a234313d40"
+  },
+  "verdict": "PASS"
+}

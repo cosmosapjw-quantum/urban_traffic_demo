@@ -28,16 +28,18 @@
 
 - **혼용차로 폐쇄 서비스(`service.tsv`)**: 기본 `CycleGuard::Causal` 하에서 `coarse`(`30,020/30,020`, `locked_end=0`, `on_road_end=6`, `108,000 s` 배출 잔여 `0`, `d2d_mean=6,564.942 s`, `p95=17,032.804 s`, `max_wait=21,347.413 s`, `cg_holds=38,943`)와 `fine`(`30,020/30,020`, `locked_end=0`, `on_road_end=6`, 배출 `0`, `d2d_mean=6,570.209 s`, `p95=17,023.017 s`, `max_wait=21,344.913 s`, `cg_holds=103,586`) 모두 Q15 대비 악화 없음(`mixed_closure_legacy_off`는 `locked_end=11,102`, 대중교통 완료 `4,813`).
 - **비승격 opt-in 기능**: `bus_detour` 및 `route_spillback=causal_upstream`은 부작용으로 인해 기본값에 승격하지 않았다(`opt_in_features_kept_non_default=true`).
-- **`C10/3` 순수 Rust 정숙 호스트 `ABBAAB+6P` (`A`=`v1.5.4` `6e99f69a...`, `B`/`P`=`v1.5.5` `569999c5...`, 병렬·SIMD 미채택)**:
+- **`C10/4` 순수 Rust 정숙 호스트 `ABBAAB+6P` (`A`=`v1.5.4` `6e99f69a...`, `B`/`P`=`v1.5.5` `569999c5...`, 병렬·SIMD 미채택; 원시 측정 `C10/3` 동일)**:
   - `coarse`(`69,120` 스텝, 채택 `7/7`, 폐기 `0`, 최소 유휴 `0.7566`): `A=372.440 s`, `B=359.593 s`(`B/A=0.9655`), `6P=332.140 s`(`P/A=0.8918`), 최대 RSS `169,095,168 B`.
   - `fine`(`138,240` 스텝, 채택 `7/7`, 폐기 `2`건 보존 `4A#1`/`6P#1`, 최소 유휴 `0.7970`): `A=413.091 s`, `B=411.416 s`(`B/A=0.9959`), `6P=362.074 s`(`P/A=0.8765`), 최대 RSS `178,753,536 B`.
   - 계산 시간과 캐시 검증 시간을 분리 보고: 활성 `26,400 s` fresh `19.373 s` / isolated `19.806 s` / cache hit `0.0236 s`; `TRIP-CSV` fresh `19.772 s` / hit `0.1648 s`; `save/resume` `33.680 s`.
 
 ## 4. 검증 요약 및 `V02` 비차단 `MINOR` 7건 정직 공시
 
-- **`V01/1 FAIL → C09/4 REOPEN → C09/5 PASS → C10/3 PASS → V01/2 PASS`**: `V01/1` 클린룸에서 누락되었던 Q15 legacy fixture(`q15_c09_reuse_falsify.rs`)와 하드코딩된 `C09/1` 경로(`q16_c09_release_gate.rs`) 2건을 최소 3파일 수정(`q15_gate.rs::SUPERSEDED_Q15_SOURCES` 1행 추가 포함)으로 수리하고 `metroflow-rust` 4종 바이트 불변을 유지한 채 재봉인했다.
-- **`V01/2`**: Rust debug/release 각 `1,437 passed, 0 failed, 22 ignored`, `atlas_fabric_prod` `13/0`, Python `frontend/tests` `45 ran, OK (skipped=3)`, `test_artifact_dedup_runner.py` `5 passed`, Lean 4.36.0 `6` `leanchecker`·`6` `*CheckAxioms`(`0 sorry`, 표준 공리만; `Q16=14`), `27/27` 및 두 `tar.zst` 아카이브 바이트 완전 일치, 빈 `HOME` 설치·`diamond9` 4조합, Chrome CDP 4뷰포트 `24/24`, Git bundle(`fsck --full`) + POSIX `ZIP-LINK`(`14,294`항목, symlink `6`, 오차 `0`).
-- **`V02/1`**: 별도 순수 Rust 검증기 `36/36` 변조 행렬 통과(`py_files=12, py_hits=0`) 및 독립 읽기 전용 감사 **`PASS` (`0 BLOCKER, 0 MAJOR, 7 MINOR, 11 NIT`)**. 비차단 `MINOR` 7건은 향후 과제로 투명하게 공개한다:
+- **`V01/1 FAIL → C09/4 REOPEN → C09/5 PASS → C10/3 PASS → V01/2 PASS → V02/1 PASS → V03/1 PASS → P01/1 FAIL → C09/6 REOPEN → C09/7 PASS → C10/4 PASS → V01/3 PASS`**:
+  - `V01/1` 클린룸에서 누락되었던 Q15 legacy fixture(`q15_c09_reuse_falsify.rs`)와 하드코딩된 `C09/1` 경로(`q16_c09_release_gate.rs`) 2건을 최소 3파일 수정(`q15_gate.rs::SUPERSEDED_Q15_SOURCES` 1행 추가 포함)으로 수리하고 `metroflow-rust` 4종 바이트 불변을 유지한 채 재봉인했다.
+  - `P01/1`(PR #46 run `52170368258`, `e0275c0b`)에서는 `V03/1` 이후 저장소 `PLAN.json`이 `APPROVED`로 전환된 상태에서 `q16_c09_release_gate.rs`의 `build_stage` `else` 분기가 스테이징 복사본을 `CANDIDATE_READY`로 초기화하지 않아 `1/1,437` 시험이 실패했다. `C09/6`(`9503528a`)에서 해당 테스트 파일 `+6`줄만 수리(제품·솔버·프런트엔드·도구·형식증명 변경 `0`줄)하고 27항목 RC(`5ecec4fe...`) 및 양 `.tar.zst` 바이트 불변을 검증한 뒤 `C09/7`·`C10/4`·`V01/3`·`V02/2`·`V03/2`를 재실행했다.
+- **`V01/3`**: Rust debug/release 각 `1,437 passed, 0 failed, 22 ignored`, `atlas_fabric_prod` `13/0`, Python `frontend/tests` `45 ran, OK (skipped=3)`, `test_artifact_dedup_runner.py` `5 passed`, Lean 4.36.0 `6` `leanchecker`·`6` `*CheckAxioms`(`0 sorry`, 표준 공리만; `Q16=14`), `27/27` 및 두 `tar.zst` 아카이브 바이트 완전 일치, 빈 `HOME` 설치·`diamond9` 4조합, Chrome CDP 4뷰포트 `24/24`, Git bundle(`fsck --full`) + POSIX `ZIP-LINK`(`14,372`항목=`14,264` regular + `102` exec + `6` symlink, 오차 `0`).
+- **`V02/2`**: 별도 순수 Rust 검증기 `36/36` 변조 행렬 통과(`frontend/src/**/*.py` `11`파일, 금지 임포트 `0`, 13/13 독립 검산), 독립 읽기 전용 델타 감사(`cf04a6aa..a469796c`) **`PASS` (`0 BLOCKER, 0 MAJOR, 0 MINOR, 1 NIT`)** — 델타 `NIT` 1건: `mutations.tsv`의 음성 7행(`M26–M30`, `M32`, `M33`)이 `expected_substr` 없이 `observed_rc != 0`으로 fail-closed 검사함. 초기 전수 감사의 비차단 `MINOR` 7건은 향후 과제로 투명하게 공개한다:
   1. `validate_trip_table_csv`가 `mm.json`을 엄격 파싱 후 폐기하며 모든 행의 정적 열을 `manifest+mm`에서 개별 재유도하지 않음(`qim_exec_replay.rs:878`).
   2. `Q16.lean`의 `r01`/`r02`/`r09` 정리가 본문 인용보다 추상적·약함(`0 sorry`, 표준 공리만).
   3. `R06/1/measurement.md`의 `METROFLOW_QIM_EVENT_FAST=1` 표기와 `q16_perf.rs:436` `.env_remove` 불일치.
@@ -45,7 +47,7 @@
   5. `metroflow-q10-product-integration.rs:450`의 `#native-data` 비엄격 `serde_json::from_str` 잔존(`qim_exec_replay.rs:655`는 엄격).
   6. 2단계 `--html-file` 원자적 복사 전 짧은 TOCTOU 창(이름 변경 후 재감사로 완화) 및 사후 검증 실패 시 롤백 미구현.
   7. `q16_perf.rs` `run_abbaab_6p` 재개/재집계 보강 여지 및 `serde_json::from_str::<TripRestart>` 직접 호출 시 `StrictVisitor` 우회 가능.
-- **후보·설치 목록 해시**: `candidate.sha256` = `2893a547554e255400f13ac10b98e6870890e314d1e8a5f093d249d0a76738ff` (`199`항목), `installed.sha256` = `5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a` (`27`항목).
+- **후보·설치 목록 해시**: `candidate.sha256` = `8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999` (`199`항목), `installed.sha256` = `5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a` (`27`항목).
 
 ## 5. Linux x86_64 설치
 
