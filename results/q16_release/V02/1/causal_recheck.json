@@ -1,0 +1,57 @@
+{
+  "coarse": {
+    "cycle_edges_verified": 12,
+    "f_count": 96,
+    "grid": "coarse",
+    "includes_113_to_589": true,
+    "law_mismatches": 0,
+    "masks_checked": 256,
+    "min_breaking_masks": [
+      34,
+      160
+    ],
+    "min_breaking_size": 2,
+    "min_preventing_masks": [
+      34,
+      160
+    ],
+    "min_preventing_size": 2,
+    "min_sufficient_masks": [
+      32
+    ],
+    "min_sufficient_size": 1,
+    "multi_cause_hypothesis_supported": false,
+    "prefix_state_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "preventing_count": 96,
+    "unexplored": 0
+  },
+  "fine": {
+    "cycle_edges_verified": 12,
+    "f_count": 96,
+    "grid": "fine",
+    "includes_113_to_589": true,
+    "law_mismatches": 0,
+    "masks_checked": 256,
+    "min_breaking_masks": [
+      34,
+      160
+    ],
+    "min_breaking_size": 2,
+    "min_preventing_masks": [
+      34,
+      160
+    ],
+    "min_preventing_size": 2,
+    "min_sufficient_masks": [
+      32
+    ],
+    "min_sufficient_size": 1,
+    "multi_cause_hypothesis_supported": false,
+    "prefix_state_sha256": "49d9e9bcad8cc2afc071855691aa0b14cd6822406e2dac007259cec3125889bf",
+    "preventing_count": 96,
+    "unexplored": 0
+  },
+  "independent_from_scratch": true,
+  "schema": "metroflow.q16.v02.causal_recheck.v1",
+  "shared_product_verifier_imported": false
+}
