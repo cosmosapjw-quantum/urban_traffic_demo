@@ -1,0 +1,6 @@
+case	condition	p_b	p_h0	trap_proved	reason
+p32_ring_8cell_exit	open_detour_exit	false	false	false	occupancy cycle without trap
+p32_ring_7cell_exit	open_detour_exit	false	false	false	occupancy cycle without trap
+q16_factual_40199_77	B_lt_req_with_H_gt_0	true	false	true_sufficient	H>0 delays P_0 observation
+q16_factual_40201_90	B_lt_req_and_H_eq_0	true	true	true_drained_H	waves exhausted
+boundary_band_eps_num	strict_ne_exact	ambig	false	HOLD	within 1e-11 m float band
