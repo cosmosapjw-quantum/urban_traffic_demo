@@ -1,0 +1,41 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R05",
+  "attempt": 1,
+  "issue": "D04",
+  "scope": "외부 관측 앵커·시간표·원자적 게시 정리",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R03@1@855c412fe67dcc656e0412d408d246a22ddbd3e37c23e109d79fbefefa13470b,R04@1@4c7cbfae7c7645ba575910c642f048c4c494968d8ac7c7a9838925aba32eae09",
+  "inputs": {
+    "r03": "R03@1",
+    "r04": "R04@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "External observation-anchor theorem, temporal.json schema/coverage, and atomic publish FSM.",
+  "expected": "Defeats dual hash swap, empty temporal.json, dropped obs, and partial HTML exposure.",
+  "observed": {
+    "theorems": [
+      "r05_anchor_defeats_dual_swap",
+      "r05_dual_swap_counterexample"
+    ]
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "projection.md",
+      "bytes": 1742,
+      "sha256": "39300b82578a3a81254890b835e660c0ac9e38443ee51e75e89e0d22490f6658",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "publish_states.tsv",
+      "bytes": 397,
+      "sha256": "7190eaeb69c916a304e96a956724004df534b4b9b068a04d0bd7afa708ea7094",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "fsm"
+    }
+  ]
+}

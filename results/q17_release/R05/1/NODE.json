@@ -1,0 +1,45 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R05",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "공간·시간 투영과 일괄 게시 조건",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R03@1@855c412fe67dcc656e0412d408d246a22ddbd3e37c23e109d79fbefefa13470b,R04@1@4c7cbfae7c7645ba575910c642f048c4c494968d8ac7c7a9838925aba32eae09",
+  "inputs": {
+    "r03": "R03@1",
+    "r04": "R04@1"
+  },
+  "method": "Formalize spatial/temporal bijection and atomic two-phase publish.",
+  "expected": "All D04_P01-P02 and D04_N01-N06 mapped.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "projection.md",
+      "bytes": 1742,
+      "sha256": "39300b82578a3a81254890b835e660c0ac9e38443ee51e75e89e0d22490f6658",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "publish_states.tsv",
+      "bytes": 397,
+      "sha256": "7190eaeb69c916a304e96a956724004df534b4b9b068a04d0bd7afa708ea7094",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "fsm"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1840,
+      "sha256": "92580d7e07485f3a9d9191c86de6d1f4ad80b379415f87f79a611cefbd221760",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}
