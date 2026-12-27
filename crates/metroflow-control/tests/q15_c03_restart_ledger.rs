@@ -77,10 +77,14 @@ fn trip_restart_rejects_domain_mutation_and_json_tamper_and_token_swap() {
     assert!(serde_json::from_value::<TripRestart>(v).is_err());
 
     // R02.1: transient interrupted bounds are discarded on restart (matches q13_budget contract).
+    // Note (Q16 C02): contradictory upper != replay_cost is rejected on serialize, whereas
+    // internally consistent stale bounds (upper == replay_cost == 999) round-trip and are ignored.
     let mut tok_bounds: TripRestart = serde_json::from_str(&ser).unwrap();
     tok_bounds.interrupted.lower_s = 999.0;
     tok_bounds.interrupted.upper_s = 999.0;
     assert_eq!(tok_bounds.restart(&g, "case", full).unwrap().upper_s, 103.0);
+    assert!(serde_json::to_vec(&tok_bounds).is_err());
+    tok_bounds.interrupted.replay_cost_s = 999.0;
     let tok_bounds_rt: TripRestart =
         serde_json::from_slice(&serde_json::to_vec(&tok_bounds).unwrap()).unwrap();
     assert_eq!(tok_bounds_rt.restart(&g, "case", full).unwrap().upper_s, 103.0);
@@ -136,23 +140,43 @@ fn mk_tmp(tag: &str) -> PathBuf {
     p
 }
 
+fn full_census(t: f64) -> serde_json::Value {
+    json!({
+        "t": t,
+        "admission": "whole-footprint",
+        "law": "kinematic-wave-holes-finite-response",
+        "heads_waiting_physical": 0,
+        "heads_waiting_reservation": 0,
+        "heads_claimed_in_service": 0,
+        "heads_partly_served_unclaimed": 0,
+        "physical_gridlock_cycles": 0,
+        "cells_in_physical_cycles": 0,
+        "cycles": [],
+        "reservation_examples": [],
+        "held_total_m": 0.0
+    })
+}
+
 #[test]
 fn rust_ledger_checks_active_conservation_and_rejects_bad_types() {
     let dir = mk_tmp("ledger");
     let sha64 = "a".repeat(64);
     let good = json!({
+        "admission": "whole-footprint",
+        "replica_scale": 1,
         "state_digests": [
-            {"time_s": 30.0, "sha256": sha64},
-            {"time_s": 90.0, "sha256": sha64},
+            {"time_s": 30.0, "sha256": sha64, "cells": {"mass": [1, 0], "pending": [0, 0], "entered": [5, 2], "exited": [4, 2], "speed": [5.0, 5.0]}, "stuck_census": full_census(30.0)},
+            {"time_s": 90.0, "sha256": sha64, "cells": {"mass": [1, 1], "pending": [0, 0], "entered": [10, 6], "exited": [9, 5], "speed": [5.0, 5.0]}, "stuck_census": full_census(90.0)},
             {
-                "time_s": 120.0, "sha256": sha64, "cells": {},
+                "time_s": 120.0, "sha256": sha64,
+                "cells": {"mass": [1, 1], "pending": [1, 0], "entered": [15, 8], "exited": [14, 7], "speed": [5.0, 5.0]},
                 "totals": [15.0, 12.0],
-                "ledger": [[10.0, 8.0], [5.0, 4.0]],
-                "stuck_census": {"physical_gridlock_cycles": 0}
+                "ledger": [[10.0, 8.0], [5.0, 4.0], [0.0, 0.0]],
+                "stuck_census": full_census(120.0)
             }
         ],
         "road_totals": [15.0, 12.0],
-        "vehicles": {"offered": [10, 5], "completed": [8, 4], "on_road": 2, "pending_entry": 1},
+        "vehicles": {"modes": ["car", "freight", "bus"], "offered": [10, 5, 0], "completed": [8, 4, 0], "on_road": 2, "pending_entry": 1},
         "cycle_guard": {"holds": 3, "policy": "causal"}
     });
     let good_p = dir.join("good.json");
@@ -166,7 +190,7 @@ fn rust_ledger_checks_active_conservation_and_rejects_bad_types() {
 
     // Mid-day active egress: exited > completed is VALID when post_exit = exited - completed.
     let mut mid = good.clone();
-    mid["vehicles"]["completed"] = json!([6, 4]);
+    mid["vehicles"]["completed"] = json!([6, 4, 0]);
     let mid_p = dir.join("mid_egress.json");
     fs::write(&mid_p, serde_json::to_vec(&mid).unwrap()).unwrap();
     let sm = validate_day_receipt(&mid_p, 120.0, &[30.0, 90.0, 120.0]).unwrap();
@@ -177,7 +201,7 @@ fn rust_ledger_checks_active_conservation_and_rejects_bad_types() {
 
     // Invalid: completed > exited rejected.
     let mut over_comp = good.clone();
-    over_comp["vehicles"]["completed"] = json!([9, 4]);
+    over_comp["vehicles"]["completed"] = json!([9, 4, 0]);
     let oc_p = dir.join("over_comp.json");
     fs::write(&oc_p, serde_json::to_vec(&over_comp).unwrap()).unwrap();
     assert!(validate_day_receipt(&oc_p, 120.0, &[]).is_err());
@@ -201,7 +225,7 @@ fn rust_ledger_checks_active_conservation_and_rejects_bad_types() {
 
     // Negative / fractional rejected.
     let mut frac = good.clone();
-    frac["vehicles"]["completed"] = json!([8.5, 4]);
+    frac["vehicles"]["completed"] = json!([8.5, 4, 0]);
     let frac_p = dir.join("frac.json");
     fs::write(&frac_p, serde_json::to_vec(&frac).unwrap()).unwrap();
     assert!(validate_day_receipt(&frac_p, 120.0, &[]).is_err());
@@ -233,16 +257,19 @@ fn cache_sum_and_cache_set_tampering_rejected() {
     let dir = mk_tmp("cache");
     let sha64 = "b".repeat(64);
     let day = json!({
+        "admission": "whole-footprint",
+        "replica_scale": 1,
         "state_digests": [
             {
-                "time_s": 120.0, "sha256": sha64, "cells": {},
+                "time_s": 120.0, "sha256": sha64,
+                "cells": {"mass": [2, 0], "pending": [1, 0], "entered": [10, 4], "exited": [8, 4], "speed": [5.0, 5.0]},
                 "totals": [10.0, 7.0],
-                "ledger": [[10.0, 7.0]],
-                "stuck_census": {"physical_gridlock_cycles": 0}
+                "ledger": [[10.0, 7.0], [0.0, 0.0], [0.0, 0.0]],
+                "stuck_census": full_census(120.0)
             }
         ],
         "road_totals": [10.0, 7.0],
-        "vehicles": {"offered": [10], "completed": [7], "on_road": 2, "pending_entry": 1},
+        "vehicles": {"modes": ["car", "freight", "bus"], "offered": [10, 0, 0], "completed": [7, 0, 0], "on_road": 2, "pending_entry": 1},
         "cycle_guard": {"holds": 0, "policy": "causal"}
     });
     let day_bytes = serde_json::to_vec(&day).unwrap();

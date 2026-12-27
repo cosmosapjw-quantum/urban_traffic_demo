@@ -1,0 +1,36 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1005,
+      "path": "results/q16_release/C03/1/ledger_matrix.tsv",
+      "produced_attempt": 1,
+      "sha256": "853b8fbbf983995546bcf6956019ee46194769c4f1b4d075fd1b484d0ecd4cb4",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 1161,
+      "path": "results/q16_release/C03/1/census.json",
+      "produced_attempt": 1,
+      "sha256": "ec3b7a9ee57435e8c0faf39987a23feff06e8941924289c7a7ed45d344830005",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Consistent strict rejection between metroflow qim-ledger and metroflow qim-exec-replay cache hits.",
+  "inputs": {
+    "r03_units": "results/q16_release/R03/1/units.tsv",
+    "r10_prereg": "results/q16_release/R10/1/preregistration.json"
+  },
+  "issue": "NODE",
+  "method": "Hardened validate_day_receipt and added validate_stuck_census; verified q15_c03_restart_ledger (updated stub JSONs to full schema, keeping all assertions plus explicit upper!=replay_cost rejection).",
+  "node": "C03",
+  "observed": "12/12 matrix rows PASS across unit, direct CLI, active Q09 replay/restart, and cache-hit surfaces.",
+  "parents": "R10@1@782f46e7460ad7cd1f7a6fda830be245a513ddf86506ba222517fce9d0d3566f",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "C03 Rust ledger hardening across direct CLI and cache re-validation.",
+  "source": {
+    "preceding_commit": "b5c42d5a34dad995ae4e6ee50a597814e9a9bf57",
+    "qim_exec_replay_diff_sha256": "0d84c6916474d09d3a0e43fe200ea288808ef47ce49f063c3be22ba67790d362"
+  },
+  "verdict": "PASS"
+}

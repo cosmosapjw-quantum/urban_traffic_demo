@@ -83,9 +83,115 @@ pub fn format_digest_times(times: &[f64]) -> String {
         .join(",")
 }
 
+fn checked_nonneg_int_u64(v: &Value, label: &str) -> Result<u64> {
+    let x = checked_nonneg_int(v, label)?;
+    u64::try_from(x).map_err(|_| format!("{label}: integer exceeds u64"))
+}
+
+fn validate_stuck_census(
+    c: &Value,
+    expected_t: f64,
+    n_cells: usize,
+    label: &str,
+) -> Result<u64> {
+    let obj = c
+        .as_object()
+        .ok_or_else(|| format!("{label}: stuck_census must be an object"))?;
+    require(!obj.is_empty(), &format!("{label}: stuck_census is empty (missing ≠ zero)"))?;
+    let t = obj
+        .get("t")
+        .and_then(Value::as_f64)
+        .filter(|x| x.is_finite() && *x >= 0.0)
+        .ok_or_else(|| format!("{label}: stuck_census missing finite t"))?;
+    require(
+        (t - expected_t).abs() <= 1e-6,
+        &format!("{label}: stuck_census.t {t} != digest time_s {expected_t}"),
+    )?;
+    for s_key in ["admission", "law"] {
+        let s = obj
+            .get(s_key)
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("{label}: stuck_census missing string {s_key}"))?;
+        require(!s.trim().is_empty(), &format!("{label}: stuck_census.{s_key} empty"))?;
+    }
+    for i_key in [
+        "heads_waiting_physical",
+        "heads_waiting_reservation",
+        "heads_claimed_in_service",
+        "heads_partly_served_unclaimed",
+    ] {
+        let v = obj
+            .get(i_key)
+            .ok_or_else(|| format!("{label}: stuck_census missing {i_key}"))?;
+        let _ = checked_nonneg_int_u64(v, &format!("{label}.stuck_census.{i_key}"))?;
+    }
+    let gridlock = checked_nonneg_int_u64(
+        obj.get("physical_gridlock_cycles")
+            .ok_or_else(|| format!("{label}: stuck_census missing physical_gridlock_cycles"))?,
+        &format!("{label}.stuck_census.physical_gridlock_cycles"),
+    )?;
+    let cells_in_cyc = checked_nonneg_int_u64(
+        obj.get("cells_in_physical_cycles")
+            .ok_or_else(|| format!("{label}: stuck_census missing cells_in_physical_cycles"))?,
+        &format!("{label}.stuck_census.cells_in_physical_cycles"),
+    )?;
+    let held_m = obj
+        .get("held_total_m")
+        .and_then(Value::as_f64)
+        .filter(|x| x.is_finite() && *x >= 0.0)
+        .ok_or_else(|| format!("{label}: stuck_census missing finite non-negative held_total_m"))?;
+    let _ = held_m;
+    let cycles = obj
+        .get("cycles")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{label}: stuck_census missing cycles array"))?;
+    let _examples = obj
+        .get("reservation_examples")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{label}: stuck_census missing reservation_examples array"))?;
+    let mut sum_cyc_len = 0u64;
+    for (ci, cyc) in cycles.iter().enumerate() {
+        let nodes = cyc
+            .as_array()
+            .filter(|a| !a.is_empty())
+            .ok_or_else(|| format!("{label}: stuck_census.cycles[{ci}] must be non-empty array"))?;
+        for (ni, nv) in nodes.iter().enumerate() {
+            let idx = checked_nonneg_int_u64(nv, &format!("{label}.cycles[{ci}][{ni}]"))?;
+            require(
+                (idx as usize) < n_cells,
+                &format!("{label}: stuck_census.cycles[{ci}][{ni}] index {idx} >= n_cells {n_cells}"),
+            )?;
+        }
+        sum_cyc_len = sum_cyc_len
+            .checked_add(nodes.len() as u64)
+            .ok_or_else(|| format!("{label}: cycle length overflow"))?;
+    }
+    if gridlock == 0 {
+        require(
+            cells_in_cyc == 0 && cycles.is_empty(),
+            &format!("{label}: stuck_census contradiction: physical_gridlock_cycles==0 with non-empty cycles/cells"),
+        )?;
+    } else {
+        require(
+            !cycles.is_empty() && cells_in_cyc >= gridlock,
+            &format!("{label}: stuck_census contradiction: physical_gridlock_cycles={gridlock} vs cycles/cells"),
+        )?;
+        if gridlock <= 8 {
+            require(
+                cycles.len() as u64 == gridlock && sum_cyc_len == cells_in_cyc,
+                &format!("{label}: stuck_census contradiction: cycles len/cells mismatch"),
+            )?;
+        }
+    }
+    Ok(gridlock)
+}
+
 /// Validates raw `day.json` receipt in pure Rust: finite strict JSON, ordered 64-hex
 /// `state_digests`, terminal `time_s == until`, exact coverage of requested `digest_times`,
-/// and checked `u128` vehicle conservation `offered == completed + on_road + pending_entry`.
+/// canonical vehicle modes `["car","freight","bus"]`, positive integer `replica_scale`,
+/// per-cell conservation `entered - exited == mass` & monotonicity across all digests,
+/// complete `stuck_census` schema, and checked `u128` vehicle conservation
+/// `offered == completed + post_exit + on_road + pending_entry`.
 pub fn validate_day_receipt(
     day_path: &Path,
     until_s: f64,
@@ -93,12 +199,33 @@ pub fn validate_day_receipt(
 ) -> Result<Value> {
     require(until_s.is_finite() && until_s > 0.0, "until must be finite > 0")?;
     let day = read_json(day_path)?;
+    let replica_scale = checked_nonneg_int_u64(
+        day.get("replica_scale")
+            .ok_or("simulation receipt missing replica_scale")?,
+        "replica_scale",
+    )?;
+    require(replica_scale >= 1, "replica_scale must be >= 1")?;
     let digests = day["state_digests"]
         .as_array()
         .filter(|a| !a.is_empty())
         .ok_or("simulation receipt missing state_digests")?;
+    let integer_atoms = day
+        .get("admission")
+        .and_then(Value::as_str)
+        .map_or(true, |a| a == "whole-footprint");
     let mut prev_t = 0.0_f64;
     let mut observed_times = Vec::with_capacity(digests.len());
+    let mut n_cells: Option<usize> = None;
+    let mut prev_entered: Option<Vec<u128>> = None;
+    let mut prev_exited: Option<Vec<u128>> = None;
+    let mut prev_entered_f: Option<Vec<f64>> = None;
+    let mut prev_exited_f: Option<Vec<f64>> = None;
+    let mut last_mass_sum = 0u128;
+    let mut last_pending_sum = 0u128;
+    let mut last_mass_sum_f = 0.0_f64;
+    let mut last_pending_sum_f = 0.0_f64;
+    let mut last_gridlock = 0u64;
+
     for (i, d) in digests.iter().enumerate() {
         let t = d["time_s"]
             .as_f64()
@@ -114,6 +241,107 @@ pub fn validate_day_receipt(
             .ok_or_else(|| format!("digest[{i}] missing sha256"))?;
         require(is_hex64(h), &format!("digest[{i}] malformed sha256"))?;
         observed_times.push(t);
+
+        let cells = d
+            .get("cells")
+            .and_then(Value::as_object)
+            .ok_or_else(|| format!("digest[{i}] missing cells object"))?;
+        let mut arrays = Vec::with_capacity(5);
+        for key in ["mass", "pending", "entered", "exited", "speed"] {
+            let a = cells
+                .get(key)
+                .and_then(Value::as_array)
+                .ok_or_else(|| format!("digest[{i}].cells missing array {key}"))?;
+            arrays.push(a);
+        }
+        let nc = arrays[0].len();
+        require(nc > 0, &format!("digest[{i}].cells must be non-empty"))?;
+        for (k, a) in arrays.iter().enumerate() {
+            require(
+                a.len() == nc,
+                &format!("digest[{i}].cells array {k} length {} != {nc}", a.len()),
+            )?;
+        }
+        if let Some(exp_nc) = n_cells {
+            require(
+                nc == exp_nc,
+                &format!("digest[{i}].cells length {nc} != earlier {exp_nc}"),
+            )?;
+        } else {
+            n_cells = Some(nc);
+        }
+        for (c, sv) in arrays[4].iter().enumerate() {
+            let sp = sv
+                .as_f64()
+                .ok_or_else(|| format!("digest[{i}].cells.speed[{c}] not number"))?;
+            require(
+                sp.is_finite() && sp >= 0.0,
+                &format!("digest[{i}].cells.speed[{c}] invalid: {sp}"),
+            )?;
+        }
+        if integer_atoms {
+            let mut m_sum = 0u128;
+            let mut p_sum = 0u128;
+            let mut cur_e = Vec::with_capacity(nc);
+            let mut cur_x = Vec::with_capacity(nc);
+            for c in 0..nc {
+                let m = checked_nonneg_int(&arrays[0][c], &format!("digest[{i}].cells.mass[{c}]"))?;
+                let p = checked_nonneg_int(&arrays[1][c], &format!("digest[{i}].cells.pending[{c}]"))?;
+                let e = checked_nonneg_int(&arrays[2][c], &format!("digest[{i}].cells.entered[{c}]"))?;
+                let x = checked_nonneg_int(&arrays[3][c], &format!("digest[{i}].cells.exited[{c}]"))?;
+                require(
+                    e >= x && e - x == m,
+                    &format!("digest[{i}].cells[{c}] conservation violation: entered={e} exited={x} mass={m}"),
+                )?;
+                if let (Some(pe), Some(px)) = (&prev_entered, &prev_exited) {
+                    require(
+                        e >= pe[c] && x >= px[c],
+                        &format!("digest[{i}].cells[{c}] non-monotonic cumulative count: ({e},{x}) < ({},{})", pe[c], px[c]),
+                    )?;
+                }
+                m_sum = m_sum.checked_add(m).ok_or("cells.mass sum overflow")?;
+                p_sum = p_sum.checked_add(p).ok_or("cells.pending sum overflow")?;
+                cur_e.push(e);
+                cur_x.push(x);
+            }
+            prev_entered = Some(cur_e);
+            prev_exited = Some(cur_x);
+            last_mass_sum = m_sum;
+            last_pending_sum = p_sum;
+        } else {
+            let mut m_sum = 0.0_f64;
+            let mut p_sum = 0.0_f64;
+            let mut cur_e = Vec::with_capacity(nc);
+            let mut cur_x = Vec::with_capacity(nc);
+            for c in 0..nc {
+                let m = arrays[0][c].as_f64().filter(|v| v.is_finite() && *v >= 0.0).ok_or("invalid mass")?;
+                let p = arrays[1][c].as_f64().filter(|v| v.is_finite() && *v >= 0.0).ok_or("invalid pending")?;
+                let e = arrays[2][c].as_f64().filter(|v| v.is_finite() && *v >= 0.0).ok_or("invalid entered")?;
+                let x = arrays[3][c].as_f64().filter(|v| v.is_finite() && *v >= 0.0).ok_or("invalid exited")?;
+                require(
+                    e + 1e-9 >= x && ((e - x) - m).abs() <= 1e-9,
+                    &format!("digest[{i}].cells[{c}] bulk conservation violation"),
+                )?;
+                if let (Some(pe), Some(px)) = (&prev_entered_f, &prev_exited_f) {
+                    require(
+                        e + 1e-9 >= pe[c] && x + 1e-9 >= px[c],
+                        &format!("digest[{i}].cells[{c}] bulk non-monotonic cumulative count"),
+                    )?;
+                }
+                m_sum += m;
+                p_sum += p;
+                cur_e.push(e);
+                cur_x.push(x);
+            }
+            prev_entered_f = Some(cur_e);
+            prev_exited_f = Some(cur_x);
+            last_mass_sum_f = m_sum;
+            last_pending_sum_f = p_sum;
+        }
+        let sc = d
+            .get("stuck_census")
+            .ok_or_else(|| format!("digest[{i}] missing stuck_census"))?;
+        last_gridlock = validate_stuck_census(sc, t, nc, &format!("digest[{i}]"))?;
     }
     let last = digests.last().unwrap();
     let last_t = last["time_s"].as_f64().unwrap();
@@ -155,6 +383,14 @@ pub fn validate_day_receipt(
     let veh = day["vehicles"]
         .as_object()
         .ok_or("simulation receipt missing vehicles ledger")?;
+    let expected_modes = json!(["car", "freight", "bus"]);
+    require(
+        veh.get("modes") == Some(&expected_modes),
+        &format!(
+            "vehicles.modes invalid: expected [\"car\",\"freight\",\"bus\"], got {}",
+            veh.get("modes").unwrap_or(&Value::Null)
+        ),
+    )?;
     let offered_arr = veh
         .get("offered")
         .and_then(Value::as_array)
@@ -164,17 +400,17 @@ pub fn validate_day_receipt(
         .and_then(Value::as_array)
         .ok_or("vehicles.completed missing or not array")?;
     require(
-        offered_arr.len() == completed_arr.len(),
-        "vehicles.offered and vehicles.completed length mismatch",
+        offered_arr.len() == 3 && completed_arr.len() == 3,
+        "vehicles.offered and vehicles.completed must each have length 3 matching [car,freight,bus]",
     )?;
-    let mut offered_vec = Vec::with_capacity(offered_arr.len());
+    let mut offered_vec = Vec::with_capacity(3);
     let mut offered = 0u128;
     for (i, x) in offered_arr.iter().enumerate() {
         let v = checked_nonneg_int(x, &format!("vehicles.offered[{i}]"))?;
         offered_vec.push(v);
         offered = offered.checked_add(v).ok_or("vehicles.offered sum overflow")?;
     }
-    let mut completed_vec = Vec::with_capacity(completed_arr.len());
+    let mut completed_vec = Vec::with_capacity(3);
     let mut completed = 0u128;
     for (i, x) in completed_arr.iter().enumerate() {
         let v = checked_nonneg_int(x, &format!("vehicles.completed[{i}]"))?;
@@ -187,9 +423,27 @@ pub fn validate_day_receipt(
         .as_array()
         .ok_or("terminal digest missing ledger array")?;
     require(
-        ledger.len() == offered_vec.len(),
-        "terminal digest ledger mode count != vehicles.offered length",
+        ledger.len() == 3,
+        "terminal digest ledger mode count must equal 3 matching [car,freight,bus]",
     )?;
+    if let Some(rl_val) = day.get("road_ledger_by_class") {
+        let rl = rl_val
+            .as_array()
+            .ok_or("road_ledger_by_class must be array")?;
+        require(rl.len() == 3, "road_ledger_by_class length must equal 3")?;
+        for (k, (r_row, l_row)) in rl.iter().zip(ledger.iter()).enumerate() {
+            let ra = r_row.as_array().filter(|a| a.len() >= 2).ok_or("road_ledger_by_class row shape")?;
+            let la = l_row.as_array().filter(|a| a.len() >= 2).ok_or("ledger row shape")?;
+            let r_off = checked_nonneg_int(&ra[0], &format!("road_ledger_by_class[{k}][0]"))?;
+            let r_ex = checked_nonneg_int(&ra[1], &format!("road_ledger_by_class[{k}][1]"))?;
+            let l_off = checked_nonneg_int(&la[0], &format!("ledger[{k}][0]"))?;
+            let l_ex = checked_nonneg_int(&la[1], &format!("ledger[{k}][1]"))?;
+            require(
+                r_off == l_off && r_ex == l_ex,
+                &format!("road_ledger_by_class[{k}] [{r_off},{r_ex}] != terminal ledger [{l_off},{l_ex}]"),
+            )?;
+        }
+    }
     let mut exited = 0u128;
     let mut post_exit = 0u128;
     let mut ledger_off_sum = 0u128;
@@ -251,6 +505,25 @@ pub fn validate_day_receipt(
             .ok_or("vehicles.pending_entry missing")?,
         "vehicles.pending_entry",
     )?;
+    if integer_atoms {
+        require(
+            last_mass_sum == on_road,
+            &format!("terminal cells.mass sum {last_mass_sum} != vehicles.on_road {on_road}"),
+        )?;
+        require(
+            last_pending_sum == pending,
+            &format!("terminal cells.pending sum {last_pending_sum} != vehicles.pending_entry {pending}"),
+        )?;
+    } else {
+        require(
+            (last_mass_sum_f - on_road as f64).abs() <= 1e-6,
+            &format!("terminal bulk cells.mass sum {last_mass_sum_f} != vehicles.on_road {on_road}"),
+        )?;
+        require(
+            (last_pending_sum_f - pending as f64).abs() <= 1e-6,
+            &format!("terminal bulk cells.pending sum {last_pending_sum_f} != vehicles.pending_entry {pending}"),
+        )?;
+    }
     let rhs_road = exited
         .checked_add(on_road)
         .and_then(|s| s.checked_add(pending))
@@ -278,10 +551,6 @@ pub fn validate_day_receipt(
         .and_then(|c| c.get("policy"))
         .cloned()
         .unwrap_or(Value::Null);
-    let gridlock = last["stuck_census"]
-        .get("physical_gridlock_cycles")
-        .and_then(Value::as_i64)
-        .unwrap_or(-1);
     let offered_u64 = u64::try_from(offered).map_err(|_| "offered exceeds u64")?;
     let exited_u64 = u64::try_from(exited).map_err(|_| "exited exceeds u64")?;
     let completed_u64 = u64::try_from(completed).map_err(|_| "completed exceeds u64")?;
@@ -295,7 +564,8 @@ pub fn validate_day_receipt(
         "digest_times_s": observed_times,
         "last_state_sha256": last["sha256"],
         "last_time_s": last_t,
-        "physical_gridlock_cycles": gridlock,
+        "physical_gridlock_cycles": last_gridlock,
+        "replica_scale": replica_scale,
         "vehicle_conservation_residual": 0,
         "vehicles_completed": completed_u64,
         "vehicles_exited": exited_u64,

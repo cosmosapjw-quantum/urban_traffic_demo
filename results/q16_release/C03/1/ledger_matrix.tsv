@@ -1,0 +1,13 @@
+surface	case	expected	observed	rc	result
+unit_debug+release	q15_c03_restart_ledger	4/4_PASS	4/4_PASS	0	PASS
+unit_debug+release	q16_c03_vehicle_ledger_16_mutations	2/2_PASS	2/2_PASS	0	PASS
+direct_cli	diamond9_7200s_control	PASS_10_10_0_0_gridlock0	PASS_10_10_0_0_gridlock0_1.91ms	0	PASS
+direct_cli	diamond9_completed_999	REJECT	vehicles.completed[0]>ledger[0][1]	2	PASS
+direct_cli	diamond9_modes_all_car	REJECT	vehicles.modes_invalid	2	PASS
+direct_cli	diamond9_last_mass_12345	REJECT	cells[0]_conservation_violation	2	PASS
+direct_cli	diamond9_empty_stuck_census	REJECT	stuck_census_empty	2	PASS
+cache_hit	q09_26400s_completed_999_resealed	REJECT	CACHE-SUM_mismatch_1671_vs_1488	2	PASS
+cache_hit	q09_26400s_modes_all_car_resealed	REJECT	vehicles.modes_invalid	2	PASS
+cache_hit	q09_26400s_last_mass_12345_resealed	REJECT	cells[0]_conservation_violation	2	PASS
+cache_hit	q09_26400s_empty_stuck_census_resealed	REJECT	stuck_census_empty	2	PASS
+cache_hit	q09_26400s_clean_restore	reused_true	reused_true	0	PASS
