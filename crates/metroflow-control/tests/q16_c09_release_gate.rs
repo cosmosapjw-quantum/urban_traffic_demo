@@ -389,6 +389,11 @@ fn q16_reproduced_baseline_verdicts_a08_and_min_sufficient_objects() {
             let _ = fs::remove_file(&dst_plan);
             fs::write(&dst_plan, serde_json::to_vec_pretty(&plan).unwrap()).unwrap();
         } else {
+            plan["release_accepted"] = json!(false);
+            plan["production_release_status"] = json!("CANDIDATE_READY");
+            if let Some(obj) = plan.as_object_mut() {
+                obj.remove("q16_approval_sha256");
+            }
             let dst_plan = dst.join("docs/qim/PLAN.json");
             let _ = fs::remove_file(&dst_plan);
             fs::write(&dst_plan, serde_json::to_vec_pretty(&plan).unwrap()).unwrap();
@@ -512,6 +517,7 @@ fn q16_reproduced_baseline_verdicts_a08_and_min_sufficient_objects() {
     fs::write(&cp, ctxt).unwrap();
     let mut p_ms = read_strict_json(&s_ms.join("docs/qim/PLAN.json")).unwrap();
     p_ms["q16_evidence_sha256"] = json!(file_sha(&cp).unwrap());
+    let _ = fs::remove_file(s_ms.join("docs/qim/PLAN.json"));
     fs::write(s_ms.join("docs/qim/PLAN.json"), serde_json::to_vec_pretty(&p_ms).unwrap()).unwrap();
     assert!(q16_gate::validate(&s_ms, &p_ms, false).is_err());
     let _ = fs::remove_dir_all(&s_ms);
