@@ -1,0 +1,46 @@
+--- q14_review.rs
++++ q15_extra.rs
+@@ -140,6 +140,9 @@
+         day["state_digests"].as_array_mut().unwrap().push(json!({"time_s":t,"sha256":sha,"cells":{"mass":[1,1],"pending":[0,0],"entered":[1,1],"exited":[0,0],"speed":[7.0,5.0]}}));
+     }
+     match change {
++        "duplicate" => { let mut copy=day["state_digests"][95].clone(); copy["sha256"]=json!("f".repeat(64)); day["state_digests"].as_array_mut().unwrap().push(copy); },
++        "raw_balance" => day["state_digests"][95]["cells"]["entered"]=json!([0,2]),
++        "fraction" => day["state_digests"][95]["cells"]["entered"]=json!([0.5,1.5]),
+         "missing" => {
+             day["state_digests"][95]
+                 .as_object_mut()
+@@ -185,3 +188,33 @@
+ fn frame_display_totals_must_agree() {
+     assert!(!audit("summary"));
+ }
++#[test]
++fn duplicate_digest() {assert!(!audit("duplicate"));}
++#[test]
++fn raw_balance() {assert!(!audit("raw_balance"));}
++#[test]
++fn raw_fraction() {assert!(!audit("fraction"));}
++fn shape(win: bool) {
++    let mut raw=example(vec![vec![1],vec![]],vec![1.;2],None);
++    if win {raw.windows.clear()} else {raw.bin_delays.clear()}
++    println!("compiled rejects={}",Graph::from_expost(&raw).is_err());
++    let result=std::panic::catch_unwind(||raw.replay_path(&[0,1],0,1,0.,SimpleCell));
++    assert!(matches!(result,Ok(Err(_))));
++}
++#[test]fn missing_windows(){ shape(true); }
++#[test]fn missing_bins(){ shape(false); }
++#[test]
++fn unbounded_restart() {
++    let raw=example(vec![vec![1,2],vec![3],vec![1],vec![4],vec![]],vec![1.,1.,58.,1e308,1.],Some((3,1e308)));
++    let g=Graph::from_expost(&raw).unwrap();
++    let q=query(4);
++    let mut sc=metroflow_control::q10_tdsp::TdspScratch::new(5);
++    let row=g.solve_trip(q,SimpleCell,&[],budget(0),&mut sc).unwrap();
++    let token=TripRestart::capture(&g,"case".into(),q,budget(0),row).unwrap();
++    let js=serde_json::to_string(&token).unwrap();
++    println!("{js}");
++    println!("ram={:?}",token.restart(&g,"case",budget(50000)).map(|r|(r.status,r.upper_s)));
++    let r=serde_json::from_str::<TripRestart>(&js);
++    println!("err={:?}",r.as_ref().err());
++    assert!(r.is_ok());
++}
