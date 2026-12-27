@@ -1,0 +1,12 @@
+check	expected	observed	verdict
+total_masks	256	256	PASS
+unexplored_count	0	0	PASS
+f_count	96	96	PASS
+preventing_count	96	96	PASS
+rust_verifier_ok	true	true	PASS
+small_domain_8	breaking=[34,160];preventing=[34,160];sufficient=[32]	table_only=true Answers { breaking: [34, 160], preventing: [34, 160], sufficient: [32] }	PASS
+boolean_formula_mismatches	0	0	PASS
+distinct_40500_states	>0	36	PASS
+distinct_f_40500_states	>0	12	PASS
+distinct_fired_masks	>0	36	PASS
+vanished_opportunity_masks	>=0	220	PASS

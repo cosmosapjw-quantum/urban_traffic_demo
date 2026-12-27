@@ -1,0 +1,243 @@
+{
+  "schema": "metroflow.q16.domain.v1",
+  "grid": "coarse",
+  "step_s": 1.25,
+  "prefix_t_s": 40191.25,
+  "entry_window_s": [
+    40192.0,
+    40202.0
+  ],
+  "snap_window_s": [
+    40191.25,
+    40203.0
+  ],
+  "release_t_s": 40205.91841669115,
+  "manifest_logical_id": "feeder_2160.coarse.manifest.json",
+  "mm_logical_id": "feeder_2160.coarse.mm.json",
+  "prefix_state_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+  "executable_sha256": "e71a5385b8d0b4de14f6e4e5baa128edb5ba1a7afa77894475437d10669f9700",
+  "manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+  "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+  "baseline_40500_sha256": "63468af263ff158c5e1c5373f53da584f0891f36ab4dc89792013c5bcd8f3e46",
+  "baseline_86400_sha256": "27317f98858e9e833471423b220fc9ef1f3bae171f28df7b04c8e77d02330b16",
+  "target_cycle_cells": [
+    130,
+    135,
+    136,
+    133,
+    115,
+    116,
+    166,
+    176,
+    151,
+    113,
+    589,
+    590
+  ],
+  "window_start_heads": {
+    "113": 26930,
+    "115": 41430,
+    "116": 41332,
+    "130": 11532,
+    "133": 23262,
+    "135": 1378,
+    "136": 19740,
+    "151": 31735,
+    "166": 41159,
+    "176": 27055,
+    "589": 27130,
+    "590": 28351
+  },
+  "factual_40500_blocked_heads": [
+    {
+      "from": 130,
+      "to": 135,
+      "head_id": 11532,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 1.3027312673989861
+    },
+    {
+      "from": 135,
+      "to": 136,
+      "head_id": 1378,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 1.9477312646675529
+    },
+    {
+      "from": 136,
+      "to": 133,
+      "head_id": 19740,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 3.67549531876476
+    },
+    {
+      "from": 133,
+      "to": 115,
+      "head_id": 23262,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 3.6509854194851634
+    },
+    {
+      "from": 115,
+      "to": 116,
+      "head_id": 41430,
+      "head_req_m": 12.0,
+      "to_upper_b_m": 1.2459124105984287
+    },
+    {
+      "from": 116,
+      "to": 166,
+      "head_id": 41332,
+      "head_req_m": 12.0,
+      "to_upper_b_m": 1.7448368643531182
+    },
+    {
+      "from": 166,
+      "to": 176,
+      "head_id": 41159,
+      "head_req_m": 12.0,
+      "to_upper_b_m": 10.080811831657826
+    },
+    {
+      "from": 176,
+      "to": 151,
+      "head_id": 27055,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 3.099512146145571
+    },
+    {
+      "from": 151,
+      "to": 113,
+      "head_id": 31735,
+      "head_req_m": 12.0,
+      "to_upper_b_m": 4.592083455756747
+    },
+    {
+      "from": 113,
+      "to": 589,
+      "head_id": 26702,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 1.8622332373328163
+    },
+    {
+      "from": 589,
+      "to": 590,
+      "head_id": 27130,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 1.5965481279337155
+    },
+    {
+      "from": 590,
+      "to": 130,
+      "head_id": 28351,
+      "head_req_m": 5.0,
+      "to_upper_b_m": 4.214488950311292
+    }
+  ],
+  "decisions": [
+    {
+      "u_idx": 0,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 6972,
+      "tag": 276251,
+      "offset": 20,
+      "from_cell": 3464,
+      "to_cell": 589,
+      "t_s_bits": 4675757037037711294,
+      "t_s_str": "40194.01570627045",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 1,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 26702,
+      "tag": 123419,
+      "offset": 3,
+      "from_cell": 149,
+      "to_cell": 113,
+      "t_s_bits": 4675757164147386164,
+      "t_s_str": "40194.94055087716",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 2,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 15983,
+      "tag": 517105,
+      "offset": 3,
+      "from_cell": 3464,
+      "to_cell": 589,
+      "t_s_bits": 4675757286926717606,
+      "t_s_str": "40195.83388808863",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 3,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 6395,
+      "tag": 253683,
+      "offset": 21,
+      "from_cell": 3464,
+      "to_cell": 589,
+      "t_s_bits": 4675757453519388481,
+      "t_s_str": "40197.04600930075",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 4,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 28192,
+      "tag": 194555,
+      "offset": 13,
+      "from_cell": 3464,
+      "to_cell": 589,
+      "t_s_bits": 4675757661760227074,
+      "t_s_str": "40198.561160815894",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 5,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 27132,
+      "tag": 148081,
+      "offset": 1,
+      "from_cell": 153,
+      "to_cell": 113,
+      "t_s_bits": 4675757700525303749,
+      "t_s_str": "40198.84321387069",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 6,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 6870,
+      "tag": 271147,
+      "offset": 21,
+      "from_cell": 3464,
+      "to_cell": 589,
+      "t_s_bits": 4675757828352897949,
+      "t_s_str": "40199.773282028014",
+      "footprint_bits": 4617315517961601024
+    },
+    {
+      "u_idx": 7,
+      "occ": 0,
+      "entry_kind": "road_entry",
+      "vehicle_id": 26923,
+      "tag": 135973,
+      "offset": 5,
+      "from_cell": 149,
+      "to_cell": 113,
+      "t_s_bits": 4675758120793178004,
+      "t_s_str": "40201.901065110374",
+      "footprint_bits": 4617315517961601024
+    }
+  ]
+}

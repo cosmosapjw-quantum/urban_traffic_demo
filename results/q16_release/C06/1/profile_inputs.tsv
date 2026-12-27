@@ -1,0 +1,12 @@
+case	input_desc	expected	observed	result
+guest_gt_0_dedup	cpu 100 10 20 800 50 5 10 5 40 10 -> 120 10 25 950 55 5 10 5 55 15	155/180=0.861111	0.861111_vs_naive_0.775	PASS
+guest_eq_0_parity	cpu 10 0 10 80 0 0 0 0 0 0 -> 20 0 20 160 0 0 0 0 0 0	exact_bit_eq	exact_bit_eq	PASS
+elapsed_zero	elapsed_ns=0	Err	Err	PASS
+denom_zero	before==after	Err	Err	PASS
+counter_rollback	after<before	Err	Err	PASS
+idle_0.749999	below_0.75	discard	discard	PASS
+idle_0.750000	at_0.75	accept	accept	PASS
+idle_0.750001	above_0.75	accept	accept	PASS
+abbaab_6p_medians_ratios	A=[100,102,104],B=[90,92,94],P=[88],1_discarded	medA=102,medB=92,medP=88	matched	PASS
+missing_slot_and_ab_mismatch	drop_6P_or_flip_B_sha	Err	Err	PASS
+pythonless_env_i_selftest	PATH=/nonexistent-no-python	rc=0_python_used=false	rc=0_python_used=false	PASS

@@ -45,6 +45,8 @@ pub(crate) mod queue_lock;
 pub(crate) mod adaptive_passage;
 #[path = "v1_qim_cycle_guard.rs"]
 mod cycle_guard;
+#[path = "v1_q16_causal.rs"]
+pub(crate) mod q16_causal;
 
 pub(crate) const QIM_ROAD_ID: &str = "qim-road-v4";
 /// Default backward wave speed of the kinematic-wave law (m/s): jam spacing 5 m (the
@@ -449,6 +451,8 @@ pub(crate) struct QimStepScratch {
     ablate_inner: bool,
     pub(crate) rej_capture: Option<Vec<QimRejectEvent>>,
     pub(crate) cg_scratch: cycle_guard::CgScratch,
+    pub(crate) q16_step_capture: Option<q16_causal::Q16StepCapture>,
+    pub(crate) q16_hold_rules: Option<std::sync::Arc<[q16_causal::HoldRule]>>,
 }
 
 /// Static configuration of a QIM road run.
@@ -1198,6 +1202,9 @@ impl V1Road {
         if let Some(rejs) = scratch.rej_capture.as_mut() {
             rejs.clear();
         }
+        if let Some(cap) = scratch.q16_step_capture.as_mut() {
+            cap.clear();
+        }
         let anchors = s.clock_anchors;
         if s.adaptive_free.is_some() && (!anchors || !matches!(s.law, QimLaw::PointQueue | QimLaw::KinematicWave)) {
             return Err(val("adaptive free passage requires anchor-clock KW or point queue"));
@@ -1447,7 +1454,12 @@ impl V1Road {
             let nstamp = scratch.node_stamp;
             let hole_cut = cutoff + if s.clock_events { 0. } else { 1e-9 };
             let mut any_claim = false;
-            let check_zero_settle = settle && anchors && s.clock_events && scratch.rej_capture.is_none();
+            let check_zero_settle = settle
+                && anchors
+                && s.clock_events
+                && scratch.rej_capture.is_none()
+                && scratch.q16_step_capture.is_none()
+                && scratch.q16_hold_rules.is_none();
             let mut settle_needs_work = !check_zero_settle;
             let mut fast_atoms_on_road = 0usize;
             let mut fast_atoms_pending = 0usize;
@@ -1974,6 +1986,8 @@ impl V1Road {
             ref mut fair_out,
             ref mut future,
             ref mut rej_capture,
+            ref mut q16_step_capture,
+            ref q16_hold_rules,
             ref dirty_ready,
             ref mut dirty_cross_in,
             ref mut dirty_use_ev,
@@ -1987,6 +2001,22 @@ impl V1Road {
             ref mut cg_scratch,
             ..
         } = *scratch;
+        if let Some(cap) = q16_step_capture.as_mut() {
+            cap.begin_slab(
+                self,
+                s,
+                ext,
+                t,
+                end,
+                dt,
+                settle,
+                receive,
+                free,
+                start_holes,
+                &[],
+                holes_event,
+            );
+        }
         let (mut sink, mut exit1, mut hold) = (0., 0., 0.);
         let send_of = |i: usize| self.groups[i][3] * factor[i] * scale * if self.green(i, t + dt / 2.) { 1. } else { 0. };
         if whole {
@@ -2055,6 +2085,38 @@ impl V1Road {
                             continue;
                         }
                         if if anchors { c.queue[p].target <= now } else { ready[i][p] <= cursor } {
+                            if let Some(rules) = q16_hold_rules.as_deref() {
+                                let a0 = c.queue[p];
+                                let dest0 = self.qim_dest(ext, &a0);
+                                if let Some((rule_idx, rule)) = q16_causal::find_hold_rule(rules, a0.id, a0.offset, i, dest0) {
+                                    if now < rule.release_t {
+                                        if let Some(cap) = q16_step_capture.as_mut() {
+                                            cap.push_event(
+                                                now,
+                                                ni,
+                                                q16_causal::RawQ16EventKind::HoldHeld {
+                                                    rule_idx,
+                                                    from: i,
+                                                    to: rule.to_cell,
+                                                    atom_id: a0.id,
+                                                },
+                                            );
+                                        }
+                                        continue;
+                                    } else if let Some(cap) = q16_step_capture.as_mut() {
+                                        cap.push_event(
+                                            now,
+                                            ni,
+                                            q16_causal::RawQ16EventKind::HoldReleased {
+                                                rule_idx,
+                                                from: i,
+                                                to: rule.to_cell,
+                                                atom_id: a0.id,
+                                            },
+                                        );
+                                    }
+                                }
+                            }
                             cands.push((ready[i][p], i));
                         }
                     }
@@ -2210,6 +2272,35 @@ impl V1Road {
                                                 );
                                             }
                                         }
+                                        if let Some(cap) = q16_step_capture.as_mut() {
+                                            for (m, &k) in ks.iter().enumerate() {
+                                                if done[m] {
+                                                    continue;
+                                                }
+                                                let ci = el[k].1;
+                                                let (from_opt, vid) = if ci >= n {
+                                                    (None, s.cells[ci - n].pending.front().copied().unwrap().id)
+                                                } else {
+                                                    (Some(ci), s.cells[ci].queue[position[ci]].id)
+                                                };
+                                                if from_opt.and_then(q16_causal::cycle_pos).is_some()
+                                                    || q16_causal::cycle_pos(j).is_some()
+                                                {
+                                                    cap.push_event(
+                                                        now,
+                                                        ni,
+                                                        q16_causal::RawQ16EventKind::Reject {
+                                                            from: from_opt,
+                                                            to: Some(j),
+                                                            atom_id: vid,
+                                                            reason_code: 2,
+                                                            required_m: el[k].3,
+                                                            space_m: room,
+                                                        },
+                                                    );
+                                                }
+                                            }
+                                        }
                                     }
                                     _ => fair_out.push((r, i)),
                                 }
@@ -2236,6 +2327,23 @@ impl V1Road {
                                         reason, fp, space[j],
                                     );
                                 }
+                                if let Some(cap) = q16_step_capture.as_mut() {
+                                    if q16_causal::cycle_pos(j).is_some() {
+                                        let reason = if !(receive[j] > 0.) { 1 } else if !(free[j] > 1e-13) { 3 } else { 4 };
+                                        cap.push_event(
+                                            now,
+                                            ni,
+                                            q16_causal::RawQ16EventKind::Reject {
+                                                from: None,
+                                                to: Some(j),
+                                                atom_id: a0.id,
+                                                reason_code: reason,
+                                                required_m: fp,
+                                                space_m: space[j],
+                                            },
+                                        );
+                                    }
+                                }
                                 continue;
                             }
                             if causal {
@@ -2252,6 +2360,22 @@ impl V1Road {
                                             5, fp, space[j],
                                         );
                                     }
+                                    if let Some(cap) = q16_step_capture.as_mut() {
+                                        if q16_causal::cycle_pos(j).is_some() {
+                                            cap.push_event(
+                                                now,
+                                                ni,
+                                                q16_causal::RawQ16EventKind::Reject {
+                                                    from: None,
+                                                    to: Some(j),
+                                                    atom_id: a0.id,
+                                                    reason_code: 5,
+                                                    required_m: fp,
+                                                    space_m: space[j],
+                                                },
+                                            );
+                                        }
+                                    }
                                     continue;
                                 }
                             }
@@ -2264,11 +2388,42 @@ impl V1Road {
                                         6, fp, space[j],
                                     );
                                 }
+                                if let Some(cap) = q16_step_capture.as_mut() {
+                                    if q16_causal::cycle_pos(j).is_some() {
+                                        cap.push_event(
+                                            now,
+                                            ni,
+                                            q16_causal::RawQ16EventKind::Reject {
+                                                from: None,
+                                                to: Some(j),
+                                                atom_id: a0.id,
+                                                reason_code: 6,
+                                                required_m: fp,
+                                                space_m: space[j],
+                                            },
+                                        );
+                                    }
+                                }
                                 continue;
                             }
                             space[j] = (space[j] - fp).max(0.);
                             let mut a = s.cells[j].pending.pop_front().unwrap();
                             cycle_guard::on_source_admit(self, s, ext, j, &a, now, cg_scratch);
+                            if let Some(cap) = q16_step_capture.as_mut() {
+                                if q16_causal::cycle_pos(j).is_some() {
+                                    cap.push_event(
+                                        now,
+                                        ni,
+                                        q16_causal::RawQ16EventKind::SourceAdmit {
+                                            to: j,
+                                            atom_id: a.id,
+                                            tag: a.tag,
+                                            offset: a.offset,
+                                            fp_m: fp,
+                                        },
+                                    );
+                                }
+                            }
                             let kc = self.qim_class(ext, &a);
                             s.ledger[kc][2] += a.mass * (cursor - r);
                             source_wait += a.mass * (cursor - r);
@@ -2285,15 +2440,33 @@ impl V1Road {
                             continue;
                         }
                         if !(send_of(i) > 0.) {
+                            let a = s.cells[i].queue[position[i]];
+                            let j = self.qim_dest(ext, &a);
+                            let fp = a.mass * self.qim_footprint(ext, a.tag);
+                            let sp = j.map_or(f64::NAN, |x| space[x]);
                             if let Some(rejs) = rej_capture.as_mut() {
-                                let a = s.cells[i].queue[position[i]];
-                                let j = self.qim_dest(ext, &a);
-                                let fp = a.mass * self.qim_footprint(ext, a.tag);
-                                let sp = j.map_or(f64::NAN, |x| space[x]);
                                 record_reject(
                                     rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
                                     Some(i), j, a.id, a.target, 1, fp, sp,
                                 );
+                            }
+                            if let Some(cap) = q16_step_capture.as_mut() {
+                                if q16_causal::cycle_pos(i).is_some()
+                                    || j.and_then(q16_causal::cycle_pos).is_some()
+                                {
+                                    cap.push_event(
+                                        now,
+                                        ni,
+                                        q16_causal::RawQ16EventKind::Reject {
+                                            from: Some(i),
+                                            to: j,
+                                            atom_id: a.id,
+                                            reason_code: 1,
+                                            required_m: fp,
+                                            space_m: sp,
+                                        },
+                                    );
+                                }
                             }
                             continue;
                         }
@@ -2302,12 +2475,30 @@ impl V1Road {
                         let fp = a.mass * self.qim_footprint(ext, a.tag);
                         if let Some(j) = j {
                             if !(free[j] > 1e-13) || space[j] + QIM_SPACE_EPS < fp {
+                                let reason = if !(free[j] > 1e-13) { 3 } else { 4 };
                                 if let Some(rejs) = rej_capture.as_mut() {
-                                    let reason = if !(free[j] > 1e-13) { 3 } else { 4 };
                                     record_reject(
                                         rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
                                         Some(i), Some(j), a.id, a.target, reason, fp, space[j],
                                     );
+                                }
+                                if let Some(cap) = q16_step_capture.as_mut() {
+                                    if q16_causal::cycle_pos(i).is_some()
+                                        || q16_causal::cycle_pos(j).is_some()
+                                    {
+                                        cap.push_event(
+                                            now,
+                                            ni,
+                                            q16_causal::RawQ16EventKind::Reject {
+                                                from: Some(i),
+                                                to: Some(j),
+                                                atom_id: a.id,
+                                                reason_code: reason,
+                                                required_m: fp,
+                                                space_m: space[j],
+                                            },
+                                        );
+                                    }
                                 }
                                 continue;
                             }
@@ -2318,6 +2509,24 @@ impl V1Road {
                                         rejs, self, s, start_holes, mat_ptr, anchors, now, t + dt / 2.,
                                         Some(i), Some(j), a.id, a.target, 6, fp, space[j],
                                     );
+                                }
+                                if let Some(cap) = q16_step_capture.as_mut() {
+                                    if q16_causal::cycle_pos(i).is_some()
+                                        || q16_causal::cycle_pos(j).is_some()
+                                    {
+                                        cap.push_event(
+                                            now,
+                                            ni,
+                                            q16_causal::RawQ16EventKind::Reject {
+                                                from: Some(i),
+                                                to: Some(j),
+                                                atom_id: a.id,
+                                                reason_code: 6,
+                                                required_m: fp,
+                                                space_m: space[j],
+                                            },
+                                        );
+                                    }
                                 }
                                 continue;
                             }
@@ -2332,6 +2541,45 @@ impl V1Road {
                         let cross = now;
                         position[i] += 1;
                         cycle_guard::on_road_move(self, s, ext, i, j, &a, cross, cg_scratch);
+                        if let Some(cap) = q16_step_capture.as_mut() {
+                            if let Some(rules) = q16_hold_rules.as_deref() {
+                                if let Some((rule_idx, rule)) = q16_causal::find_hold_rule(rules, a.id, a.offset, i, j) {
+                                    cap.push_event(
+                                        cross,
+                                        ni,
+                                        q16_causal::RawQ16EventKind::HoldPassed {
+                                            rule_idx,
+                                            from: i,
+                                            to: rule.to_cell,
+                                            atom_id: a.id,
+                                        },
+                                    );
+                                }
+                            }
+                            if q16_causal::cycle_pos(i).is_some()
+                                || j.and_then(q16_causal::cycle_pos).is_some()
+                            {
+                                let mut next_atom = a;
+                                next_atom.offset += 1;
+                                let dest_after = j.and_then(|_| self.qim_dest(ext, &next_atom));
+                                let hole_mat_t = if waves { Some(cross + self.groups[i][0] / wave_speed) } else { None };
+                                cap.push_event(
+                                    cross,
+                                    ni,
+                                    q16_causal::RawQ16EventKind::RoadMove {
+                                        from: i,
+                                        to: j,
+                                        atom_id: a.id,
+                                        tag: a.tag,
+                                        offset: a.offset,
+                                        fp_m: fp,
+                                        dest_after,
+                                        target_before: a.target,
+                                        hole_mat_t,
+                                    },
+                                );
+                            }
+                        }
                         let k = self.qim_class(ext, &a);
                         s.ledger[k][3] += a.mass * (cursor - r).max(0.);
                         let c = &mut s.cells[i];
@@ -2403,9 +2651,28 @@ impl V1Road {
                                 if anchors {
                                     if c.queue[p].target > now && c.queue[p].target < end {
                                         future.push(c.queue[p].target);
+                                    } else if c.queue[p].target <= now {
+                                        if let Some(rules) = q16_hold_rules.as_deref() {
+                                            let a0 = c.queue[p];
+                                            if let Some((_, rule)) = q16_causal::find_hold_rule(rules, a0.id, a0.offset, i, self.qim_dest(ext, &a0)) {
+                                                if rule.release_t > now && rule.release_t < end {
+                                                    future.push(rule.release_t);
+                                                }
+                                            }
+                                        }
                                     }
                                 } else if ready[i][p] > cursor && ready[i][p] < dt {
                                     future.push(ready[i][p]);
+                                } else if ready[i][p] <= cursor {
+                                    if let Some(rules) = q16_hold_rules.as_deref() {
+                                        let a0 = c.queue[p];
+                                        if let Some((_, rule)) = q16_causal::find_hold_rule(rules, a0.id, a0.offset, i, self.qim_dest(ext, &a0)) {
+                                            let rel_c = rule.release_t - t;
+                                            if rel_c > cursor && rel_c < dt {
+                                                future.push(rel_c);
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -2992,6 +3259,22 @@ impl V1Road {
                     }
                     let mut a = s.cells[i].pending.pop_front().unwrap();
                     cycle_guard::on_source_admit(self, s, ext, i, &a, anchor_tm, cg_scratch);
+                    if let Some(cap) = q16_step_capture.as_mut() {
+                        if q16_causal::cycle_pos(i).is_some() {
+                            let ev_t = if anchors { anchor_tm } else { t + tm };
+                            cap.push_event(
+                                ev_t,
+                                usize::MAX,
+                                q16_causal::RawQ16EventKind::SourceAdmit {
+                                    to: i,
+                                    atom_id: a.id,
+                                    tag: a.tag,
+                                    offset: a.offset,
+                                    fp_m: a.mass * self.qim_footprint(ext, a.tag),
+                                },
+                            );
+                        }
+                    }
                     let kc = self.qim_class(ext, &a);
                     s.ledger[kc][2] += a.mass * (tm - b);
                     source_wait += a.mass * (tm - b);

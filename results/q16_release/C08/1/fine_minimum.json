@@ -1,0 +1,71 @@
+{
+  "schema": "metroflow.q16.minimum_proof.v1",
+  "grid": "fine",
+  "n_decisions": 8,
+  "total_masks": 256,
+  "release_t_s": 40205.91841669115,
+  "release_t_bits": 4675758672933774995,
+  "prefix_state_sha256": "49d9e9bcad8cc2afc071855691aa0b14cd6822406e2dac007259cec3125889bf",
+  "executable_sha256": "e71a5385b8d0b4de14f6e4e5baa128edb5ba1a7afa77894475437d10669f9700",
+  "manifest_sha256": "5862df511e8e531eee3e0ad44149dd2daecf70bb58f4cb3644f66da26e4b9b48",
+  "baseline_40500_sha256": "55556476abc27dbb65a31210ccd603e36a680fc8981c8bbeef3e84c26264d6c5",
+  "f_count": 96,
+  "preventing_count": 96,
+  "min_breaking_size": 2,
+  "min_breaking_masks": [
+    34,
+    160
+  ],
+  "min_preventing_size": 2,
+  "min_preventing_masks": [
+    34,
+    160
+  ],
+  "min_sufficient_size": 1,
+  "min_sufficient_masks": [
+    {
+      "mask": 32,
+      "items": [
+        5
+      ],
+      "inclusion_witnesses": [
+        {
+          "element_idx": 5,
+          "counterexample_mask": 255
+        }
+      ]
+    }
+  ],
+  "lower_bound_checked_candidates": 1,
+  "lower_bound_witness_samples": [
+    {
+      "candidate_mask": 0,
+      "disjoint_f_mask": 255
+    }
+  ],
+  "multi_cause_hypothesis_supported": false,
+  "unexplored_count": 0,
+  "sensitivity": [
+    {
+      "heads_passed_40500": true,
+      "mask": 34,
+      "release_t_s": 40204.0,
+      "state_40500_sha256": "a3f60c34690b247a0b478fe6e2c3575b72297c01fdb910a37d51396aaea43122",
+      "y_p_b_40500": 0
+    },
+    {
+      "heads_passed_40500": true,
+      "mask": 34,
+      "release_t_s": 40208.0,
+      "state_40500_sha256": "623a446a55c4812e19360fc0dda3e7a1d845bcdbd9d88ea307b8a39787f03402",
+      "y_p_b_40500": 0
+    },
+    {
+      "heads_passed_40500": true,
+      "mask": 34,
+      "release_t_s": 40212.0,
+      "state_40500_sha256": "0acf25417cf748ddcc03b9c05a61ab811f79c40f6063fb31b58bb9bb9e015ec2",
+      "y_p_b_40500": 0
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "bad_paths": 0,
+  "bundle_bytes": 874803607,
+  "bundle_fsck_full_ok": true,
+  "bundle_gate_ok": true,
+  "bundle_sha256": "48d1b0ac905f21a78ed531cf2d4a5484a631b06c80dc6008f9819c6386e3b74f",
+  "exec_100755": 102,
+  "extra": 0,
+  "mismatches": 0,
+  "missing": 0,
+  "nested_zips": 0,
+  "packaged_commit": "1d4c084e2c014c7c4bf95830f13512b298a1b9da",
+  "reg_100644": 14186,
+  "schema": "metroflow.q16.v01.restore.v1",
+  "sym_120000": 6,
+  "symlinks_in_zip": 6,
+  "tracked_expected": 14294,
+  "world_writable": 0,
+  "zip_bytes": 1728459012,
+  "zip_gate_ok": true,
+  "zip_sha256": "81ec084efbea289596e7ee35fb19dc9d4e1fb21967a0f75aa4199d748e603bdd"
+}

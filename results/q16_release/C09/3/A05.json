@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "file": "rc_inputs.json",
+      "producer_attempt": 3,
+      "sha256": "4dcf57e91b73a1c2d5079ea65d2112232a57c34f87737ccc5a8b903aa2e279c2",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "city_matrix.json",
+      "producer_attempt": 3,
+      "sha256": "183ba814bc845cce023778042b41d64270266d78ec3b4999a12086919c309d7d",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "service.tsv",
+      "producer_attempt": 1,
+      "sha256": "c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "policy.tsv",
+      "producer_attempt": 1,
+      "sha256": "2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "integrated.json",
+      "producer_attempt": 3,
+      "sha256": "fabcbc89beeddb5a7b17e5d1aebe34fe0b6e5a2783d96ab84d6a777ffcde3a48",
+      "verifier_attempt": 3
+    }
+  ],
+  "attempt": 3,
+  "expected": "fresh and hit CSV SHA-256 identical; strict JSON rejects duplicates",
+  "inputs": {
+    "city_matrix_sha256": "183ba814bc845cce023778042b41d64270266d78ec3b4999a12086919c309d7d",
+    "integrated_json_sha256": "fabcbc89beeddb5a7b17e5d1aebe34fe0b6e5a2783d96ab84d6a777ffcde3a48",
+    "policy_tsv_sha256": "2c97072d597839d4e55ab437470b073621f3d33d1cc5bfcd9638d639743050bc",
+    "rc_inputs_sha256": "4dcf57e91b73a1c2d5079ea65d2112232a57c34f87737ccc5a8b903aa2e279c2",
+    "service_tsv_sha256": "c96587233ef81ed3e14ad8c1f12ef988bc889cc69ce9bb6497b66c47a0a158db"
+  },
+  "issue": "A05",
+  "method": "Ran frozen RC qim-exec-replay 26400s with --trip-table-out",
+  "node": "C09",
+  "observed": {
+    "csv_fresh_sha256": "f3852f1f646358c87156826db65e9109d59e77b9d1ebfbce951d803bd2e66fed",
+    "csv_hit_parity": true
+  },
+  "parents": "C02@1@cb132a3808ac293041738921b0666be0e2a245bb6320988ad8bcf7709cda9f36,C05@1@4b0118a92566e915050248c66e798785f75c810a22381192c71432fb339642f4,C06@1@609883b81c9aec366f2f1466511928ffe0c95b8555cc0cfbfc945dbd065620c3,C08@1@fc678f4d708523d301ce35b9608871f95eca4e74585fa802694a6dc164199011",
+  "schema": "metroflow.q16.c09.a05.v1",
+  "scope": "Verify active 26400s TRIP-CSV hit parity and strict duplicate-key JSON rejection",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "0560175de4727f9f3c37353eb80181231b59e2b4"
+  },
+  "verdict": "PASS"
+}

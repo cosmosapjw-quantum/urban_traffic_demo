@@ -1,0 +1,54 @@
+{
+  "artifacts": [
+    {
+      "file": "independent.tsv",
+      "producer_attempt": 1,
+      "sha256": "7b290c2b8580feb5f37a72f1c9f892b9e0666d21b8e32832cdd366ae119dc8cf",
+      "verifier_attempt": 1
+    },
+    {
+      "file": "causal_recheck.json",
+      "producer_attempt": 1,
+      "sha256": "8e3857c605a8cf2246a7584d6d516cfe20f665b7e02598991cb4dc271f114c4a",
+      "verifier_attempt": 1
+    },
+    {
+      "file": "mutations.tsv",
+      "producer_attempt": 1,
+      "sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+      "verifier_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "3507=1671+109+1663+64; M23/M32/M33 fail closed",
+  "inputs": {
+    "candidate_sha256": "2893a547554e255400f13ac10b98e6870890e314d1e8a5f093d249d0a76738ff",
+    "causal_recheck_json_sha256": "8e3857c605a8cf2246a7584d6d516cfe20f665b7e02598991cb4dc271f114c4a",
+    "independent_tsv_sha256": "7b290c2b8580feb5f37a72f1c9f892b9e0666d21b8e32832cdd366ae119dc8cf",
+    "mutations_tsv_sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+    "v01_2_commit": "cf04a6aad2e6bbdad57678c84bda2a8d5fa099e6"
+  },
+  "issue": "A07",
+  "method": "standalone Rust verifier + CLI falsification",
+  "node": "V02",
+  "observed": {
+    "completed": 1671,
+    "mutations_pass": [
+      "M23",
+      "M32",
+      "M33"
+    ],
+    "offered": 3507,
+    "on_road": 1663,
+    "pending": 64,
+    "post_exit": 109
+  },
+  "parents": "V01@2@7f349cc7b70b45dd873b429bda29a7cdc4f69c1b73083e34a758fdfc5cd9221b",
+  "schema": "metroflow.q16.v02.a07.v1",
+  "scope": "Independent u64 conservation re-sum (3507) + qim-ledger forged/missing rejections (M32-M33) + service M23",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "cf04a6aad2e6bbdad57678c84bda2a8d5fa099e6"
+  },
+  "verdict": "PASS"
+}

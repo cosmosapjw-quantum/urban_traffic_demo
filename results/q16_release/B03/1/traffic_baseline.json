@@ -1,0 +1,95 @@
+{
+  "controls_from_q15_c06_2": {
+    "cycle_guard_causal_coarse": {
+      "cg_holds": 38943,
+      "locked_end": 0,
+      "on_road_end": 6,
+      "pending_end": 0,
+      "state_sha256": "d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd",
+      "transit_completed": 30020,
+      "transit_requested": 30020
+    },
+    "cycle_guard_causal_fine": {
+      "cg_holds": 103586,
+      "locked_end": 0,
+      "on_road_end": 6,
+      "pending_end": 0,
+      "state_sha256": "e324be7024b5bfb5283b7f1cd4fb2c82e3549f71213f9516276f5ba7c25c3912",
+      "transit_completed": 30020,
+      "transit_requested": 30020
+    },
+    "cycle_guard_off_coarse": {
+      "locked_end": 11102,
+      "pending_end": 16927,
+      "state_sha256": "27317f98858e9e833471423b220fc9ef1f3bae171f28df7b04c8e77d02330b16",
+      "transit_completed": 4813,
+      "transit_requested": 30020
+    },
+    "cycle_guard_off_fine": {
+      "locked_end": 11102,
+      "pending_end": 16927,
+      "state_sha256": "215ac345d4aedaeefa41935da4e4cd52fc8e1e22fdefae7a5b3b2b582f101acb",
+      "transit_completed": 4813,
+      "transit_requested": 30020
+    }
+  },
+  "grids": {
+    "coarse_step_s": 1.25,
+    "fine_step_s": 0.625
+  },
+  "q15_observation_gaps": {
+    "coarse_40199_edge_count": 11,
+    "coarse_40199_missing_edges": [
+      "113->589"
+    ],
+    "fine_pre_and_post_edge_snapshots_present": false,
+    "key_vehicles_to_trace": [
+      26702,
+      26923,
+      27132,
+      27133,
+      27135,
+      31735,
+      6870,
+      26930,
+      6972,
+      15983,
+      6395,
+      28192
+    ],
+    "note": "Baseline inventory only; NOT a causal proof.",
+    "q15_claimed_t_star_s": 40201.901065110374,
+    "q15_move_seq_window": "[620544, 649350)"
+  },
+  "q15_transition_sha256": "f4a7d72dadd099d925f391e90740bb31fd48c3c9b4eaf5fa43bcffe042f4b370",
+  "scenario": "feeder_2160 mixed-lane closure [25200, 36000) s on s65_197 cells 3122,3123; fixed turns; WholeFootprint",
+  "schema": "metroflow.q16.b03.traffic_baseline.v1",
+  "target_cycle_12_cells": [
+    130,
+    135,
+    136,
+    133,
+    115,
+    116,
+    166,
+    176,
+    151,
+    113,
+    589,
+    590
+  ],
+  "target_cycle_12_edges": [
+    "130->135",
+    "135->136",
+    "136->133",
+    "133->115",
+    "115->116",
+    "116->166",
+    "166->176",
+    "176->151",
+    "151->113",
+    "113->589",
+    "589->590",
+    "590->130"
+  ]
+}

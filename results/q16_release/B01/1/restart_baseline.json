@@ -1,0 +1,36 @@
+{
+  "a02_unbounded_restart": {
+    "deserialize_error": "invalid type: null, expected f64 (line 1, column 309)",
+    "graph_digest": "402342d0bd2d7c53ec96429aedfc7dd790d33c01331b4d6252cfa9b75a8c8a2e",
+    "in_memory_restart_budget_50000": "Ok((Exact, 1e308))",
+    "separation_note": "Distinct from vehicle-simulation checkpoint/resume; covers TripRestart query wire format only.",
+    "serialized_replay_cost_s": "null",
+    "serialized_upper_s": "null"
+  },
+  "a06_public_replay_panics": {
+    "missing_bins": {
+      "compiled_rejects": true,
+      "replay_path_panic": "crates/metroflow-control/src/q10_theory.rs:269:24"
+    },
+    "missing_windows": {
+      "compiled_rejects": true,
+      "replay_path_panic": "crates/metroflow-control/src/q10_theory.rs:260:41"
+    }
+  },
+  "compile_no_run_ok": true,
+  "debug": {
+    "failed": 6,
+    "passed": 7,
+    "q14_review_log_sha256": "4314d86083ddc980edd09f85a64f27990f0491579f99281c23aaf7603f7869b9",
+    "q15_extra_log_sha256": "53f9638e8d39d75d3e6721d622dd06ae12ca0ea3cee048cf2d2609b0e380a681"
+  },
+  "fixture_patch_sha256": "804f3a96e4692ff1c82f45f5978635aa36412d245f7226d9f7b92c3a7b7fac13",
+  "release": {
+    "failed": 6,
+    "passed": 7,
+    "q14_review_log_sha256": "b5a0b6eeba2f2b740fe07295033b049b12594a0620f90597c0487b1ff87c84c8",
+    "q15_extra_log_sha256": "97208dcbeb5d6702de19559d98518b9304638ad4747aa1f37df8f9d1c2f434bc"
+  },
+  "schema": "metroflow.q16.b01.restart_baseline.v1",
+  "source_commit": "0486d21fcf94148e279e7f0398934113624830c7"
+}

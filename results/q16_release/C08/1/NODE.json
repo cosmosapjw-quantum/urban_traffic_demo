@@ -1,0 +1,74 @@
+{
+  "schema": "metroflow.q16.node.v1",
+  "node": "C08",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "C08 dual-grid exhaustive counterfactual proof and independent minimality verification",
+  "source": {
+    "prior_commit": "2f40510968a3a511bdd9524bfd83ded24764524e",
+    "c08_control_diff_sha256": "b548e5103bedd2854b279af4d2de0179cbb570c718959f5bc2e3803b9146cb84"
+  },
+  "parents": "C07@1@0b034e74e5ab2e7bcdcf59a9c7d25d64ee560c765f383727366e86ab6cb073d1",
+  "inputs": {
+    "coarse_prefix_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "fine_prefix_sha256": "49d9e9bcad8cc2afc071855691aa0b14cd6822406e2dac007259cec3125889bf",
+    "executable_sha256": "e71a5385b8d0b4de14f6e4e5baa128edb5ba1a7afa77894475437d10669f9700"
+  },
+  "method": "See J01.json; q16_c08_causal_verifier (2/2 debug+release), metroflow-q16-causal verify, and small_domain 8 all passed.",
+  "expected": "Complete 256-mask table per grid, 0 unexplored, verified minimum breaking/preventing/sufficient sets with ties.",
+  "observed": {
+    "coarse_f_count": 96,
+    "fine_f_count": 96,
+    "min_breaking_masks": [
+      34,
+      160
+    ],
+    "min_preventing_masks": [
+      34,
+      160
+    ],
+    "min_sufficient_masks": [
+      32
+    ],
+    "multi_cause_hypothesis_supported": false
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "coarse_branches.tsv",
+      "sha256": "52124de3369c21f01fd6e57de7b5b04abcd1131e28c1cccc08b814e6f33b9221",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "coarse_minimum.json",
+      "sha256": "9a3957641fd888028f4550745efd1d1e93c67bbf226351f788466802abbede35",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "coarse_verification.tsv",
+      "sha256": "ae1e196286b01cf38d03dbb51a6b64c274b3d65e2b73953e60d5dd52528f6814",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "fine_branches.tsv",
+      "sha256": "b595adc39bce5be9a630eefbd288bae6c3cb8877113b99b48addd6a27fef6d40",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "fine_minimum.json",
+      "sha256": "3f4ff77c2709cb59c500990444053f98620091b2d34bfda4c12b77fe87810bad",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    },
+    {
+      "file": "fine_verification.tsv",
+      "sha256": "ae1e196286b01cf38d03dbb51a6b64c274b3d65e2b73953e60d5dd52528f6814",
+      "producer_attempt": 1,
+      "verifier_attempt": 1
+    }
+  ]
+}

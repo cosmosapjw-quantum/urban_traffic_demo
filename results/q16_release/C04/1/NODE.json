@@ -1,0 +1,43 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1462,
+      "path": "results/q16_release/C04/1/reuse_matrix.tsv",
+      "produced_attempt": 1,
+      "sha256": "abab4ad2335949d39de6114cc2b60bfcf457a910762d0ac22d61a72f0bbab9e0",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 2181,
+      "path": "results/q16_release/C04/1/prior_8.tsv",
+      "produced_attempt": 1,
+      "sha256": "bed5c4a4e4f09edf86e0d22ac91a3b5069ef7d24e1f81b510db61f1668b61f25",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 723,
+      "path": "results/q16_release/C04/1/csv_check.json",
+      "produced_attempt": 1,
+      "sha256": "933e666c547423119e660459cbbfc1a906790c615116c07c0e75545267e3eb42",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "16/16 matrix cases PASS and 8/8 prior seals accounted for without overwriting Q15 archive.",
+  "inputs": {
+    "c03_node": "results/q16_release/C03/1/NODE.json",
+    "r04_reuse": "results/q16_release/R04/1/reuse.md"
+  },
+  "issue": "NODE",
+  "method": "Unit tests (debug+release) plus real Q09 closure0 120s CLI matrix and historical 8-seal audit.",
+  "node": "C04",
+  "observed": "16/16 matrix cases PASS; prior_8.tsv accounts for all 8 Q15 product_integration seals.",
+  "parents": "C03@1@f96a3b743b37f56b4fd860c1f17d3209b78566aa18643e78aa8945cea926c691",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "C04 sidecar binding, duplicate-key JSON parser, CSV validator, and atomic cache recovery.",
+  "source": {
+    "c04_diff_sha256": "0bacf4b809f6734806679e5d682950436a48174047203f71cf9fc5e1c247f855",
+    "preceding_commit": "45ffe8497cbc9a548656213ff2bb6a695312c2aa"
+  },
+  "verdict": "PASS"
+}

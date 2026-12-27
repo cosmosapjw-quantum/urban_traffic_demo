@@ -1,0 +1,267 @@
+{
+  "atlas_fabric_prod_release": {
+    "failed": 0,
+    "ignored": 0,
+    "passed": 13
+  },
+  "candidate_commit": "1d4c084e2c014c7c4bf95830f13512b298a1b9da",
+  "candidate_entries": 199,
+  "candidate_sha256": "2893a547554e255400f13ac10b98e6870890e314d1e8a5f093d249d0a76738ff",
+  "chrome_cdp_audit": {
+    "fails": 0,
+    "frames_per_view": 3,
+    "rows": 24,
+    "viewports": [
+      "1280x720",
+      "1920x1080",
+      "2560x1440",
+      "390x844"
+    ],
+    "views": 2
+  },
+  "empty_home_install": {
+    "diamond9_7200s": {
+      "cycle_guard_causal": {
+        "completed": [
+          8,
+          0,
+          2
+        ],
+        "day_sha256": "b1e9581ef0c9c86b4f44615a26d7707f28a44e6452ffa48740d79c9978efc0a6",
+        "locked_end": 0,
+        "offered": [
+          8,
+          0,
+          2
+        ],
+        "on_road": 0,
+        "policy": "causal-scc-pigeonhole-v1"
+      },
+      "cycle_guard_off": {
+        "completed": [
+          8,
+          0,
+          2
+        ],
+        "day_sha256": "d0cc6aeea001a23e2578b05c5e56b0f2c9042e414b91f99d5662ec51b76afb64",
+        "locked_end": 0,
+        "offered": [
+          8,
+          0,
+          2
+        ],
+        "on_road": 0,
+        "policy": "off"
+      },
+      "enroute_off": {
+        "completed": [
+          8,
+          0,
+          2
+        ],
+        "csv_sha256": "8c3c53579f9e44b1b4b2acd3dc22fbfed5f956f8ac2d9851e9ced246b2ee90dc",
+        "day_sha256": "cb8aabcc796f402e87e8335f0e2b562ef0d8bd3733eba9f926578230e5ef73d0",
+        "locked_end": 0,
+        "offered": [
+          8,
+          0,
+          2
+        ],
+        "on_road": 0
+      },
+      "enroute_on": {
+        "completed": [
+          8,
+          0,
+          2
+        ],
+        "csv_sha256": "c94999527c9b78dd15fb35ca6c4a860ef290c3feb1fd3fc38cfdd45196c56f57",
+        "day_sha256": "619838310893361868cd2284480febee9db53f8012dac9b496db7787189cc22b",
+        "locked_end": 0,
+        "offered": [
+          8,
+          0,
+          2
+        ],
+        "on_road": 0
+      }
+    },
+    "ext_so_import_ok": true,
+    "ib_import_ok": true,
+    "pip_no_cache_dir_ok": true,
+    "plan_validate_ok": true,
+    "q16_gate_ok": true,
+    "view_html_bytes": 4425163
+  },
+  "ignored_22_classification": [
+    {
+      "annotation": "#[ignore = \"set METROFLOW_Q08_ROOT to the native campaign directory containing grid/ and probe/\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-control/tests/q08_physics_audit_cli.rs:23"
+    },
+    {
+      "annotation": "#[ignore = \"explicit actual-data benchmark\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-control/src/qim_spatial.rs:715"
+    },
+    {
+      "annotation": "#[ignore = \"explicit actual-input performance experiment\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-control/src/qim_replay.rs:423"
+    },
+    {
+      "annotation": "#[ignore = \"explicit SIMD candidate experiment; not production\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-control/src/qim_replay.rs:490"
+    },
+    {
+      "annotation": "#[ignore = \"set METROFLOW_Q08_GRID to a complete four-grid raw directory\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-control/src/qim_grid.rs:503"
+    },
+    {
+      "annotation": "#[ignore = \"24-hour external native network; run the release test under the simulation limits\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-rust/tests/q08_transit_horizon_conservation.rs:8"
+    },
+    {
+      "annotation": "#[ignore = \"requires METROFLOW_Q06_RAW_DIR flagship corpus\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-rust/tests/q06_routing_opt_parity.rs:175"
+    },
+    {
+      "annotation": "#[ignore = \"requires METROFLOW_Q06_RAW_DIR flagship and frozen reference JSON\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-rust/tests/q06_fabric_eval_parity.rs:191"
+    },
+    {
+      "annotation": "#[ignore = \"24-hour external signalized city; use a release build\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-rust/tests/q08_clock_flagship_parity.rs:55"
+    },
+    {
+      "annotation": "#[ignore = \"requires METROFLOW_Q06_RAW_DIR flagship corpus\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-rust/tests/q06_registry_speed_parity.rs:141"
+    },
+    {
+      "annotation": "#[ignore = \"requires METROFLOW_Q06_RAW_DIR flagship corpus\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-rust/tests/q06_road_step_parity.rs:124"
+    },
+    {
+      "annotation": "#[ignore]",
+      "category": "external_dataset_or_benchmark",
+      "location": "crates/metroflow-rust/src/v1_qim_road.rs:4231"
+    },
+    {
+      "annotation": "#[ignore]",
+      "category": "external_dataset_or_benchmark",
+      "location": "crates/metroflow-rust/src/v1_qim_road.rs:4908"
+    },
+    {
+      "annotation": "#[ignore = \"explicit actual stream row cost benchmark\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-rust/src/v1_qim_stream.rs:631"
+    },
+    {
+      "annotation": "#[ignore = \"run with a predeclared A10 case ID, arm and output directory\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-rust/src/v1_qim_a10_fixture.rs:4"
+    },
+    {
+      "annotation": "#[ignore = \"explicit C09 retained-data control; requires output path, launches no physics\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-rust/src/bin/qim_adaptive_growth/full_q04_capacity_actual_controls.rs:258"
+    },
+    {
+      "annotation": "#[ignore = \"subprocess fixture, launched by physical_slots tests\"]",
+      "category": "subprocess_fixture_invoked_by_parent_test",
+      "location": "crates/metroflow-rust/src/bin/qim_adaptive_growth/physical_slots.rs:171"
+    },
+    {
+      "annotation": "#[ignore = \"needs the archived 109-town dataset\"]",
+      "category": "requires_external_corpus",
+      "location": "crates/metroflow-rust/src/bin/metroflow-fabric-report.rs:236"
+    },
+    {
+      "annotation": "#[ignore]",
+      "category": "external_dataset_or_benchmark",
+      "location": "crates/metroflow-rust/src/v1_road.rs:6747"
+    },
+    {
+      "annotation": "#[ignore = \"explicit bounded performance measurement\"]",
+      "category": "explicit_manual_benchmark_or_long_run",
+      "location": "crates/metroflow-rust/src/v1_served_view_bench.rs:225"
+    },
+    {
+      "annotation": "#[ignore = \"isolated matched copy benchmark; --ignored --nocapture --test-threads=1\"]",
+      "category": "external_dataset_or_benchmark",
+      "location": "crates/metroflow-rust/src/v1_qim_snapshot.rs:680"
+    },
+    {
+      "annotation": "#[ignore]",
+      "category": "external_dataset_or_benchmark",
+      "location": "crates/metroflow-rust/src/v1_lineage_shadow.rs:450"
+    }
+  ],
+  "lean_4_36_0": {
+    "check_axioms_modules_passed": 6,
+    "lake_build_ok": true,
+    "leanchecker_modules_passed": 6,
+    "sorry_count": 0,
+    "standard_axioms_only": true,
+    "theorem_counts": {
+      "Q10Theorems": 23,
+      "Q13": 6,
+      "Q14": 11,
+      "Q15": 10,
+      "Q16": 14
+    }
+  },
+  "logs_sha256": {
+    "atlas_fabric_prod.log": "0b2cea913ad1b04fa07b4a5c5c85f8bb20ba091f54c9c5abe3b3830f787b08c7",
+    "cargo_test_debug.log": "1f6baf455ec87194c05a1797f6dc534492c07c005e2b41a9aa21760caee48de3",
+    "cargo_test_release.log": "2d3b28b86409d3fb99d30622415f66520d2b0a1860fda4d65f70cc68ff96cb67",
+    "lean_axioms.log": "ce785bbdcd90761035fac24c799d4bfe1414cf15a1fa881fe08411382e1c3c82",
+    "lean_build.log": "ea4e64a2d3756eec76860f9b573dc2172ff3173b9f930acdf792f9c6bd9d2de6",
+    "python_dedup_pytest.log": "44d06a88168f69adc1dd05ca4b66504a97b6a07570d9c2783718aff6d97db088",
+    "python_frontend.log": "77db09dbcb8eb2f97534dee4607781025fea8a7feadcce9faa1aeaaea5da9977"
+  },
+  "mandatory_tests_omitted": 0,
+  "neg_abc_tamper_checks": {
+    "all_passed": true,
+    "neg_a_missing_file": "missing Q16 inventory file",
+    "neg_b_flipped_byte": "changed Q16 evidence SHA-256",
+    "neg_c_dropped_entry_resealed_plan": "candidate.sha256 missing required active-attempt entry"
+  },
+  "python_dedup_pytest": {
+    "failed": 0,
+    "passed": 5
+  },
+  "python_frontend_unittest": {
+    "failed": 0,
+    "ran": 45,
+    "skipped": 3
+  },
+  "reproducible_packaging": {
+    "cli_tar_zst_sha256": "e6b6b35ef93089b1e3041834e75a2884e1c143785780ae6c85a43daf62154417",
+    "diff_vs_c09_5_installed_empty": true,
+    "installed_entry_count": 27,
+    "installed_sha256_file_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+    "python_frontend_tar_zst_sha256": "8580e38d48c9c69696f84730fdb0d8f8a592cb41e434c2bf53647ad21ba843fa",
+    "tarball_sha_parity_vs_c09_5": true
+  },
+  "restore_rehearsal_ok": true,
+  "rust_debug_workspace": {
+    "failed": 0,
+    "ignored": 22,
+    "passed": 1437
+  },
+  "rust_release_workspace": {
+    "failed": 0,
+    "ignored": 22,
+    "passed": 1437
+  },
+  "schema": "metroflow.q16.v01.build.v1"
+}

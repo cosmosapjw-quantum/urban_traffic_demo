@@ -1,0 +1,15 @@
+import MetroflowQim.Q16
+#print axioms MetroflowQimQ16.r01_checked_indices_in_bounds
+#print axioms MetroflowQimQ16.r02_wire_tag_separates_unbounded_from_finite
+#print axioms MetroflowQimQ16.r02_roundtrip_id
+#print axioms MetroflowQimQ16.r03_two_cell_conservation
+#print axioms MetroflowQimQ16.r03_aggregate_misses_cancelling_error
+#print axioms MetroflowQimQ16.r03_monotone_entered_step
+#print axioms MetroflowQimQ16.r07_immediate_le_upper_space
+#print axioms MetroflowQimQ16.r07_cycle_storage_impossibility
+#print axioms MetroflowQimQ16.r07_no_exit_monotone_occupancy
+#print axioms MetroflowQimQ16.r09_hitting_set_duality
+#print axioms MetroflowQimQ16.r09_non_hitting_witness
+#print axioms MetroflowQimQ16.r09_minimal_witness_breaks_reduced
+#print axioms MetroflowQimQ16.r09_submask_counterexample_invariant
+#print axioms MetroflowQimQ16.r09_nonmonotone_example_witness

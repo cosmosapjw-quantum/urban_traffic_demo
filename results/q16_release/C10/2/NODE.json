@@ -1,0 +1,47 @@
+{
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "producer_attempt": 2,
+      "sha256": "e03631e506cf101dac7800f0d163b7067b5caae8e7395919a4ad67c318f103fe",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "package_tree.tsv",
+      "producer_attempt": 2,
+      "sha256": "d601058698bda32568214ec00259de8ea2f527b47fa35278f9809fa1bc718b51",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "All 27 C09 RC entries preserved; release_accepted=false; CANDIDATE_READY",
+  "inputs": {
+    "candidate_entry_count": 199,
+    "candidate_sha256": "b0cf10a541e6c5ba87b50e057042a49eef5f1d5eb1baeec0681920124365f59a",
+    "package_tree_tsv_sha256": "d601058698bda32568214ec00259de8ea2f527b47fa35278f9809fa1bc718b51",
+    "plan_json_sha256": "9ac59921a648ad0bbc7e8942f9e8e076bebd6d0947b9436d31d556fb3958bdb6",
+    "prior_plan_sha256": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+    "profile_json_sha256": "e03631e506cf101dac7800f0d163b7067b5caae8e7395919a4ad67c318f103fe"
+  },
+  "issue": "NODE",
+  "method": "metroflow-q16-perf ABBAAB+6P + c10-io-bench + pure-Rust seal",
+  "node": "C10",
+  "observed": {
+    "candidate_entries": 199,
+    "candidate_sha256": "b0cf10a541e6c5ba87b50e057042a49eef5f1d5eb1baeec0681920124365f59a",
+    "coarse_B_over_A": 0.9655075801794384,
+    "coarse_P_over_A": 0.8917954562861664,
+    "fine_B_over_A": 0.9959451510162107,
+    "fine_P_over_A": 0.8764976064263234,
+    "plan_sha256": "9ac59921a648ad0bbc7e8942f9e8e076bebd6d0947b9436d31d556fb3958bdb6",
+    "release_accepted": false
+  },
+  "parents": "C09@3@9fe924782dd8a0e45b881d0413f2c9a2defccf1283a28c3d9d75e9df0fc862a4",
+  "schema": "metroflow.q16.c10.node.v1",
+  "scope": "C10 pure-Rust performance regression and non-circular candidate.sha256 freeze (not approved)",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "0b234a0ed057a6c83a6b6455d60e581a6d0a1ab1"
+  },
+  "verdict": "PASS"
+}

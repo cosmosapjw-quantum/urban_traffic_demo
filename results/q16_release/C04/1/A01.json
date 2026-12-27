@@ -1,0 +1,38 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1462,
+      "path": "results/q16_release/C04/1/reuse_matrix.tsv",
+      "produced_attempt": 1,
+      "sha256": "abab4ad2335949d39de6114cc2b60bfcf457a910762d0ac22d61a72f0bbab9e0",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 2181,
+      "path": "results/q16_release/C04/1/prior_8.tsv",
+      "produced_attempt": 1,
+      "sha256": "bed5c4a4e4f09edf86e0d22ac91a3b5069ef7d24e1f81b510db61f1668b61f25",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Missing mm rejected on write and legacy verify; same-length mm edit rejected; all 8 prior Q15 seals preserved read-only and marked for mm-bound rerun in C09.",
+  "inputs": {
+    "historical_seals": "results/q16_release/B02/1/historical_seals.tsv",
+    "r04_reuse": "results/q16_release/R04/1/reuse.md"
+  },
+  "issue": "A01",
+  "method": "required_spec_sidecars parses mm= from canonical spec and requires exact bytes/sha256 binding on both write and verify; audited all 5 driver binaries; catalogued all 8 prior Q15 seals in prior_8.tsv.",
+  "node": "C04",
+  "observed": "All A01 debug+release tests passed; product-integration patched; 8 prior seals catalogued with intact disk mm hashes (964d25e2, 98f96a36, 089424e4 prefixes).",
+  "parents": "C03@1@f96a3b743b37f56b4fd860c1f17d3209b78566aa18643e78aa8945cea926c691",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A01 spec-derived mm sidecar binding in write_driver_seal and verify_driver_seal, product-integration driver fix, and disposition of the 8 historical Q15 seals.",
+  "source": {
+    "c04_diff_sha256": "0bacf4b809f6734806679e5d682950436a48174047203f71cf9fc5e1c247f855",
+    "preceding_commit": "45ffe8497cbc9a548656213ff2bb6a695312c2aa",
+    "test_file": "crates/metroflow-control/tests/q16_c04_reuse_and_csv.rs",
+    "test_sha256": "caaad1d8918cfa97c327f89652f10a5c2cec1054d9ff68d182a428b463cf6910"
+  },
+  "verdict": "PASS"
+}

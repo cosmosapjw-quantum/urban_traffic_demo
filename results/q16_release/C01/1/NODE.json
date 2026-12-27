@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 476,
+      "path": "results/q16_release/C01/1/graph_tests.tsv",
+      "produced_attempt": 1,
+      "sha256": "43b8f9b069f3d3aec34835bdc542c90ef2f9cd01df3a794c5b6951c3e042931a",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 455,
+      "path": "results/q16_release/C01/1/graph_cost.json",
+      "produced_attempt": 1,
+      "sha256": "a862f6c99a51f45fcc832c8f06305c16b9e9e72440e5917fabf1eeeaa80bd2eb",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Zero panics on invalid graphs, parity on valid graphs, compiled replay faster than full raw re-validation.",
+  "inputs": {
+    "plan_1_5_4_sha256": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+    "r10_prereg": "results/q16_release/R10/1/preregistration.json"
+  },
+  "issue": "NODE",
+  "method": "Unified ExPostGraph::validate called by both ExPostGraph::replay_path and CertifiedTdspGraph::from_expost; timed 200 calls on 100-cell chain.",
+  "node": "C01",
+  "observed": "release raw_ns_per_call=4513 vs compiled_ns_per_call=2871 (1.572x); debug 78433 vs 24658 (3.181x).",
+  "parents": "R10@1@782f46e7460ad7cd1f7a6fda830be245a513ddf86506ba222517fce9d0d3566f",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "C01 raw graph validation unification and lookup-cost separation.",
+  "source": {
+    "preceding_commit": "ef5a315bc7537af4a4c7f1d6285d4ceeca1b5b15",
+    "q10_tdsp_diff_sha256": "fa8498156c2465112609e6e513d3da29e67614c4c6e61837bb5eee1966fcec53",
+    "q10_theory_diff_sha256": "623ddd83f660081b06cf2d2dce8258d87eaa0317cda2b9787bb61cb0a87ba3b8"
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,40 @@
+{
+  "diamond9_7200s": {
+    "check_wall_ms": 1.91,
+    "completed": 10,
+    "exited": 10,
+    "last_state_sha256": "dd1975f15b11146f820b6f6383d3b25b916e73aab0bd1d08d7b156bdb2b3a73d",
+    "offered": 10,
+    "on_road": 0,
+    "pending": 0,
+    "physical_gridlock_cycles": 0,
+    "post_exit": 0,
+    "replica_scale": 1
+  },
+  "q09_closure0_120s_idle": {
+    "completed": 0,
+    "last_state_sha256": "1244ddee453a6acc01d440234e847e4776c1a6890a4dcf9b22fa23864387c803",
+    "offered": 0,
+    "on_road": 0,
+    "pending": 0,
+    "physical_gridlock_cycles": 0,
+    "post_exit": 0,
+    "replica_scale": 1
+  },
+  "q09_closure0_26400s_active": {
+    "completed": 1671,
+    "conservation_check": "3507 == 1671 + 109 + 1663 + 64",
+    "exited": 1780,
+    "last_state_sha256": "732d62871cc4ff6b77665617995a8b1558260b9165866bdf127c475017455fa3",
+    "offered": 3507,
+    "on_road": 1663,
+    "pending": 64,
+    "physical_gridlock_cycles": 0,
+    "post_exit": 109,
+    "replica_scale": 1,
+    "save_25200_resume_26400_parity": true,
+    "t10000_sha256_prefix": "0323c60f38f6d5fb",
+    "t25200_sha256_prefix": "9766b8a9dab7ea4a"
+  },
+  "schema": "metroflow.q16.c03.census.v1"
+}

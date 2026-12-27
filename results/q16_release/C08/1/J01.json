@@ -1,0 +1,129 @@
+{
+  "schema": "metroflow.q16.evidence.j01.v1",
+  "node": "C08",
+  "attempt": 1,
+  "issue": "J01",
+  "scope": "Exhaustive 2^8=256 legal HoldUntil(40205.91841669115) counterfactual branching from prefix 40191.25s over U (|U|=8) on both 1.25s (coarse) and 0.625s (fine) grids, with full-day 86400s + 108000s drain verification on every Y(D)==0 mask (96/96 per grid).",
+  "source": {
+    "prior_commit": "2f40510968a3a511bdd9524bfd83ded24764524e",
+    "c08_control_diff_sha256": "b548e5103bedd2854b279af4d2de0179cbb570c718959f5bc2e3803b9146cb84"
+  },
+  "parents": "C07@1@0b034e74e5ab2e7bcdcf59a9c7d25d64ee560c765f383727366e86ab6cb073d1",
+  "inputs": {
+    "coarse_prefix_state_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "fine_prefix_state_sha256": "49d9e9bcad8cc2afc071855691aa0b14cd6822406e2dac007259cec3125889bf",
+    "executable_sha256": "e71a5385b8d0b4de14f6e4e5baa128edb5ba1a7afa77894475437d10669f9700",
+    "coarse_manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+    "fine_manifest_sha256": "5862df511e8e531eee3e0ad44149dd2daecf70bb58f4cb3644f66da26e4b9b48",
+    "release_t_s": 40205.91841669115,
+    "release_t_bits": 4675758672933774995
+  },
+  "method": "Parallel fresh-process metroflow-qim-run --resume branches across all 256 masks (popcount, lex order), Phase B --drain-to 108000 for all 96 Y=0 masks, release-time sensitivity at {40204,40208,40212}s, independent verification by metroflow-q16-causal verify AND small_domain 8 SOS DP.",
+  "expected": "Exact exhaustive table (unexplored=0, zero ? rows), independent verifier and small_domain match, honest calibration of single vs joint sufficient cause.",
+  "observed": {
+    "coarse_f_count": 96,
+    "coarse_preventing_count": 96,
+    "fine_f_count": 96,
+    "fine_preventing_count": 96,
+    "exact_boolean_law_both_grids": "Y(D)==0 <=> prevention_proved(D)==1 <=> (u5 in D) and ((u1 in D) or (u7 in D)), 0/256 mismatches",
+    "min_breaking_size": 2,
+    "min_breaking_masks": [
+      34,
+      160
+    ],
+    "min_breaking_decoded": [
+      "{u1=26702(149->113,off=3), u5=27132(153->113,off=1)}",
+      "{u5=27132(153->113,off=1), u7=26923(149->113,off=5)}"
+    ],
+    "min_preventing_size": 2,
+    "min_preventing_masks": [
+      34,
+      160
+    ],
+    "min_sufficient_size": 1,
+    "min_sufficient_masks": [
+      32
+    ],
+    "min_sufficient_decoded": [
+      "{u5=27132(153->113,off=1,t=40198.84321387069s)}"
+    ],
+    "inclusion_witness_for_u5": 255,
+    "lower_bound_witness_for_empty": 255,
+    "multi_cause_hypothesis_supported": false,
+    "interpretation": "Within the preregistered local intervention family (prefix=40191.25s, U=[40192,40202), HoldUntil(40205.91841669115)), the minimum sufficient hitting set of F has cardinality 1 ({u5=27132}); therefore the multi-cause hypothesis is formally withdrawn in favor of this proved size-1 sufficiency, while breaking/preventing the deadlock requires cardinality 2 ({u1,u5} or {u5,u7}, holding both approaches 149 and 153 into cell 113). Q14 single-event claim for u7=26923 remains falsified (mask=128 gives Y=1; mask=34 prevents without holding u7). u6=6870 triggers first P_B flip at 40199.773282s but holding u6 alone (mask=64) or all 7 non-u5 decisions (mask=223) fails (Y=1).",
+    "coarse_sensitivity": [
+      {
+        "heads_passed_40500": true,
+        "mask": 34,
+        "release_t_s": 40204.0,
+        "state_40500_sha256": "fc9a6e0b700331326d261ded7405fbccb40cdbb7f6e99022f76f30dd714259ec",
+        "y_p_b_40500": 0
+      },
+      {
+        "heads_passed_40500": true,
+        "mask": 34,
+        "release_t_s": 40208.0,
+        "state_40500_sha256": "59ea5855983b8da20e059d2e091a5629f71d783e4fa777bc8a392e905a335ef2",
+        "y_p_b_40500": 0
+      },
+      {
+        "heads_passed_40500": true,
+        "mask": 34,
+        "release_t_s": 40212.0,
+        "state_40500_sha256": "07b47c41996018c78fac413382cb91f8d58adf58f7ada33305638c078d83c6d5",
+        "y_p_b_40500": 0
+      }
+    ],
+    "fine_sensitivity": [
+      {
+        "heads_passed_40500": true,
+        "mask": 34,
+        "release_t_s": 40204.0,
+        "state_40500_sha256": "a3f60c34690b247a0b478fe6e2c3575b72297c01fdb910a37d51396aaea43122",
+        "y_p_b_40500": 0
+      },
+      {
+        "heads_passed_40500": true,
+        "mask": 34,
+        "release_t_s": 40208.0,
+        "state_40500_sha256": "623a446a55c4812e19360fc0dda3e7a1d845bcdbd9d88ea307b8a39787f03402",
+        "y_p_b_40500": 0
+      },
+      {
+        "heads_passed_40500": true,
+        "mask": 34,
+        "release_t_s": 40212.0,
+        "state_40500_sha256": "0acf25417cf748ddcc03b9c05a61ab811f79c40f6063fb31b58bb9bb9e015ec2",
+        "y_p_b_40500": 0
+      }
+    ],
+    "dual_grid_exact_match": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "coarse_branches.tsv",
+      "sha256": "52124de3369c21f01fd6e57de7b5b04abcd1131e28c1cccc08b814e6f33b9221"
+    },
+    {
+      "file": "coarse_minimum.json",
+      "sha256": "9a3957641fd888028f4550745efd1d1e93c67bbf226351f788466802abbede35"
+    },
+    {
+      "file": "coarse_verification.tsv",
+      "sha256": "ae1e196286b01cf38d03dbb51a6b64c274b3d65e2b73953e60d5dd52528f6814"
+    },
+    {
+      "file": "fine_branches.tsv",
+      "sha256": "b595adc39bce5be9a630eefbd288bae6c3cb8877113b99b48addd6a27fef6d40"
+    },
+    {
+      "file": "fine_minimum.json",
+      "sha256": "3f4ff77c2709cb59c500990444053f98620091b2d34bfda4c12b77fe87810bad"
+    },
+    {
+      "file": "fine_verification.tsv",
+      "sha256": "ae1e196286b01cf38d03dbb51a6b64c274b3d65e2b73953e60d5dd52528f6814"
+    }
+  ]
+}

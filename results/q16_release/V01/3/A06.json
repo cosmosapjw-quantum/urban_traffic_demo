@@ -1,0 +1,54 @@
+{
+  "artifacts": [
+    {
+      "file": "build.json",
+      "producer_attempt": 3,
+      "sha256": "e5b010f817c05bf21d2797863435d291b9bf31276d7da5f5fe42fdbeb3f09b45",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "install.tsv",
+      "producer_attempt": 3,
+      "sha256": "60e3d58fb17ac0950f736e998cfaec7d7e8413b763961229920dec5ba5b0b5b9",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "viewport.tsv",
+      "producer_attempt": 3,
+      "sha256": "441f0aca24cc43f14903e52d4ccf46b7482b061f40d4e214e75eed2e1a035f42",
+      "verifier_attempt": 3
+    },
+    {
+      "file": "restore.json",
+      "producer_attempt": 3,
+      "sha256": "2f2c3bebc6fc6b7f3dc3c7f84b4b2b11b3ae36f987f2958cec72fd7b089d9cf2",
+      "verifier_attempt": 3
+    }
+  ],
+  "attempt": 3,
+  "expected": "q16_c01_graph_domain pass in debug and release; 0 panics",
+  "inputs": {
+    "build_json_sha256": "e5b010f817c05bf21d2797863435d291b9bf31276d7da5f5fe42fdbeb3f09b45",
+    "candidate_commit": "4db92f7e04e640b1330d14d7436334f4dc62e828",
+    "candidate_sha256": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+    "install_tsv_sha256": "60e3d58fb17ac0950f736e998cfaec7d7e8413b763961229920dec5ba5b0b5b9",
+    "installed_sha256_file_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+    "restore_json_sha256": "2f2c3bebc6fc6b7f3dc3c7f84b4b2b11b3ae36f987f2958cec72fd7b089d9cf2",
+    "viewport_tsv_sha256": "441f0aca24cc43f14903e52d4ccf46b7482b061f40d4e214e75eed2e1a035f42"
+  },
+  "issue": "A06",
+  "method": "cleanroom cargo test --workspace",
+  "node": "V01",
+  "observed": {
+    "debug_failed": 0,
+    "release_failed": 0
+  },
+  "parents": "C10@4@e690448d7fdd7434dbe16454df7d0d7e355ba1ed4352d58d1caafc4c7285c428",
+  "schema": "metroflow.q16.v01.a06.v1",
+  "scope": "Verify panic-free ExPostGraph domain tests in debug/release workspace runs",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "4db92f7e04e640b1330d14d7436334f4dc62e828"
+  },
+  "verdict": "PASS"
+}

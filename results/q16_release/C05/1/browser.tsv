@@ -1,0 +1,2 @@
+browser	viewport	fixture	frames	dom_bytes	controls_present	rc	result
+google-chrome-headless	1280x720	fabric_compact_river_s11_120s	3	5289376	frame,direction,link	0	PASS

@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2508,
+      "path": "results/q16_release/R02/1/restart.md",
+      "produced_attempt": 1,
+      "sha256": "a759960e269d483884c9fea4d07eee15881d3ae4bc8fd45180ab64877479da2e",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 979,
+      "path": "results/q16_release/R02/1/wire_cases.tsv",
+      "produced_attempt": 1,
+      "sha256": "61bc02253b66973e51d1bdc792eb12a0a108e00a6551b4020ca526913fc0fa64",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "No JSON null emission; finite/unbounded/unreachable/arithFailure strictly disjoint; ambiguous v2 null rejected.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "A02",
+  "method": "Type-level disjoint union + Lean 4 theorems r02_wire_tag_separates_unbounded_from_finite, r02_roundtrip_id.",
+  "node": "R02",
+  "observed": "10 wire cases specified; v3 schema and finite v2 compatibility defined; Lean 4 verified with 0 sorry.",
+  "parents": "R01@1@8c2944bf907f204dc995d1254e68e7a44502626248a6e2fbb5cfa6ebc9cdfb31",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Disjoint cost-state wire bijection and fresh-arena restart contract.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

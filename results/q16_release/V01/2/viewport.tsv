@@ -1,0 +1,25 @@
+view	viewport	frame_idx	time_s	clock_text	options_count	active_text	nonempty_text	max_text	svg_w	svg_h	scroll_w	client_w	overflow	has_nan_undef	console_errors	page_errors	screenshot_sha256	status
+default_product	1280x720	0	900	00:15:00	96		0	0	795	374	1265	1265	false	false	0	0	e163a3ebe96c3287e9dc4191ff7253074074a5956aefb517aac41eed627c27d9	PASS
+default_product	1280x720	47	43200	12:00:00	96		170	26	795	374	1265	1265	false	false	0	0	none	PASS
+default_product	1280x720	95	86400	24:00:00	96		6	1	795	374	1265	1265	false	false	0	0	0b0c53e9c231776d55fc426ce7405b1211ff643a304c5210f29167cfae44e602	PASS
+default_product	1920x1080	0	900	00:15:00	96		0	0	806	550	1905	1905	false	false	0	0	none	PASS
+default_product	1920x1080	47	43200	12:00:00	96		170	26	806	550	1905	1905	false	false	0	0	none	PASS
+default_product	1920x1080	95	86400	24:00:00	96		6	1	806	550	1905	1905	false	false	0	0	none	PASS
+default_product	2560x1440	0	900	00:15:00	96		0	0	806	550	2545	2545	false	false	0	0	none	PASS
+default_product	2560x1440	47	43200	12:00:00	96		170	26	806	550	2545	2545	false	false	0	0	none	PASS
+default_product	2560x1440	95	86400	24:00:00	96		6	1	806	550	2545	2545	false	false	0	0	none	PASS
+default_product	390x844	0	900	00:15:00	96		0	0	330	340	390	390	false	false	0	0	5d8fc8ed706b0b185eb30c1c0c8b13dd4a227361ca3c3326017f797ffd0191f9	PASS
+default_product	390x844	47	43200	12:00:00	96		170	26	330	340	390	390	false	false	0	0	none	PASS
+default_product	390x844	95	86400	24:00:00	96		6	1	330	340	390	390	false	false	0	0	3333c71961129bfb1a23fe1889a48cae68413759bbb5a6d1eb11d5baea146e2e	PASS
+combined_dyadic_causal_dedicated	1280x720	0	900	00:15:00	96		0	0	795	374	1265	1265	false	false	0	0	e163a3ebe96c3287e9dc4191ff7253074074a5956aefb517aac41eed627c27d9	PASS
+combined_dyadic_causal_dedicated	1280x720	47	43200	12:00:00	96		167	26	795	374	1265	1265	false	false	0	0	none	PASS
+combined_dyadic_causal_dedicated	1280x720	95	86400	24:00:00	96		6	1	795	374	1265	1265	false	false	0	0	0b0c53e9c231776d55fc426ce7405b1211ff643a304c5210f29167cfae44e602	PASS
+combined_dyadic_causal_dedicated	1920x1080	0	900	00:15:00	96		0	0	806	550	1905	1905	false	false	0	0	15ab793a071681d719c18d04a466ad8279551abc3e475c156fbfb81c28832d9e	PASS
+combined_dyadic_causal_dedicated	1920x1080	47	43200	12:00:00	96		167	26	806	550	1905	1905	false	false	0	0	none	PASS
+combined_dyadic_causal_dedicated	1920x1080	95	86400	24:00:00	96		6	1	806	550	1905	1905	false	false	0	0	6aa135222bb0ccf77b88bb882213be8ab96868698deaf6a67bc984a1ff4f17d1	PASS
+combined_dyadic_causal_dedicated	2560x1440	0	900	00:15:00	96		0	0	806	550	2545	2545	false	false	0	0	cf69c885406a35bbd25147a3718f7046aab8d43ac9b86dcd19eba85ba93ed3b8	PASS
+combined_dyadic_causal_dedicated	2560x1440	47	43200	12:00:00	96		167	26	806	550	2545	2545	false	false	0	0	none	PASS
+combined_dyadic_causal_dedicated	2560x1440	95	86400	24:00:00	96		6	1	806	550	2545	2545	false	false	0	0	fa6e0e045d63cf0ced2256967bc61b8bb849baf7d6139b54bc8fec4273add361	PASS
+combined_dyadic_causal_dedicated	390x844	0	900	00:15:00	96		0	0	330	340	390	390	false	false	0	0	5d8fc8ed706b0b185eb30c1c0c8b13dd4a227361ca3c3326017f797ffd0191f9	PASS
+combined_dyadic_causal_dedicated	390x844	47	43200	12:00:00	96		167	26	330	340	390	390	false	false	0	0	none	PASS
+combined_dyadic_causal_dedicated	390x844	95	86400	24:00:00	96		6	1	330	340	390	390	false	false	0	0	3333c71961129bfb1a23fe1889a48cae68413759bbb5a6d1eb11d5baea146e2e	PASS

@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "file": "rollback.json",
+      "producer_attempt": 1,
+      "sha256": "cb86e9ab4fc5e8d1952d9092027cc3688c8c1d0451654f037c23d568383ed6eb",
+      "verifier_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "approved; min_b=min_p=[34,160], min_s=[32], multi_cause=false",
+  "inputs": {
+    "approval_json_sha256": "c56dc99263c374e2df4768e3b463aa67aecb6e5f544b967cc37d08312151da75",
+    "candidate_sha256": "2893a547554e255400f13ac10b98e6870890e314d1e8a5f093d249d0a76738ff",
+    "installed_sha256_file_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+    "plan_json_sha256": "d2b95b2d38332f1f4e3c217cdce3b2a270f0d14051c4c06615df1d419575dac0",
+    "release_notes_sha256": "f82abe03491953b803255689ee52f134d7f9d8e09f485abebc92c8650065e1b5",
+    "rollback_json_sha256": "cb86e9ab4fc5e8d1952d9092027cc3688c8c1d0451654f037c23d568383ed6eb",
+    "v02_1_commit": "8a8155d11a2bf21e0eda43e5c66dd23f2ecc233b"
+  },
+  "issue": "J01",
+  "method": "V03 approval binding + release notes disclosure",
+  "node": "V03",
+  "observed": {
+    "min_breaking": [
+      34,
+      160
+    ],
+    "min_sufficient": [
+      32
+    ],
+    "multi_cause_supported": false
+  },
+  "parents": "V02@1@b3ee1e7890a05fb7111e619914513dee5220225383b909535f6253f629341b93",
+  "schema": "metroflow.q16.v03.j01.v1",
+  "scope": "Approve J01 dual-grid exact minimality certificate and |K|>=2 withdrawal disclosure",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "8a8155d11a2bf21e0eda43e5c66dd23f2ecc233b"
+  },
+  "verdict": "PASS"
+}

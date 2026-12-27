@@ -1,0 +1,24 @@
+{
+  "crash_recovery_verified": true,
+  "driver_audit": {
+    "metroflow-q10-city-traffic": "ALREADY_BOUND_mm",
+    "metroflow-q10-morphology": "ALREADY_BOUND_mm",
+    "metroflow-q10-policy-eval": "ALREADY_BOUND_mm",
+    "metroflow-q10-product-integration": "FIXED_mm_passed_to_run_or_reuse_sim",
+    "metroflow-q14-service-matrix": "ALREADY_BOUND_mm"
+  },
+  "prior_8_seals_missing_mm_count": 8,
+  "q09_closure0_120s": {
+    "bytes": 2643252,
+    "cache_key_prefix": "2a0b6ad660b10cbf",
+    "clean_hit_byte_identical": true,
+    "endpoint_cost_lb_row0_s": 9.774448270505417,
+    "lines": 28614,
+    "trip_cells": [
+      3116,
+      3117
+    ],
+    "trips_created": 28613
+  },
+  "schema": "metroflow.q16.c04.csv_check.v1"
+}

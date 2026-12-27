@@ -1,0 +1,49 @@
+{
+  "fixture": "fabric_compact_river_s11_1.25s_120s_30_90_120",
+  "schema": "metroflow.q16.c05.html_states.v1",
+  "transitions": [
+    {
+      "entries_count": 0,
+      "rc": 2,
+      "state": "direct_cli_empty_cache_render_html",
+      "verdict": "REJECTED_PREFLIGHT"
+    },
+    {
+      "entries_count": 0,
+      "rc": 2,
+      "state": "direct_cli_no_city_render_html",
+      "verdict": "REJECTED_PREFLIGHT"
+    },
+    {
+      "frames": 3,
+      "rc": 0,
+      "reused": false,
+      "state": "two_phase_pending_then_html_file",
+      "verdict": "PUBLISHED",
+      "view_html_bytes": 2327367
+    },
+    {
+      "rc": 0,
+      "reused": true,
+      "state": "direct_cli_cache_hit_render_html",
+      "verdict": "AUDITED_HIT"
+    },
+    {
+      "rc": 2,
+      "state": "tamper_empty_html_resealed",
+      "verdict": "REJECTED"
+    },
+    {
+      "rc": 2,
+      "state": "tamper_wrong_embedded_spatial_resealed",
+      "verdict": "REJECTED"
+    },
+    {
+      "rc": 0,
+      "reused": true,
+      "stale_pending_removed": true,
+      "state": "concurrent_html_file_with_stale_pending",
+      "verdict": "RACE_SAFE_REUSE"
+    }
+  ]
+}

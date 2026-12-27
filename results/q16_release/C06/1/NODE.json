@@ -1,0 +1,43 @@
+{
+  "artifacts": [
+    {
+      "bytes": 805,
+      "path": "results/q16_release/C06/1/profile_inputs.tsv",
+      "produced_attempt": 1,
+      "sha256": "8e8887abbfcfe4d23e13fdeadb6a72498298fa98ad1d588d0b2a3dbde6ad037c",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 954,
+      "path": "results/q16_release/C06/1/profile_parity.json",
+      "produced_attempt": 1,
+      "sha256": "9d46452bb42f5864098e6b363a841999f6a30a84b1c3ff3374704dde1fd05b03",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 907,
+      "path": "results/q16_release/C06/1/python_boundary.tsv",
+      "produced_attempt": 1,
+      "sha256": "3b350f1dfe479eaa4004fb72359a4d8f5d23dfadeaf296120751e6b44a609e35",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "All A08 gates migrated to Rust without modifying historical Q15 scripts.",
+  "inputs": {
+    "r06_plan": "results/q16_release/R06/1/benchmark_plan.tsv",
+    "r10_prereg": "results/q16_release/R10/1/preregistration.json"
+  },
+  "issue": "NODE",
+  "method": "Implemented q16_perf.rs, metroflow-q16-perf, and metroflow qim-profile subcommand; verified warning-free compile and Python-less execution.",
+  "node": "C06",
+  "observed": "3/3 unit tests PASS (debug+release), Python-less selftest PASS, static Rust boundary scan clean (3 pre-existing packaging/frontend-test binaries classified separately).",
+  "parents": "R10@1@782f46e7460ad7cd1f7a6fda830be245a513ddf86506ba222517fce9d0d3566f",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "C06 pure-Rust profiler implementation and Python boundary verification.",
+  "source": {
+    "c06_diff_sha256": "8297c703fd774fde3f41e8c5f8472ea6545cc483f68eb8090e5a7c09b95df7db",
+    "preceding_commit": "b6babcf4f72fe43508151954648272f162d542b2"
+  },
+  "verdict": "PASS"
+}

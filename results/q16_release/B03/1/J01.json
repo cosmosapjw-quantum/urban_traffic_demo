@@ -1,0 +1,35 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2357,
+      "path": "results/q16_release/B03/1/traffic_baseline.json",
+      "produced_attempt": 1,
+      "sha256": "53ce6407c59c541f8bf4e5daf481c83b0146128a2e11e558f9345ea87247ef20",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 3512,
+      "path": "results/q16_release/B03/1/missing_edges.tsv",
+      "produced_attempt": 1,
+      "sha256": "41daf8f7896ce2659f3751c771961d2d82cf571832136f49d77efbf00959879a",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Separate cycle_guard=off deadlock from causal defense; list every missing pre/post edge snapshot.",
+  "inputs": {
+    "q15_transition_sha256": "f4a7d72dadd099d925f391e90740bb31fd48c3c9b4eaf5fa43bcffe042f4b370"
+  },
+  "issue": "J01",
+  "method": "Cross-check Q15 C05/2 transition.json and C06/2 service.tsv against the 12-cell cycle specification in CAUSAL_KO.md.",
+  "node": "B03",
+  "observed": "coarse_40199 has 11/12 edges (missing 113->589); fine lacks pre/post edge snapshots; 12 key vehicles recorded for C07 tracing.",
+  "parents": "B00@1@d3347b4bc685b25ba0d1a048c18c086dc3b5b814ff2c6ad7982941a74d2301c5",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Catalog mixed-closure deadlock baseline controls and Q15 12-edge observation gaps for both 1.25s and 0.625s grids.",
+  "source": {
+    "base_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+    "plan_pin": "a695ca787f1525dbf525992cf0266f8f013131a2"
+  },
+  "verdict": "REPRODUCED"
+}

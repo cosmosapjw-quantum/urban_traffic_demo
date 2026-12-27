@@ -883,6 +883,7 @@ struct RoadOutput {
     moves: Vec<QimEvent>,
     sinks: Vec<QimEvent>,
     rejections: Vec<crate::v1_road::v1_qim_road::QimRejectEvent>,
+    q16_capture: Option<crate::v1_road::v1_qim_road::q16_causal::Q16StepCapture>,
 }
 impl RoadOutput {
     fn push(&mut self, e: QimEvent, observe: bool) {
@@ -969,6 +970,8 @@ pub(crate) struct QimEngine<'a> {
     physics: Option<Box<physics::Observer>>,
     queue_audit: Option<Box<QueueAudit>>,
     move_trace: Option<Box<move_trace::Observer>>,
+    q16_cycle_obs: Option<Box<crate::v1_road::v1_qim_road::q16_causal::Q16CycleObserver>>,
+    q16_hold_rules: Option<Arc<[crate::v1_road::v1_qim_road::q16_causal::HoldRule]>>,
     drain_active: bool,
     drain_suppressed_releases: u64,
 }
@@ -1101,6 +1104,8 @@ impl<'a> QimEngine<'a> {
             physics: None,
             queue_audit: None,
             move_trace: None,
+            q16_cycle_obs: None,
+            q16_hold_rules: None,
             drain_active: false,
             drain_suppressed_releases: 0,
         };
@@ -1851,6 +1856,26 @@ impl<'a> QimEngine<'a> {
         Ok(offers)
     }
 
+    fn attach_q16_causal(&mut self) -> CoreResult<()> {
+        use crate::v1_road::v1_qim_road::q16_causal;
+        let rules = q16_causal::parse_hold_rules_env()?;
+        let obs = q16_causal::Q16CycleObserver::from_env(rules.as_deref())?;
+        if self.ablate_c08 && (rules.is_some() || obs.is_some()) {
+            return Err(bad("Q16 causal observer/hold rules cannot run under METROFLOW_QIM_ABLATE_C08"));
+        }
+        if let Some(ref r) = rules {
+            self.step_scratch.q16_hold_rules = Some(Arc::clone(r));
+            self.preview_scratch.q16_hold_rules = Some(Arc::clone(r));
+        }
+        if obs.is_some() {
+            self.step_scratch.q16_step_capture = Some(q16_causal::Q16StepCapture::new());
+            self.preview_scratch.q16_step_capture = Some(q16_causal::Q16StepCapture::new());
+        }
+        self.q16_hold_rules = rules;
+        self.q16_cycle_obs = obs.map(Box::new);
+        Ok(())
+    }
+
     fn road_segment(&mut self, dt: f64, offers: Vec<QimAtom>) -> CoreResult<(QimTickStats, RoadOutput)> {
         let mut output = RoadOutput::default();
         let observe = self.route.is_some() || self.physics.is_some() || self.move_trace.is_some();
@@ -1862,14 +1887,22 @@ impl<'a> QimEngine<'a> {
         if let Some(rejs) = self.step_scratch.rej_capture.as_mut() {
             output.rejections.append(rejs);
         }
+        if let Some(cap) = self.step_scratch.q16_step_capture.as_mut() {
+            if cap.valid {
+                output.q16_capture = Some(cap.take_snapshot());
+            }
+        }
         Ok((stats, output))
     }
 
     /// Commit observer and engine effects once, never for a discarded road preview.
     fn accept_road_output(&mut self, output: RoadOutput) -> CoreResult<()> {
-        let RoadOutput { firsts, moves, sinks, rejections } = output;
+        let RoadOutput { firsts, moves, sinks, rejections, q16_capture } = output;
         if let Some(audit) = self.physics.as_mut() { audit.commit(&self.road_state, &moves)?; }
         if let Some(tr) = self.move_trace.as_mut() { tr.commit(self.road, &self.road_state, &moves, &rejections); }
+        if let (Some(obs), Some(cap)) = (self.q16_cycle_obs.as_mut(), q16_capture) {
+            obs.commit_slab(self.road, &self.road_state, cap)?;
+        }
         let observe = self.route.is_some();
         for (id, entered) in firsts {
             let v = &self.vtrips[id as usize];
@@ -2056,6 +2089,11 @@ impl<'a> QimEngine<'a> {
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
                     }
+                    if let Some(cap) = self.preview_scratch.q16_step_capture.as_mut() {
+                        if cap.valid {
+                            output.q16_capture = Some(cap.take_snapshot());
+                        }
+                    }
                     if !output.sinks.is_empty() {
                         self.event_fast.missed_sink_events += output.sinks.len() as u64;
                     }
@@ -2086,6 +2124,11 @@ impl<'a> QimEngine<'a> {
                     };
                     if let Some(rejs) = self.preview_scratch.rej_capture.as_mut() {
                         output.rejections.append(rejs);
+                    }
+                    if let Some(cap) = self.preview_scratch.q16_step_capture.as_mut() {
+                        if cap.valid {
+                            output.q16_capture = Some(cap.take_snapshot());
+                        }
                     }
                     self.clock_event_audit[1] += 1;
                     let first = output.sinks.iter().map(|e| e.end).min_by(f64::total_cmp);
@@ -3403,6 +3446,7 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
         q.step_scratch.rej_capture = Some(Vec::new());
         q.preview_scratch.rej_capture = Some(Vec::new());
     }
+    q.attach_q16_causal()?;
     if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
         q.enable_event_fast();
     }
@@ -3588,6 +3632,14 @@ fn run_qim_native_impl(mut manifest: serde_json::Value, end_s: f64, digest_at: &
     if let Some(a) = q.queue_audit.as_ref() { a.finish(&report, &binding)?; }
     if let Some(audit) = q.physics.as_mut() { audit.finish(&binding, &report)?; }
     if let Some(tr) = q.move_trace.as_mut() { tr.finish(&binding, &report)?; }
+    if let Some(obs) = q.q16_cycle_obs.as_ref() {
+        let end_sha = report["state_digests"]
+            .as_array()
+            .and_then(|arr| arr.last())
+            .and_then(|v| v["sha256"].as_str())
+            .unwrap_or("");
+        obs.finish(&binding, end_sha)?;
+    }
     let drain_report = match drain_end_s {
         Some(target_s) => Some(run_frozen_demand_drain(&mut q, end_s, target_s)?),
         None => None,
@@ -3649,6 +3701,7 @@ pub fn qim_save_state_with_digests(
     if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
         q.enable_event_fast();
     }
+    q.attach_q16_causal()?;
     let mut wall = 0.;
     let mut pre_digests = Vec::new();
     let max_t = digest_at.iter().copied().fold(at_s, f64::max);
@@ -3668,6 +3721,15 @@ pub fn qim_save_state_with_digests(
     let bytes = q.encode();
     let ckpt_sha = sha256_hex(&bytes);
     pre_digests.push(observe_state_digest(&q, &bytes, ckpt_sha.clone()));
+    if let Some(obs) = q.q16_cycle_obs.as_ref() {
+        let save_binding = serde_json::json!({
+            "mode": "save",
+            "at_s": q.road_state.t,
+            "run_spec": cfg.canonical(),
+            "model_identity": cfg.identity(),
+        });
+        obs.finish(&save_binding, &ckpt_sha)?;
+    }
     std::fs::write(path, &bytes).map_err(|e| bad(e.to_string()))?;
     let mut out = serde_json::json!({"time_s": q.road_state.t, "state_bytes": bytes.len(), "sha256": ckpt_sha, "simulation_s": wall,
         "run_spec": cfg.canonical(), "model_identity": cfg.identity(), "state_census": q.state_census(),
@@ -3688,15 +3750,22 @@ pub fn qim_save_state(manifest: serde_json::Value, at_s: f64, law: &str, path: &
     qim_save_state_with_digests(manifest, at_s, law, path, &[])
 }
 
-/// Fresh-process resume with disjoint observation merge `T = (T∩(0,c]) ⊔ (T∩(c,end_s])`.
-pub fn qim_resume_state_with_digests(
+/// Fresh-process resume with disjoint observation merge `T = (T∩(0,c]) ⊔ (T∩(c,end_s])`
+/// and optional frozen-demand drain `end_s -> drain_end_s`.
+pub fn qim_resume_state_with_digests_and_drain(
     mut manifest: serde_json::Value,
     path: &str,
     end_s: f64,
     law: &str,
     digest_at: &[f64],
     prior_digests: Option<&[serde_json::Value]>,
-) -> CoreResult<serde_json::Value> {
+    drain_end_s: Option<f64>,
+) -> CoreResult<(serde_json::Value, Option<serde_json::Value>)> {
+    if let Some(d_end) = drain_end_s {
+        if !d_end.is_finite() || d_end <= end_s {
+            return Err(bad("drain_end_s must be finite and strictly greater than end_s"));
+        }
+    }
     let mut cfg = QimRunConfig::parse(law)?;
     let mut mm_input = cfg.load_mm(&manifest)?;
     let trow_info = if let Some(inp) = mm_input.as_mut() {
@@ -3730,6 +3799,7 @@ pub fn qim_resume_state_with_digests(
     if std::env::var_os("METROFLOW_QIM_EVENT_FAST").as_deref() == Some(std::ffi::OsStr::new("1")) {
         q.enable_event_fast();
     }
+    q.attach_q16_causal()?;
     let start = q.road_state.t;
     let valid_times = validate_split_digests(digest_at, end_s, q.dt)?;
     let mut merged_digests: Vec<serde_json::Value> = Vec::new();
@@ -3760,20 +3830,56 @@ pub fn qim_resume_state_with_digests(
     q.check()?;
     verify_transit_row_isolation(&q, orig_cells_trow)?;
     let out = q.encode();
+    let end_sha = sha256_hex(&out);
+    let resumed_sha = sha256_hex(&bytes);
     let mut report = q.report();
     if q.route.is_some() {
         report["route_choice"] = q.route_report();
     }
     report["resumed_from_s"] = serde_json::json!(start);
-    report["resumed_state_sha256"] = serde_json::json!(sha256_hex(&bytes));
+    report["resumed_state_sha256"] = serde_json::json!(resumed_sha);
     if let Some((orig_n, ref parents)) = trow_info {
         report["transit_row_orig_cells"] = serde_json::json!(orig_n);
         report["transit_row_parent_links"] = serde_json::json!(parents);
     }
-    merged_digests.push(observe_state_digest(&q, &out, sha256_hex(&out)));
+    merged_digests.push(observe_state_digest(&q, &out, end_sha.clone()));
     report["state_digests"] = serde_json::Value::Array(merged_digests);
     report["timing_s"] = serde_json::json!({"simulation": wall});
-    Ok(report)
+    if let Some(obs) = q.q16_cycle_obs.as_ref() {
+        let res_binding = serde_json::json!({
+            "mode": "resume",
+            "resumed_from_s": start,
+            "resumed_state_sha256": resumed_sha,
+            "end_s": q.road_state.t,
+            "run_spec": cfg.canonical(),
+            "model_identity": cfg.identity(),
+        });
+        obs.finish(&res_binding, &end_sha)?;
+    }
+    let drain_report = match drain_end_s {
+        Some(target_s) => {
+            // Detach causal observer / hold rules before frozen-demand drain so drain does not alter observer state.
+            q.q16_cycle_obs = None;
+            q.step_scratch.q16_step_capture = None;
+            q.preview_scratch.q16_step_capture = None;
+            Some(run_frozen_demand_drain(&mut q, end_s, target_s)?)
+        }
+        None => None,
+    };
+    Ok((report, drain_report))
+}
+
+/// Fresh-process resume with disjoint observation merge `T = (T∩(0,c]) ⊔ (T∩(c,end_s])`.
+pub fn qim_resume_state_with_digests(
+    manifest: serde_json::Value,
+    path: &str,
+    end_s: f64,
+    law: &str,
+    digest_at: &[f64],
+    prior_digests: Option<&[serde_json::Value]>,
+) -> CoreResult<serde_json::Value> {
+    let (rep, _) = qim_resume_state_with_digests_and_drain(manifest, path, end_s, law, digest_at, prior_digests, None)?;
+    Ok(rep)
 }
 
 /// Fresh-process resume: rebuild registries from the manifest, decode the saved state,
@@ -4023,6 +4129,8 @@ mod tests {
             physics: None,
             queue_audit: None,
             move_trace: None,
+            q16_cycle_obs: None,
+            q16_hold_rules: None,
             drain_active: false,
             drain_suppressed_releases: 0,
         }

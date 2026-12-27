@@ -1,0 +1,17 @@
+issue	surface	case	expected	observed	rc	result
+A01	unit_debug+release	write_driver_seal_missing_mm	REJECT	Err_missing_spec_sidecar_mm	0	PASS
+A01	unit_debug+release	verify_driver_seal_mm_content_1_to_2	REJECT	Err_content_mismatch	0	PASS
+A01	unit_debug+release	verify_legacy_seal_omitting_mm	REJECT	Err_missing_spec_sidecar_mm	0	PASS
+A01	unit_debug+release	empty_and_conflicting_duplicate_mm_spec	REJECT	Err	0	PASS
+A05	unit_debug+release	strict_json_dup_nested_unicode_trailing	REJECT	Err	0	PASS
+A05	unit_debug+release	forged_trips_created_0_nonzero_manifest	REJECT	Err	0	PASS
+A05	release_cli	q09_120s_fresh_and_clean_hit_new_path	28614_lines_byte_identical	28614_lines_2643252B_reused_true	0	PASS
+A05	release_cli	index_dup_key_day_json	REJECT	duplicate_JSON_key_day.json	2	PASS
+A05	release_cli	index_unicode_dup_key_u0064ay_json	REJECT	duplicate_JSON_key_day.json	2	PASS
+A05	release_cli	csv_header_1line_resealed	REJECT	row_count_0_ne_28613	2	PASS
+A05	release_cli	csv_row_drop_resealed	REJECT	row_count_28612_ne_28613	2	PASS
+A05	release_cli	csv_row_dup_resealed	REJECT	id_seq_violation_28612_got_28611	2	PASS
+A05	release_cli	csv_row_perm_resealed	REJECT	id_seq_violation_0_got_1	2	PASS
+A05	release_cli	csv_undercost_orig_free_resealed	REJECT	orig_free_s_0_below_lb_9.774	2	PASS
+A05	release_cli	csv_bad_mask_edit_resealed	REJECT	mask_bits_exceed_trip_cells_width	2	PASS
+A05	release_cli	crash_mid_publish_staging_leftover	clean_hit_and_empty_publish	both_OK	0	PASS

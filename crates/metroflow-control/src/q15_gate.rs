@@ -1062,3 +1062,103 @@ pub fn validate(root: &Path, p: &Value, require_approved: bool) -> Result<usize>
     }
     Ok(found.len())
 }
+
+pub fn validate_evidence_files(root: &Path) -> Result<()> {
+    let active_pass = replay_events(root)?;
+    for &id in PRE_FREEZE_NODES {
+        require(
+            active_pass.contains_key(id),
+            &format!("missing active PASS in retained Q15 events.tsv for {id}"),
+        )?;
+    }
+    check_no_host_paths(root, &active_pass)?;
+    check_live_defects_and_audit_helpers()?;
+    check_raw_artifacts(root, &active_pass)?;
+    Ok(())
+}
+
+/// Exact v1.5.4 source files intentionally superseded by v1.5.5 (Q16).
+pub const SUPERSEDED_Q15_SOURCES: &[&str] = &[
+    "crates/metroflow-control/src/bin/metroflow-archive-port.rs",
+    "crates/metroflow-control/src/bin/metroflow-q08-validate-design.rs",
+    "crates/metroflow-control/src/bin/metroflow-q10-product-integration.rs",
+    "crates/metroflow-control/src/bin/metroflow-release-audit.rs",
+    "crates/metroflow-control/src/bin/metroflow-validate-proof-shape.rs",
+    "crates/metroflow-control/src/lib.rs",
+    "crates/metroflow-control/src/main.rs",
+    "crates/metroflow-control/src/q10_tdsp.rs",
+    "crates/metroflow-control/src/q10_theory.rs",
+    "crates/metroflow-control/src/q15_gate.rs",
+    "crates/metroflow-control/src/qim_exec_replay.rs",
+    "crates/metroflow-control/src/qim_frame_audit.rs",
+    "crates/metroflow-control/src/qim_grid_run.rs",
+    "crates/metroflow-control/src/qim_plan.rs",
+    "crates/metroflow-control/tests/cli.rs",
+    "crates/metroflow-control/tests/q08_archive_port.rs",
+    "crates/metroflow-control/tests/q08_convergence_dag.rs",
+    "crates/metroflow-control/tests/q15_c03_restart_ledger.rs",
+    "crates/metroflow-control/tests/q15_c07_frames_and_outputs.rs",
+    "crates/metroflow-control/tests/q15_c09_reuse_falsify.rs",
+    "crates/metroflow-control/tests/q15_gate.rs",
+    "crates/metroflow-rust/src/bin/metroflow-qim-run.rs",
+    "crates/metroflow-rust/src/lib.rs",
+    "crates/metroflow-rust/src/v1_engine.rs",
+    "crates/metroflow-rust/src/v1_qim_engine.rs",
+    "crates/metroflow-rust/src/v1_qim_road.rs",
+];
+
+pub const RETAINED_Q15_CANDIDATE_SHA: &str =
+    "8d3dd5670300a0dc3a7186769be6a6e17f173c3d90d421cbf004b8f10e2704d5";
+
+/// Validates the frozen historical Q15 (v1.5.4) chain retained under v1.5.5.
+pub fn validate_retained(root: &Path) -> Result<usize> {
+    let plan_154 = root.join(crate::q16_gate::PRIOR);
+    require(
+        file_sha(&plan_154)? == crate::q16_gate::PREVIOUS_SHA,
+        "missing or altered retained PLAN_1_5_4",
+    )?;
+    let cand_path = root.join(CANDIDATE_FILE);
+    require(
+        file_sha(&cand_path)? == RETAINED_Q15_CANDIDATE_SHA,
+        "missing or altered retained Q15 candidate.sha256",
+    )?;
+    let ap_path = root.join(APPROVAL_FILE);
+    let approval = read_strict_json(&ap_path)?;
+    require(
+        approval["version"] == "1.5.4"
+            && approval["candidate"] == RETAINED_Q15_CANDIDATE_SHA
+            && approval["status"] == "APPROVED",
+        "invalid retained Q15 approval.json",
+    )?;
+    let s = fs::read_to_string(&cand_path).map_err(|e| format!("{}: {e}", cand_path.display()))?;
+    let mut found = BTreeSet::new();
+    for line in s.lines() {
+        let (sha, name) = line.split_once("  ").ok_or("malformed Q15 inventory")?;
+        require(
+            !is_forbidden_candidate_entry(name),
+            &format!("circular entry in retained Q15 candidate.sha256: {name}"),
+        )?;
+        require(
+            is_hex64(sha)
+                && !name.is_empty()
+                && !name.starts_with('/')
+                && !name.contains("..")
+                && found.insert(name),
+            &format!("malformed retained Q15 evidence {name}"),
+        )?;
+        if SUPERSEDED_Q15_SOURCES.contains(&name) {
+            require(
+                root.join(name).is_file(),
+                &format!("missing superseded Q15 source {name}"),
+            )?;
+            continue;
+        }
+        require(
+            file_sha(&root.join(name))? == sha,
+            &format!("changed retained Q15 evidence {name}"),
+        )?;
+    }
+    validate_evidence_files(root)?;
+    q14_gate::validate_retained(root)?;
+    Ok(found.len())
+}

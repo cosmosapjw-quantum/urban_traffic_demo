@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "file": "independent.tsv",
+      "producer_attempt": 2,
+      "sha256": "9879b0a6ea474058a3364bd3bcf6b1d2f1593126f43ec08b5e13abd3f61c7811",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "causal_recheck.json",
+      "producer_attempt": 2,
+      "sha256": "126d80b765f864e3a006088bbb29a4f1848b52e9d14f49f9380cbb1675a01036",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "mutations.tsv",
+      "producer_attempt": 2,
+      "sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "12 edges incl 113->589; min_b=min_p=[34,160]; min_s=[32]; M24 PASS; M25-M30 rejected",
+  "inputs": {
+    "candidate_sha256": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+    "causal_recheck_json_sha256": "126d80b765f864e3a006088bbb29a4f1848b52e9d14f49f9380cbb1675a01036",
+    "independent_tsv_sha256": "9879b0a6ea474058a3364bd3bcf6b1d2f1593126f43ec08b5e13abd3f61c7811",
+    "mutations_tsv_sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+    "v01_commit": "a469796c37811ee7d19cefaaebbf167582efeb70"
+  },
+  "issue": "J01",
+  "method": "standalone pure-Rust verifier (no product imports)",
+  "node": "V02",
+  "observed": {
+    "coarse_and_fine_exact": true,
+    "law_mismatches": 0,
+    "multi_cause_supported": false,
+    "mutations_pass": [
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30"
+    ],
+    "unexplored": 0
+  },
+  "parents": "V01@3@693825ca5431502d1ebae625c54764bbdac950abf5e9da4380445b60129f07c0",
+  "schema": "metroflow.q16.v02.j01.v1",
+  "scope": "Independent from-scratch 256-mask hitting-set & 12-edge dual-grid recheck + M24-M30",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "a469796c37811ee7d19cefaaebbf167582efeb70"
+  },
+  "verdict": "PASS"
+}

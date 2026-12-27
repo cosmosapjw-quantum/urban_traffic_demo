@@ -1,0 +1,37 @@
+id	category	target	expected_substr	observed_rc	matched	verdict
+M01	positive	CANDIDATE_READY	CANDIDATE_READY	0	true	PASS
+M02	approval	missing_approval	approval missing	1	true	PASS
+M03	candidate	delete_package_tree	missing Q16 inventory file	1	true	PASS
+M04	candidate	flip_byte_profile_json	changed Q16 evidence SHA-256	1	true	PASS
+M05	candidate	drop_req_and_reseal_plan	missing required active-attempt entry	1	true	PASS
+M06	candidate	circular_self_entry	circular/post-freeze entry forbidden	1	true	PASS
+M07	candidate	duplicate_inventory_entry	duplicate or invalid Q16 inventory entry	1	true	PASS
+M08	candidate	symlink_in_inventory	regular non-symlink file	1	true	PASS
+M09	dag	missing_dag_edge	C09	1	true	PASS
+M10	dag	dag_self_cycle	cycle detected	1	true	PASS
+M11	ledger	stale_descendant_after_reopen	missing active PASS for pre-freeze node C09	1	true	PASS
+M12	ledger	skipped_attempt_number	non-sequential attempt	1	true	PASS
+M13	ledger	duplicate_q16_audit_marker	exactly one 'Q16-AUDIT '	1	true	PASS
+M14	ledger	symlink_audit_tsv	regular non-symlink file	1	true	PASS
+M15	misuse	q15_gate_on_v155	wrong plan version	2	true	PASS
+M16	approval	reuse_v154_approval	invalid Q16 approval record	1	true	PASS
+M17	hygiene	host_path_leak	host path leaked	1	true	PASS
+M18	strict_json	dup_key_resealed	strict JSON error	1	true	PASS
+M19	binary	swapped_bin_metroflow_sha	package_tree mismatch	1	true	PASS
+M20	verdict	reproduced_on_B01_NODE	metadata mismatch	1	true	PASS
+M21	verdict	reproduced_on_C01_A06	metadata mismatch	1	true	PASS
+M22	candidate	raw_reseal_without_cand	changed Q16 evidence SHA-256	1	true	PASS
+M23	raw_reagg	service_locked_end_1_resealed	mixed_closure gate failed	1	true	PASS
+M24	j01_pos	valid_coarse_bundle	"ok":true	0	true	PASS
+M25	j01	deleted_branch_row_255	256	1	true	PASS
+M26	j01	unexplored_qmark_row		1	true	PASS
+M27	j01	injected_smaller_legal_sol_32		1	true	PASS
+M28	j01	omitted_tied_opt_160		1	true	PASS
+M29	j01	prefix_sha_mismatch		1	true	PASS
+M30	j01	min_sufficient_33_in_gate		1	true	PASS
+M31	a03_cli	direct_render_html_no_pending	two-phase --pending-html	2	true	PASS
+M32	a07_cli	qim_ledger_completed_999		2	true	PASS
+M33	a07_cli	qim_ledger_missing_census		2	true	PASS
+M34	a08_cli	perf_reagg_tampered_accept	contradicts Rust re-judgement	2	true	PASS
+M35	a08_gate	profile_python_used_true	pure Rust	1	true	PASS
+M36	c10_gate	profile_6p_on_road_end_6	6P did not finish clean	1	true	PASS

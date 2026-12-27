@@ -1,0 +1,29 @@
+{
+  "active_attempts": {
+    "C10": {
+      "attempt": 4,
+      "report_sha256": "e690448d7fdd7434dbe16454df7d0d7e355ba1ed4352d58d1caafc4c7285c428"
+    },
+    "V01": {
+      "attempt": 3,
+      "report_sha256": "693825ca5431502d1ebae625c54764bbdac950abf5e9da4380445b60129f07c0"
+    },
+    "V02": {
+      "attempt": 2,
+      "report_sha256": "80116738cf60b5ba3d835eaa80d9df49ba6d9c2cb0a375cc4c7841f84c449949"
+    }
+  },
+  "candidate": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+  "candidate_entry_count": 199,
+  "installed_entry_count": 27,
+  "installed_sha256": "5ecec4feb2735959b436854ff255d757a887517fb1c9754f5d15c5a9905ae78a",
+  "multi_cause_hypothesis_supported": false,
+  "rollback_commit": "0486d21fcf94148e279e7f0398934113624830c7",
+  "rollback_version": "1.5.4",
+  "schema": "metroflow.q16.approval.v1",
+  "scope": "MetroFlow Q16 (v1.5.5) Linux x86_64 CLI and Python frontend; A01-A08 resolved; J01 dual-grid exact minimality verified; opt-in bus_detour and route_spillback=causal_upstream remain non-default.",
+  "status": "APPROVED",
+  "v02_standalone_mutations": "36/36 PASS",
+  "v02_subagent_verdict": "PASS (delta: 0 BLOCKER, 0 MAJOR, 0 MINOR, 1 NIT; prior 7 MINOR unchanged)",
+  "version": "1.5.5"
+}

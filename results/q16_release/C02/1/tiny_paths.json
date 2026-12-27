@@ -1,0 +1,45 @@
+{
+  "emits_json_null": false,
+  "independent_simple_cell_enumeration": {
+    "finite_paths": [
+      {
+        "cost_s": 1e+308,
+        "path": [
+          0,
+          2,
+          1,
+          3,
+          4
+        ]
+      }
+    ],
+    "overflow_paths": [
+      {
+        "error": "non-finite route time",
+        "path": [
+          0,
+          1,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "n_cells": 5,
+  "ram_and_child_disk_result": {
+    "incumbent_path": [
+      0,
+      2,
+      1,
+      3,
+      4
+    ],
+    "status": "Exact",
+    "upper_s": 1e+308
+  },
+  "schema": "metroflow.q16.c02.tiny_paths.v1",
+  "start": 0,
+  "t0_s": 0.0,
+  "target": 4,
+  "wire_schema": "metroflow.trip_restart.v3"
+}

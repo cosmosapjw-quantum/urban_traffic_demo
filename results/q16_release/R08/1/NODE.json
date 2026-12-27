@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2486,
+      "path": "results/q16_release/R08/1/domain.md",
+      "produced_attempt": 1,
+      "sha256": "fbb1d1591594bd077a25773411eeb3e6bda57010c3a639f2e92f8f76131eeef9",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 832,
+      "path": "results/q16_release/R08/1/interventions.tsv",
+      "produced_attempt": 1,
+      "sha256": "886afa864bab2e59b00dee18f6d497fb6500b796df7c0601bc60d1ddce526385",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "Explicit legality, common prefix, release time, and prevention definition.",
+  "inputs": {
+    "b00_baseline": "results/q16_release/B00/1/baseline.json",
+    "lean_q16": "formal/metroflow_qim_theorems/MetroflowQim/Q16.lean"
+  },
+  "issue": "NODE",
+  "method": "Formal intervention protocol and scope disclosure.",
+  "node": "R08",
+  "observed": "domain.md and interventions.tsv complete.",
+  "parents": "R07@1@e55dcc7724a946181bb564515efb27df67627b74ecc156943b5a014fe6317f4a",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "R08 theory node covering J01 legal counterfactual domain.",
+  "source": {
+    "lean_axioms_sha256": "7919c96fc74bd093bb8b5964122d2b7af263c14a67fdfda90c2dcbc5b09728e5",
+    "lean_q16_sha256": "5a74fedd365f1446af33f20205c9e7965fb9eca2df05d55cbde1e050d34d3605",
+    "preceding_commit": "92e7a47fa1ad2c70a6630f2b4c8d48142d727041"
+  },
+  "verdict": "PASS"
+}

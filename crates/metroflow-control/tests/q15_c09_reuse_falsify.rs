@@ -17,22 +17,44 @@ fn tmp_dir(tag: &str) -> PathBuf {
 fn valid_day(offered: u64, exited: u64, completed: u64, on_road: u64, pending: u64) -> String {
     serde_json::to_string_pretty(&json!({
         "time_s": 86400.0,
+        "admission": "whole-footprint",
+        "replica_scale": 1,
         "state_digests": [{
             "time_s": 86400.0,
             "sha256": sha(b"state"),
-            "cells": {"entered": [offered as f64]},
+            "cells": {
+                "mass": [on_road as f64],
+                "pending": [pending as f64],
+                "entered": [offered as f64],
+                "exited": [exited as f64],
+                "speed": [5.0]
+            },
             "totals": [offered as f64, exited as f64],
-            "ledger": [[offered as f64, exited as f64]],
-            "stuck_census": {"physical_gridlock_cycles": 0}
+            "ledger": [[offered as f64, exited as f64], [0.0, 0.0], [0.0, 0.0]],
+            "stuck_census": {
+                "t": 86400.0,
+                "admission": "whole-footprint",
+                "law": "kinematic-wave-holes-finite-response",
+                "heads_waiting_physical": 0,
+                "heads_waiting_reservation": 0,
+                "heads_claimed_in_service": 0,
+                "heads_partly_served_unclaimed": 0,
+                "physical_gridlock_cycles": 0,
+                "cells_in_physical_cycles": 0,
+                "cycles": [],
+                "reservation_examples": [],
+                "held_total_m": 0.0
+            }
         }],
         "vehicles": {
-            "offered": [offered],
-            "completed": [completed],
+            "modes": ["car", "freight", "bus"],
+            "offered": [offered, 0, 0],
+            "completed": [completed, 0, 0],
             "on_road": on_road,
             "pending_entry": pending
         },
         "road_totals": [offered as f64, exited as f64],
-        "road_ledger_by_class": [[offered as f64, exited as f64]]
+        "road_ledger_by_class": [[offered as f64, exited as f64], [0.0, 0.0], [0.0, 0.0]]
     }))
     .unwrap()
 }

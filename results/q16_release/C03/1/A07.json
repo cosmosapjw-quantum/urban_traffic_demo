@@ -1,0 +1,38 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1005,
+      "path": "results/q16_release/C03/1/ledger_matrix.tsv",
+      "produced_attempt": 1,
+      "sha256": "853b8fbbf983995546bcf6956019ee46194769c4f1b4d075fd1b484d0ecd4cb4",
+      "verified_attempt": 1
+    },
+    {
+      "bytes": 1161,
+      "path": "results/q16_release/C03/1/census.json",
+      "produced_attempt": 1,
+      "sha256": "ec3b7a9ee57435e8c0faf39987a23feff06e8941924289c7a7ed45d344830005",
+      "verified_attempt": 1
+    }
+  ],
+  "attempt": 1,
+  "expected": "All 16 synthetic and 8 direct/cache A07 mutations rejected with rc!=0; valid idle, active mid-egress, and restart parity pass.",
+  "inputs": {
+    "b02_io": "results/q16_release/B02/1/io_baseline.tsv",
+    "r03_ledger": "results/q16_release/R03/1/ledger.md"
+  },
+  "issue": "A07",
+  "method": "Debug+release unit tests (q15_c03_restart_ledger, q16_c03_vehicle_ledger) plus real release CLI diamond9 7200s and Q09 closure0 120s/26400s + 25200s save/resume and resealed cache mutations.",
+  "node": "C03",
+  "observed": "Every A07 mutation rejected (rc=2); Q09 26400s satisfied 3507=1671+109+1663+64 and matched 25200s checkpoint resume; diamond9 check took 1.91 ms.",
+  "parents": "R10@1@782f46e7460ad7cd1f7a6fda830be245a513ddf86506ba222517fce9d0d3566f",
+  "schema": "metroflow.q16.evidence.v1",
+  "scope": "Verify A07 strict Rust vehicle-mode order, replica_scale, per-cell integer conservation/monotonicity across all digests, road_ledger_by_class equality, and complete stuck_census validation.",
+  "source": {
+    "preceding_commit": "b5c42d5a34dad995ae4e6ee50a597814e9a9bf57",
+    "qim_exec_replay_diff_sha256": "0d84c6916474d09d3a0e43fe200ea288808ef47ce49f063c3be22ba67790d362",
+    "test_file": "crates/metroflow-control/tests/q16_c03_vehicle_ledger.rs",
+    "test_sha256": "e960e8358d3c51fd8f55110b71c31dd7890e69138e6f006d26ee784d243b3629"
+  },
+  "verdict": "PASS"
+}

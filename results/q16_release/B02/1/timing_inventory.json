@@ -1,0 +1,54 @@
+{
+  "audit_mode": "static_read_only",
+  "executed_in_q16": false,
+  "functions_to_migrate_to_rust": [
+    {
+      "issue": "total = sum(vals) includes guest (col 8) and guest_nice (col 9) which Linux /proc/stat already accounts inside user/nice.",
+      "line": 72,
+      "symbol": "read_cpu"
+    },
+    {
+      "issue": "Python CPU idle calculation with max(1, t1 - t0) masking zero-denominator.",
+      "line": 80,
+      "symbol": "sample_idle"
+    },
+    {
+      "issue": "Quiet-host polling (min_idle=0.77, two 5s windows) lives in Python.",
+      "line": 87,
+      "symbol": "wait_for_sustained_quiet"
+    },
+    {
+      "issue": "Timing via Python time.monotonic() and invoking python metroflow_exec.py.",
+      "line": 101,
+      "symbol": "measure_fresh_vs_hit"
+    },
+    {
+      "issue": "Slot execution, idle_fraction calculation, state_digest extraction, and acceptance in Python.",
+      "line": 164,
+      "symbol": "run_slot"
+    },
+    {
+      "issue": "ABBAAB+6P schedule, idle>=0.75 filter, discard logging, state equality assertion, median_wall_s, B_over_A and P_over_A ratios in Python.",
+      "line": 233,
+      "symbol": "main"
+    }
+  ],
+  "preserved_thresholds": {
+    "peak_rss_bytes_lt": 4294967296,
+    "pre_quiet_min_idle": 0.77,
+    "sample_accept_min_idle": 0.75,
+    "slots": [
+      "0A",
+      "1B",
+      "2B",
+      "3A",
+      "4A",
+      "5B",
+      "6P"
+    ],
+    "wall_s_lt": 600.0
+  },
+  "schema": "metroflow.q16.b02.timing_inventory.v1",
+  "source_script_logical_id": "logical:q15_external/run_c10_profile.py",
+  "source_script_sha256": "4e890f591d876953721b3200440dcf2e77f026928ff59780c022a4b0614c7119"
+}
