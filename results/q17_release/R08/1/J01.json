@@ -1,0 +1,36 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R08",
+  "attempt": 1,
+  "issue": "J01",
+  "scope": "비예견적 반사실 개입 경계 정의",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R07@1@eb6228297f7ae894df1294752906ee8fe5e5ee1fc57cf3fc2669a8f489678282",
+  "inputs": {
+    "r07": "R07@1"
+  },
+  "method": "Non-anticipatory pre-commit hold semantics without hardcoding factual entry timestamp 40194.94s.",
+  "expected": "Allows C07/C08 to compare factual, legacy Q16, and lawful Q17 pairs cleanly.",
+  "observed": {
+    "release_target_s": 40205.91841669115
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "intervention.md",
+      "bytes": 2840,
+      "sha256": "db5572d7bfe37909414d34d694f6586d3324cccf326d94e0cf0ef0ab0d8a5022",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "event_order.tsv",
+      "bytes": 648,
+      "sha256": "20765d1cb3d78e75b16cf979faac53e9788a932e13d049b7720621b868f7e816",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "event_order"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R08",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "최초 합법 승인과 개입의 비예견성",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R07@1@eb6228297f7ae894df1294752906ee8fe5e5ee1fc57cf3fc2669a8f489678282",
+  "inputs": {
+    "r07": "R07@1"
+  },
+  "method": "Formalize read-only winner selection and lawful pre-commit hold.",
+  "expected": "All D03 safety preconditions proved in Lean 4.36.0.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "intervention.md",
+      "bytes": 2840,
+      "sha256": "db5572d7bfe37909414d34d694f6586d3324cccf326d94e0cf0ef0ab0d8a5022",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "event_order.tsv",
+      "bytes": 648,
+      "sha256": "20765d1cb3d78e75b16cf979faac53e9788a932e13d049b7720621b868f7e816",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "event_order"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1836,
+      "sha256": "831643a6839851a86c95aceb1e98fb82b37f422db182eb74a9a74304dd2b948d",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}
