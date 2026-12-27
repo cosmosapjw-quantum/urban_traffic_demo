@@ -1,0 +1,127 @@
+{
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "producer_attempt": 2,
+      "sha256": "e03631e506cf101dac7800f0d163b7067b5caae8e7395919a4ad67c318f103fe",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "package_tree.tsv",
+      "producer_attempt": 2,
+      "sha256": "d601058698bda32568214ec00259de8ea2f527b47fa35278f9809fa1bc718b51",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "python_used=false; 7/7 accepted per grid; idle>=0.75; wall<600s; RSS<4GiB; A==B; reagg match",
+  "inputs": {
+    "candidate_entry_count": 199,
+    "candidate_sha256": "b0cf10a541e6c5ba87b50e057042a49eef5f1d5eb1baeec0681920124365f59a",
+    "package_tree_tsv_sha256": "d601058698bda32568214ec00259de8ea2f527b47fa35278f9809fa1bc718b51",
+    "plan_json_sha256": "9ac59921a648ad0bbc7e8942f9e8e076bebd6d0947b9436d31d556fb3958bdb6",
+    "prior_plan_sha256": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+    "profile_json_sha256": "e03631e506cf101dac7800f0d163b7067b5caae8e7395919a4ad67c318f103fe"
+  },
+  "issue": "A08",
+  "method": "metroflow-q16-perf run + independent reaggregate",
+  "node": "C10",
+  "observed": {
+    "coarse_summary": {
+      "B_over_A": 0.9655075801794384,
+      "P_over_A": 0.8917954562861664,
+      "a_eq_b_state_parity": true,
+      "discarded": [],
+      "discarded_count": 0,
+      "max_rss_bytes_b_or_p": 169095168,
+      "median_wall_s_A": 372.43957124,
+      "median_wall_s_B": 359.593229191,
+      "median_wall_s_P": 332.139917373,
+      "min_accepted_idle_fraction": 0.7565770457204469,
+      "schema": "metroflow.q16.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7,
+      "walls_A": [
+        345.847264651,
+        372.43957124,
+        372.863133841
+      ],
+      "walls_B": [
+        364.957710967,
+        346.550533238,
+        359.593229191
+      ],
+      "walls_P": [
+        332.139917373
+      ]
+    },
+    "fine_summary": {
+      "B_over_A": 0.9959451510162107,
+      "P_over_A": 0.8764976064263234,
+      "a_eq_b_state_parity": true,
+      "discarded": [
+        {
+          "attempt": 1,
+          "idle_fraction": 0.7427175566467316,
+          "reason": "low_idle:0.742718<0.750000",
+          "slot": "4A",
+          "wall_s": 422.900216924
+        },
+        {
+          "attempt": 1,
+          "idle_fraction": 0.7112695339862705,
+          "reason": "low_idle:0.711270<0.750000",
+          "slot": "6P",
+          "wall_s": 394.632593442
+        }
+      ],
+      "discarded_count": 2,
+      "max_rss_bytes_b_or_p": 178753536,
+      "median_wall_s_A": 413.091475588,
+      "median_wall_s_B": 411.416452038,
+      "median_wall_s_P": 362.073689588,
+      "min_accepted_idle_fraction": 0.797024389534461,
+      "schema": "metroflow.q16.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 9,
+      "walls_A": [
+        397.144784586,
+        432.336490344,
+        413.091475588
+      ],
+      "walls_B": [
+        403.283983792,
+        411.416452038,
+        417.431155068
+      ],
+      "walls_P": [
+        362.073689588
+      ]
+    },
+    "python_used": false
+  },
+  "parents": "C09@3@9fe924782dd8a0e45b881d0413f2c9a2defccf1283a28c3d9d75e9df0fc862a4",
+  "schema": "metroflow.q16.c10.a08.v1",
+  "scope": "Execute pure-Rust quiet-host ABBAAB+6P profiler on coarse & fine and re-aggregate",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "0b234a0ed057a6c83a6b6455d60e581a6d0a1ab1"
+  },
+  "verdict": "PASS"
+}
