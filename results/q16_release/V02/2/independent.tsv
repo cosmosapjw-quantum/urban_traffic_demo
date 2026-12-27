@@ -1,0 +1,14 @@
+item	method	expected	observed	verdict
+RUST-LEDGER_PY_BOUNDARY	independent_rust_import_scan	0_banned_imports	files=11,hits=0	PASS
+A01_PRIOR_8_MM_SEALS	raw_json_check	8_bound_64hex_mm	8_verified	PASS
+A02_WIRE_BOUND_DISJOINT	source_plus_live_gate	4_disjoint_variants	4_present_and_checked	PASS
+A03_MISSING_CITY_PREFLIGHT	cli_exec	rc=2_requires_city	rc=2	PASS
+A04_96_FRAME_BOTH_VIEWS	raw_json_check	96_0_unobs_0_mismatch	verified_both_views	PASS
+A05_TRIP_CSV_HIT_PARITY	raw_json_check	true	true	PASS
+A06_EXPOST_VALIDATE	source_plus_live_gate	validate_present	verified	PASS
+A07_ACTIVE_26400S_SUM	independent_u64_sum	3507=1671+109+1663+64	3507=1671+109+1663+64	PASS
+A08_COARSE_RAW_REAGG	independent_jsonl	match_profile_json	A=372.440,B=359.593,P=332.140,BA=0.9655,PA=0.8918,disc=0	PASS
+A08_FINE_RAW_REAGG	independent_jsonl	match_profile_json	A=413.091,B=411.416,P=362.074,BA=0.9959,PA=0.8765,disc=2	PASS
+A08_PYTHONLESS_SELFTEST	PATH=/nonexistent	python_used=false,dedup=155/180	matched	PASS
+J01_DUAL_GRID_CAUSAL	independent_256_mask_hitting_set	b=[34,160],p=[34,160],s=[32]	matched_both_grids	PASS
+ZIP_LINK_V01_PARITY	independent_v01_restore	14372_sym6_err0	verified_in_v01	PASS

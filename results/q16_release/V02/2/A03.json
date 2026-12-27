@@ -1,0 +1,47 @@
+{
+  "artifacts": [
+    {
+      "file": "independent.tsv",
+      "producer_attempt": 2,
+      "sha256": "9879b0a6ea474058a3364bd3bcf6b1d2f1593126f43ec08b5e13abd3f61c7811",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "causal_recheck.json",
+      "producer_attempt": 2,
+      "sha256": "126d80b765f864e3a006088bbb29a4f1848b52e9d14f49f9380cbb1675a01036",
+      "verifier_attempt": 2
+    },
+    {
+      "file": "mutations.tsv",
+      "producer_attempt": 2,
+      "sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+      "verifier_attempt": 2
+    }
+  ],
+  "attempt": 2,
+  "expected": "rc=2 with requires --city and two-phase --pending-html messages",
+  "inputs": {
+    "candidate_sha256": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+    "causal_recheck_json_sha256": "126d80b765f864e3a006088bbb29a4f1848b52e9d14f49f9380cbb1675a01036",
+    "independent_tsv_sha256": "9879b0a6ea474058a3364bd3bcf6b1d2f1593126f43ec08b5e13abd3f61c7811",
+    "mutations_tsv_sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+    "v01_commit": "a469796c37811ee7d19cefaaebbf167582efeb70"
+  },
+  "issue": "A03",
+  "method": "standalone CLI execution (M31)",
+  "node": "V02",
+  "observed": {
+    "direct_no_pending_rc": 2,
+    "missing_city_rc": 2,
+    "mutation_m31": "PASS"
+  },
+  "parents": "V01@3@693825ca5431502d1ebae625c54764bbdac950abf5e9da4380445b60129f07c0",
+  "schema": "metroflow.q16.v02.a03.v1",
+  "scope": "Verify HTML missing --city and direct --render-html cache miss preflight rejections",
+  "source": {
+    "frozen_qim_run_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "prior_commit": "a469796c37811ee7d19cefaaebbf167582efeb70"
+  },
+  "verdict": "PASS"
+}
