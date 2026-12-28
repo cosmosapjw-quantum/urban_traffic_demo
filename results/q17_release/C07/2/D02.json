@@ -1,0 +1,139 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C07",
+  "attempt": 2,
+  "issue": "D02",
+  "scope": "D02 C07/2 갱신 검증기 추적 재검산 [D02]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@2@699f7909c12a3e1e7bb4de048501b6d857faa1692b7b8801269d95a0edd1a928,C03@1@14f93ddbe64e48cca66259f3e6cc6856560821055f9103dedbaf6d4ea6fa4556,C04@1@236c45ded7a1f99d04938fbca40eeb481d55d95fe6b927dcfcb9299bc7f1b507,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936",
+  "inputs": {
+    "rc_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "causal_bin_sha256": "995fbee8e2f57796368cf653e8a1d71d31547b8fa687817c0894b2e9aa52f164",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7"
+  },
+  "method": "Attest metroflow-qim-run byte-identity (01d60b56...) vs C07/1; re-run updated PATH=/nonexistent metroflow-q17-causal verify-trace on all 10 C07 traces; confirm paired_mask_34 legacy premature hold (4.592m<5m, uncontested>0) vs lawful_q17 (9.592m>=5m, uncontested==0) and q17_c07_lawful_hold 3/3.",
+  "expected": "10/10 snapshot traces pass verify-trace; paired_mask_34 contrasts premature legacy hold vs eligible lawful_q17 hold; q17_c07_lawful_hold 3/3 PASS.",
+  "observed": {
+    "checks": [
+      {
+        "trace": "coarse/trace_40500_on.json",
+        "rc": 0,
+        "snapshots_verified": 86
+      },
+      {
+        "trace": "coarse/res_40500_on_trace.json",
+        "rc": 0,
+        "snapshots_verified": 86
+      },
+      {
+        "trace": "coarse/m34_lawful_q17_trace.json",
+        "rc": 0,
+        "snapshots_verified": 662
+      },
+      {
+        "trace": "coarse/m34_legacy_q16_precand_trace.json",
+        "rc": 0,
+        "snapshots_verified": 1149
+      },
+      {
+        "trace": "fine/trace_40500_on.json",
+        "rc": 0,
+        "snapshots_verified": 75
+      },
+      {
+        "trace": "fine/res_40500_on_trace.json",
+        "rc": 0,
+        "snapshots_verified": 75
+      },
+      {
+        "trace": "fine/m34_lawful_q17_trace.json",
+        "rc": 0,
+        "snapshots_verified": 686
+      },
+      {
+        "trace": "fine/m34_legacy_q16_precand_trace.json",
+        "rc": 0,
+        "snapshots_verified": 1214
+      },
+      {
+        "trace": "fine/diag_m34_lawful_trace.json",
+        "rc": 0,
+        "snapshots_verified": 698
+      },
+      {
+        "trace": "fine/diag_m34_legacy_trace.json",
+        "rc": 0,
+        "snapshots_verified": 1245
+      }
+    ],
+    "metroflow_qim_run_byte_identical": true,
+    "q17_c07_lawful_hold_release": 3
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "coarse_domain.json",
+      "bytes": 5445,
+      "sha256": "5cd888a4d524fa8a29d8cb444ecb7d327d1ca4f8413ec2d8b3b32480914c92c6",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "coarse_prefix.json",
+      "bytes": 50786,
+      "sha256": "8c6a2cb32c23d8de6ffa082b6668fd1e3ef1ba544f1dc1a479d0fa6a8cbeb18c",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "fine_domain.json",
+      "bytes": 5442,
+      "sha256": "27f9f06ebf6120826eb7f4ac8cb5ecbeaa739ddbd41672761dae68df4debe644",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "fine_prefix.json",
+      "bytes": 52563,
+      "sha256": "e25881279f14ded792b4f4c24f09880c93d2ca62749e4e08ef96785dc31b3cfc",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "paired.tsv",
+      "bytes": 2701,
+      "sha256": "3a69d25c16e265a0f514decd642197b67aded7f87b1cf2131ad4a9933c6fe655",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "traces.tsv",
+      "bytes": 507,
+      "sha256": "c6d42397c22bbc6c164b1fa3b5c90984a7a073b91a835167917f88f8e4778d46",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "boundary.tsv",
+      "bytes": 1093,
+      "sha256": "7bd5b11d0eaef5a9caa8166bdac9cd47e084aaa26a57a50ebe4632fff10bd0b9",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_data"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1358,
+      "sha256": "7aaed9e6581953ceb3f82389975b6c8a5813354ebe3eb264d6be21a9200f7226",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}
