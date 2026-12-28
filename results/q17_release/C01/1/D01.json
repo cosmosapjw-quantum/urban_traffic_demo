@@ -1,0 +1,43 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C01",
+  "attempt": 1,
+  "issue": "D01",
+  "scope": "Q17 승인·거부 사유 Rust 검증기 및 retained Q16 체인 [D01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R10@1@1362f459c292e82db394d3d6f407638cbb620ef2b7aa7a961721c8f558ff8a69",
+  "inputs": {
+    "q17_contracts_total": 89,
+    "q16_candidate_sha256": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+    "plan_1_5_5_sha256": "20daaa924e22e012dcb90421061a52bddbe1d0bdb0c6acd7ffa5a9ad7bef29b7"
+  },
+  "method": "Implement q17_error, q17_gate, metroflow-q17-release-gate, and q16_gate::validate_retained without touching artifacts/q16_release/candidate.sha256.",
+  "expected": "All D01/D08 cases pass, q14/q15/q16 historical gates pass, and partial/resealed/wrong-reason mutations fail closed with rc=2.",
+  "observed": {
+    "q17_contracts_passed": 89,
+    "q16_c09_passed": 5,
+    "q15_gate_passed": 3,
+    "q14_review_passed": 7,
+    "q16_c01_c08_passed": 17,
+    "issue_key": "D01"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "gate_cases.tsv",
+      "bytes": 1409,
+      "sha256": "2b6ad6925b958343d25416f439f89f92cfda35237e969e79e56a3d92a2109d8c",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "gate_cases"
+    },
+    {
+      "file": "error_contract.tsv",
+      "bytes": 509,
+      "sha256": "5f97d496e1b7120b79503720bf6e41e37dcdd1e8c510373d4d99e73c6227eaf5",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "error_contract"
+    }
+  ]
+}

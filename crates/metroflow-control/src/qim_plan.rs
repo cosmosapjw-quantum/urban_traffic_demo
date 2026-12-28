@@ -197,6 +197,8 @@ fn validate_inner(root: &Path, check_external_q04_raw: bool) -> Result<Value> {
         crate::q15_gate::validate_plan(root, &p, false)?;
     } else if p["version"] == "1.5.5" {
         crate::q16_gate::validate_plan(root, &p, false)?;
+    } else if p["version"] == "1.5.6" {
+        crate::q17_gate::validate_plan(root, &p, false).map_err(|e| e.to_string())?;
     }
     Ok(p)
 }

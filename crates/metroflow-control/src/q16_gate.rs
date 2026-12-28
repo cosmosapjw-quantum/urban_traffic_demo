@@ -1195,3 +1195,87 @@ pub fn validate(root: &Path, p: &Value, require_approved: bool) -> Result<usize>
     }
     Ok(found.len())
 }
+
+/// Exact v1.5.5 source files intentionally superseded by v1.5.6 (Q17).
+pub const SUPERSEDED_Q16_SOURCES: &[&str] = &[
+    "crates/metroflow-control/src/q16_gate.rs",
+    "crates/metroflow-control/src/qim_exec_replay.rs",
+    "crates/metroflow-control/tests/q16_c09_release_gate.rs",
+];
+
+pub const RETAINED_Q16_CANDIDATE_SHA: &str =
+    "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999";
+
+pub fn validate_evidence_files(root: &Path) -> Result<()> {
+    let (active_pass, _req_issues) = replay_events(root)?;
+    for &id in PRE_FREEZE_NODES {
+        require(
+            active_pass.contains_key(id),
+            &format!("missing active PASS in retained Q16 events.tsv for {id}"),
+        )?;
+    }
+    check_no_host_paths(root, &active_pass)?;
+    check_live_q16_defects()?;
+    check_raw_artifacts(root, &active_pass)?;
+    Ok(())
+}
+
+/// Validates the frozen historical Q16 (v1.5.5) chain retained under v1.5.6.
+pub fn validate_retained(root: &Path) -> Result<usize> {
+    let plan_154 = root.join(PRIOR);
+    require(
+        file_sha(&plan_154)? == PREVIOUS_SHA,
+        "missing or altered retained PLAN_1_5_4",
+    )?;
+    let cand_path = root.join(CANDIDATE_FILE);
+    require(
+        file_sha(&cand_path)? == RETAINED_Q16_CANDIDATE_SHA,
+        "missing or altered retained Q16 candidate.sha256",
+    )?;
+    let ap_path = root.join(APPROVAL_FILE);
+    let approval = read_strict_json(&ap_path)?;
+    require(
+        approval["version"] == "1.5.5"
+            && approval["candidate"] == RETAINED_Q16_CANDIDATE_SHA
+            && approval["status"] == "APPROVED"
+            && approval["rollback_version"] == "1.5.4",
+        "invalid retained Q16 approval.json",
+    )?;
+    let s = fs::read_to_string(&cand_path).map_err(|e| format!("{}: {e}", cand_path.display()))?;
+    let mut found = BTreeSet::new();
+    for line in s.lines() {
+        let (sha, name) = line.split_once("  ").ok_or("malformed Q16 inventory")?;
+        require(
+            !is_forbidden_candidate_entry(name),
+            &format!("circular entry in retained Q16 candidate.sha256: {name}"),
+        )?;
+        require(
+            is_hex64(sha) && is_canonical_rel_path(name) && found.insert(name.to_owned()),
+            &format!("malformed retained Q16 evidence {name}"),
+        )?;
+        let full = root.join(name);
+        let meta = fs::symlink_metadata(&full)
+            .map_err(|e| format!("missing retained Q16 file {name}: {e}"))?;
+        require(
+            !meta.file_type().is_symlink() && meta.is_file(),
+            &format!("retained Q16 entry must be regular non-symlink file: {name}"),
+        )?;
+        if SUPERSEDED_Q16_SOURCES.contains(&name) {
+            continue;
+        }
+        require(
+            file_sha(&full)? == sha,
+            &format!("changed retained Q16 evidence {name}"),
+        )?;
+    }
+    require(!found.is_empty(), "empty retained Q16 inventory")?;
+    for &req in REQUIRED_STATIC_IN_CANDIDATE {
+        require(
+            found.contains(req),
+            &format!("retained Q16 candidate.sha256 missing required entry: {req}"),
+        )?;
+    }
+    validate_evidence_files(root)?;
+    q15_gate::validate_retained(root)?;
+    Ok(found.len())
+}

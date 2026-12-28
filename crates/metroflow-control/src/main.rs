@@ -535,6 +535,67 @@ fn run() -> Result<u8> {
             }))?;
             Ok(0)
         }
+        Some("q17") => {
+            let mut root = PathBuf::from(".");
+            let mut require_approved = false;
+            let mut evidence_root_sha: Option<String> = None;
+            let mut installed_manifest: Option<String> = None;
+            let mut installed_manifest_sha: Option<String> = None;
+            let mut i = 1usize;
+            while i < a.len() {
+                match a[i].as_str() {
+                    "--root" if i + 1 < a.len() => {
+                        root = PathBuf::from(&a[i + 1]);
+                        i += 2;
+                    }
+                    "--require-approved" => {
+                        require_approved = true;
+                        i += 1;
+                    }
+                    "--evidence-root-sha256" if i + 1 < a.len() => {
+                        evidence_root_sha = Some(a[i + 1].clone());
+                        i += 2;
+                    }
+                    "--installed-manifest" if i + 1 < a.len() => {
+                        installed_manifest = Some(a[i + 1].clone());
+                        i += 2;
+                    }
+                    "--installed-manifest-sha256" if i + 1 < a.len() => {
+                        installed_manifest_sha = Some(a[i + 1].clone());
+                        i += 2;
+                    }
+                    _ => return Err("usage: metroflow q17 [--root DIR] [--require-approved] [--evidence-root-sha256 HEX] [--installed-manifest FILE --installed-manifest-sha256 HEX]".into()),
+                }
+            }
+            let p = qim_plan::validate_repo(&root)?;
+            require(p["version"] == "1.5.6", "wrong plan version for q17 gate")?;
+            let im_pair = match (&installed_manifest, &installed_manifest_sha) {
+                (Some(mp), Some(ms)) => Some((Path::new(mp.as_str()), ms.as_str())),
+                (None, None) => None,
+                _ => return Err("--installed-manifest and --installed-manifest-sha256 must be supplied together".into()),
+            };
+            let items = metroflow_control::q17_gate::validate(
+                &root,
+                &p,
+                metroflow_control::q17_gate::GateOptions {
+                    require_approved,
+                    evidence_root_sha256: evidence_root_sha.as_deref(),
+                    installed_manifest: im_pair,
+                },
+            ).map_err(|e| {
+                eprintln!("{}", e.to_compact_json_line());
+                e.to_string()
+            })?;
+            print(&json!({
+                "ok": true,
+                "version": p["version"],
+                "candidate": p["q17_evidence_sha256"],
+                "status": p["production_release_status"],
+                "release_accepted": p["release_accepted"],
+                "candidate_items": items
+            }))?;
+            Ok(0)
+        }
         Some("inventory") => {
             print(&inventory::audit(&root_arg(&a[1..])?)?)?;
             Ok(0)

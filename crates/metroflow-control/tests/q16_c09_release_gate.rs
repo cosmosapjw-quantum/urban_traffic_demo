@@ -70,6 +70,11 @@ fn q16_plan_preserves_v154_chain_and_blocks_misuse() {
         }
         assert!(q15_gate::validate(&root, &p, false).is_err());
         assert!(q14_gate::validate(&root, &p, false).is_err());
+    } else if p["version"] == "1.5.6" {
+        assert!(q16_gate::validate_retained(&root).unwrap() > 0);
+        assert!(q16_gate::validate_plan(&root, &p, false).is_err());
+        assert!(q15_gate::validate(&root, &p, false).is_err());
+        assert!(q14_gate::validate(&root, &p, false).is_err());
     } else {
         assert_eq!(p["version"], "1.5.4");
         q15_gate::validate_retained(&root).unwrap();
@@ -193,7 +198,15 @@ fn q16_dag_audit_and_host_path_tamper_fail_closed() {
             }
         }
         fs::create_dir_all(dst.join("docs/qim")).unwrap();
-        fs::copy(root.join("docs/qim/PLAN.json"), dst.join("docs/qim/PLAN.json")).unwrap();
+        let root_plan = read_strict_json(&root.join("docs/qim/PLAN.json")).unwrap();
+        let is_q17 = root_plan["version"] == "1.5.6"
+            || root.join("artifacts/q17_release/PLAN_1_5_5.json").is_file();
+        let src_plan = if root_plan["version"] == "1.5.6" {
+            root.join("artifacts/q17_release/PLAN_1_5_5.json")
+        } else {
+            root.join("docs/qim/PLAN.json")
+        };
+        let mut plan = read_strict_json(&src_plan).unwrap();
         let txt = fs::read_to_string(root.join(q16_gate::CANDIDATE_FILE)).unwrap();
         for line in txt.lines() {
             if let Some((_, name)) = line.split_once("  ") {
@@ -207,6 +220,33 @@ fn q16_dag_audit_and_host_path_tamper_fail_closed() {
             }
         }
         link_missing_tree(&root, &dst);
+        if is_q17 {
+            // Refresh only superseded Q16 source hashes in the isolated staging copy (never in repo).
+            let cp = dst.join(q16_gate::CANDIDATE_FILE);
+            let refreshed: String = txt
+                .lines()
+                .map(|l| {
+                    let (old_sha, rel) = l.split_once("  ").unwrap();
+                    if q16_gate::SUPERSEDED_Q16_SOURCES.contains(&rel) {
+                        format!("{}  {rel}", file_sha(&dst.join(rel)).unwrap())
+                    } else {
+                        format!("{old_sha}  {rel}")
+                    }
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+                + "\n";
+            fs::write(&cp, refreshed).unwrap();
+            plan["release_accepted"] = json!(false);
+            plan["production_release_status"] = json!("CANDIDATE_READY");
+            plan["q16_evidence_sha256"] = json!(file_sha(&cp).unwrap());
+            if let Some(obj) = plan.as_object_mut() {
+                obj.remove("q16_approval_sha256");
+            }
+        }
+        let dst_plan = dst.join("docs/qim/PLAN.json");
+        let _ = fs::remove_file(&dst_plan);
+        fs::write(&dst_plan, serde_json::to_vec_pretty(&plan).unwrap()).unwrap();
         dst
     };
 
@@ -268,7 +308,13 @@ fn q16_reproduced_baseline_verdicts_a08_and_min_sufficient_objects() {
             }
         }
         fs::create_dir_all(dst.join("docs/qim")).unwrap();
-        let src_plan = if root.join(q16_gate::CANDIDATE_FILE).is_file() {
+        let root_ver_is_156 = read_strict_json(&root.join("docs/qim/PLAN.json"))
+            .is_ok_and(|rp| rp["version"] == "1.5.6");
+        let is_q17 = root_ver_is_156
+            || root.join("artifacts/q17_release/PLAN_1_5_5.json").is_file();
+        let src_plan = if root_ver_is_156 {
+            root.join("artifacts/q17_release/PLAN_1_5_5.json")
+        } else if root.join(q16_gate::CANDIDATE_FILE).is_file() {
             root.join("docs/qim/PLAN.json")
         } else {
             root.join(q16_gate::PRIOR)
@@ -394,10 +440,30 @@ fn q16_reproduced_baseline_verdicts_a08_and_min_sufficient_objects() {
             if let Some(obj) = plan.as_object_mut() {
                 obj.remove("q16_approval_sha256");
             }
+            link_missing_tree(&root, &dst);
+            if is_q17 {
+                // Refresh only superseded Q16 source hashes in the isolated staging copy (never in repo).
+                let cp = dst.join(q16_gate::CANDIDATE_FILE);
+                let orig = fs::read_to_string(&cp).unwrap();
+                let refreshed: String = orig
+                    .lines()
+                    .map(|l| {
+                        let (old_sha, rel) = l.split_once("  ").unwrap();
+                        if q16_gate::SUPERSEDED_Q16_SOURCES.contains(&rel) {
+                            format!("{}  {rel}", file_sha(&dst.join(rel)).unwrap())
+                        } else {
+                            format!("{old_sha}  {rel}")
+                        }
+                    })
+                    .collect::<Vec<_>>()
+                    .join("\n")
+                    + "\n";
+                fs::write(&cp, refreshed).unwrap();
+                plan["q16_evidence_sha256"] = json!(file_sha(&cp).unwrap());
+            }
             let dst_plan = dst.join("docs/qim/PLAN.json");
             let _ = fs::remove_file(&dst_plan);
             fs::write(&dst_plan, serde_json::to_vec_pretty(&plan).unwrap()).unwrap();
-            link_missing_tree(&root, &dst);
         }
         (dst, plan)
     };
