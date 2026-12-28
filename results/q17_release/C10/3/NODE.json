@@ -1,0 +1,141 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C10",
+  "attempt": 3,
+  "issue": "NODE",
+  "scope": "C10/3 후보 재봉인(q15_c03_restart_ledger 수리 반영, 559810f7 불변) [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C09@3@d22cf091cc867c882c2d614bb013f9958b2a7cdf02d9e0e87b8102de1de9985c",
+  "inputs": {
+    "baseline_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "candidate_b_p_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "candidate_sha256": "cbf1dd95654f1e70836a6b057a567ea8f851482e9fc34c4a393c2ac125c6314b"
+  },
+  "method": "Carry C10/2 perf data (all 30 RC binaries byte-identical), re-run PATH=/nonexistent metroflow-q17-perf reaggregate on C10/3/profile.json, rebuild non-circular candidate.sha256 including q15_c03_restart_ledger.rs and active attempts, flip PLAN.json to CANDIDATE_READY.",
+  "expected": "Gate passes rc=0 on CANDIDATE_READY, --require-approved exits 2, plan validate-repo passes rc=0.",
+  "observed": {
+    "candidate_entries": 301,
+    "candidate_sha256": "cbf1dd95654f1e70836a6b057a567ea8f851482e9fc34c4a393c2ac125c6314b",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "coarse": {
+      "B_over_A": 1.0068677705533289,
+      "P_over_A": 0.9374883599972359,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 330.307411901,
+      "median_wall_s_B": 332.575887418,
+      "median_wall_s_P": 309.659353878,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "fine": {
+      "B_over_A": 1.0458623166327408,
+      "P_over_A": 0.9297421022976109,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 381.389820494,
+      "median_wall_s_B": 398.881241202,
+      "median_wall_s_P": 354.594173501,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "replay_bench": {
+      "active_26400s": {
+        "cache_hit_verify_s": 0.103463109,
+        "fresh_populate_s": 22.309276841,
+        "isolated_fresh_s": 22.931725762,
+        "until_s": 26400.0
+      },
+      "idle_120s": {
+        "cache_hit_verify_s": 0.067415519,
+        "fresh_populate_s": 3.108284781,
+        "isolated_fresh_s": 3.092649842,
+        "until_s": 120.0
+      }
+    },
+    "rc_install_byte_identical": true,
+    "python_used": false
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "bytes": 34063,
+      "sha256": "a025c581a84582f8cb946b6ac5cb0e1a3bbc0c1f31b9c583b3b52479c7dc0648",
+      "producer_attempt": 2,
+      "verifier_attempt": 3,
+      "logical_type": "perf_profile"
+    },
+    {
+      "file": "attempts.jsonl",
+      "bytes": 10744,
+      "sha256": "4b27512244e4d8b1a1abf95d2a00c5b945c63f2f2e2a6e38f5d00e67700b89db",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "perf_attempts"
+    },
+    {
+      "file": "coarse_attempts.jsonl",
+      "bytes": 5378,
+      "sha256": "10a444e3105fdebbf7e4c5a6dbf6ec9e9cf9319ef01a6f4cf3e2b6345eb00f72",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "perf_attempts_coarse"
+    },
+    {
+      "file": "fine_attempts.jsonl",
+      "bytes": 5366,
+      "sha256": "a780e22d41da3db7660907e540e35c64f1d05bb1601847560ba357ace21d0626",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "perf_attempts_fine"
+    },
+    {
+      "file": "candidate.tsv",
+      "bytes": 887,
+      "sha256": "f32b25dd5d168ef426e4ad97afcf71406adf42dc8964b52d057d44fe19d1be64",
+      "producer_attempt": 3,
+      "verifier_attempt": 3,
+      "logical_type": "candidate_summary"
+    },
+    {
+      "file": "package_tree.tsv",
+      "bytes": 3258,
+      "sha256": "7bbf303d9a2190ff7911c2f64fb74df4eeb6a7e564bd939119c77b7c56817bfc",
+      "producer_attempt": 2,
+      "verifier_attempt": 3,
+      "logical_type": "package_tree"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1387,
+      "sha256": "11d5de6d21c628a19713b514bc84e2be51f520e0aacd321cd3a619884992766a",
+      "producer_attempt": 3,
+      "verifier_attempt": 3,
+      "logical_type": "context"
+    }
+  ]
+}
