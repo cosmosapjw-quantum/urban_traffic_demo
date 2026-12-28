@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "P02",
+  "attempt": 1,
+  "issue": "D07",
+  "scope": "p02_tag_clean_rebuild_and_official_release",
+  "source": {
+    "branch": "research/metroflow-q17-publication-evidence",
+    "tag": "v1.5.6",
+    "tag_object_sha": "3e52a8e18edcbcf5347be15db0d23b8efb1386e6"
+  },
+  "parents": "P01@1@2ea7a05a9134e43f1319f6c78267849e79d1592b51f0d671e57db642af30b410",
+  "inputs": [
+    {
+      "rel": "artifacts/q17_release/candidate.sha256",
+      "sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2"
+    }
+  ],
+  "method": "annotated_tag_cleanroom_rebuild_draft_audit_publish_and_unauth_fetch",
+  "expected": "D07: 30/30 installed parity, 2/2 tar.zst parity, isDraft=false, isPrerelease=false, 6 assets verified",
+  "observed": "Clean tag rebuild packages byte-identical metroflow-q17-perf pure-Rust profiler binary.",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "release.json",
+      "bytes": 2745,
+      "sha256": "530d5652d4634331973af927a54524056d41317e122ac14d1de26155df4e9a46"
+    },
+    {
+      "file": "assets.tsv",
+      "bytes": 1293,
+      "sha256": "277204bfda3ae57ad5dd77ce6da7c72957a59bc65feee8bbcbb03ede4bb81968"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1544,
+      "sha256": "7ad63517da13f938eb51d994f02f81e3d1e69ab5419a462776099b9e98be13a0"
+    }
+  ]
+}

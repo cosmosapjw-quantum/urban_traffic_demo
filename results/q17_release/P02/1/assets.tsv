@@ -1,0 +1,7 @@
+asset	bytes	sha256	url
+Q17_RELEASE_MANIFEST.json	1592	075d9f3e00ccf2429b4f619f139c196e41fb34c609231719f8c2a21d02cfedaf	https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/Q17_RELEASE_MANIFEST.json
+RELEASE_NOTES_v1.5.6_KO.md	12592	ae1ac2e4c59d276d3f8dd73c7a814a7e6a1c6d1c96ff17011e52ccd07a2670cb	https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/RELEASE_NOTES_v1.5.6_KO.md
+SHA256SUMS	496	148b22121eb94b5c57d3bffb593f105015dddcd5bbc3af82ab0b7c28431a27c1	https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/SHA256SUMS
+installed.sha256	2922	3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43	https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/installed.sha256
+metroflow-v1.5.6-x86_64-linux-cli.tar.zst	9607050	7a10223a9770ef5cbddb247504a3a1f3d8d5578aee81064f6ab99939870d9575	https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/metroflow-v1.5.6-x86_64-linux-cli.tar.zst
+metroflow-v1.5.6-x86_64-linux-python-frontend.tar.zst	24773	37b3626648216be3cc080717b8eebcf02cecef60be9af14cba036dcfc7c11a96	https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/metroflow-v1.5.6-x86_64-linux-python-frontend.tar.zst

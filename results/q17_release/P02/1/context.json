@@ -1,0 +1,51 @@
+{
+  "node": "P02",
+  "attempt": 1,
+  "source_snapshot": {
+    "foundry_snapshot": "e7edf0a42da76979cf083bdc2c9c99df7a43428e32347faca550b158818cc73b",
+    "ledger_head": "2b5a94eb1d7e8ebc426e72170fb81622a276c2ad012ecd0832590bf876faa019",
+    "ledger_revision": 372,
+    "project_id": "p32",
+    "science_run": "43d5782e7667b831074748f147f49825bd1cefbeeba113ebf1a73104509d5b19",
+    "record_sha256": "",
+    "transport_sha256": "3f123bc7210e2be77f3bae391b513afdacb84db25479c3bda38a3a6843f31cbd"
+  },
+  "freshness": {
+    "stale": false,
+    "science_health_stale": null,
+    "source_verified": null,
+    "release": "HOLD"
+  },
+  "scope": "metadata_and_bm25_literature_survey_only_not_product_proof",
+  "wiki_queries": [
+    {
+      "op": "wiki_search",
+      "query": "",
+      "mode": "bm25",
+      "file": "wiki-3.json",
+      "sha256": "49529c6a7a7d686550c5f90d81919985a5b025bf941df262b65c27317c07d42c"
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "",
+      "mode": "bm25",
+      "file": "wiki-4.json",
+      "sha256": "20c86fe6cd0c39301b00165c1d6e1f3996bd2f3f9f113174c2477df5bbd350ab"
+    },
+    {
+      "op": "wiki_search",
+      "query": "",
+      "mode": "bm25",
+      "file": "wiki-5.json",
+      "sha256": "7c086ae4f93d43c79cae1a25e7e069b3f396f860df7d3fb4ff316105807cf21e"
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "",
+      "mode": "bm25",
+      "file": "wiki-6.json",
+      "sha256": "646b69c487a4c38359f04d7204adc11a0e32ce7bb790f0884cb8068c3e5abc2f"
+    }
+  ],
+  "sync_state": "PENDING_NO_WRITER"
+}

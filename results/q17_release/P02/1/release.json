@@ -1,0 +1,53 @@
+{
+  "schema": "metroflow.q17.p02.release.v1",
+  "version": "1.5.6",
+  "tag": "v1.5.6",
+  "tag_object_sha": "3e52a8e18edcbcf5347be15db0d23b8efb1386e6",
+  "peeled_commit": "ec2c763fdfcb5a01564d390280cdef4154f508f6",
+  "peeled_tree": "45e14f555be96deafdc0a55f57e060de7ebf8978",
+  "release_name": "MetroFlow v1.5.6",
+  "release_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/tag/v1.5.6",
+  "is_draft": false,
+  "is_prerelease": false,
+  "published_at": "2026-12-28T10:20:23Z",
+  "cleanroom_tag_installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+  "cleanroom_tag_installed_entries": 30,
+  "cleanroom_tag_cli_tar_zst_sha256": "7a10223a9770ef5cbddb247504a3a1f3d8d5578aee81064f6ab99939870d9575",
+  "cleanroom_tag_frontend_tar_zst_sha256": "37b3626648216be3cc080717b8eebcf02cecef60be9af14cba036dcfc7c11a96",
+  "build_path_leaks": 0,
+  "sha256sums_sha256": "148b22121eb94b5c57d3bffb593f105015dddcd5bbc3af82ab0b7c28431a27c1",
+  "unauthenticated_sha256sums_verified": true,
+  "existing_assets_overwritten": 0,
+  "assets": {
+    "Q17_RELEASE_MANIFEST.json": {
+      "bytes": 1592,
+      "sha256": "075d9f3e00ccf2429b4f619f139c196e41fb34c609231719f8c2a21d02cfedaf",
+      "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/Q17_RELEASE_MANIFEST.json"
+    },
+    "RELEASE_NOTES_v1.5.6_KO.md": {
+      "bytes": 12592,
+      "sha256": "ae1ac2e4c59d276d3f8dd73c7a814a7e6a1c6d1c96ff17011e52ccd07a2670cb",
+      "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/RELEASE_NOTES_v1.5.6_KO.md"
+    },
+    "SHA256SUMS": {
+      "bytes": 496,
+      "sha256": "148b22121eb94b5c57d3bffb593f105015dddcd5bbc3af82ab0b7c28431a27c1",
+      "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/SHA256SUMS"
+    },
+    "installed.sha256": {
+      "bytes": 2922,
+      "sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+      "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/installed.sha256"
+    },
+    "metroflow-v1.5.6-x86_64-linux-cli.tar.zst": {
+      "bytes": 9607050,
+      "sha256": "7a10223a9770ef5cbddb247504a3a1f3d8d5578aee81064f6ab99939870d9575",
+      "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/metroflow-v1.5.6-x86_64-linux-cli.tar.zst"
+    },
+    "metroflow-v1.5.6-x86_64-linux-python-frontend.tar.zst": {
+      "bytes": 24773,
+      "sha256": "37b3626648216be3cc080717b8eebcf02cecef60be9af14cba036dcfc7c11a96",
+      "url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases/download/v1.5.6/metroflow-v1.5.6-x86_64-linux-python-frontend.tar.zst"
+    }
+  }
+}
