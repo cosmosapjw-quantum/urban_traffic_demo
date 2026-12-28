@@ -1,0 +1,75 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "V01",
+  "attempt": 2,
+  "issue": "D08",
+  "scope": "V01/2 클린룸 빌드·시험·Lean·설치·4뷰포트 UI·복원 리허설 [D08]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C10@3@e92501a6bcaee5ca5d79ebae6fceef668144bd25d8646517baf538d42f8fd5c2",
+  "inputs": {
+    "candidate_sha256": "cbf1dd95654f1e70836a6b057a567ea8f851482e9fc34c4a393c2ac125c6314b",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "head_commit": "b52881652163c0d57423531e3a7d5e776185d437"
+  },
+  "method": "Export git archive HEAD to clean HDD workspace; run debug+release cargo test --workspace --locked --no-fail-fast, atlas_fabric_prod, cleanroom 30-entry RC rebuild, Lean 4.36.0 7x *CheckAxioms.lean, Python frontend tests, empty-HOME/fresh-venv install + diamond9 + example HTML, headless Chrome CDP 4x3x2 (24/24), Git bundle + POSIX symlink-preserving ZIP restore + release-gate re-run.",
+  "expected": "0 test failures, byte-exact installed.sha256 (559810f7...), standard Lean axioms only, 24/24 UI pass, 0 restore discrepancies.",
+  "observed": {
+    "cargo_debug": "1533/0/22",
+    "cargo_release": "1533/0/22",
+    "atlas_fabric_prod": "13/0",
+    "lean_check_axioms": "7/7 modules, 83 theorems (Q17=16), standard axioms only",
+    "python_frontend": "45 ran, OK (skipped=3)",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "build_path_leaks": 0,
+    "chrome_viewports": "24/24 PASS (0 overflow, 0 console errors)",
+    "bundle_fsck_full": "OK",
+    "zip_symlinks": 6,
+    "zip_nested": 0,
+    "zip_missing_extra_corrupted": 0,
+    "restored_zip_gate_ok": true,
+    "example_view_html_bytes": 4425163
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "build.tsv",
+      "bytes": 557,
+      "sha256": "092003104923e4dc80d0e74809ffaf75ea55482ffd0b7049dd11816fcb64dd4b",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "build_matrix"
+    },
+    {
+      "file": "install.tsv",
+      "bytes": 3417,
+      "sha256": "58e225ab2136c8a7befd70ecc3c0010ffece193fe3268ad6ba1fc01f6f8079fa",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "install_manifest"
+    },
+    {
+      "file": "viewport.tsv",
+      "bytes": 2213,
+      "sha256": "8c083cdd1784dc398fd51e7a6cfd8bf0400a89570d060411be9f6a8795426e3c",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "ui_viewport_audit"
+    },
+    {
+      "file": "restore.json",
+      "bytes": 901,
+      "sha256": "bf9e991289d645bd36995dcc3f0f640a1e20e4b9f4ea39640a72bf1fd768fdb9",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "restore_rehearsal"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1377,
+      "sha256": "3c9d0779c046f0b2a2b0303de60e766cd7404482f27ff5cb8b7ab3e1ef2a3fb8",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}
