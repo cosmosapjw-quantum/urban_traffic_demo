@@ -7,9 +7,10 @@
 //!   cycles, missing files, duplicate keys, and un-resealed byte alterations.
 //! - Supports externally pinned `--evidence-root-sha256` (`EVIDENCE_ROOT`, defeats full
 //!   internal reseal `D01_N11`) and `--installed-manifest` (`INSTALL_MANIFEST_MISMATCH`, `D01_N09`).
-//! - Enforces semantic `mutations.tsv` ordering: `EXPECTATION_EMPTY`, `NO_TEST_EXECUTED`,
-//!   `ABNORMAL_TERMINATION`, `MUTATION_DUPLICATE` (strictly BEFORE `MUTATION_MISSING`),
-//!   `MUTATION_MISSING`, `MUTATION_FAILED`, `POSITIVE_CONTROL_FAILED`, `REASON_MISMATCH`.
+//! - Enforces semantic `mutations.tsv` ordering: `NO_TEST_EXECUTED`, `MUTATION_DUPLICATE`
+//!   (strictly BEFORE `MUTATION_MISSING`), `MUTATION_MISSING`, `kind ∈ {POS, NEG}`,
+//!   `EXPECTATION_EMPTY`, `ABNORMAL_TERMINATION`, `POSITIVE_CONTROL_FAILED`, `MUTATION_FAILED`,
+//!   and `REASON_MISMATCH` across sequential global passes.
 use crate::{
     file_sha,
     q10_gate::read_strict_json,
@@ -191,15 +192,15 @@ pub struct MutationRow {
 }
 
 /// Independent semantic verification of a `mutations.tsv` table (`D01`, `D08`).
-/// Check order strictly enforces:
+/// Check order strictly enforces sequential global passes:
 ///   1. `NO_TEST_EXECUTED` (0 rows)
 ///   2. `MUTATION_DUPLICATE` (strictly BEFORE `MUTATION_MISSING`, `D01_N05`)
 ///   3. `MUTATION_MISSING` (`D01_N04`)
-///   4. `EXPECTATION_EMPTY` (`D08_N05`)
-///   5. `ABNORMAL_TERMINATION` (signal/panic rc `< 0` or `>= 100`, `D08_N06`)
-///   6. `MUTATION_FAILED` (`FAIL` verdict row, `D01_N02`/`D01_N03`)
-///   7. `POSITIVE_CONTROL_FAILED` (`D08_N08`)
-///   8. `REASON_MISMATCH` (`code`, `stage`, `field`, or `side_effect != 0`, `D08_N04`/`D08_N09`)
+///   4. `kind ∈ {"POS", "NEG"}` (else `REASON_MISMATCH`, audit `MINOR 1`)
+///   5. `EXPECTATION_EMPTY` (`D08_N05`, global pass over all `NEG` rows)
+///   6. `ABNORMAL_TERMINATION` (signal/panic rc `< 0` or `>= 100`, `D08_N06`, global pass)
+///   7. Per-row verdict & reason check: `POSITIVE_CONTROL_FAILED` (`D08_N08`),
+///      `MUTATION_FAILED` (`D01_N02`/`D01_N03`), `REASON_MISMATCH` (`D08_N04`/`D08_N09`).
 pub fn verify_mutations_semantic(
     rows: &[MutationRow],
     required_ids: &BTreeSet<String>,
@@ -238,6 +239,17 @@ pub fn verify_mutations_semantic(
             format!("missing required mutation ID: {req}"),
         )?;
     }
+    // Pass 4: restrict kind strictly to POS | NEG.
+    for r in rows {
+        q17_require(
+            r.kind == "POS" || r.kind == "NEG",
+            "REASON_MISMATCH",
+            "audit_meta",
+            "observed_reason",
+            format!("test {} has unrecognized kind={:?}", r.id, r.kind),
+        )?;
+    }
+    // Pass 5: global EXPECTATION_EMPTY check over all NEG rows.
     for r in rows {
         if r.kind == "NEG" {
             q17_require(
@@ -250,6 +262,9 @@ pub fn verify_mutations_semantic(
                 format!("negative test {} has blank expectation", r.id),
             )?;
         }
+    }
+    // Pass 6: global ABNORMAL_TERMINATION check over all rows.
+    for r in rows {
         q17_require(
             r.rc >= 0 && r.rc < 100,
             "ABNORMAL_TERMINATION",
@@ -257,6 +272,9 @@ pub fn verify_mutations_semantic(
             "rc",
             format!("test {} terminated abnormally (rc={})", r.id, r.rc),
         )?;
+    }
+    // Pass 7: per-row verdict & reason check.
+    for r in rows {
         if r.kind == "POS" {
             q17_require(
                 r.verdict == "PASS" && r.rc == 0 && r.side_effect == 0,
@@ -534,15 +552,61 @@ pub fn verify_installed_manifest(
     let txt = fs::read_to_string(installed_manifest_path).map_err(|e| {
         q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string())
     })?;
-    let count = txt.lines().filter(|l| !l.trim().is_empty()).count();
+    let mut entries: Vec<(&str, &str)> = Vec::new();
+    let mut seen_rel: BTreeSet<&str> = BTreeSet::new();
+    for line in txt.lines().filter(|l| !l.trim().is_empty()) {
+        let (h, rel) = line.split_once("  ").ok_or_else(|| {
+            q17_err(
+                "INSTALL_MANIFEST_MISMATCH",
+                "gate_bind",
+                "installed.sha256",
+                format!("malformed installed.sha256 line: {line}"),
+            )
+        })?;
+        q17_require(
+            is_hex64(h) && is_canonical_rel_path(rel) && seen_rel.insert(rel),
+            "INSTALL_MANIFEST_MISMATCH",
+            "gate_bind",
+            "installed.sha256",
+            format!("invalid or duplicate installed.sha256 entry: {rel}"),
+        )?;
+        entries.push((h, rel));
+    }
     q17_require(
-        count > 0,
+        !entries.is_empty(),
         "INSTALL_MANIFEST_MISMATCH",
         "gate_bind",
         "installed.sha256",
         "installed.sha256 is empty",
     )?;
-    Ok(count)
+    if let Some(base) = installed_manifest_path.parent() {
+        if base.join("bin/metroflow").exists() {
+            for (want_h, rel) in &entries {
+                let fp = check_no_symlink_under(base, rel).map_err(|e| {
+                    q17_err(
+                        "INSTALL_MANIFEST_MISMATCH",
+                        "gate_bind",
+                        "installed.sha256",
+                        format!("installed entry {rel} invalid/missing: {e}"),
+                    )
+                })?;
+                let got_h = file_sha_q17(
+                    &fp,
+                    "INSTALL_MANIFEST_MISMATCH",
+                    "gate_bind",
+                    "installed.sha256",
+                )?;
+                q17_require(
+                    &got_h == want_h,
+                    "INSTALL_MANIFEST_MISMATCH",
+                    "gate_bind",
+                    "installed.sha256",
+                    format!("installed file {rel} sha256 {got_h} != manifest {want_h}"),
+                )?;
+            }
+        }
+    }
+    Ok(entries.len())
 }
 
 /// Recursively verifies an evidence JSON leaf & its `artifacts[]` file entries (`D01_N06`, `D01_N07`, `D01_N11`).
@@ -747,7 +811,7 @@ pub fn inventory_entries(root: &Path, path: &Path) -> Q17Result<BTreeSet<String>
             !is_forbidden_candidate_entry(name),
             "EVIDENCE_PATH",
             "gate_closure",
-            "candidate.sha256",
+            "artifacts.path",
             format!("circular/post-freeze entry forbidden in candidate.sha256: {name}"),
         )?;
         q17_require(
@@ -795,7 +859,8 @@ pub fn inventory_entries(root: &Path, path: &Path) -> Q17Result<BTreeSet<String>
 
 #[allow(clippy::type_complexity)]
 fn load_dag(root: &Path) -> Q17Result<(Vec<String>, BTreeMap<String, Vec<String>>, BTreeMap<String, Vec<String>>)> {
-    let text = fs::read_to_string(root.join(DAG_FILE))
+    let dag_p = check_no_symlink_under(root, DAG_FILE)?;
+    let text = fs::read_to_string(&dag_p)
         .map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?;
     let mut lines = text.lines().filter(|l| !l.trim().is_empty());
     let hdr = lines.next().ok_or_else(|| q17_err("DAG_INVALID", "gate_closure", "DAG.tsv", "empty DAG"))?;
@@ -846,9 +911,34 @@ fn load_dag(root: &Path) -> Q17Result<(Vec<String>, BTreeMap<String, Vec<String>
     Ok((nodes, deps_map, dependents))
 }
 
-fn load_required_issues(root: &Path, nodes: &[String]) -> Q17Result<BTreeMap<String, BTreeSet<String>>> {
+fn is_reachable(dependents: &BTreeMap<String, Vec<String>>, src: &str, dst: &str) -> bool {
+    let mut seen = BTreeSet::new();
+    let mut q = VecDeque::new();
+    seen.insert(src);
+    q.push_back(src);
+    while let Some(u) = q.pop_front() {
+        if let Some(ch) = dependents.get(u) {
+            for v in ch {
+                if v == dst {
+                    return true;
+                }
+                if seen.insert(v.as_str()) {
+                    q.push_back(v.as_str());
+                }
+            }
+        }
+    }
+    false
+}
+
+fn load_required_issues(
+    root: &Path,
+    nodes: &[String],
+    dependents: &BTreeMap<String, Vec<String>>,
+) -> Q17Result<BTreeMap<String, BTreeSet<String>>> {
     let node_set: BTreeSet<&str> = nodes.iter().map(String::as_str).collect();
-    let text = fs::read_to_string(root.join(ISSUES_FILE))
+    let iss_p = check_no_symlink_under(root, ISSUES_FILE)?;
+    let text = fs::read_to_string(&iss_p)
         .map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?;
     let mut lines = text.lines().filter(|l| !l.trim().is_empty());
     q17_require(lines.next() == Some("issue\tname\troute"), "DAG_INVALID", "gate_closure", "DAG.tsv", "bad ISSUES header")?;
@@ -861,9 +951,20 @@ fn load_required_issues(root: &Path, nodes: &[String]) -> Q17Result<BTreeMap<Str
         let c: Vec<&str> = l.split('\t').collect();
         q17_require(c.len() == 3, "DAG_INVALID", "gate_closure", "DAG.tsv", format!("bad ISSUES row: {l}"))?;
         q17_require(seen_i.insert(c[0].to_owned()), "DAG_INVALID", "gate_closure", "DAG.tsv", format!("dup issue {}", c[0]))?;
-        for n in c[2].split_whitespace() {
+        let path: Vec<&str> = c[2].split_whitespace().collect();
+        q17_require(!path.is_empty(), "DAG_INVALID", "gate_closure", "DAG.tsv", format!("empty issue route {}", c[0]))?;
+        for &n in &path {
             q17_require(node_set.contains(n), "DAG_INVALID", "gate_closure", "DAG.tsv", format!("unknown issue node {n}"))?;
             req.entry(n.to_owned()).or_default().insert(c[0].to_owned());
+        }
+        for pair in path.windows(2) {
+            q17_require(
+                pair[0] != pair[1] && is_reachable(dependents, pair[0], pair[1]),
+                "DAG_INVALID",
+                "gate_closure",
+                "DAG.tsv",
+                format!("disconnected issue route {} at {}->{}", c[0], pair[0], pair[1]),
+            )?;
         }
     }
     q17_require(seen_i.len() == 9, "DAG_INVALID", "gate_closure", "DAG.tsv", "expected 9 Q17 issues")?;
@@ -886,7 +987,7 @@ fn single_marker<'a>(txt: &'a str, prefix: &str, ctx: &str) -> Q17Result<&'a str
 fn replay_events(root: &Path) -> Q17Result<(BTreeMap<String, (u64, String)>, BTreeMap<String, BTreeSet<String>>)> {
     let (nodes, deps_map, dependents) = load_dag(root)?;
     let node_set: BTreeSet<&str> = nodes.iter().map(String::as_str).collect();
-    let req_issues = load_required_issues(root, &nodes)?;
+    let req_issues = load_required_issues(root, &nodes, &dependents)?;
     let ev_p = check_no_symlink_under(root, EVENTS_FILE)?;
     let ev_text = fs::read_to_string(&ev_p)
         .map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?;
@@ -948,6 +1049,65 @@ fn replay_events(root: &Path) -> Q17Result<(BTreeMap<String, (u64, String)>, BTr
             let files_sha = file_sha_q17(&files_p, "EVIDENCE_HASH", "gate_hash", "artifact_sha256")?;
             let got_f = single_marker(&rep_txt, "Q17-FILES ", &format!("{id}/{att}"))?;
             q17_require(got_f == files_sha, "EVIDENCE_HASH", "gate_hash", "artifact_sha256", format!("Q17-FILES mismatch for {id}/{att}"))?;
+            // NIT 2: parse files.tsv and verify every listed file matches disk with zero unlisted extras.
+            let files_txt = fs::read_to_string(&files_p)
+                .map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?;
+            let mut flines = files_txt.lines().filter(|l| !l.trim().is_empty());
+            q17_require(
+                flines.next() == Some("file\tsha256"),
+                "REASON_MISMATCH",
+                "audit_meta",
+                "observed_reason",
+                format!("{id}/{att} bad files.tsv header"),
+            )?;
+            let mut listed_files = BTreeSet::new();
+            for fl in flines {
+                let fc: Vec<&str> = fl.split('\t').collect();
+                q17_require(
+                    fc.len() == 2
+                        && is_canonical_rel_path(fc[0])
+                        && !fc[0].contains('/')
+                        && fc[0] != "report.md"
+                        && fc[0] != "files.tsv"
+                        && is_hex64(fc[1]),
+                    "EVIDENCE_PATH",
+                    "gate_closure",
+                    "artifacts.path",
+                    format!("{id}/{att} invalid files.tsv entry: {fl}"),
+                )?;
+                q17_require(
+                    listed_files.insert(fc[0].to_owned()),
+                    "INVENTORY_DUPLICATE",
+                    "gate_closure",
+                    "artifacts.path",
+                    format!("{id}/{att} duplicate files.tsv entry: {}", fc[0]),
+                )?;
+                let fp = check_no_symlink_under(root, &format!("{att_dir}/{}", fc[0]))?;
+                let got_fh = file_sha_q17(&fp, "EVIDENCE_HASH", "gate_hash", "artifact_sha256")?;
+                q17_require(
+                    got_fh == fc[1],
+                    "EVIDENCE_HASH",
+                    "gate_hash",
+                    "artifact_sha256",
+                    format!("{id}/{att}/{} sha256 mismatch vs files.tsv", fc[0]),
+                )?;
+            }
+            for ent in fs::read_dir(root.join(&att_dir))
+                .map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?
+            {
+                let ent = ent.map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?;
+                let name = ent.file_name().to_string_lossy().into_owned();
+                if name == "report.md" || name == "files.tsv" {
+                    continue;
+                }
+                q17_require(
+                    listed_files.contains(&name),
+                    "EVIDENCE_MISSING",
+                    "gate_closure",
+                    "artifacts.file",
+                    format!("{id}/{att} unlisted extra file {name} absent from files.tsv"),
+                )?;
+            }
             verify_evidence_bundle_closure(root, &att_dir, &audit_rel, None)?;
             // Check exact required issue set
             let audit_txt = fs::read_to_string(&audit_p)
@@ -1009,7 +1169,8 @@ fn replay_events(root: &Path) -> Q17Result<(BTreeMap<String, (u64, String)>, BTr
 }
 
 pub fn validate_plan(root: &Path, p: &Value, require_approved: bool) -> Q17Result<()> {
-    let plan_on_disk = read_strict_json(&root.join(crate::qim_plan::AUTHORITY))
+    let plan_p = check_no_symlink_under(root, crate::qim_plan::AUTHORITY)?;
+    let plan_on_disk = read_strict_json(&plan_p)
         .map_err(|e| q17_err("STRICT_JSON_ERROR", "gate_schema", "json_strict", e))?;
     q17_require(
         plan_on_disk == *p,
@@ -1018,7 +1179,8 @@ pub fn validate_plan(root: &Path, p: &Value, require_approved: bool) -> Q17Resul
         "json_strict",
         "PLAN differs from strict JSON",
     )?;
-    let prior_sha = file_sha_q17(&root.join(PRIOR), "CANDIDATE_HASH", "gate_hash", "candidate.sha256")?;
+    let prior_p = check_no_symlink_under(root, PRIOR)?;
+    let prior_sha = file_sha_q17(&prior_p, "CANDIDATE_HASH", "gate_hash", "candidate.sha256")?;
     q17_require(
         prior_sha == PREVIOUS_SHA,
         "CANDIDATE_HASH",
@@ -1026,7 +1188,7 @@ pub fn validate_plan(root: &Path, p: &Value, require_approved: bool) -> Q17Resul
         "candidate.sha256",
         "missing or altered PLAN_1_5_5 baseline",
     )?;
-    let mut expected = read_strict_json(&root.join(PRIOR))
+    let mut expected = read_strict_json(&prior_p)
         .map_err(|e| q17_err("STRICT_JSON_ERROR", "gate_schema", "json_strict", e))?;
     let accepted = p["release_accepted"] == true;
     expected["version"] = json!("1.5.6");
@@ -1045,7 +1207,7 @@ pub fn validate_plan(root: &Path, p: &Value, require_approved: bool) -> Q17Resul
         })?;
     }
     if accepted {
-        let ap_path = root.join(APPROVAL_FILE);
+        let ap_path = check_no_symlink_under(root, APPROVAL_FILE)?;
         let ap_sha = file_sha_q17(&ap_path, "EVIDENCE_MISSING", "gate_closure", "artifacts.file")?;
         expected["q17_approval_sha256"] = json!(ap_sha);
         let ap = read_strict_json(&ap_path)
@@ -1101,6 +1263,207 @@ pub struct GateOptions<'a> {
     pub installed_manifest: Option<(&'a Path, &'a str)>,
 }
 
+/// Semantically audits `service.tsv` against Q15 mixed_closure baselines (`M23`).
+pub fn check_service_tsv_q17(root: &Path, svc_path: &Path) -> Q17Result<()> {
+    let svc_err = |msg: String| q17_err("SERVICE_GATE_FAILED", "gate_semantic", "service.tsv", msg);
+    let txt = fs::read_to_string(svc_path).map_err(|e| svc_err(format!("read service.tsv: {e}")))?;
+    let mut lines = txt.lines().filter(|l| !l.trim().is_empty());
+    let hdr: Vec<&str> = lines
+        .next()
+        .ok_or_else(|| svc_err("empty service.tsv".into()))?
+        .split('\t')
+        .collect();
+    let col = |n: &str| -> Q17Result<usize> {
+        hdr.iter()
+            .position(|&h| h == n)
+            .ok_or_else(|| svc_err(format!("missing service.tsv col {n}")))
+    };
+    let (ia, ig, il, io, itc, itr, its, icon, ifif, idr, ip95, imax) = (
+        col("arm")?,
+        col("grid")?,
+        col("locked_end")?,
+        col("on_road_end")?,
+        col("transit_completed")?,
+        col("transit_requested")?,
+        col("transit_stranded")?,
+        col("cons_viol")?,
+        col("fifo_viol")?,
+        col("drain_on_road_end")?,
+        col("d2d_p95_s")?,
+        col("max_wait_s")?,
+    );
+    let q15_p = check_no_symlink_under(root, "results/q15_release/C06/2/service.tsv")
+        .map_err(|e| svc_err(format!("missing Q15 service baseline: {e}")))?;
+    let q15_txt = fs::read_to_string(&q15_p)
+        .map_err(|e| svc_err(format!("read Q15 service.tsv: {e}")))?;
+    let mut q15_lines = q15_txt.lines().filter(|l| !l.trim().is_empty());
+    let q15_hdr: Vec<&str> = q15_lines
+        .next()
+        .ok_or_else(|| svc_err("empty Q15 service.tsv".into()))?
+        .split('\t')
+        .collect();
+    let qcol = |n: &str| -> Q17Result<usize> {
+        q15_hdr
+            .iter()
+            .position(|&h| h == n)
+            .ok_or_else(|| svc_err(format!("missing Q15 col {n}")))
+    };
+    let (qa, qg, qp95, qmax) = (
+        qcol("arm")?,
+        qcol("grid")?,
+        qcol("d2d_p95_s")?,
+        qcol("max_wait_s")?,
+    );
+    let mut q15_ref: BTreeMap<String, (f64, f64)> = BTreeMap::new();
+    for l in q15_lines {
+        let c: Vec<&str> = l.split('\t').collect();
+        if c.len() == q15_hdr.len() && c[qa] == "mixed_closure" {
+            let p95: f64 = c[qp95].parse().map_err(|_| svc_err("bad Q15 p95".into()))?;
+            let mx: f64 = c[qmax].parse().map_err(|_| svc_err("bad Q15 max_wait".into()))?;
+            q15_ref.insert(c[qg].to_owned(), (p95, mx));
+        }
+    }
+    let mut seen_mixed = BTreeSet::new();
+    let mut legacy_locked = 0usize;
+    for l in lines {
+        let c: Vec<&str> = l.split('\t').collect();
+        q17_require(
+            c.len() == hdr.len(),
+            "SERVICE_GATE_FAILED",
+            "gate_semantic",
+            "service.tsv",
+            format!("malformed service.tsv row: {l}"),
+        )?;
+        if c[ia] == "mixed_closure" {
+            seen_mixed.insert(c[ig].to_owned());
+            let (ref_p95, ref_max) = q15_ref
+                .get(c[ig])
+                .copied()
+                .ok_or_else(|| svc_err(format!("missing Q15 baseline for grid {}", c[ig])))?;
+            let p95: f64 = c[ip95]
+                .parse()
+                .map_err(|_| svc_err("bad p95 in service.tsv".into()))?;
+            let mx: f64 = c[imax]
+                .parse()
+                .map_err(|_| svc_err("bad max_wait in service.tsv".into()))?;
+            q17_require(
+                c[il] == "0"
+                    && c[io].parse::<u64>().unwrap_or(99) <= 6
+                    && c[itc] == "30020"
+                    && c[itr] == "30020"
+                    && c[its] == "0"
+                    && c[icon] == "0"
+                    && c[ifif] == "0"
+                    && c[idr] == "0"
+                    && p95 <= ref_p95 + 1e-6
+                    && mx <= ref_max + 1e-6,
+                "SERVICE_GATE_FAILED",
+                "gate_semantic",
+                "service.tsv",
+                format!("mixed_closure gate failed for {}", c[ig]),
+            )?;
+        } else if c[ia] == "mixed_closure_legacy_off" && c[il].parse::<u64>().unwrap_or(0) > 0 {
+            legacy_locked += 1;
+        }
+    }
+    q17_require(
+        seen_mixed.len() == 2 && legacy_locked == 2,
+        "SERVICE_GATE_FAILED",
+        "gate_semantic",
+        "service.tsv",
+        "incomplete mixed/legacy controls in service.tsv",
+    )?;
+    Ok(())
+}
+
+/// Re-verifies raw semantic payloads for active `C07`+`C08` (dual-grid `J01`),
+/// `C09/service.tsv` (`M23`), and `C10/profile.json` (`M35`, `M36`, explicit `6P` fields).
+fn check_raw_artifacts_q17(
+    root: &Path,
+    active_pass: &BTreeMap<String, (u64, String)>,
+) -> Q17Result<()> {
+    let att_path = |node: &str, name: &str| -> Q17Result<std::path::PathBuf> {
+        let (att, _) = active_pass.get(node).ok_or_else(|| {
+            q17_err(
+                "CANDIDATE_MISMATCH",
+                "gate_bind",
+                "approval.candidate",
+                format!("missing active PASS for {node}"),
+            )
+        })?;
+        check_no_symlink_under(root, &format!("{Q}/{node}/{att}/{name}"))
+    };
+    // 1. Dual-grid J01 causal bundles
+    for g in ["coarse", "fine"] {
+        let dom = att_path("C07", &format!("{g}_domain.json"))?;
+        let pref = att_path("C07", &format!("{g}_prefix.json"))?;
+        let br = att_path("C08", &format!("{g}_branches.tsv"))?;
+        let minp = att_path("C08", &format!("{g}_minimum.json"))?;
+        crate::q17_causal::verify_causal_bundle_q17(&dom, &pref, &br, &minp)?;
+    }
+    // 2. Active C09 service.tsv (M23)
+    let svc_p = att_path("C09", "service.tsv")?;
+    check_service_tsv_q17(root, &svc_p)?;
+    // 3. Active C10 profile.json (M35 PURE_RUST_VIOLATION, M36 CLEAN_FINISH_FAILED, explicit 6P)
+    let prof_p = att_path("C10", "profile.json")?;
+    crate::q17_perf::verify_perf_file_q17(&prof_p, None, true)?;
+    let prof_doc = read_strict_json(&prof_p)
+        .map_err(|e| q17_err("STRICT_JSON_ERROR", "gate_schema", "json_strict", e))?;
+    let lanes = prof_doc["lanes"].as_object().ok_or_else(|| {
+        q17_err("PERF_ARM_MISSING", "perf_coverage", "summary.arms", "profile.json missing lanes")
+    })?;
+    for req_lane in ["coarse", "fine"] {
+        let lane = lanes.get(req_lane).ok_or_else(|| {
+            q17_err("PERF_ARM_MISSING", "perf_coverage", "summary.arms", format!("missing lane {req_lane}"))
+        })?;
+        let runs = lane.get("runs").and_then(Value::as_array).ok_or_else(|| {
+            q17_err("CLEAN_FINISH_FAILED", "gate_semantic", "profile.6P", format!("lane {req_lane} missing runs array"))
+        })?;
+        let r6p = runs.iter().find(|r| r["slot"].as_str() == Some("6P")).ok_or_else(|| {
+            q17_err("CLEAN_FINISH_FAILED", "gate_semantic", "profile.6P", format!("lane {req_lane} missing 6P run"))
+        })?;
+        q17_require(
+            r6p.get("locked_end").and_then(Value::as_u64) == Some(0)
+                && r6p.get("on_road_end").and_then(Value::as_u64) == Some(0),
+            "CLEAN_FINISH_FAILED",
+            "gate_semantic",
+            "profile.6P",
+            format!("lane {req_lane} 6P run missing or nonzero locked_end/on_road_end"),
+        )?;
+    }
+    Ok(())
+}
+
+fn load_preregister_keys(
+    root: &Path,
+    active_pass: &BTreeMap<String, (u64, String)>,
+) -> Q17Result<BTreeSet<String>> {
+    let (r10_att, _) = active_pass.get("R10").ok_or_else(|| {
+        q17_err("CANDIDATE_MISMATCH", "gate_bind", "approval.candidate", "missing active PASS for R10")
+    })?;
+    let p = check_no_symlink_under(root, &format!("{Q}/R10/{r10_att}/preregister.tsv"))?;
+    let txt = fs::read_to_string(&p)
+        .map_err(|e| q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", e.to_string()))?;
+    let mut lines = txt.lines().filter(|l| !l.trim().is_empty());
+    let hdr = lines.next().ok_or_else(|| {
+        q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", "empty preregister.tsv")
+    })?;
+    q17_require(
+        hdr.starts_with("key\t"),
+        "REASON_MISMATCH",
+        "audit_meta",
+        "observed_reason",
+        "bad preregister.tsv header",
+    )?;
+    let mut keys = BTreeSet::new();
+    for l in lines {
+        let k = l.split('\t').next().unwrap_or("").trim();
+        q17_require(!k.is_empty(), "MUTATION_MISSING", "gate_semantic", "mutations.id", "blank preregister key")?;
+        keys.insert(k.to_owned());
+    }
+    Ok(keys)
+}
+
 /// Full Q17 (`v1.5.6`) release gate verification.
 pub fn validate(root: &Path, p: &Value, opts: GateOptions<'_>) -> Q17Result<usize> {
     validate_plan(root, p, opts.require_approved)?;
@@ -1144,15 +1507,17 @@ pub fn validate(root: &Path, p: &Value, opts: GateOptions<'_>) -> Q17Result<usiz
     if let Some((im_path, im_pin)) = opts.installed_manifest {
         verify_installed_manifest(im_path, im_pin)?;
     }
-    // If V02 is active, semantically audit its mutations.tsv!
+    // Semantically re-verify active raw tables (J01 dual-grid, C09 service.tsv, C10 profile.json).
+    check_raw_artifacts_q17(root, &active_pass)?;
+    // If V02 is active, require mutations.tsv and enforce all 125 preregistered R10 keys!
     if let Some((v02_att, _)) = active_pass.get("V02") {
-        let mut_p = root.join(format!("{Q}/V02/{v02_att}/mutations.tsv"));
-        if mut_p.is_file() {
-            verify_mutations_tsv_file(&mut_p, None)?;
-        }
+        let mut_p = check_no_symlink_under(root, &format!("{Q}/V02/{v02_att}/mutations.tsv"))?;
+        let prereg_keys = load_preregister_keys(root, &active_pass)?;
+        verify_mutations_tsv_file(&mut_p, Some(&prereg_keys))?;
     }
     if opts.require_approved {
-        let ap = read_strict_json(&root.join(APPROVAL_FILE))
+        let ap_p = check_no_symlink_under(root, APPROVAL_FILE)?;
+        let ap = read_strict_json(&ap_p)
             .map_err(|e| q17_err("STRICT_JSON_ERROR", "gate_schema", "json_strict", e))?;
         let active_map = ap["active_attempts"].as_object().ok_or_else(|| {
             q17_err("EVIDENCE_MISSING", "gate_closure", "artifacts.file", "approval.json missing active_attempts")
