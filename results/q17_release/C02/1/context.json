@@ -1,0 +1,58 @@
+{
+  "node": "C02",
+  "attempt": 1,
+  "source_snapshot": {
+    "foundry_snapshot": "dfb0015e4d26d26d892ca1b098217d3c7a39b43e7048e557fcca4980f53b42cd",
+    "ledger_head": "9c394cc5c11854b9d856a714de538ceb2a984e2d7d1bc32f82a237e783f7bc3f",
+    "ledger_revision": 289,
+    "project_id": "p32",
+    "science_run": "7244ff3e73333a4fc198850ac81a27c165890a6d1ffa1f8a0670cff84a8e755d",
+    "record_sha256": "40037202bf08a3bacc8dfb5bf61cf5f530dc781d7e90a423940a998b4296741b",
+    "transport_sha256": "41d39445d802a5ec47f342b4766f0588604a36ff5723316835b9cfee6d12fc71"
+  },
+  "freshness": {
+    "stale": false,
+    "science_health_stale": false,
+    "source_verified": true,
+    "release": "HOLD"
+  },
+  "scope": "metadata_and_bm25_literature_survey_only_not_product_proof",
+  "wiki_queries": [
+    {
+      "op": "wiki_search",
+      "query": "counterfactual replay",
+      "mode": "bm25",
+      "count": 8
+    },
+    {
+      "op": "wiki_search",
+      "query": "counterfactual replay",
+      "mode": "bm25",
+      "count": 0
+    },
+    {
+      "op": "wiki_search",
+      "query": "missing evidence",
+      "mode": "bm25",
+      "count": 8
+    },
+    {
+      "op": "wiki_search",
+      "query": "missing evidence",
+      "mode": "bm25",
+      "count": 0
+    }
+  ],
+  "source_ids": [
+    "p32",
+    "docs/qim/q17_release_20261228/LITERATURE_KO.md"
+  ],
+  "locator": "cosmo-lab:p32;cosmo-wiki:bm25_k8",
+  "claim": "Q17 C02 implementation uses pure Rust backend verified against R10 preregistered contracts.",
+  "counterclaim": "p32 synthetic ring control and wiki BM25 hits cannot establish product release approval.",
+  "test_changed": "q17_c02_implementation_and_live_checks",
+  "result": "metadata_matched=true;science_accepted=false",
+  "adoption": "metadata_context_only",
+  "rein_generation": 1,
+  "sync_state": "PENDING_NO_WRITER"
+}
