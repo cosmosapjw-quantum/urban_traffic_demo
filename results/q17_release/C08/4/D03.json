@@ -1,0 +1,318 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C08",
+  "attempt": 4,
+  "issue": "D03",
+  "scope": "C08/4 양 격자 완전 탐색 및 minima.rs 교차 검증 [D03]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C07@4@3986564af4e2bcf5ab4096ae94ff1da7f7f461de2bbe1518c75f1c07784782fc",
+  "inputs": {
+    "metroflow_q17_causal_sha256": "2a6479d9243e7c44b69e17da5732ec85fb9ee6e8f1be49a3f974e0d8d4b763c1",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43"
+  },
+  "method": "Re-verify coarse and fine 256-branch causal bundles via PATH=/nonexistent metroflow-q17-causal verify and independent minima.rs.",
+  "expected": "Both grids verify ok=true, prev=[34,160], minS=[32], incS=[32,130].",
+  "observed": {
+    "coarse": {
+      "families": {
+        "e_count": 96,
+        "f_count": 96,
+        "inclusion_minimal_breaking_masks": [
+          34,
+          160
+        ],
+        "inclusion_minimal_preventing_masks": [
+          34,
+          160
+        ],
+        "inclusion_minimal_sufficient_masks": [
+          32,
+          130
+        ],
+        "lower_bound_checked_candidates": 1,
+        "min_breaking_masks": [
+          34,
+          160
+        ],
+        "min_preventing_masks": [
+          34,
+          160
+        ],
+        "min_sufficient_masks": [
+          32
+        ],
+        "sufficient_witnesses": [
+          {
+            "mask": 32,
+            "witnesses": [
+              {
+                "counterexample_mask": 34,
+                "element_idx": 5
+              }
+            ]
+          },
+          {
+            "mask": 130,
+            "witnesses": [
+              {
+                "counterexample_mask": 34,
+                "element_idx": 1
+              },
+              {
+                "counterexample_mask": 160,
+                "element_idx": 7
+              }
+            ]
+          }
+        ]
+      },
+      "ok": true
+    },
+    "fine": {
+      "families": {
+        "e_count": 96,
+        "f_count": 96,
+        "inclusion_minimal_breaking_masks": [
+          34,
+          160
+        ],
+        "inclusion_minimal_preventing_masks": [
+          34,
+          160
+        ],
+        "inclusion_minimal_sufficient_masks": [
+          32,
+          130
+        ],
+        "lower_bound_checked_candidates": 1,
+        "min_breaking_masks": [
+          34,
+          160
+        ],
+        "min_preventing_masks": [
+          34,
+          160
+        ],
+        "min_sufficient_masks": [
+          32
+        ],
+        "sufficient_witnesses": [
+          {
+            "mask": 32,
+            "witnesses": [
+              {
+                "counterexample_mask": 34,
+                "element_idx": 5
+              }
+            ]
+          },
+          {
+            "mask": 130,
+            "witnesses": [
+              {
+                "counterexample_mask": 34,
+                "element_idx": 1
+              },
+              {
+                "counterexample_mask": 160,
+                "element_idx": 7
+              }
+            ]
+          }
+        ]
+      },
+      "ok": true
+    },
+    "grids_agree": true,
+    "metroflow_qim_run_byte_identical": true,
+    "causal_verify_recheck": {
+      "coarse": {
+        "families": {
+          "e_count": 96,
+          "f_count": 96,
+          "inclusion_minimal_breaking_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_preventing_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_sufficient_masks": [
+            32,
+            130
+          ],
+          "lower_bound_checked_candidates": 1,
+          "min_breaking_masks": [
+            34,
+            160
+          ],
+          "min_preventing_masks": [
+            34,
+            160
+          ],
+          "min_sufficient_masks": [
+            32
+          ],
+          "sufficient_witnesses": [
+            {
+              "mask": 32,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 5
+                }
+              ]
+            },
+            {
+              "mask": 130,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 1
+                },
+                {
+                  "counterexample_mask": 160,
+                  "element_idx": 7
+                }
+              ]
+            }
+          ]
+        },
+        "ok": true
+      },
+      "fine": {
+        "families": {
+          "e_count": 96,
+          "f_count": 96,
+          "inclusion_minimal_breaking_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_preventing_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_sufficient_masks": [
+            32,
+            130
+          ],
+          "lower_bound_checked_candidates": 1,
+          "min_breaking_masks": [
+            34,
+            160
+          ],
+          "min_preventing_masks": [
+            34,
+            160
+          ],
+          "min_sufficient_masks": [
+            32
+          ],
+          "sufficient_witnesses": [
+            {
+              "mask": 32,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 5
+                }
+              ]
+            },
+            {
+              "mask": 130,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 1
+                },
+                {
+                  "counterexample_mask": 160,
+                  "element_idx": 7
+                }
+              ]
+            }
+          ]
+        },
+        "ok": true
+      }
+    },
+    "rc_install_byte_identical": true,
+    "minima_rs_cross_check_ok": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "branches.tsv",
+      "bytes": 68654,
+      "sha256": "e5afc157ebac64dadba0d6b09257afc081a2c5b72794d0ac4a947e0b6f3f6aa7",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "minima.tsv",
+      "bytes": 722,
+      "sha256": "f7d2edbf592f793b78773f7dd3fc5b0c55412186de97674776d03ab060a1a70c",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "bounds.tsv",
+      "bytes": 606,
+      "sha256": "0d81e01f634b3a259b3939acc533a64f25bd37c36d338cda0c98fa6792ac4e97",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "replay_index.tsv",
+      "bytes": 4462,
+      "sha256": "1ea3ee6a606450764bf727017eca6b5bcdd2118a5dff9b93236cdb3f1d28c415",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "coarse_branches.tsv",
+      "bytes": 32902,
+      "sha256": "0d9b09912431d90428a628d58eca63cd8c84003dd9cfe5bc770ca151a4a625ec",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "coarse_minimum.json",
+      "bytes": 1446,
+      "sha256": "d2c8aaca6d1ff1f5b13bfe85725714dd7f830b4b67b61b751375108f2c38150c",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "fine_branches.tsv",
+      "bytes": 32902,
+      "sha256": "80f7de358791a782b087f4322c672e6c61f0e259e10758952bd64e53a3a9176a",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "fine_minimum.json",
+      "bytes": 1446,
+      "sha256": "08fe46dfaa8bb990cf9dad555c2cbb59377f495f1011a316733b705eb7e76a6d",
+      "producer_attempt": 2,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1378,
+      "sha256": "d3069bf46992a5a3909efdb7071676ced492f880a31c8b17751aa6fff75ce9f9",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "context"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+grid	scope	family	mask	size	minimum_cardinality	member_witnesses	fired_mask	cross_check_match
+coarse	table_only	breaking	34	2	1	1=32,5=2	34	true
+coarse	table_only	breaking	160	2	1	5=128,7=32	160	true
+coarse	table_only	prevention	34	2	1	1=32,5=2	34	true
+coarse	table_only	prevention	160	2	1	5=128,7=32	160	true
+coarse	table_only	sufficient	32	1	1	5=34	32	true
+coarse	table_only	sufficient	130	2	0	1=34,7=160	2	true
+fine	table_only	breaking	34	2	1	1=32,5=2	34	true
+fine	table_only	breaking	160	2	1	5=128,7=32	160	true
+fine	table_only	prevention	34	2	1	1=32,5=2	34	true
+fine	table_only	prevention	160	2	1	5=128,7=32	160	true
+fine	table_only	sufficient	32	1	1	5=34	32	true
+fine	table_only	sufficient	130	2	0	1=34,7=160	2	true
