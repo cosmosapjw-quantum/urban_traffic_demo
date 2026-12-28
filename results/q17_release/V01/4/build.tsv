@@ -1,0 +1,9 @@
+check	passed	failed	ignored	detail
+cargo_workspace_debug	1539	0	22	cleanroom HEAD=4fcbbd7e
+cargo_workspace_release	1539	0	22	cleanroom HEAD=4fcbbd7e
+atlas_fabric_prod_release	13	0	0	native-cli feature
+lean_4_36_check_axioms	103	0	0	7 files (19+21+6+11+10+14+22=103), Q17=22 theorems, 0 sorry, standard axioms only
+python_frontend_tests	45	0	3	PYTHONPATH=frontend/src against cleanroom metroflow
+cleanroom_rc_rebuild	30	0	0	installed_sha256=3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43, NO_BUILD_PATH_LEAKS
+deterministic_tarballs	2	0	0	cli=7a10223a9770ef5cbddb247504a3a1f3d8d5578aee81064f6ab99939870d9575, fe=37b3626648216be3cc080717b8eebcf02cecef60be9af14cba036dcfc7c11a96
+empty_home_diamond9	10	0	0	residual=0, cycles=0, example_view_bytes=4425163, example_view_sha256=bbb58da0efb6c8cba60918ebfd68d2c80b82ae1deb90978d8e76e43e5eec5e41
