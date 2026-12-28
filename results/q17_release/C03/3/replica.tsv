@@ -1,0 +1,6 @@
+replica	status	offered_car	bus	on_road_mid	road_totals_len	totals_len
+0	REJECTED_BY_QIM_RUN	-	-	-	-	-
+1	PASS	4	2	5	7	7
+2	PASS	7	2	8	7	7
+64	PASS	228	2	229	7	7
+65	REJECTED_BY_QIM_RUN_AND_LEDGER	-	-	-	-	-

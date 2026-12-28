@@ -263,7 +263,7 @@ fn cache_sum_and_cache_set_tampering_rejected() {
             {
                 "time_s": 120.0, "sha256": sha64,
                 "cells": {"mass": [2, 0], "pending": [1, 0], "entered": [10, 4], "exited": [8, 4], "speed": [5.0, 5.0]},
-                "totals": [10.0, 7.0],
+                "totals": [10.0, 7.0, 0.0, 0.0, 0.0, 0.0, 0.0],
                 "ledger": [[10.0, 7.0], [0.0, 0.0], [0.0, 0.0]],
                 "stuck_census": full_census(120.0)
             }

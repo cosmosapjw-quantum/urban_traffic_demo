@@ -1,0 +1,53 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C03",
+  "attempt": 3,
+  "issue": "D06",
+  "scope": "C03/3 재검증 완료 [D06]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R10@1@1362f459c292e82db394d3d6f407638cbb620ef2b7aa7a961721c8f558ff8a69",
+  "inputs": {
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "test_fixture_fix": "crates/metroflow-control/tests/q15_c03_restart_ledger.rs"
+  },
+  "method": "Updated synthetic 2-element totals fixture in crates/metroflow-control/tests/q15_c03_restart_ledger.rs:264 to 7-element totals ([10,7,0,0,0,0,0]) matching R03/3 & D06_N03. Verified q15_c03_restart_ledger 4/4 (debug+release), q15_gate 3/3, and q16_c09_release_gate 5/5. All 30 RC binaries byte-identical (559810f7...).",
+  "expected": "All 30 RC entries byte-identical (559810f7...); affected test suite and downstream verifier green.",
+  "observed": {
+    "d06_contracts_passed": 12,
+    "live_pos_passed": 6,
+    "live_neg_rejected_exact": 8,
+    "q16_c03_passed": 2,
+    "q09_complete_le_26400": 1671,
+    "issue_key": "D06",
+    "q15_c03_restart_ledger_debug": 4,
+    "q15_c03_restart_ledger_release": 4,
+    "rc_install_byte_identical": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "ledger.tsv",
+      "bytes": 899,
+      "sha256": "e447a8207c3716abc7c45896bcb1460c435ab7415ec887395a9f7fd52c25ed7d",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "replica.tsv",
+      "bytes": 202,
+      "sha256": "4b3658c1ba9d74c69e011c64aec7df7f8ea2728354228c27e17478d2d998c686",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1824,
+      "sha256": "57b9edc21174a566b0ee5d8133fed057a3c1b651d9f17f0bae79e6ef537ecfa0",
+      "producer_attempt": 3,
+      "verifier_attempt": 3,
+      "logical_type": "context"
+    }
+  ]
+}
