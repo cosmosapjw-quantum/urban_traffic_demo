@@ -1,0 +1,12 @@
+step	status	detail
+public_download_sha256sums	PASS	6_assets+v1.5.6.tar.gz sums_sha256=148b22121eb94b5c tag_tar_sha256=b7fba577c6346eaf
+cleanroom_unpack_venv_install	PASS	30/30 installed.sha256=3aafd829226c7269 no_cache_venv_installed=metroflow-frontend-3.0.0
+public_tag_tarball_unpack	PASS	tag_tarball_sha256=b7fba577c6346eaf215b5a5c8b3f90f3927ef05e39b3ea20154561e196a23e7c
+diamond9_7200_enroute_off_on	PASS	off=a6e771a50faea1ab on=2d1aacd7eb88dd14 residual=0 offered=completed=10
+q09_120s_fresh_hit_restart	PASS	fresh_hit_parity=true restart_60s_parity=true
+q09_26400s_active_csv_restart_ledger	PASS	csv_rows=30297 csv_sha256=5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d restart_25200s_parity=true 3507=1671+109+1663+64 residual=0
+html_two_phase_and_chrome_4vp	PASS	city120_2phase_hit=true c120_html_sha256=c46a7567c73708b8 ex_comb_B=4425163 ex_comb_sha256=bbb58da0efb6c8cb chrome=12/12 overflow=0 errors=0
+installed_negative_controls	PASS	M31=HTML_PENDING_REQUIRED M32=COMPLETED_GT_EXITED M33=CENSUS_MISSING D05_N01=ENTERED_NEGATIVE D04_N03=TEMPORAL_SCHEMA q16=rc2 v155_approval=CANDIDATE_MISMATCH
+tag_src_gates_and_causal_verify	PASS	plan_validate_repo=ok q17=APPROVED(302) gate=APPROVED(302) causal_coarse=ok causal_fine=ok
+tag_src_release_regression_tests	PASS	105/105 passed (q17_contracts=89, q17_v02_regressions=6, q17_c07_lawful_hold=3, q14_review=7)
+v155_rollback_check	PASS	v1.5.5 q16-release-gate --require-approved APPROVED (199 items)

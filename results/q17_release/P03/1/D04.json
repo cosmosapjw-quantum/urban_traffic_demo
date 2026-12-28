@@ -1,0 +1,49 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "P03",
+  "attempt": 1,
+  "issue": "D04",
+  "scope": "p03_public_only_reinstall_and_final_verification",
+  "source": {
+    "branch": "research/metroflow-q17-publication-evidence",
+    "tag": "v1.5.6",
+    "tag_object_sha": "3e52a8e18edcbcf5347be15db0d23b8efb1386e6"
+  },
+  "parents": "P02@1@ad6338a669895a64e048f69cc7ad203f80debff55d28d159f2ae06ba544c0c08",
+  "inputs": [
+    {
+      "rel": "SHA256SUMS",
+      "sha256": "148b22121eb94b5c57d3bffb593f105015dddcd5bbc3af82ab0b7c28431a27c1"
+    },
+    {
+      "rel": "v1.5.6.tar.gz",
+      "sha256": "b7fba577c6346eaf215b5a5c8b3f90f3927ef05e39b3ea20154561e196a23e7c"
+    }
+  ],
+  "method": "unauthenticated_public_download_cleanroom_reinstall_and_full_matrix",
+  "expected": "D04: all 11 P03 checks PASS from public-only v1.5.6 assets and tag archive",
+  "observed": "Installed public frontend produced city120 2-phase HTML (hit verified) and example HTML (4425163 B); Chrome 4-viewport check 12/12 PASS; D04_N03 returned TEMPORAL_SCHEMA (rc=2).",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "reinstall.tsv",
+      "bytes": 1469,
+      "sha256": "daea66e45d4766c3ca8697cdd4110a5c8f02170f09b9f7d5e61c0b4892c63773"
+    },
+    {
+      "file": "rehearsal.json",
+      "bytes": 2422,
+      "sha256": "97e23ea6965289462eae7b0dd9d0bc3066d2108bbe5fa9e824da5cfd698a2d92"
+    },
+    {
+      "file": "final_index.tsv",
+      "bytes": 3607,
+      "sha256": "18e9ce0b620fedd0b193aecf4c855fdec447cbd8b54e66355bfc771b83437739"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1544,
+      "sha256": "b521c1fca23df4ebf015e57dbe73fcaa8e0aca7defefc1f64131c370b3a6abe1"
+    }
+  ]
+}
