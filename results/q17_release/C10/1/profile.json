@@ -1,0 +1,962 @@
+{
+  "baseline_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+  "baseline_a_version": "1.5.5",
+  "candidate_b_p_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+  "fresh_vs_cache_hit_verification_s": {
+    "active_26400s": {
+      "cache_hit_verify_s": 0.026833203,
+      "fresh_populate_s": 21.242136564,
+      "isolated_fresh_s": 21.298367221,
+      "until_s": 26400.0
+    },
+    "idle_120s": {
+      "cache_hit_verify_s": 0.037285416,
+      "fresh_populate_s": 3.196652516,
+      "isolated_fresh_s": 2.789005523,
+      "until_s": 120.0
+    }
+  },
+  "independent_reaggregate_verified": {
+    "coarse": {
+      "B_over_A": 1.0068677705533289,
+      "P_over_A": 0.9374883599972359,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 330.307411901,
+      "median_wall_s_B": 332.575887418,
+      "median_wall_s_P": 309.659353878,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "fine": {
+      "B_over_A": 1.0458623166327408,
+      "P_over_A": 0.9297421022976109,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 381.389820494,
+      "median_wall_s_B": 398.881241202,
+      "median_wall_s_P": 354.594173501,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    }
+  },
+  "installed_manifest_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a",
+  "lanes": {
+    "coarse": {
+      "attempts": [
+        {
+          "accepted": true,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.940409998206403,
+          "out_rel": "coarse_0A_try1",
+          "peak_rss_bytes": 161456128,
+          "slot": "0A",
+          "solver_wall_s": 322.959115644,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "9cd31b151d99571d2e90beefb901df0efda23111843e5fdcd9117a96129d61a3"
+            ],
+            [
+              "43200.000",
+              "821cc739cb56f92f1112dc4e8e72f2fc2a6e7a424903ab5d456f8b8fde8e8c6e"
+            ],
+            [
+              "64800.000",
+              "b4fadc52377d9f6080497097d110929b9953031471e3bd6daca16d9f0f6d5ebb"
+            ],
+            [
+              "86400.000",
+              "646b3ba723fb492fe069ccfcdfb377ba0c12b09a8fd576cc02ae33eb4cd129ac"
+            ]
+          ],
+          "wall_s": 323.642132871
+        },
+        {
+          "accepted": true,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.941817059606396,
+          "out_rel": "coarse_1B_try1",
+          "peak_rss_bytes": 162443264,
+          "slot": "1B",
+          "solver_wall_s": 324.102422565,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "9cd31b151d99571d2e90beefb901df0efda23111843e5fdcd9117a96129d61a3"
+            ],
+            [
+              "43200.000",
+              "821cc739cb56f92f1112dc4e8e72f2fc2a6e7a424903ab5d456f8b8fde8e8c6e"
+            ],
+            [
+              "64800.000",
+              "b4fadc52377d9f6080497097d110929b9953031471e3bd6daca16d9f0f6d5ebb"
+            ],
+            [
+              "86400.000",
+              "646b3ba723fb492fe069ccfcdfb377ba0c12b09a8fd576cc02ae33eb4cd129ac"
+            ]
+          ],
+          "wall_s": 324.796878033
+        },
+        {
+          "accepted": true,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.9277079075913228,
+          "out_rel": "coarse_2B_try1",
+          "peak_rss_bytes": 161579008,
+          "slot": "2B",
+          "solver_wall_s": 331.859385904,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "9cd31b151d99571d2e90beefb901df0efda23111843e5fdcd9117a96129d61a3"
+            ],
+            [
+              "43200.000",
+              "821cc739cb56f92f1112dc4e8e72f2fc2a6e7a424903ab5d456f8b8fde8e8c6e"
+            ],
+            [
+              "64800.000",
+              "b4fadc52377d9f6080497097d110929b9953031471e3bd6daca16d9f0f6d5ebb"
+            ],
+            [
+              "86400.000",
+              "646b3ba723fb492fe069ccfcdfb377ba0c12b09a8fd576cc02ae33eb4cd129ac"
+            ]
+          ],
+          "wall_s": 332.575887418
+        },
+        {
+          "accepted": true,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.9265014843138322,
+          "out_rel": "coarse_3A_try1",
+          "peak_rss_bytes": 161873920,
+          "slot": "3A",
+          "solver_wall_s": 329.534345127,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "9cd31b151d99571d2e90beefb901df0efda23111843e5fdcd9117a96129d61a3"
+            ],
+            [
+              "43200.000",
+              "821cc739cb56f92f1112dc4e8e72f2fc2a6e7a424903ab5d456f8b8fde8e8c6e"
+            ],
+            [
+              "64800.000",
+              "b4fadc52377d9f6080497097d110929b9953031471e3bd6daca16d9f0f6d5ebb"
+            ],
+            [
+              "86400.000",
+              "646b3ba723fb492fe069ccfcdfb377ba0c12b09a8fd576cc02ae33eb4cd129ac"
+            ]
+          ],
+          "wall_s": 330.307411901
+        },
+        {
+          "accepted": true,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.930934258318325,
+          "out_rel": "coarse_4A_try1",
+          "peak_rss_bytes": 162037760,
+          "slot": "4A",
+          "solver_wall_s": 331.408306835,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "9cd31b151d99571d2e90beefb901df0efda23111843e5fdcd9117a96129d61a3"
+            ],
+            [
+              "43200.000",
+              "821cc739cb56f92f1112dc4e8e72f2fc2a6e7a424903ab5d456f8b8fde8e8c6e"
+            ],
+            [
+              "64800.000",
+              "b4fadc52377d9f6080497097d110929b9953031471e3bd6daca16d9f0f6d5ebb"
+            ],
+            [
+              "86400.000",
+              "646b3ba723fb492fe069ccfcdfb377ba0c12b09a8fd576cc02ae33eb4cd129ac"
+            ]
+          ],
+          "wall_s": 332.116590179
+        },
+        {
+          "accepted": true,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.9266740577599022,
+          "out_rel": "coarse_5B_try1",
+          "peak_rss_bytes": 162304000,
+          "slot": "5B",
+          "solver_wall_s": 335.355699272,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "9cd31b151d99571d2e90beefb901df0efda23111843e5fdcd9117a96129d61a3"
+            ],
+            [
+              "43200.000",
+              "821cc739cb56f92f1112dc4e8e72f2fc2a6e7a424903ab5d456f8b8fde8e8c6e"
+            ],
+            [
+              "64800.000",
+              "b4fadc52377d9f6080497097d110929b9953031471e3bd6daca16d9f0f6d5ebb"
+            ],
+            [
+              "86400.000",
+              "646b3ba723fb492fe069ccfcdfb377ba0c12b09a8fd576cc02ae33eb4cd129ac"
+            ]
+          ],
+          "wall_s": 336.126877828
+        },
+        {
+          "accepted": true,
+          "arm": "P",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.9106129785455483,
+          "out_rel": "coarse_6P_try1",
+          "peak_rss_bytes": 169017344,
+          "slot": "6P",
+          "solver_wall_s": 308.927806923,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "ea638084d9882378aaf7489766341fad5a3a4b859d2113842e3ada815e02f6ee"
+            ],
+            [
+              "43200.000",
+              "dfa0e156815852468f4236d7825e9ef644c5cbe08d4cd66a145b7124b5668aec"
+            ],
+            [
+              "64800.000",
+              "c314fbd17d796e165728e3de39354e3566485d4dca4e80a61815efaf8c9c4bb6"
+            ],
+            [
+              "86400.000",
+              "30022bd371cfc48c8634e968a73fdbe6e6cd2de0179bc9f46265e8aaec42fcc5"
+            ]
+          ],
+          "wall_s": 309.659353878
+        }
+      ],
+      "bin_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+      "bin_b_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+      "grid": "coarse",
+      "item": "connected",
+      "max_rss_bytes": 4294967296,
+      "max_wall_s": 600.0,
+      "pre_quiet_min_idle": 0.77,
+      "runs": [
+        {
+          "active_holds_end": 0,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "4db44924dfb6cd80352e845ab4126f499f851c00c34b5901e043ed1642d60b93",
+          "idle_fraction": 0.940409998206403,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 161456128,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "0A",
+          "solver_wall_s": 322.959115644,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 323.642132871
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "e40a72ec881d7ddd846834d6d1c891179e1661c989f6160ddd8c907a8f601851",
+          "idle_fraction": 0.941817059606396,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 162443264,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "1B",
+          "solver_wall_s": 324.102422565,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 324.796878033
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "da47337455d4361380dc594fb75867880d42c67996a926ed4563a397ac70619f",
+          "idle_fraction": 0.9277079075913228,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 161579008,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "2B",
+          "solver_wall_s": 331.859385904,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 332.575887418
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "f34ad58473a041ce47c175052c977b4124fab8dde129536a42c3f3c990d410ea",
+          "idle_fraction": 0.9265014843138322,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 161873920,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "3A",
+          "solver_wall_s": 329.534345127,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 330.307411901
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "f727d57ee304091fb6078f5a2f4c1df8601af983df5522d1433a735c8e80a8dc",
+          "idle_fraction": 0.930934258318325,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 162037760,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "4A",
+          "solver_wall_s": 331.408306835,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 332.116590179
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "3431fab1be1f1b64aa8a04c0cfb0347b1ca7959a9f9580ee1f234544e9c9ce48",
+          "idle_fraction": 0.9266740577599022,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 162304000,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "5B",
+          "solver_wall_s": 335.355699272,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 336.126877828
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "P",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 4292,
+          "day_json_sha256": "c2430e14fb487a4ad000c3c0849d22d9ba80153c09193ebe1008072253a9ffca",
+          "idle_fraction": 0.9106129785455483,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 169017344,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "6P",
+          "solver_wall_s": 308.927806923,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 309.659353878
+        }
+      ],
+      "sample_min_idle": 0.75,
+      "schema": "metroflow.q16.perf_report.v1",
+      "spec_ab": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+      "spec_p": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+      "steps": [
+        28800.0,
+        43200.0,
+        64800.0,
+        86400.0
+      ],
+      "summary": {
+        "B_over_A": 1.0068677705533289,
+        "P_over_A": 0.9374883599972359,
+        "a_eq_b_state_parity": true,
+        "discarded": [],
+        "discarded_count": 0,
+        "max_rss_bytes_b_or_p": 169017344,
+        "median_wall_s_A": 330.307411901,
+        "median_wall_s_B": 332.575887418,
+        "median_wall_s_P": 309.659353878,
+        "min_accepted_idle_fraction": 0.9106129785455483,
+        "schema": "metroflow.q16.perf_summary.v1",
+        "slots_accepted": [
+          "0A",
+          "1B",
+          "2B",
+          "3A",
+          "4A",
+          "5B",
+          "6P"
+        ],
+        "total_attempts": 7,
+        "walls_A": [
+          323.642132871,
+          330.307411901,
+          332.116590179
+        ],
+        "walls_B": [
+          324.796878033,
+          332.575887418,
+          336.126877828
+        ],
+        "walls_P": [
+          309.659353878
+        ]
+      }
+    },
+    "fine": {
+      "attempts": [
+        {
+          "accepted": true,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.896833539441675,
+          "out_rel": "fine_0A_try1",
+          "peak_rss_bytes": 174936064,
+          "slot": "0A",
+          "solver_wall_s": 380.655633711,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a1ff3574cb73f63e3204db70357d56b8a94729af96bce17482175a17303f4343"
+            ],
+            [
+              "43200.000",
+              "0b6b43cef24042e87e2fe2c67823eb6bf727b161fd0eb65b14c62d9ee5b653c5"
+            ],
+            [
+              "64800.000",
+              "00b6ff45af942ba09bfd7448c4989195868e5ce55bf9357a4c1b8050435756f8"
+            ],
+            [
+              "86400.000",
+              "e1da0617fd5c286043f75cf7012e1f5c6037bfccd722ce782e290b5fe437b020"
+            ]
+          ],
+          "wall_s": 381.389820494
+        },
+        {
+          "accepted": true,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.8809944183284478,
+          "out_rel": "fine_1B_try1",
+          "peak_rss_bytes": 175243264,
+          "slot": "1B",
+          "solver_wall_s": 419.442913711,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a1ff3574cb73f63e3204db70357d56b8a94729af96bce17482175a17303f4343"
+            ],
+            [
+              "43200.000",
+              "0b6b43cef24042e87e2fe2c67823eb6bf727b161fd0eb65b14c62d9ee5b653c5"
+            ],
+            [
+              "64800.000",
+              "00b6ff45af942ba09bfd7448c4989195868e5ce55bf9357a4c1b8050435756f8"
+            ],
+            [
+              "86400.000",
+              "e1da0617fd5c286043f75cf7012e1f5c6037bfccd722ce782e290b5fe437b020"
+            ]
+          ],
+          "wall_s": 420.168947461
+        },
+        {
+          "accepted": true,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.8883035658068714,
+          "out_rel": "fine_2B_try1",
+          "peak_rss_bytes": 175431680,
+          "slot": "2B",
+          "solver_wall_s": 398.185907239,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a1ff3574cb73f63e3204db70357d56b8a94729af96bce17482175a17303f4343"
+            ],
+            [
+              "43200.000",
+              "0b6b43cef24042e87e2fe2c67823eb6bf727b161fd0eb65b14c62d9ee5b653c5"
+            ],
+            [
+              "64800.000",
+              "00b6ff45af942ba09bfd7448c4989195868e5ce55bf9357a4c1b8050435756f8"
+            ],
+            [
+              "86400.000",
+              "e1da0617fd5c286043f75cf7012e1f5c6037bfccd722ce782e290b5fe437b020"
+            ]
+          ],
+          "wall_s": 398.881241202
+        },
+        {
+          "accepted": true,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.8863688008045483,
+          "out_rel": "fine_3A_try1",
+          "peak_rss_bytes": 175198208,
+          "slot": "3A",
+          "solver_wall_s": 371.108761833,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a1ff3574cb73f63e3204db70357d56b8a94729af96bce17482175a17303f4343"
+            ],
+            [
+              "43200.000",
+              "0b6b43cef24042e87e2fe2c67823eb6bf727b161fd0eb65b14c62d9ee5b653c5"
+            ],
+            [
+              "64800.000",
+              "00b6ff45af942ba09bfd7448c4989195868e5ce55bf9357a4c1b8050435756f8"
+            ],
+            [
+              "86400.000",
+              "e1da0617fd5c286043f75cf7012e1f5c6037bfccd722ce782e290b5fe437b020"
+            ]
+          ],
+          "wall_s": 371.937157118
+        },
+        {
+          "accepted": true,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.8701838718234728,
+          "out_rel": "fine_4A_try1",
+          "peak_rss_bytes": 175300608,
+          "slot": "4A",
+          "solver_wall_s": 392.309416982,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a1ff3574cb73f63e3204db70357d56b8a94729af96bce17482175a17303f4343"
+            ],
+            [
+              "43200.000",
+              "0b6b43cef24042e87e2fe2c67823eb6bf727b161fd0eb65b14c62d9ee5b653c5"
+            ],
+            [
+              "64800.000",
+              "00b6ff45af942ba09bfd7448c4989195868e5ce55bf9357a4c1b8050435756f8"
+            ],
+            [
+              "86400.000",
+              "e1da0617fd5c286043f75cf7012e1f5c6037bfccd722ce782e290b5fe437b020"
+            ]
+          ],
+          "wall_s": 393.028650355
+        },
+        {
+          "accepted": true,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.8007495421468908,
+          "out_rel": "fine_5B_try1",
+          "peak_rss_bytes": 175280128,
+          "slot": "5B",
+          "solver_wall_s": 393.451275626,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a1ff3574cb73f63e3204db70357d56b8a94729af96bce17482175a17303f4343"
+            ],
+            [
+              "43200.000",
+              "0b6b43cef24042e87e2fe2c67823eb6bf727b161fd0eb65b14c62d9ee5b653c5"
+            ],
+            [
+              "64800.000",
+              "00b6ff45af942ba09bfd7448c4989195868e5ce55bf9357a4c1b8050435756f8"
+            ],
+            [
+              "86400.000",
+              "e1da0617fd5c286043f75cf7012e1f5c6037bfccd722ce782e290b5fe437b020"
+            ]
+          ],
+          "wall_s": 394.200683017
+        },
+        {
+          "accepted": true,
+          "arm": "P",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "discard_reason": null,
+          "exit_code": 0,
+          "idle_fraction": 0.8392656213510472,
+          "out_rel": "fine_6P_try1",
+          "peak_rss_bytes": 178774016,
+          "slot": "6P",
+          "solver_wall_s": 353.857537117,
+          "spec": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+          "state_digests_sha": [
+            [
+              "28800.000",
+              "a5e4188928d0d620126e08f20f23ea11c2d402bb81acc6a50e783a59c9861c19"
+            ],
+            [
+              "43200.000",
+              "8024c9e67cecf43bf620e6ae280a8c4b07ce3bddcb46d1d722d1df7c1d4b3a25"
+            ],
+            [
+              "64800.000",
+              "f62a3cdbddaf8e6c3acff974853ea7d61c2bf36db400e4831185b630165392c6"
+            ],
+            [
+              "86400.000",
+              "3877f787450b3b07518a586e5218836f63ce5befbbd96242311456b6922aa925"
+            ]
+          ],
+          "wall_s": 354.594173501
+        }
+      ],
+      "bin_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+      "bin_b_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+      "grid": "fine",
+      "item": "fine-standard",
+      "max_rss_bytes": 4294967296,
+      "max_wall_s": 600.0,
+      "pre_quiet_min_idle": 0.77,
+      "runs": [
+        {
+          "active_holds_end": 0,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "d766722c221c6b728f21dd5875dcc14221a4e68602a911c5c0305f6b17f4c3aa",
+          "idle_fraction": 0.896833539441675,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 174936064,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "0A",
+          "solver_wall_s": 380.655633711,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 381.389820494
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "7f6d9ffebe786d4fa21446b33a2a37615c84196a9290a4d8659075a5fe829a14",
+          "idle_fraction": 0.8809944183284478,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 175243264,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "1B",
+          "solver_wall_s": 419.442913711,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 420.168947461
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "6bf053277db838ccea08c96b1be71e62dc762e2d48d6774d1a3ab8daf234801a",
+          "idle_fraction": 0.8883035658068714,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 175431680,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "2B",
+          "solver_wall_s": 398.185907239,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 398.881241202
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "680259c275152a109dd629bc1e3cbe75b314c2f656cdf19d725cd44f49a2fe27",
+          "idle_fraction": 0.8863688008045483,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 175198208,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "3A",
+          "solver_wall_s": 371.108761833,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 371.937157118
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "A",
+          "attempt": 1,
+          "binary_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "62223801ae9e155431762f16bfcf1e31b8f36f16dd356f7554b86f485ed222ee",
+          "idle_fraction": 0.8701838718234728,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 175300608,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "4A",
+          "solver_wall_s": 392.309416982,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 393.028650355
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "B",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 0,
+          "day_json_sha256": "ff484e53eecff9779b80d40d587f64ebbf8a6f4f5e7a102f7aec95586a6d4c4c",
+          "idle_fraction": 0.8007495421468908,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 175280128,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "5B",
+          "solver_wall_s": 393.451275626,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 394.200683017
+        },
+        {
+          "active_holds_end": 0,
+          "arm": "P",
+          "attempt": 1,
+          "binary_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+          "cycle_guard_holds": 4577,
+          "day_json_sha256": "a87ed49fe53d9a08ccb16fe8ec2c848ffbbd96742d8f71bb789f08ff1191d6da",
+          "idle_fraction": 0.8392656213510472,
+          "locked_end": 0,
+          "on_road_end": 0,
+          "peak_rss_bytes": 178774016,
+          "pending_entry_end": 0,
+          "qim_ledger_ok": true,
+          "slot": "6P",
+          "solver_wall_s": 353.857537117,
+          "vehicle_conservation_residual": 0,
+          "vehicles_completed": 63884,
+          "vehicles_exited": 63884,
+          "vehicles_offered": 63884,
+          "vehicles_post_exit": 0,
+          "wall_s": 354.594173501
+        }
+      ],
+      "sample_min_idle": 0.75,
+      "schema": "metroflow.q16.perf_report.v1",
+      "spec_ab": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors;cycle_guard=off",
+      "spec_p": "kinematic-wave;admit=offer;wait_clock=offer;transfers=live;source=causal;clock=anchors",
+      "steps": [
+        28800.0,
+        43200.0,
+        64800.0,
+        86400.0
+      ],
+      "summary": {
+        "B_over_A": 1.0458623166327408,
+        "P_over_A": 0.9297421022976109,
+        "a_eq_b_state_parity": true,
+        "discarded": [],
+        "discarded_count": 0,
+        "max_rss_bytes_b_or_p": 178774016,
+        "median_wall_s_A": 381.389820494,
+        "median_wall_s_B": 398.881241202,
+        "median_wall_s_P": 354.594173501,
+        "min_accepted_idle_fraction": 0.8007495421468908,
+        "schema": "metroflow.q16.perf_summary.v1",
+        "slots_accepted": [
+          "0A",
+          "1B",
+          "2B",
+          "3A",
+          "4A",
+          "5B",
+          "6P"
+        ],
+        "total_attempts": 7,
+        "walls_A": [
+          381.389820494,
+          371.937157118,
+          393.028650355
+        ],
+        "walls_B": [
+          420.168947461,
+          398.881241202,
+          394.200683017
+        ],
+        "walls_P": [
+          354.594173501
+        ]
+      }
+    }
+  },
+  "note_on_speed_vs_cache": "Full-day ABBAAB+6P simulation wall_s is strictly separated from cache-hit verification time under fresh_vs_cache_hit_verification_s.",
+  "parallel_or_simd_changes_adopted": false,
+  "profiler_binary": "metroflow-q16-perf",
+  "python_used": false,
+  "schema": "metroflow.q17.c10.profile.v1",
+  "verifier_binary": "metroflow-q17-perf"
+}

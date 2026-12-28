@@ -1,0 +1,66 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C10",
+  "attempt": 1,
+  "issue": "D08",
+  "scope": "D08 독립 감사 사유 구조 및 사전 봉인 해시 유지 [D08]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C09@1@f9cb3224a28b3b3dd0dba2da5f4e9f74827dbb9f23bb5e1eb92bc40c3142deb9",
+  "inputs": {
+    "baseline_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "candidate_b_p_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a",
+    "candidate_sha256": "d074fe9e221ce01cb9a9a54e101afb5670fda216f57b97a91b3f0fcd898873ff"
+  },
+  "method": "q17_gate.rs and q17_error.rs frozen in candidate.sha256; semantic mutation checks execute in V02 against unmutated C10 candidate.",
+  "expected": "ABBAAB+6P 7/7 accepted per lane, A==B exact state parity, wall<600s, RSS<4GiB, idle>=0.75, 0 build-path leaks, non-circular candidate.sha256, CANDIDATE_READY PLAN.json.",
+  "observed": {
+    "q17_gate_sha256": "010c48d02125753540a82555909104f623d10e7d5f12d6133aa2a477d8875a5e",
+    "candidate_sha256": "d074fe9e221ce01cb9a9a54e101afb5670fda216f57b97a91b3f0fcd898873ff"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "bytes": 33871,
+      "sha256": "9409d4b1ce46fa872e7a1bff02602162f081c1f0f97091416662978f28965093",
+      "producer_attempt": 1
+    },
+    {
+      "file": "attempts.jsonl",
+      "bytes": 10744,
+      "sha256": "4b27512244e4d8b1a1abf95d2a00c5b945c63f2f2e2a6e38f5d00e67700b89db",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_attempts.jsonl",
+      "bytes": 5378,
+      "sha256": "10a444e3105fdebbf7e4c5a6dbf6ec9e9cf9319ef01a6f4cf3e2b6345eb00f72",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_attempts.jsonl",
+      "bytes": 5366,
+      "sha256": "a780e22d41da3db7660907e540e35c64f1d05bb1601847560ba357ace21d0626",
+      "producer_attempt": 1
+    },
+    {
+      "file": "candidate.tsv",
+      "bytes": 887,
+      "sha256": "5e81aebeda8628f21b85051932644aaece7f25a5d01cc606308c5fbf0450d5be",
+      "producer_attempt": 1
+    },
+    {
+      "file": "package_tree.tsv",
+      "bytes": 3258,
+      "sha256": "778ab307895e8483f87e86d24c6ce1aaaaf71df0aba73e7fa6ec5a730018c4f2",
+      "producer_attempt": 1
+    },
+    {
+      "file": "context.json",
+      "bytes": 1387,
+      "sha256": "6048392fbd9edc5958e57ca2558d37dc8d6bf1c45bb90b6619f737be6f960e03",
+      "producer_attempt": 1
+    }
+  ]
+}

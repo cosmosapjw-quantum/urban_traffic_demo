@@ -57,7 +57,7 @@
   "physical_horizon_s": 86400,
   "plan_id": "METROFLOW-QIM-KW-PRIMARY",
   "population": 100000,
-  "production_release_status": "APPROVED",
+  "production_release_status": "CANDIDATE_READY",
   "q03_evidence": "artifacts/qim_q03_closure_20261203/Q03_GATE.json",
   "q03_evidence_sha256": "4eca77e229e6aafc08b16dbc58e49f1377363bac7a10c8bfa85f200b1bb6df18",
   "q03_prior_plan": "artifacts/qim_q03_closure_20261203/PLAN_1_1.json",
@@ -147,7 +147,7 @@
     "undefined_mean_policy": "outward_required; empty_both_other_metrics_NA; one_empty_or_malformed_FAIL"
   },
   "refinement_extension_evidence": "artifacts/qim_kw_primary_20261202/coastal_extension.json",
-  "release_accepted": true,
+  "release_accepted": false,
   "release_authority": "docs/qim/PLAN.json",
   "repeat": 3,
   "schema": 1,
@@ -156,6 +156,10 @@
   "step_s": 5,
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "threads": 1,
-  "version": "1.5.5",
-  "wall_s": 7200
+  "version": "1.5.6",
+  "wall_s": 7200,
+  "q17_prior_plan": "artifacts/q17_release/PLAN_1_5_5.json",
+  "q17_prior_plan_sha256": "20daaa924e22e012dcb90421061a52bddbe1d0bdb0c6acd7ffa5a9ad7bef29b7",
+  "q17_evidence": "artifacts/q17_release/candidate.sha256",
+  "q17_evidence_sha256": "d074fe9e221ce01cb9a9a54e101afb5670fda216f57b97a91b3f0fcd898873ff"
 }
