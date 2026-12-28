@@ -1,0 +1,75 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C07",
+  "attempt": 1,
+  "issue": "D02",
+  "scope": "C07 실제 이중 격자 trace_40500_on 및 m34 trace의 독립 verify-trace 검증 [D02]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@1@f45de8c0d01f65a3fd599383dcf17e13bd963ca038b223d1702bf367d6eb25ea,C03@1@14f93ddbe64e48cca66259f3e6cc6856560821055f9103dedbaf6d4ea6fa4556,C04@1@236c45ded7a1f99d04938fbca40eeb481d55d95fe6b927dcfcb9299bc7f1b507,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936",
+  "inputs": {
+    "feeder_2160_coarse": "feeder_2160.coarse.manifest.json+mm.json",
+    "feeder_2160_fine": "feeder_2160.fine.manifest.json+mm.json",
+    "rc_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a"
+  },
+  "method": "Run frozen RC metroflow-q17-causal verify-trace on coarse and fine trace_40500_on, res_40500_on_trace, and paired mask=34 legacy/lawful traces; assert zero dropped snapshots and zero ambiguous boundaries.",
+  "expected": "All traces pass verify-trace; P_B=false at prefix & window start; P_B=true and P_H0=true at 40500s; |U|=8 strictly after prefix_t.",
+  "observed": {
+    "coarse_u_len": 8,
+    "fine_u_len": 8,
+    "coarse_full_snapshots_verified": 86,
+    "fine_full_snapshots_verified": 75,
+    "coarse_first_p_b_flip_s": 40199.773282028014,
+    "fine_first_p_b_flip_s": 40199.773282028014,
+    "coarse_first_p_h0_flip_s": 40201.901065110374,
+    "fine_first_p_h0_flip_s": 40201.901065110374,
+    "verify_trace_all_ok": true,
+    "executable_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "paired.tsv",
+      "bytes": 2701,
+      "sha256": "3a69d25c16e265a0f514decd642197b67aded7f87b1cf2131ad4a9933c6fe655",
+      "producer_attempt": 1
+    },
+    {
+      "file": "traces.tsv",
+      "bytes": 507,
+      "sha256": "c6d42397c22bbc6c164b1fa3b5c90984a7a073b91a835167917f88f8e4778d46",
+      "producer_attempt": 1
+    },
+    {
+      "file": "boundary.tsv",
+      "bytes": 1093,
+      "sha256": "7bd5b11d0eaef5a9caa8166bdac9cd47e084aaa26a57a50ebe4632fff10bd0b9",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_domain.json",
+      "bytes": 5445,
+      "sha256": "5cd888a4d524fa8a29d8cb444ecb7d327d1ca4f8413ec2d8b3b32480914c92c6",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_prefix.json",
+      "bytes": 50786,
+      "sha256": "8c6a2cb32c23d8de6ffa082b6668fd1e3ef1ba544f1dc1a479d0fa6a8cbeb18c",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_domain.json",
+      "bytes": 5442,
+      "sha256": "27f9f06ebf6120826eb7f4ac8cb5ecbeaa739ddbd41672761dae68df4debe644",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_prefix.json",
+      "bytes": 52563,
+      "sha256": "e25881279f14ded792b4f4c24f09880c93d2ca62749e4e08ef96785dc31b3cfc",
+      "producer_attempt": 1
+    }
+  ]
+}

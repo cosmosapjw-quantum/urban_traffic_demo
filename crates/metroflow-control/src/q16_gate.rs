@@ -1201,6 +1201,7 @@ pub const SUPERSEDED_Q16_SOURCES: &[&str] = &[
     "crates/metroflow-control/src/q16_gate.rs",
     "crates/metroflow-control/src/qim_exec_replay.rs",
     "crates/metroflow-control/tests/q16_c09_release_gate.rs",
+    "crates/metroflow-rust/src/v1_q16_causal.rs",
 ];
 
 pub const RETAINED_Q16_CANDIDATE_SHA: &str =

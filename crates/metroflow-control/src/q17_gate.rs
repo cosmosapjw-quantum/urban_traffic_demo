@@ -77,6 +77,7 @@ const REQUIRED_STATIC_IN_CANDIDATE: &[&str] = &[
     "crates/metroflow-rust/src/v1_q16_causal.rs",
     "crates/metroflow-rust/src/v1_qim_road.rs",
     "crates/metroflow-control/tests/q17_contracts.rs",
+    "crates/metroflow-control/tests/q17_c07_lawful_hold.rs",
 ];
 
 fn is_hex64(s: &str) -> bool {

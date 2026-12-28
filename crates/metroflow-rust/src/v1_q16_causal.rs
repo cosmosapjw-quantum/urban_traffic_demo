@@ -37,6 +37,32 @@ pub(crate) fn cycle_pos(cell: usize) -> Option<usize> {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum HoldMode {
+    #[default]
+    LawfulQ17,
+    LegacyQ16PreCand,
+}
+
+impl HoldMode {
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            Self::LawfulQ17 => "lawful_q17",
+            Self::LegacyQ16PreCand => "legacy_q16_precand",
+        }
+    }
+}
+
+pub(crate) fn parse_hold_mode_env() -> CoreResult<HoldMode> {
+    match std::env::var("METROFLOW_QIM_HOLD_MODE") {
+        Ok(v) if v.trim().is_empty() || v.trim() == "lawful_q17" => Ok(HoldMode::LawfulQ17),
+        Ok(v) if v.trim() == "legacy_q16_precand" => Ok(HoldMode::LegacyQ16PreCand),
+        Ok(v) => Err(val(&format!("invalid METROFLOW_QIM_HOLD_MODE: {v}"))),
+        Err(std::env::VarError::NotPresent) => Ok(HoldMode::LawfulQ17),
+        Err(_) => Err(val("METROFLOW_QIM_HOLD_MODE is not valid UTF-8")),
+    }
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct HoldRule {
     pub vehicle_id: u32,
@@ -185,6 +211,9 @@ pub(crate) enum RawQ16EventKind {
         from: usize,
         to: usize,
         atom_id: u32,
+        required_m: f64,
+        space_m: f64,
+        contested: bool,
     },
     HoldReleased {
         rule_idx: usize,
@@ -355,8 +384,13 @@ struct HoldTelemetry {
     to_cell: usize,
     release_t: f64,
     hold_checks: u64,
+    contested_holds: u64,
+    uncontested_holds: u64,
     first_hold_s: Option<f64>,
     last_hold_s: Option<f64>,
+    first_hold_space_m: Option<f64>,
+    min_hold_space_m: Option<f64>,
+    required_m: Option<f64>,
     released_s: Option<f64>,
     passed_s: Option<f64>,
 }
@@ -602,6 +636,7 @@ pub(crate) struct Q16CycleObserver {
     window_start_heads: BTreeMap<usize, u32>,
     head_passages_after_window: Vec<WatchedPassage>,
     cycle_moves_after_window_start: u64,
+    hold_mode: HoldMode,
     holds: Vec<HoldTelemetry>,
     final_metrics: Option<EvalMetrics>,
     final_snapshot: Option<Value>,
@@ -610,7 +645,7 @@ pub(crate) struct Q16CycleObserver {
 }
 
 impl Q16CycleObserver {
-    pub(crate) fn from_env(hold_rules: Option<&[HoldRule]>) -> CoreResult<Option<Self>> {
+    pub(crate) fn from_env(hold_rules: Option<&[HoldRule]>, hold_mode: HoldMode) -> CoreResult<Option<Self>> {
         let out_path = match std::env::var_os("METROFLOW_QIM_CYCLE_TRACE") {
             Some(p) if !p.is_empty() => PathBuf::from(p),
             _ => return Ok(None),
@@ -637,8 +672,13 @@ impl Q16CycleObserver {
                 to_cell: r.to_cell,
                 release_t: r.release_t,
                 hold_checks: 0,
+                contested_holds: 0,
+                uncontested_holds: 0,
                 first_hold_s: None,
                 last_hold_s: None,
+                first_hold_space_m: None,
+                min_hold_space_m: None,
+                required_m: None,
                 released_s: None,
                 passed_s: None,
             })
@@ -673,6 +713,7 @@ impl Q16CycleObserver {
             window_start_heads: BTreeMap::new(),
             head_passages_after_window: Vec::new(),
             cycle_moves_after_window_start: 0,
+            hold_mode,
             holds,
             final_metrics: None,
             final_snapshot: None,
@@ -1104,17 +1145,44 @@ impl Q16CycleObserver {
                         from,
                         to,
                         atom_id,
+                        required_m,
+                        space_m,
+                        contested,
                     } => {
                         if let Some(h) = self.holds.get_mut(rule_idx) {
                             h.hold_checks += 1;
+                            if contested {
+                                h.contested_holds += 1;
+                            } else {
+                                h.uncontested_holds += 1;
+                            }
                             if h.first_hold_s.is_none() {
                                 h.first_hold_s = Some(tau);
+                                if space_m.is_finite() {
+                                    h.first_hold_space_m = Some(space_m);
+                                }
+                            }
+                            if space_m.is_finite() {
+                                h.min_hold_space_m = Some(
+                                    h.min_hold_space_m.map_or(space_m, |cur| cur.min(space_m)),
+                                );
+                            }
+                            if h.required_m.is_none() && required_m.is_finite() {
+                                h.required_m = Some(required_m);
                             }
                             h.last_hold_s = Some(tau);
                         }
                         (
                             "hold_held",
-                            json!({"rule_idx": rule_idx, "from": from, "to": to, "vehicle_id": atom_id}),
+                            json!({
+                                "rule_idx": rule_idx,
+                                "from": from,
+                                "to": to,
+                                "vehicle_id": atom_id,
+                                "required_m": opt_fin(required_m),
+                                "space_m": opt_fin(space_m),
+                                "contested": contested,
+                            }),
                             false,
                         )
                     }
@@ -1384,6 +1452,7 @@ impl Q16CycleObserver {
             "t_bits": e.t_bits,
             "footprint_m": e.footprint_m,
         })).collect()));
+        doc.insert("hold_mode".into(), json!(self.hold_mode.as_str()));
         doc.insert("holds".into(), Value::Array(self.holds.iter().map(|h| json!({
             "vehicle_id": h.vehicle_id,
             "offset": h.offset,
@@ -1391,10 +1460,16 @@ impl Q16CycleObserver {
             "to_cell": h.to_cell,
             "release_t_s": h.release_t,
             "release_t_bits": h.release_t.to_bits(),
+            "hold_mode": self.hold_mode.as_str(),
             "hold_checks": h.hold_checks,
+            "contested_holds": h.contested_holds,
+            "uncontested_holds": h.uncontested_holds,
             "fired": h.hold_checks > 0,
             "first_hold_s": h.first_hold_s,
             "last_hold_s": h.last_hold_s,
+            "first_hold_space_m": h.first_hold_space_m,
+            "min_hold_space_m": h.min_hold_space_m,
+            "required_m": h.required_m,
             "released_s": h.released_s,
             "passed_s": h.passed_s,
         })).collect()));

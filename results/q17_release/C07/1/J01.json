@@ -1,0 +1,74 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C07",
+  "attempt": 1,
+  "issue": "J01",
+  "scope": "C08 완전 탐색용 동결 도메인 U(|U|=8) 및 접두 체크포인트 검증 [J01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@1@f45de8c0d01f65a3fd599383dcf17e13bd963ca038b223d1702bf367d6eb25ea,C03@1@14f93ddbe64e48cca66259f3e6cc6856560821055f9103dedbaf6d4ea6fa4556,C04@1@236c45ded7a1f99d04938fbca40eeb481d55d95fe6b927dcfcb9299bc7f1b507,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936",
+  "inputs": {
+    "feeder_2160_coarse": "feeder_2160.coarse.manifest.json+mm.json",
+    "feeder_2160_fine": "feeder_2160.fine.manifest.json+mm.json",
+    "rc_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a"
+  },
+  "method": "Freeze canonical coarse (40191.25s) and fine (40191.875s) prefixes, verify observer ON==OFF==resume==m0_lawful parity, extract identical 8-element decision sets U with exact IEEE-754 t_bits.",
+  "expected": "Coarse and fine both freeze well-formed |U|=8 domains strictly after prefix_t, with identical decision tuples and LawfulQ17 prefix-invariance.",
+  "observed": {
+    "coarse_u_len": 8,
+    "fine_u_len": 8,
+    "coarse_prefix_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "fine_prefix_sha256": "c8896c0c6965d9b7b74a43d6886c71119674bfd265687a59dac2918072f1eac6",
+    "coarse_baseline_40500_sha256": "63468af263ff158c5e1c5373f53da584f0891f36ab4dc89792013c5bcd8f3e46",
+    "fine_baseline_40500_sha256": "55556476abc27dbb65a31210ccd603e36a680fc8981c8bbeef3e84c26264d6c5",
+    "coarse_m34_lawful_40500_sha256": "c22b6e7b120003ac3bfad042091e40d6d6e79074a57b3059a945287e2f4506be",
+    "fine_m34_lawful_40500_sha256": "0d8a669165e5bc51048f9f44a34407a79637f4ef53b7f0635a6efce173d9e51e",
+    "decisions_identical_across_grids": true,
+    "executable_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "paired.tsv",
+      "bytes": 2701,
+      "sha256": "3a69d25c16e265a0f514decd642197b67aded7f87b1cf2131ad4a9933c6fe655",
+      "producer_attempt": 1
+    },
+    {
+      "file": "traces.tsv",
+      "bytes": 507,
+      "sha256": "c6d42397c22bbc6c164b1fa3b5c90984a7a073b91a835167917f88f8e4778d46",
+      "producer_attempt": 1
+    },
+    {
+      "file": "boundary.tsv",
+      "bytes": 1093,
+      "sha256": "7bd5b11d0eaef5a9caa8166bdac9cd47e084aaa26a57a50ebe4632fff10bd0b9",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_domain.json",
+      "bytes": 5445,
+      "sha256": "5cd888a4d524fa8a29d8cb444ecb7d327d1ca4f8413ec2d8b3b32480914c92c6",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_prefix.json",
+      "bytes": 50786,
+      "sha256": "8c6a2cb32c23d8de6ffa082b6668fd1e3ef1ba544f1dc1a479d0fa6a8cbeb18c",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_domain.json",
+      "bytes": 5442,
+      "sha256": "27f9f06ebf6120826eb7f4ac8cb5ecbeaa739ddbd41672761dae68df4debe644",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_prefix.json",
+      "bytes": 52563,
+      "sha256": "e25881279f14ded792b4f4c24f09880c93d2ca62749e4e08ef96785dc31b3cfc",
+      "producer_attempt": 1
+    }
+  ]
+}
