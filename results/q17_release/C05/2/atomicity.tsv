@@ -1,0 +1,4 @@
+scenario	rc	prior_verified_intact	html_files_leaked	notes
+m31_no_city_html	2	true	0	pre-flight rejected before run
+a03_direct_miss_no_pending	2	true	0	two-phase --pending-html enforced
+bad_html_publish_missing_pending	2	true	0	prior verified non-HTML cache hit survived
