@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C03",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "시각별 차량 원장·totals[7]·배율·순환 검증 및 CLI 결속 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R10@1@1362f459c292e82db394d3d6f407638cbb620ef2b7aa7a961721c8f558ff8a69",
+  "inputs": {
+    "module": "crates/metroflow-control/src/q17_io.rs",
+    "wired_in": "qim_exec_replay.rs",
+    "totals_len": 7,
+    "road_totals_len": 7
+  },
+  "method": "Wire validate_day_receipt_q17 into metroflow qim-ledger, verify_cache_entry_with_inputs, and qim_exec_replay_command; run against real diamond9 (r=1,2,64), Q09, and B02 negative fixtures.",
+  "expected": "All D06_P01..P03 pass with totals.len()==7 and road_totals.len()==7; all D06_N01..N09 fail closed with exact codes (d06_n06 caught when cross-checked against trip completion count 1671).",
+  "observed": {
+    "d06_contracts_passed": 12,
+    "live_pos_passed": 6,
+    "live_neg_rejected_exact": 8,
+    "q16_c03_passed": 2,
+    "q09_complete_le_26400": 1671,
+    "issue_key": "NODE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "ledger.tsv",
+      "bytes": 899,
+      "sha256": "e447a8207c3716abc7c45896bcb1460c435ab7415ec887395a9f7fd52c25ed7d",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "ledger_checks"
+    },
+    {
+      "file": "replica.tsv",
+      "bytes": 202,
+      "sha256": "4b3658c1ba9d74c69e011c64aec7df7f8ea2728354228c27e17478d2d998c686",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "replica_checks"
+    }
+  ]
+}
