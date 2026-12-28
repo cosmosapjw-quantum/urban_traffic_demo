@@ -1,0 +1,140 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C07",
+  "attempt": 5,
+  "issue": "D03",
+  "scope": "C07/5 비-git 테스트 스테이징 수정 반영 [D03]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@4@f9e627775f2ea7e00afa069e0d77311fee8fba15e455451650d5e1f39af97f9d,C03@3@c281a924f5a6dc60b45fe9f86ae543a93e50dc0548addcb3d892122ed4f0682a,C04@2@3820bc41144ba876303cf6f9b7e344de3383380f2540e6a630e94f2ac67fae91,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936",
+  "inputs": {
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "test_fix": "crates/metroflow-control/tests/q17_v02_regressions.rs"
+  },
+  "method": "Carried verified C07/4 lawful-hold traces under C02/4 parent; all 30 RC entries byte-identical (3aafd829...).",
+  "expected": "All 30 RC entries byte-identical (3aafd829...); .git-less cleanroom test & verifiers pass.",
+  "observed": {
+    "checks": [
+      {
+        "trace": "coarse/trace_40500_on.json",
+        "rc": 0,
+        "snapshots_verified": 86
+      },
+      {
+        "trace": "coarse/res_40500_on_trace.json",
+        "rc": 0,
+        "snapshots_verified": 86
+      },
+      {
+        "trace": "coarse/m34_lawful_q17_trace.json",
+        "rc": 0,
+        "snapshots_verified": 662
+      },
+      {
+        "trace": "coarse/m34_legacy_q16_precand_trace.json",
+        "rc": 0,
+        "snapshots_verified": 1149
+      },
+      {
+        "trace": "fine/trace_40500_on.json",
+        "rc": 0,
+        "snapshots_verified": 75
+      },
+      {
+        "trace": "fine/res_40500_on_trace.json",
+        "rc": 0,
+        "snapshots_verified": 75
+      },
+      {
+        "trace": "fine/m34_lawful_q17_trace.json",
+        "rc": 0,
+        "snapshots_verified": 686
+      },
+      {
+        "trace": "fine/m34_legacy_q16_precand_trace.json",
+        "rc": 0,
+        "snapshots_verified": 1214
+      },
+      {
+        "trace": "fine/diag_m34_lawful_trace.json",
+        "rc": 0,
+        "snapshots_verified": 698
+      },
+      {
+        "trace": "fine/diag_m34_legacy_trace.json",
+        "rc": 0,
+        "snapshots_verified": 1245
+      }
+    ],
+    "metroflow_qim_run_byte_identical": true,
+    "q17_c07_lawful_hold_release": 3,
+    "rc_install_byte_identical": true,
+    "reverify_v4_traces_ok": 2
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "coarse_domain.json",
+      "bytes": 5445,
+      "sha256": "5cd888a4d524fa8a29d8cb444ecb7d327d1ca4f8413ec2d8b3b32480914c92c6",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "coarse_prefix.json",
+      "bytes": 50786,
+      "sha256": "8c6a2cb32c23d8de6ffa082b6668fd1e3ef1ba544f1dc1a479d0fa6a8cbeb18c",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "fine_domain.json",
+      "bytes": 5442,
+      "sha256": "27f9f06ebf6120826eb7f4ac8cb5ecbeaa739ddbd41672761dae68df4debe644",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "fine_prefix.json",
+      "bytes": 52563,
+      "sha256": "e25881279f14ded792b4f4c24f09880c93d2ca62749e4e08ef96785dc31b3cfc",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "paired.tsv",
+      "bytes": 2701,
+      "sha256": "3a69d25c16e265a0f514decd642197b67aded7f87b1cf2131ad4a9933c6fe655",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "traces.tsv",
+      "bytes": 507,
+      "sha256": "c6d42397c22bbc6c164b1fa3b5c90984a7a073b91a835167917f88f8e4778d46",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "boundary.tsv",
+      "bytes": 1093,
+      "sha256": "7bd5b11d0eaef5a9caa8166bdac9cd47e084aaa26a57a50ebe4632fff10bd0b9",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1358,
+      "sha256": "a77209696e0922f027fe0d93ededd85d15e45122ad9e2fa2510a90a2ee575c38",
+      "producer_attempt": 5,
+      "verifier_attempt": 5,
+      "logical_type": "context"
+    }
+  ]
+}

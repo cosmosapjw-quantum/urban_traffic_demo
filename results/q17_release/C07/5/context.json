@@ -1,0 +1,50 @@
+{
+  "node": "C07",
+  "attempt": 5,
+  "source_snapshot": {
+    "foundry_snapshot": "dd5d5aced115456b54c6ecc6c1e2f6db64047e3058740dc28fabb1f385c1e13b",
+    "ledger_head": "fdec471f443e54bf6f3cc72f67ac4905a696eb7a1cdd6a4e93fb6c4365362aba",
+    "ledger_revision": 292,
+    "project_id": "p32",
+    "science_run": "b929267b6c48c0d015cd444be58a9099456abc1bc1373cb775c1b0fd49ea69ab",
+    "record_sha256": "40037202bf08a3bacc8dfb5bf61cf5f530dc781d7e90a423940a998b4296741b",
+    "transport_sha256": "44e5bcce353bd603f9199e7f63cd2744e445076218eef0c13daaa392eda2186d"
+  },
+  "freshness": {
+    "stale": false,
+    "science_health_stale": false,
+    "source_verified": true,
+    "release": "HOLD"
+  },
+  "scope": "metadata_and_bm25_literature_survey_only_not_product_proof",
+  "wiki_queries": [
+    {
+      "op": "wiki_search",
+      "query": "merge priority",
+      "mode": "bm25",
+      "count": 6,
+      "file": "wiki-3.json"
+    },
+    {
+      "op": "wiki_search",
+      "query": "merge priority",
+      "mode": "bm25",
+      "count": 0,
+      "file": "wiki-4.json"
+    },
+    {
+      "op": "wiki_search",
+      "query": "first legal grant",
+      "mode": "bm25",
+      "count": 8,
+      "file": "wiki-5.json"
+    },
+    {
+      "op": "wiki_search",
+      "query": "first legal grant",
+      "mode": "bm25",
+      "count": 0,
+      "file": "wiki-6.json"
+    }
+  ]
+}
