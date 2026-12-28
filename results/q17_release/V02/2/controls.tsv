@@ -1,0 +1,11 @@
+control	group	status	detail
+Q14_6_counterexamples	Q14	PASS	q14_review 7/7 debug+release in V01/4
+Q15_7_audit_items	Q15	PASS	q15_gate 3/3 + q15_c03_restart_ledger 4/4 + q15_c07_frames_and_outputs 2/2
+Q16_A01_A08	Q16	PASS	q16_c01..c09 22/22 + Q17 D01..D08 89/89 + q17_v02_regressions 6/6
+Q16_minor_1_mm_trip_csv	Q16_MINOR	OPEN_SCOPED	expected_static hook added in q17_io.rs; let _mm remains in qim_exec_replay.rs:878
+Q16_minor_2_lean_scope	Q16_MINOR	RESOLVED	Q17.lean adds 22 concrete theorems (103 total #print axioms checks, 0 sorry, standard axioms only)
+Q16_minor_3_event_fast_doc	Q16_MINOR	OPEN_SCOPED	q16_perf .env_remove preserved; legacy Q16 doc frozen
+Q16_minor_4_replica_unit	Q16_MINOR	RESOLVED	R03/3 + D06_P03 test r=1,2,64 explicit atom vs vehicle conservation
+Q16_minor_5_q10_strict_json	Q16_MINOR	OPEN_SCOPED	Q17 paths use read_strict_json; legacy metroflow-q10-product-integration.rs:450 unchanged
+Q16_minor_6_html_toctou	Q16_MINOR	OPEN_SCOPED	2-phase staging + post-rename re-audit retained; rollback remains future enhancement
+Q16_minor_7_perf_reagg_trip_restart	Q16_MINOR	PARTIAL_RESOLVED	q17_perf pure-Rust reaggregate added; direct TripRestart serde_json::from_str path remains

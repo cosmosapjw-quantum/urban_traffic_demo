@@ -1,0 +1,11 @@
+check	expected	observed	verdict
+candidate_sha256_rehash	302_ok_0_mismatch	302_ok_0_mismatch	PASS
+j01_bruteforce_coarse	F=96,prev=[34,160],minS=[32],incS=[32,130]	F=96,prev=[34, 160],minS=[32],incS=[32, 130]	PASS
+j01_bruteforce_fine	F=96,prev=[34,160],minS=[32],incS=[32,130]	F=96,prev=[34, 160],minS=[32],incS=[32, 130]	PASS
+c10_perf_coarse	A==B,disc=0,3A3B1P	medA=330.307,medB=332.576,medP=309.659,B/A=1.0069,P/A=0.9375,disc=0	PASS
+c10_perf_fine	A==B,disc=0,3A3B1P	medA=381.390,medB=398.881,medP=354.594,B/A=1.0459,P/A=0.9297,disc=0	PASS
+python_frontend_boundary	0_forbidden_imports	11_files_0_forbidden	PASS
+v01_4_q17_v02_regressions	6_passed_0_failed	6_passed_0_failed	PASS
+live_m01_to_m36_cli	36_exact_triples	36_exact_triples	PASS
+live_v02_n01_to_n09_cli	9_exact_triples	9_exact_triples	PASS
+mutations_table_total	134_rows	134_rows	PASS
