@@ -1,0 +1,66 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C01",
+  "attempt": 3,
+  "issue": "NODE",
+  "scope": "C01/3 9개 metroflow-control 파일 1.5.6 릴리스 라인 수리 및 전 스위트 통과 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R10@1@1362f459c292e82db394d3d6f407638cbb620ef2b7aa7a961721c8f558ff8a69",
+  "inputs": {
+    "fixed_files": [
+      "crates/metroflow-control/src/qim_plan.rs",
+      "crates/metroflow-control/src/qim_grid_run.rs",
+      "crates/metroflow-control/src/bin/metroflow-release-audit.rs",
+      "crates/metroflow-control/src/bin/metroflow-archive-port.rs",
+      "crates/metroflow-control/src/bin/metroflow-q08-validate-design.rs",
+      "crates/metroflow-control/src/bin/metroflow-validate-proof-shape.rs",
+      "crates/metroflow-control/tests/q08_archive_port.rs",
+      "crates/metroflow-control/tests/cli.rs",
+      "crates/metroflow-control/tests/q08_convergence_dag.rs"
+    ],
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "gate_bin_sha256": "17c7d071b3160d97966589eede12d1fa1528e394b4f3897843f38cfe97c760f5"
+  },
+  "method": "Add '1.5.6' to all 9 release-line match arms in metroflow-control; verify debug q17_contracts 89/89 and release suites q17_contracts(89), q17_c07_lawful_hold(3), q14_review(7), q15_gate(3), q16_c09_release_gate(5), q08_archive_port(1), q08_convergence_dag(2), cli(13).",
+  "expected": "All 8 release suites and debug q17_contracts pass; gate and plan validate-repo recognize version 1.5.6.",
+  "observed": {
+    "fixed_files_count": 9,
+    "q17_contracts_debug": 89,
+    "q17_contracts_release": 89,
+    "q17_c07_lawful_hold_release": 3,
+    "q14_review_release": 7,
+    "q15_gate_release": 3,
+    "q16_c09_release_gate_release": 5,
+    "q08_archive_port_release": 1,
+    "q08_convergence_dag_release": 2,
+    "cli_release": 13,
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "gate_cases.tsv",
+      "bytes": 1409,
+      "sha256": "2b6ad6925b958343d25416f439f89f92cfda35237e969e79e56a3d92a2109d8c",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "gate_cases"
+    },
+    {
+      "file": "error_contract.tsv",
+      "bytes": 509,
+      "sha256": "5f97d496e1b7120b79503720bf6e41e37dcdd1e8c510373d4d99e73c6227eaf5",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "error_contract"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1818,
+      "sha256": "fbb26054aa7653df43d77a1796dbdbd91fc4106551354d4f4ea6a52023a6dc24",
+      "producer_attempt": 3,
+      "verifier_attempt": 3,
+      "logical_type": "context"
+    }
+  ]
+}
