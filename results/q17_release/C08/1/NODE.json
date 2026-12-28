@@ -1,0 +1,84 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C08",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "C08 완전 탐색·배출·독립 최소성 검산 완료 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C07@1@7b7ce1b93cc24d77385e3e1dac6c325cadaed19a2cb4cec6c287cd5a9258d07c",
+  "inputs": {
+    "c07_coarse_prefix_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "c07_fine_prefix_sha256": "c8896c0c6965d9b7b74a43d6886c71119674bfd265687a59dac2918072f1eac6",
+    "rc_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a"
+  },
+  "method": "Run run_c08.py using frozen RC install, cross-verify with metroflow-q17-causal verify and independent minima tool on both grids, sanitize outputs.",
+  "expected": "256/256 x 2 Phase A, 96/96 x 2 Phase B drain, grids_agree=true, zero discrepancies.",
+  "observed": {
+    "grids_agree": true,
+    "coarse_phase_a_wall_s": 1359.633,
+    "coarse_phase_b_wall_s": 3172.724,
+    "fine_phase_a_wall_s": 756.816,
+    "fine_phase_b_wall_s": 3525.791,
+    "max_rss_bytes": 1765027840,
+    "executable_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "branches.tsv",
+      "bytes": 68654,
+      "sha256": "e5afc157ebac64dadba0d6b09257afc081a2c5b72794d0ac4a947e0b6f3f6aa7",
+      "producer_attempt": 1
+    },
+    {
+      "file": "minima.tsv",
+      "bytes": 722,
+      "sha256": "f7d2edbf592f793b78773f7dd3fc5b0c55412186de97674776d03ab060a1a70c",
+      "producer_attempt": 1
+    },
+    {
+      "file": "bounds.tsv",
+      "bytes": 606,
+      "sha256": "0d81e01f634b3a259b3939acc533a64f25bd37c36d338cda0c98fa6792ac4e97",
+      "producer_attempt": 1
+    },
+    {
+      "file": "replay_index.tsv",
+      "bytes": 4462,
+      "sha256": "1ea3ee6a606450764bf727017eca6b5bcdd2118a5dff9b93236cdb3f1d28c415",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_branches.tsv",
+      "bytes": 32902,
+      "sha256": "0d9b09912431d90428a628d58eca63cd8c84003dd9cfe5bc770ca151a4a625ec",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_minimum.json",
+      "bytes": 1446,
+      "sha256": "d2c8aaca6d1ff1f5b13bfe85725714dd7f830b4b67b61b751375108f2c38150c",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_branches.tsv",
+      "bytes": 32902,
+      "sha256": "80f7de358791a782b087f4322c672e6c61f0e259e10758952bd64e53a3a9176a",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_minimum.json",
+      "bytes": 1446,
+      "sha256": "08fe46dfaa8bb990cf9dad555c2cbb59377f495f1011a316733b705eb7e76a6d",
+      "producer_attempt": 1
+    },
+    {
+      "file": "context.json",
+      "bytes": 1378,
+      "sha256": "2873a31d6fc5273a10687bd5406bc322b401137acf99662ba18f7c645d827b84",
+      "producer_attempt": 1
+    }
+  ]
+}
