@@ -1,0 +1,54 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C04",
+  "attempt": 2,
+  "issue": "NODE",
+  "scope": "C04/2 재검증 완료 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C03@3@c281a924f5a6dc60b45fe9f86ae543a93e50dc0548addcb3d892122ed4f0682a",
+  "inputs": {
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "test_fixture_fix": "crates/metroflow-control/tests/q15_c03_restart_ledger.rs"
+  },
+  "method": "Re-verified C04 cache/trip-table contracts after C03/3 fixture fix: q15_c03_restart_ledger cache_sum_and_cache_set_tampering_rejected passes debug+release; all 30 RC entries byte-identical (559810f7...).",
+  "expected": "All 30 RC entries byte-identical (559810f7...); affected test suite and downstream verifier green.",
+  "observed": {
+    "d05_contracts_passed": 9,
+    "q16_c04_passed": 3,
+    "live_csv_rows": 30297,
+    "live_hit_byte_identical": true,
+    "live_neg_entered_rc": 2,
+    "live_nan_exited_rc": 2,
+    "live_leg9_without_static_anchor_rc": 0,
+    "issue_key": "NODE",
+    "cache_sum_and_set_test_pass": true,
+    "rc_install_byte_identical": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "roundtrip.tsv",
+      "bytes": 497,
+      "sha256": "01c3019585509cfdde06479262f7c502ee93ffd07d57e3269fc8e2ed326553be",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "csv.tsv",
+      "bytes": 284,
+      "sha256": "edfd49fa9bd77ee99971342d23163bce387256b3668a6ece017371916ea1e5c9",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1828,
+      "sha256": "ae01c3734099440cfca2f54fe5b30cc5f9cd971e0bb9d9fc1a7f04eadfe2eff6",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}
