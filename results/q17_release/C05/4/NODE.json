@@ -1,0 +1,54 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C05",
+  "attempt": 4,
+  "issue": "NODE",
+  "scope": "C05/4 M31 구조화 오류 JSON 출력 수정 및 2단계 HTML 재검증 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C04@2@3820bc41144ba876303cf6f9b7e344de3383380f2540e6a630e94f2ac67fae91",
+  "inputs": {
+    "qim_exec_replay_sha256": "ef318bdbadbbbe0bf2626d96042a2ea3ea5cb20e6a616396d964a76e69418a2d",
+    "metroflow_bin_sha256": "f99d3d13d8f88c6b05d05f2caf43b3e9718214deeae02ab7829e14550bc43549"
+  },
+  "method": "Emit structured Q17Error JSON (HTML_PENDING_REQUIRED|html_publish|view.html) on direct --render-html cache miss; verify live PATH=/nonexistent CLI M31 rejection and city120 2-phase HTML publish + hit.",
+  "expected": "M31 returns rc=2 with exact structured JSON triple; 2-phase HTML publish and cache hit succeed.",
+  "observed": {
+    "m31_err": {
+      "code": "HTML_PENDING_REQUIRED",
+      "field": "view.html",
+      "message": "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)",
+      "ok": false,
+      "rc": 2,
+      "stage": "html_publish"
+    },
+    "city120_html_sha256": "41f4945c51e36b564672f5eb6cb93a1367bc94abc04bb5835592d4c8e6714753",
+    "cache_hit_reused": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "frames.tsv",
+      "bytes": 525,
+      "sha256": "258b476266caf6fc211f57dcfb8c93be8311131f8498b45da37aedca01182de2",
+      "producer_attempt": 1,
+      "verifier_attempt": 4,
+      "logical_type": "frames"
+    },
+    {
+      "file": "atomicity.tsv",
+      "bytes": 270,
+      "sha256": "ff35268d4a7da36e5807a765d3ed38306f40291b045d7eb73e34d18c0fd3dbaa",
+      "producer_attempt": 1,
+      "verifier_attempt": 4,
+      "logical_type": "atomicity"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1820,
+      "sha256": "9590ef5a290d83343b331307a98a378d75d4e5ef226fe79f88a893fe350abdd5",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "context"
+    }
+  ]
+}

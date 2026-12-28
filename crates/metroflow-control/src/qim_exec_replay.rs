@@ -1879,10 +1879,14 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     // `--pending-html` or `--html-file` cannot produce `view.html` and must NEVER publish an
     // incomplete cache entry.
     if render_html && !pending_html {
-        return Err(
-            "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)"
-                .into(),
+        let err = crate::q17_error::q17_err(
+            "HTML_PENDING_REQUIRED",
+            "html_publish",
+            "view.html",
+            "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)",
         );
+        eprintln!("{}", err.to_compact_json_line());
+        return Err(err.to_string());
     }
 
     if isolated && entry_dir.exists() {
