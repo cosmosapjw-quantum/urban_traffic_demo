@@ -1,0 +1,74 @@
+{
+  "schema": "metroflow.q17.v03.rollback.v1",
+  "rollback_version": "1.5.5",
+  "rollback_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+  "v155_gate_require_approved": {
+    "candidate": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
+    "candidate_items": 199,
+    "release_accepted": true,
+    "status": "APPROVED",
+    "version": "1.5.5"
+  },
+  "v155_diamond9_ledger_ok": true,
+  "diamond9_state_sha_parity_v155_vs_v156": true,
+  "diamond9_last_state_sha256": "dd1975f15b11146f820b6f6383d3b25b916e73aab0bd1d08d7b156bdb2b3a73d",
+  "compatibility_note": "Default physics receipts match bit-for-bit on diamond9; Q17 lawful-hold causal traces, external-anchor temporal.json validation, and strict approval.json schema are version-scoped to v1.5.6 and must not be mixed with v1.5.5 gates.",
+  "clean_v156_require_approved_ok": true,
+  "polluted_v156_rejections": {
+    "reused_v155_approval": {
+      "rc": 2,
+      "stderr": {
+        "code": "CANDIDATE_MISMATCH",
+        "field": "approval.candidate",
+        "message": "[CANDIDATE_MISMATCH|gate_bind|approval.candidate] invalid Q17 approval record or prior-version receipt reused",
+        "ok": false,
+        "rc": 2,
+        "stage": "gate_bind"
+      }
+    },
+    "deleted_v03_row": {
+      "rc": 2,
+      "stderr": {
+        "code": "CANDIDATE_MISMATCH",
+        "field": "approval.candidate",
+        "message": "approved release requires active V03 PASS",
+        "ok": false,
+        "rc": 2,
+        "stage": "gate_bind"
+      }
+    },
+    "wrong_v02_attempt": {
+      "rc": 2,
+      "stderr": {
+        "code": "CANDIDATE_MISMATCH",
+        "field": "approval.candidate",
+        "message": "approval active_attempts.V02 mismatch",
+        "ok": false,
+        "rc": 2,
+        "stage": "gate_bind"
+      }
+    },
+    "bad_evidence_root_sha256": {
+      "rc": 2,
+      "stderr": {
+        "code": "EVIDENCE_ROOT",
+        "field": "evidence_root_sha256",
+        "message": "candidate root SHA 4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2 != externally pinned 0000000000000000000000000000000000000000000000000000000000000000",
+        "ok": false,
+        "rc": 2,
+        "stage": "gate_root"
+      }
+    },
+    "bad_installed_manifest_sha256": {
+      "rc": 2,
+      "stderr": {
+        "code": "INSTALL_MANIFEST_MISMATCH",
+        "field": "installed.sha256",
+        "message": "installed.sha256 digest 3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43 != pinned ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "ok": false,
+        "rc": 2,
+        "stage": "gate_bind"
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "V03",
+  "attempt": 1,
+  "issue": "D05",
+  "scope": "v03_final_approval_reconstruction",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "base_head": "bdb3da873cf41f5a04890b72cfa66095b5d3a290"
+  },
+  "parents": "V02@2@b3002f949956d522ceb018ded0565328791665d7ea945b098ec27c4e6d3ce01a",
+  "inputs": [
+    {
+      "rel": "artifacts/q17_release/candidate.sha256",
+      "sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2"
+    },
+    {
+      "rel": "artifacts/q17_release/approval.json",
+      "sha256": "6a081c76763bd40765663771b1afe22c6159ba55a22ac921a242a226b417b2e7"
+    },
+    {
+      "rel": "docs/qim/PLAN.json",
+      "sha256": "f3aac3dd61a59f35317bb99bfd9161a9b3cf8f6b488e402d339235c69f3f53f6"
+    }
+  ],
+  "method": "clean_approval_bind_plus_v155_rollback_plus_5_polluted_rejections",
+  "expected": "D05: clean v1.5.6 approval and v1.5.5 rollback succeed; all 5 polluted v1.5.6 copies reject rc=2",
+  "observed": "Input pinning and 30297-row TRIP-CSV parity (5508d786...) bound under candidate 4aa5ed09... and V02/2.",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "decision.json",
+      "bytes": 2040,
+      "sha256": "c3368eadc22ad6d6d98d1a3d8444a7a80a02eff0e859d0ae36283cfe3f5ade18"
+    },
+    {
+      "file": "rollback.json",
+      "bytes": 2647,
+      "sha256": "1d43fba76465cc83501d34eb3f1a92a03c1e2c30c9abadc0266f126442a4004f"
+    },
+    {
+      "file": "evidence_root.tsv",
+      "bytes": 1481,
+      "sha256": "4d8aadd4b4fa531da8e2c61198601ae227bfcfffc8e4934d572a0b85d3f7521e"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1544,
+      "sha256": "a61aa147fed9a7d5413edd04b6e16403ecdc7df5e9bc4ca9ca5e3c061a9aa421"
+    }
+  ]
+}
