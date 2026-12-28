@@ -1,0 +1,50 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C01",
+  "attempt": 7,
+  "issue": "D01",
+  "scope": "C01/7 비-git 테스트 스테이징 수정 반영 [D01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R10@1@1362f459c292e82db394d3d6f407638cbb620ef2b7aa7a961721c8f558ff8a69",
+  "inputs": {
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "test_fix": "crates/metroflow-control/tests/q17_v02_regressions.rs"
+  },
+  "method": "Replaced git-archive staging in crates/metroflow-control/tests/q17_v02_regressions.rs with pure-Rust copy/hardlink staging (zero git calls) and reset staged PLAN.json to CANDIDATE_READY + truncated events.tsv after last C10 PASS. Verified 6/6 in both WT and .git-less cleanroom. All 30 RC entries byte-identical (3aafd829...).",
+  "expected": "All 30 RC entries byte-identical (3aafd829...); .git-less cleanroom test & verifiers pass.",
+  "observed": {
+    "q17_contracts": 89,
+    "q17_v02_regressions": 6,
+    "q17_release_gate_sha256": "765aad175f127d54db459e625d36860acfe0b63d2e5f0a66008386b126c7e4e1",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "q17_v02_regressions_nongit_cleanroom": "6/6",
+    "rc_install_byte_identical": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "gate_cases.tsv",
+      "bytes": 1409,
+      "sha256": "2b6ad6925b958343d25416f439f89f92cfda35237e969e79e56a3d92a2109d8c",
+      "producer_attempt": 5,
+      "verifier_attempt": 7,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "error_contract.tsv",
+      "bytes": 509,
+      "sha256": "5f97d496e1b7120b79503720bf6e41e37dcdd1e8c510373d4d99e73c6227eaf5",
+      "producer_attempt": 5,
+      "verifier_attempt": 7,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1818,
+      "sha256": "85067bc12ae7a14df8fc0f6baa4259b60e2b2a0c4669d84026bf29ca7b13b257",
+      "producer_attempt": 7,
+      "verifier_attempt": 7,
+      "logical_type": "context"
+    }
+  ]
+}

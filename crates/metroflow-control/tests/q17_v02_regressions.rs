@@ -34,25 +34,70 @@ fn repo_root() -> PathBuf {
         .unwrap()
 }
 
+fn copy_dir_all(src: &Path, dst: &Path) {
+    fs::create_dir_all(dst).unwrap();
+    for ent in fs::read_dir(src).unwrap() {
+        let ent = ent.unwrap();
+        let ft = ent.file_type().unwrap();
+        let to = dst.join(ent.file_name());
+        if ft.is_symlink() {
+            let tgt = fs::read_link(ent.path()).unwrap();
+            let _ = fs::remove_file(&to);
+            std::os::unix::fs::symlink(tgt, &to).unwrap();
+        } else if ft.is_dir() {
+            copy_dir_all(&ent.path(), &to);
+        } else if ft.is_file() {
+            fs::copy(ent.path(), &to).unwrap();
+        }
+    }
+}
+
+fn link_missing_tree(src: &Path, dst: &Path) {
+    fs::create_dir_all(dst).unwrap();
+    for ent in fs::read_dir(src).unwrap() {
+        let ent = ent.unwrap();
+        let name = ent.file_name();
+        if matches!(
+            name.to_str(),
+            Some(".git" | "target" | ".venv" | "__pycache__" | ".mypy_cache")
+        ) {
+            continue;
+        }
+        let from = ent.path();
+        let to = dst.join(&name);
+        let ft = ent.file_type().unwrap();
+        if ft.is_symlink() {
+            if fs::symlink_metadata(&to).is_err() {
+                let tgt = fs::read_link(&from).unwrap();
+                std::os::unix::fs::symlink(tgt, &to).unwrap();
+            }
+        } else if ft.is_dir() {
+            link_missing_tree(&from, &to);
+        } else if ft.is_file()
+            && fs::symlink_metadata(&to).is_err()
+            && fs::hard_link(&from, &to).is_err()
+        {
+            fs::copy(&from, &to).unwrap();
+        }
+    }
+}
+
 fn stage_repo_copy(dst: &Path) {
     let root = repo_root();
     let _ = fs::remove_dir_all(dst);
     fs::create_dir_all(dst).unwrap();
-    let out = Command::new("sh")
-        .arg("-c")
-        .arg("git -C \"$1\" archive --format=tar HEAD | tar -x -C \"$2\"")
-        .arg("--")
-        .arg(&root)
-        .arg(dst)
-        .status()
-        .unwrap();
-    assert!(out.success());
+    for sub in ["docs/qim", "artifacts/q17_release", "results/q17_release"] {
+        if root.join(sub).is_dir() {
+            copy_dir_all(&root.join(sub), &dst.join(sub));
+        }
+    }
+    link_missing_tree(&root, dst);
 }
 
 fn reseal_file_in_candidate(stage: &Path, rel: &str) -> String {
     let cand = stage.join("artifacts/q17_release/candidate.sha256");
     let plan_p = stage.join("docs/qim/PLAN.json");
-    let old_cand = file_sha(&cand).unwrap();
+    let prior_p = stage.join("artifacts/q17_release/PLAN_1_5_5.json");
     let new_h = file_sha(&stage.join(rel)).unwrap();
     let suffix = format!("  {rel}");
     let updated: String = fs::read_to_string(&cand)
@@ -70,13 +115,18 @@ fn reseal_file_in_candidate(stage: &Path, rel: &str) -> String {
         + "\n";
     fs::write(&cand, updated).unwrap();
     let new_cand = file_sha(&cand).unwrap();
-    fs::write(
-        &plan_p,
-        fs::read_to_string(&plan_p)
-            .unwrap()
-            .replace(&old_cand, &new_cand),
-    )
-    .unwrap();
+    let _ = fs::remove_file(stage.join("artifacts/q17_release/approval.json"));
+    let mut plan: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(&prior_p).unwrap()).unwrap();
+    plan["version"] = json!("1.5.6");
+    plan["q17_prior_plan"] = json!("artifacts/q17_release/PLAN_1_5_5.json");
+    plan["q17_prior_plan_sha256"] =
+        json!("20daaa924e22e012dcb90421061a52bddbe1d0bdb0c6acd7ffa5a9ad7bef29b7");
+    plan["release_accepted"] = json!(false);
+    plan["production_release_status"] = json!("CANDIDATE_READY");
+    plan["q17_evidence"] = json!("artifacts/q17_release/candidate.sha256");
+    plan["q17_evidence_sha256"] = json!(new_cand);
+    fs::write(&plan_p, serde_json::to_string_pretty(&plan).unwrap() + "\n").unwrap();
     new_cand
 }
 
@@ -101,6 +151,25 @@ fn m06_forbidden_candidate_entry_uses_artifacts_path_field() {
 fn m09_disconnected_issue_route_returns_dag_invalid() {
     let tmp = fresh_tmp("m09");
     stage_repo_copy(&tmp);
+    let ev_p = tmp.join("results/q17_release/events.tsv");
+    let c10_att = fs::read_to_string(&ev_p)
+        .unwrap()
+        .lines()
+        .filter(|l| l.starts_with("C10\t"))
+        .filter_map(|l| {
+            let c: Vec<&str> = l.split('\t').collect();
+            (c.len() == 4 && c[2] == "PASS").then(|| c[1].to_owned())
+        })
+        .last()
+        .expect("no C10 PASS in events.tsv");
+    let mut ev_kept = Vec::new();
+    for line in fs::read_to_string(&ev_p).unwrap().lines() {
+        ev_kept.push(line.to_owned());
+        if line.starts_with(&format!("C10\t{c10_att}\tPASS\t")) {
+            break;
+        }
+    }
+    fs::write(&ev_p, ev_kept.join("\n") + "\n").unwrap();
     let dag_rel = "docs/qim/q17_release_20261228/DAG.tsv";
     let dag_p = tmp.join(dag_rel);
     let orig = fs::read_to_string(&dag_p).unwrap();
