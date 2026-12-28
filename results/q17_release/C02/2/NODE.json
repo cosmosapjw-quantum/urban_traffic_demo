@@ -1,0 +1,55 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C02",
+  "attempt": 2,
+  "issue": "NODE",
+  "scope": "C02/2 독립 Rust 사건 증서 검증기 재검증 완료 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C01@3@f704482466675b19f308736e1a7e7937f0611a86513832653b494161fb995104",
+  "inputs": {
+    "causal_bin_sha256": "995fbee8e2f57796368cf653e8a1d71d31547b8fa687817c0894b2e9aa52f164",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7"
+  },
+  "method": "Re-verify D02 contracts (17/17 in q17_contracts release+debug) and run updated PATH=/nonexistent metroflow-q17-causal verify-trace positive & TRACE_EMPTY negative control.",
+  "expected": "Positive trace rc=0; empty snapshots rejected with TRACE_EMPTY rc=2; 17/17 D02 contracts PASS.",
+  "observed": {
+    "pos_rc": 0,
+    "neg_err": {
+      "code": "TRACE_EMPTY",
+      "field": "trace.snapshots",
+      "message": "trace.snapshots is missing or empty",
+      "ok": false,
+      "rc": 2,
+      "stage": "causal_trace"
+    },
+    "d02_passed": 17,
+    "causal_bin_sha256": "995fbee8e2f57796368cf653e8a1d71d31547b8fa687817c0894b2e9aa52f164"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "verifier.tsv",
+      "bytes": 634,
+      "sha256": "2083f4b832ebab5db6141bced2f2088876c61d87e6e48c1d280cc4d9a2a9b89f",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "verifier_cases"
+    },
+    {
+      "file": "trace_cases.tsv",
+      "bytes": 548,
+      "sha256": "6fafbb52c62f6ceba9ec5a0f59f9ae7dfb08ea5db5daf2dad2d73e3f9375393d",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "trace_cases"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1826,
+      "sha256": "4faf0ea2228329367a7c72d39d5a49926749215adebe6e50db6e8a47378110bd",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}

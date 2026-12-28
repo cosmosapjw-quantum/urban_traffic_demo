@@ -1,0 +1,6 @@
+check	module	detail	status
+sos_dp_exact_families	q17_causal::compute_exact_families_q17	breaking/prevention/sufficient card-min + incl-min	PASS
+trace_empty_before_boundary	q17_causal::verify_cycle_trace_q17	D02_N07/D02_N09 precedence locked	PASS
+edge_completeness_12	q17_causal::verify_cycle_trace_q17	D02_N12 detects missing 113->589	PASS
+dropped_130_mask	q17_causal::verify_causal_bundle_q17	D02_N14 catches dropped 130 (8-bit Q16 u1=2,u7=128)	PASS
+branches_header_cols_3_5_7	q17_causal::verify_causal_bundle_q17	Header validated explicitly	PASS
