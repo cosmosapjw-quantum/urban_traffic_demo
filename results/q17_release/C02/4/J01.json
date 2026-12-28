@@ -1,0 +1,158 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C02",
+  "attempt": 4,
+  "issue": "J01",
+  "scope": "C02/4 비-git 테스트 스테이징 수정 반영 [J01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C01@7@9c7373aaad00be6a475518d5f2f9cad50371066600a795aed5fd4a0b59ed321c",
+  "inputs": {
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "test_fix": "crates/metroflow-control/tests/q17_v02_regressions.rs"
+  },
+  "method": "Carried verified C02/3 causal verifier evidence under C01/7 parent; all 30 RC entries byte-identical (3aafd829...).",
+  "expected": "All 30 RC entries byte-identical (3aafd829...); .git-less cleanroom test & verifiers pass.",
+  "observed": {
+    "causal_verify": {
+      "coarse": {
+        "families": {
+          "e_count": 96,
+          "f_count": 96,
+          "inclusion_minimal_breaking_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_preventing_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_sufficient_masks": [
+            32,
+            130
+          ],
+          "lower_bound_checked_candidates": 1,
+          "min_breaking_masks": [
+            34,
+            160
+          ],
+          "min_preventing_masks": [
+            34,
+            160
+          ],
+          "min_sufficient_masks": [
+            32
+          ],
+          "sufficient_witnesses": [
+            {
+              "mask": 32,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 5
+                }
+              ]
+            },
+            {
+              "mask": 130,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 1
+                },
+                {
+                  "counterexample_mask": 160,
+                  "element_idx": 7
+                }
+              ]
+            }
+          ]
+        },
+        "ok": true
+      },
+      "fine": {
+        "families": {
+          "e_count": 96,
+          "f_count": 96,
+          "inclusion_minimal_breaking_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_preventing_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_sufficient_masks": [
+            32,
+            130
+          ],
+          "lower_bound_checked_candidates": 1,
+          "min_breaking_masks": [
+            34,
+            160
+          ],
+          "min_preventing_masks": [
+            34,
+            160
+          ],
+          "min_sufficient_masks": [
+            32
+          ],
+          "sufficient_witnesses": [
+            {
+              "mask": 32,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 5
+                }
+              ]
+            },
+            {
+              "mask": 130,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 1
+                },
+                {
+                  "counterexample_mask": 160,
+                  "element_idx": 7
+                }
+              ]
+            }
+          ]
+        },
+        "ok": true
+      }
+    },
+    "metroflow_q17_causal_sha256": "2a6479d9243e7c44b69e17da5732ec85fb9ee6e8f1be49a3f974e0d8d4b763c1",
+    "rc_install_byte_identical": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "verifier.tsv",
+      "bytes": 634,
+      "sha256": "2083f4b832ebab5db6141bced2f2088876c61d87e6e48c1d280cc4d9a2a9b89f",
+      "producer_attempt": 3,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "trace_cases.tsv",
+      "bytes": 548,
+      "sha256": "6fafbb52c62f6ceba9ec5a0f59f9ae7dfb08ea5db5daf2dad2d73e3f9375393d",
+      "producer_attempt": 3,
+      "verifier_attempt": 4,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1826,
+      "sha256": "ff18e1441a61b973b28c8b4876aa82d382c20fe04a52e3a26b4d24c6ffe8303c",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "context"
+    }
+  ]
+}
