@@ -1,0 +1,33 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B01",
+  "attempt": 1,
+  "issue": "D08",
+  "scope": "독립 감사 사유 공란 및 선행 오류 가림 재현",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "q16_mutations_sha256": "a97f4f7ca6a6ae83bae7e5712792b18023c49886b87ab95f49c258688e28c1de",
+    "diamond9_sha256": "f4e7f07fb9654bc85ed909479880f190ba467607002c3d854c180109e44f1372"
+  },
+  "method": "Inspect M26-M30 expected_substr in Q16 V02/2/mutations.tsv; run diamond9 7200s and invoke qim-ledger with 2 vs 3 digest times on M32/M33.",
+  "expected": "Every negative test must bind non-empty structured reason and verify exact stage.",
+  "observed": {
+    "m26_m30_empty_expect": true,
+    "m32_3t_actual": "RESTART-TIME mismatch",
+    "m32_2t_actual": "completed[0] 999 > exited 8",
+    "m33_2t_actual": "digest[1] missing stuck_census",
+    "m33_3t_actual": "digest[1] missing stuck_census"
+  },
+  "verdict": "REPRODUCED",
+  "artifacts": [
+    {
+      "file": "reason_paths.tsv",
+      "bytes": 1359,
+      "sha256": "e5d0564410b86a9c7e623d462b869b34ecedf30bcf1a35dbae2847b7f9a5077c",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "reason_trace"
+    }
+  ]
+}

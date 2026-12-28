@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R01",
+  "attempt": 3,
+  "issue": "D08",
+  "scope": "R01 approval closure & reason schema (rev 3)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "B01@1@b9a7298aedb94328b46c42a73bbf6b4673af7e8a85d2610070f60c00278e296b",
+  "inputs": [
+    "results/q17_release/B01/1/report.md",
+    "formal/metroflow_qim_theorems/MetroflowQim/Q17.lean"
+  ],
+  "method": "R10 theory review remediation",
+  "expected": "Complete (code, stage, field, rc, sideEffect=0) matching and D08_N09 empirical resolution",
+  "observed": "M33 live vs meta-auditor REASON_MISMATCH separated",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "approval.md",
+      "bytes": 1816,
+      "sha256": "76efe428c924d30a25113b7787104cbc2ae1ea9359002c0a4e6b06efc97e48db",
+      "producer_attempt": "R01/3",
+      "verifier_attempt": "R01/3",
+      "logical_type": "theory"
+    },
+    {
+      "file": "reason_schema.tsv",
+      "bytes": 6999,
+      "sha256": "ea141e94a2f997b90316a997cf86eace9035a27bcafc691c722ee21261b95309",
+      "producer_attempt": "R01/3",
+      "verifier_attempt": "R01/3",
+      "logical_type": "schema"
+    }
+  ]
+}

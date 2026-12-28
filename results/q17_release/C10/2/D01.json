@@ -1,0 +1,143 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C10",
+  "attempt": 2,
+  "issue": "D01",
+  "scope": "C10/2 동등 비용 비교 재집계·후보 재봉인(559810f7...) [D01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C09@2@356e626dae7fc160202ee2048e384f2a84b35780daa44ed00995a8095a5bcc26",
+  "inputs": {
+    "baseline_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "candidate_b_p_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "candidate_sha256": "fade01540e1adde36ea679f41c03b8252602eb05e9a6ef27af27df8a482dad3a"
+  },
+  "method": "Re-verify 14 accepted ABBAAB+6P day.json receipts with updated qim-ledger, reaggregate with updated metroflow-q17-perf, re-run replay-bench with updated metroflow-q16-perf/metroflow, seal non-circular candidate.sha256 over transitively active attempts + 9 fixed files, flip PLAN.json to CANDIDATE_READY.",
+  "expected": "Gate passes rc=0 on CANDIDATE_READY, rejects --require-approved rc=2, metroflow plan validate-repo passes rc=0.",
+  "observed": {
+    "candidate_entries": 300,
+    "candidate_sha256": "fade01540e1adde36ea679f41c03b8252602eb05e9a6ef27af27df8a482dad3a",
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "coarse": {
+      "B_over_A": 1.0068677705533289,
+      "P_over_A": 0.9374883599972359,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 330.307411901,
+      "median_wall_s_B": 332.575887418,
+      "median_wall_s_P": 309.659353878,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "fine": {
+      "B_over_A": 1.0458623166327408,
+      "P_over_A": 0.9297421022976109,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 381.389820494,
+      "median_wall_s_B": 398.881241202,
+      "median_wall_s_P": 354.594173501,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "replay_bench": {
+      "active_26400s": {
+        "cache_hit_verify_s": 0.103463109,
+        "fresh_populate_s": 22.309276841,
+        "isolated_fresh_s": 22.931725762,
+        "until_s": 26400.0
+      },
+      "idle_120s": {
+        "cache_hit_verify_s": 0.067415519,
+        "fresh_populate_s": 3.108284781,
+        "isolated_fresh_s": 3.092649842,
+        "until_s": 120.0
+      }
+    },
+    "verified_accepted_runs": 14,
+    "qim_ledger_all_ok": true,
+    "build_path_leaks": 0,
+    "python_used": false
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "bytes": 34063,
+      "sha256": "a025c581a84582f8cb946b6ac5cb0e1a3bbc0c1f31b9c583b3b52479c7dc0648",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "perf_profile"
+    },
+    {
+      "file": "attempts.jsonl",
+      "bytes": 10744,
+      "sha256": "4b27512244e4d8b1a1abf95d2a00c5b945c63f2f2e2a6e38f5d00e67700b89db",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "perf_attempts"
+    },
+    {
+      "file": "coarse_attempts.jsonl",
+      "bytes": 5378,
+      "sha256": "10a444e3105fdebbf7e4c5a6dbf6ec9e9cf9319ef01a6f4cf3e2b6345eb00f72",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "perf_attempts_coarse"
+    },
+    {
+      "file": "fine_attempts.jsonl",
+      "bytes": 5366,
+      "sha256": "a780e22d41da3db7660907e540e35c64f1d05bb1601847560ba357ace21d0626",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "perf_attempts_fine"
+    },
+    {
+      "file": "candidate.tsv",
+      "bytes": 887,
+      "sha256": "25c80685261e2e7c9c46b6ccea3937e3ed1220b32b0747aee2dcd3173246ded0",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "candidate_summary"
+    },
+    {
+      "file": "package_tree.tsv",
+      "bytes": 3258,
+      "sha256": "7bbf303d9a2190ff7911c2f64fb74df4eeb6a7e564bd939119c77b7c56817bfc",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "package_tree"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1387,
+      "sha256": "ccdd05ae258b2c8898c691b3b82746370016300c344f2b2a4f041f2724bf6076",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}

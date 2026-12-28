@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R02",
+  "attempt": 2,
+  "issue": "NODE",
+  "scope": "R02 counterfactual certificate completeness (rev 2)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "R01@3@ff2e2c0c0618f9c469db35b74c51262d27d712b912dcc57df0334a5877f30860,B03@1@34d0d6b29498c499eb542e22a6d8b28dc35aa5887942a4dcb11499a6e15fa335",
+  "inputs": [
+    "results/q17_release/R01/3/reason_schema.tsv",
+    "results/q17_release/B03/1/report.md"
+  ],
+  "method": "Separated verify vs verify-trace ordering",
+  "expected": "All 15 D02 NEG + 2 POS strictly ordered with zero shared verdict fields",
+  "observed": "Obligations frozen in obligations.tsv; Lean scope calibrated",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "certificate.md",
+      "bytes": 2102,
+      "sha256": "e6b2100d38134e019beea3d4b84653b4165cedab44ee358867bc2ccb90c9bdc0",
+      "producer_attempt": "R02/2",
+      "verifier_attempt": "R02/2",
+      "logical_type": "theory"
+    },
+    {
+      "file": "obligations.tsv",
+      "bytes": 1040,
+      "sha256": "72b7d9eb2362ee750afeb895657a4f2778247fc217e3568fddb1b84936dda82a",
+      "producer_attempt": "R02/2",
+      "verifier_attempt": "R02/2",
+      "logical_type": "schema"
+    }
+  ]
+}

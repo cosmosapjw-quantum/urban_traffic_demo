@@ -1,0 +1,7 @@
+# C09 5 PASS
+
+Spot-verified PATH=/nonexistent metroflow qim-ledger on 96-frame default_product (residual=0, gridlock=0) under C08/5 parent; RC byte-identical (3aafd829...).
+
+Q17-PARENTS C02@4@f9e627775f2ea7e00afa069e0d77311fee8fba15e455451650d5e1f39af97f9d,C05@4@c114b9c090255e29b6ce880cd045685a305fc962ec6eb2ac3eb9cdf561f87373,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936,C08@5@7fe035ea1ec1823a29e485b6045d5c3319bf67b62aa2b6de193d210ae71c882e
+Q17-AUDIT e095c181b469ec3f2b712ce253f8a7e8fb8b213388275e03624575453288aeaa
+Q17-FILES eeb805e10147f13aaa9334d4ae1695c89327bba76256a6d5225100326106a0fd

@@ -1,0 +1,93 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "V01",
+  "attempt": 4,
+  "issue": "D01",
+  "scope": "V01/4 클린룸·화면·설치·복원 검증 [D01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C10@5@e25777373730920171e0d157e51b4ae0f783409fe6beba33aa752bba838b4574",
+  "inputs": {
+    "head_commit": "4fcbbd7e8b727115431a99855620a820f26fe2bb",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43"
+  },
+  "method": "Cleanroom HDD export (no .git), empty target debug+release workspace tests, atlas_fabric_prod, 30-entry stripped RC rebuild + deterministic tar.zst parity, Lean 4.36.0 7/7 *CheckAxioms (103 total, Q17=22), Python frontend tests, empty-HOME fresh-venv install + diamond9 + example_view.html, headless Chrome CDP 24/24, Git bundle + POSIX latest.zip restore + gate re-check.",
+  "expected": "0 failures, 30/30 byte-exact install, 2/2 deterministic tarballs, 103/103 Lean axiom checks (0 sorry), 24/24 Chrome UI checks, 0 restore discrepancies.",
+  "observed": {
+    "head_commit": "4fcbbd7e8b727115431a99855620a820f26fe2bb",
+    "cargo_debug": {
+      "passed": 1539,
+      "failed": 0,
+      "ignored": 22
+    },
+    "cargo_release": {
+      "passed": 1539,
+      "failed": 0,
+      "ignored": 22
+    },
+    "atlas_fabric_prod": {
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0
+    },
+    "lean_print_axioms_total": 103,
+    "lean_q17_theorems": 22,
+    "lean_breakdown": "19+21+6+11+10+14+22=103",
+    "lean_sorry": 0,
+    "frontend_tests_ran": 45,
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "cli_tar_zst_sha256": "7a10223a9770ef5cbddb247504a3a1f3d8d5578aee81064f6ab99939870d9575",
+    "frontend_tar_zst_sha256": "37b3626648216be3cc080717b8eebcf02cecef60be9af14cba036dcfc7c11a96",
+    "build_path_leaks": 0,
+    "diamond9_ledger_ok": true,
+    "example_view_bytes": 4425163,
+    "example_view_sha256": "bbb58da0efb6c8cba60918ebfd68d2c80b82ae1deb90978d8e76e43e5eec5e41",
+    "viewport_checks": "24/24 PASS",
+    "bundle_sha256": "a9b9d2e2776bc6960a9a9bd33b25c8b8442119ebd958c0ac9face9121ba0dd18",
+    "latest_zip_sha256": "b24ed03d1dd7692c6c3bd5941fa80f1132fa6036cf19a41379a9c08606141666",
+    "latest_zip_entries": 15193,
+    "latest_zip_symlinks": 6
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "build.tsv",
+      "bytes": 855,
+      "sha256": "2df724f4db73a7c6f7b37803d47295ccc88880d9c9ef901523e14d3c5e4da219",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "cleanroom_build"
+    },
+    {
+      "file": "install.tsv",
+      "bytes": 3258,
+      "sha256": "296eabd4e8749583c0c564415951d4ac415483a42b188dcce42dec348f71cbd6",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "install_manifest"
+    },
+    {
+      "file": "viewport.tsv",
+      "bytes": 2213,
+      "sha256": "8c083cdd1784dc398fd51e7a6cfd8bf0400a89570d060411be9f6a8795426e3c",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "chrome_viewport_audit"
+    },
+    {
+      "file": "restore.json",
+      "bytes": 901,
+      "sha256": "4516074343d33a245f420087e85c3073e88e89335a3b1c10ff7034f78dec5c7d",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "restore_rehearsal"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1377,
+      "sha256": "1b08254706a4808188311f89097cbda37ed2c09e3adc5f72c6909c50123942c2",
+      "producer_attempt": 4,
+      "verifier_attempt": 4,
+      "logical_type": "context"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+issue	case	rc	observed	note
+D04	single_display_sha_zero	2	REJECTED	frame 0 state_sha256 mismatch
+D04	both_raw_and_display_sha_zero_resealed	0	REUSED_TRUE_FALSE_ACCEPT	simultaneous replacement bypassed internal hash check
+D04	empty_temporal_json_resealed	0	REUSED_TRUE_FALSE_ACCEPT	no-HTML cache skips temporal.json schema validation
+D04	drop_temporal_bin_resealed	0	REUSED_TRUE_FALSE_ACCEPT	temporal.json coverage not verified
+D05	veh45_entered_neg1_resealed	0	REUSED_TRUE_FALSE_ACCEPT	negative entered exported on cache hit
+D05	veh0_leg_0_to_9_resealed	0	REUSED_TRUE_FALSE_ACCEPT	wrong leg not checked against manifest+mm
+D05	veh45_completed_entered_NaN_resealed	0	REUSED_TRUE_FALSE_ACCEPT	missing observed entered NaN allowed
+D06	diamond9_empty_road_fake_cycle	0	ACCEPTED_FALSE_ACCEPT	cycles=[[0,0]] on mass=0 accepted
+D06	q09_first_digest_ledger_999999	0	ACCEPTED_FALSE_ACCEPT	intermediate digest ledger not checked
+D06	q09_first_digest_totals_len2	0	ACCEPTED_FALSE_ACCEPT	intermediate digest totals length not checked
+D06	q09_first_digest_totals_999999	0	ACCEPTED_FALSE_ACCEPT	intermediate digest totals value not checked
+D06	q09_replica_scale_65	0	ACCEPTED_FALSE_ACCEPT	qim-ledger accepts replica_scale > 64 (qim-run rejects r=0,65)
+D06	q09_replica_scale_2_on_r1_run	0	ACCEPTED_FALSE_ACCEPT	replica_scale not cross-bound to run_spec
+D06	q09_completed_dec_1_standalone	0	ACCEPTED_STANDALONE	residual remains 0 via post_exit; requires trip cross-check
+D07	perf_empty_state_digests_sha	0	PARITY_TRUE_FALSE_ACCEPT	empty state arrays yield a_eq_b_state_parity=true
+D07	perf_binary_sha_X	0	PARITY_TRUE_FALSE_ACCEPT	invalid binary_sha256 accepted
+D07	perf_B_slots_relabeled_A	0	ACCEPTED_FALSE_ACCEPT	slot-to-arm mismatch not rejected
+D07	perf_B_slots_deleted_partial	0	ACCEPTED_FALSE_ACCEPT	missing arm B accepted under --partial

@@ -1,0 +1,157 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C02",
+  "attempt": 3,
+  "issue": "D02",
+  "scope": "C02/3 갱신된 causal 검증기(C01/5 부모) 재검증 [D02]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C01@5@a19b0fa12dbc31ac71f4b395dd4bdc3bdec781b4c3c433625d9def6ae785c988",
+  "inputs": {
+    "metroflow_q17_causal_sha256": "2a6479d9243e7c44b69e17da5732ec85fb9ee6e8f1be49a3f974e0d8d4b763c1",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43"
+  },
+  "method": "Re-verify dual-grid C08/3 256-branch causal bundles with updated PATH=/nonexistent metroflow-q17-causal.",
+  "expected": "Both coarse and fine causal bundles return ok=true.",
+  "observed": {
+    "causal_verify": {
+      "coarse": {
+        "families": {
+          "e_count": 96,
+          "f_count": 96,
+          "inclusion_minimal_breaking_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_preventing_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_sufficient_masks": [
+            32,
+            130
+          ],
+          "lower_bound_checked_candidates": 1,
+          "min_breaking_masks": [
+            34,
+            160
+          ],
+          "min_preventing_masks": [
+            34,
+            160
+          ],
+          "min_sufficient_masks": [
+            32
+          ],
+          "sufficient_witnesses": [
+            {
+              "mask": 32,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 5
+                }
+              ]
+            },
+            {
+              "mask": 130,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 1
+                },
+                {
+                  "counterexample_mask": 160,
+                  "element_idx": 7
+                }
+              ]
+            }
+          ]
+        },
+        "ok": true
+      },
+      "fine": {
+        "families": {
+          "e_count": 96,
+          "f_count": 96,
+          "inclusion_minimal_breaking_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_preventing_masks": [
+            34,
+            160
+          ],
+          "inclusion_minimal_sufficient_masks": [
+            32,
+            130
+          ],
+          "lower_bound_checked_candidates": 1,
+          "min_breaking_masks": [
+            34,
+            160
+          ],
+          "min_preventing_masks": [
+            34,
+            160
+          ],
+          "min_sufficient_masks": [
+            32
+          ],
+          "sufficient_witnesses": [
+            {
+              "mask": 32,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 5
+                }
+              ]
+            },
+            {
+              "mask": 130,
+              "witnesses": [
+                {
+                  "counterexample_mask": 34,
+                  "element_idx": 1
+                },
+                {
+                  "counterexample_mask": 160,
+                  "element_idx": 7
+                }
+              ]
+            }
+          ]
+        },
+        "ok": true
+      }
+    },
+    "metroflow_q17_causal_sha256": "2a6479d9243e7c44b69e17da5732ec85fb9ee6e8f1be49a3f974e0d8d4b763c1"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "verifier.tsv",
+      "bytes": 634,
+      "sha256": "2083f4b832ebab5db6141bced2f2088876c61d87e6e48c1d280cc4d9a2a9b89f",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "verifier"
+    },
+    {
+      "file": "trace_cases.tsv",
+      "bytes": 548,
+      "sha256": "6fafbb52c62f6ceba9ec5a0f59f9ae7dfb08ea5db5daf2dad2d73e3f9375393d",
+      "producer_attempt": 1,
+      "verifier_attempt": 3,
+      "logical_type": "trace_cases"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1826,
+      "sha256": "81bbaaeaf89d7eb09185d89a14208d6aefe07179195f64566909207fc3c43f61",
+      "producer_attempt": 3,
+      "verifier_attempt": 3,
+      "logical_type": "context"
+    }
+  ]
+}

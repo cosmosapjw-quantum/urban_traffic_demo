@@ -1,0 +1,14 @@
+code	stage	field	rc	meaning
+ATTEMPT_SEQUENCE	gate_closure	events.tsv	2	non-sequential attempt number in events.tsv
+BRANCH_TABLE_INCOMPLETE	causal_branch	branches.tsv	2	missing row or unexplored '?' row in branches.tsv
+CLEAN_FINISH_FAILED	gate_semantic	profile.6P	2	6P default run failed clean-finish gate (e.g. on_road_end>0)
+DAG_INVALID	gate_closure	DAG.tsv	2	missing edge or cycle in DAG.tsv
+HOST_PATH_LEAK	gate_closure	artifacts.path	2	host absolute path leaked inside committed artifact
+HTML_PENDING_REQUIRED	html_publish	view.html	2	direct CLI --render-html cache miss without --pending-html (A03)
+INVENTORY_DUPLICATE	gate_closure	candidate.sha256	2	duplicate entry in candidate.sha256
+MARKER_DUPLICATE	gate_closure	report.md	2	duplicate Q17-AUDIT/Q17-FILES/Q17-PARENTS marker
+PREFIX_BINDING_MISMATCH	causal_domain	prefix_state_sha256	2	prefix_state_sha256 mismatch across domain/prefix/minimum
+PURE_RUST_VIOLATION	gate_semantic	profile.python_used	2	profiler report violated pure-Rust boundary (python_used=true)
+SERVICE_GATE_FAILED	gate_semantic	service.tsv	2	mixed_closure locked_end!=0 or failed service invariant
+STRICT_JSON_ERROR	gate_schema	json_strict	2	duplicate JSON key or non-finite JSON token
+VERDICT_METADATA	gate_schema	evidence.verdict	2	illegal REPRODUCED verdict outside B01-B03 issue JSON

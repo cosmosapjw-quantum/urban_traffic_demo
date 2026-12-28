@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R07",
+  "attempt": 2,
+  "issue": "D03",
+  "scope": "R07 B-bound cycle absorption & IEEE-754 envelope (rev 2)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "B03@1@34d0d6b29498c499eb542e22a6d8b28dc35aa5887942a4dcb11499a6e15fa335,R03@3@7dfcbc5838242ce7a214abe1cb7fee78c2e38f859eb612ebd200a93ee602c42b",
+  "inputs": [
+    "results/q17_release/R03/3/units.md",
+    "results/q17_release/B03/1/report.md"
+  ],
+  "method": "IEEE-754 operation bound + Lean witness",
+  "expected": "Explicit S_v invariance, fixed-route, eps_num=1e-11 derivation, concrete P^!P_H0",
+  "observed": "Verified against Q17.lean r07_p_not_implies_ph0 and v1_qim_road.rs tolerances",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "trap.md",
+      "bytes": 2044,
+      "sha256": "343b9b7700b375b4e64e807bff2d212c63c27609a98d7feb307442f4f31f0cfa",
+      "producer_attempt": "R07/2",
+      "verifier_attempt": "R07/2",
+      "logical_type": "theory"
+    },
+    {
+      "file": "escapes.tsv",
+      "bytes": 470,
+      "sha256": "a7cbe66f466fda533362eb596ac0829c245e8359a1329b6ed6eba20580624a7c",
+      "producer_attempt": "R07/2",
+      "verifier_attempt": "R07/2",
+      "logical_type": "counterexamples"
+    }
+  ]
+}

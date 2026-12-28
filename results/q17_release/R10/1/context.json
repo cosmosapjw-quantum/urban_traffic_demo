@@ -1,0 +1,53 @@
+{
+  "node": "R10",
+  "attempt": 1,
+  "source_snapshot": {
+    "foundry_snapshot": "67860e86fde21e911e54e99fb970c58fc94b7b37d911ae22b26c241cdca1544d",
+    "ledger_head": "7e23dc5003e59ec73f6662741464cce4e463711726a191c891cd799c9e7a001b",
+    "ledger_revision": 276,
+    "project_id": "p32",
+    "science_run": "7244ff3e73333a4fc198850ac81a27c165890a6d1ffa1f8a0670cff84a8e755d",
+    "record_sha256": "40037202bf08a3bacc8dfb5bf61cf5f530dc781d7e90a423940a998b4296741b",
+    "transport_sha256": "fbec0012ea7d0f0ad28c19086cf145f4e1f1678d916082830ed01715dd9504da"
+  },
+  "freshness": "2026-12-28",
+  "scope": "independent theory refutation & pre-registration freeze",
+  "wiki_queries": [
+    {
+      "op": "wiki_search",
+      "query": "falsification",
+      "mode": "bm25",
+      "count": 0
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "falsification",
+      "mode": "bm25",
+      "count": 0
+    },
+    {
+      "op": "wiki_search",
+      "query": "test oracle",
+      "mode": "bm25",
+      "count": 8
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "test oracle",
+      "mode": "bm25",
+      "count": 0
+    }
+  ],
+  "source_ids": [
+    "p32",
+    "docs/qim/q17_release_20261228/LITERATURE_KO.md"
+  ],
+  "locator": "docs/qim/q17_release_20261228/CASES.tsv",
+  "claim": "All 89 CASES.tsv + 36 M01..M36 mutations + 22 Lean theorems + causal window/budgets frozen before C01",
+  "counterclaim": "Prior R01/1..R09/1 drafts had 5 BLOCKERs + 6 MAJORs caught by independent R10 reviewer",
+  "test_changed": "B1-B5, M1-M6, m1-m5, B-R10-1 all resolved; 125/125 schema equality verified",
+  "result": "PASS_FROZEN",
+  "adoption": "frozen_for_C01_to_V03",
+  "rein_generation": "metroflow_q17_v156",
+  "sync_state": "PENDING_NO_WRITER"
+}

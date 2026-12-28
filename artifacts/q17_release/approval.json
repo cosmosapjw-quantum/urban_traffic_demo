@@ -1,0 +1,30 @@
+{
+  "active_attempts": {
+    "C10": {
+      "attempt": 5,
+      "report_sha256": "e25777373730920171e0d157e51b4ae0f783409fe6beba33aa752bba838b4574"
+    },
+    "V01": {
+      "attempt": 4,
+      "report_sha256": "1a7ae86e44a552b42b83bc1dbdbdb0d3f77476aa6efccc747a5ae0c24683c29d"
+    },
+    "V02": {
+      "attempt": 2,
+      "report_sha256": "b3002f949956d522ceb018ded0565328791665d7ea945b098ec27c4e6d3ce01a"
+    }
+  },
+  "candidate": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+  "candidate_entry_count": 302,
+  "installed_entry_count": 30,
+  "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+  "j01_lawful_hold_verified": true,
+  "m130_attribution": "table_only (fired_mask=2; state-identical to m=2 at 40500s)",
+  "rollback_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+  "rollback_version": "1.5.5",
+  "schema": "metroflow.q17.approval.v1",
+  "scope": "MetroFlow Q17 (v1.5.6) Linux x86_64 CLI and Python frontend; D01-D08 resolved (89/89 contracts + 134/134 independent oracle rows); J01 first-lawful-grant non-anticipatory intervention and dual-grid 256-branch antichains verified; opt-in bus_detour and route_spillback=causal_upstream remain non-default.",
+  "status": "APPROVED",
+  "v02_standalone_mutations": "134/134 PASS",
+  "v02_subagent_verdict": "PASS (initial: 0 BLOCKER, 0 MAJOR, 8 MINOR, 8 NIT; delta: 0 BLOCKER, 0 MAJOR, 1 MINOR, 6 NIT)",
+  "version": "1.5.6"
+}

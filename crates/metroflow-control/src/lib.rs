@@ -160,3 +160,8 @@ pub mod qim_frame_audit;
 pub mod q16_perf;
 pub mod q16_causal;
 pub mod q16_gate;
+pub mod q17_causal;
+pub mod q17_error;
+pub mod q17_gate;
+pub mod q17_io;
+pub mod q17_perf;

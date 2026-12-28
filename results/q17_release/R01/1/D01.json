@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R01",
+  "attempt": 1,
+  "issue": "D01",
+  "scope": "승인 증거 닫힘 정리",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B01@1@b9a7298aedb94328b46c42a73bbf6b4673af7e8a85d2610070f60c00278e296b",
+  "inputs": {
+    "b01": "B01@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "Induction proof over externally rooted DAG separating hash closure from leaf semantics.",
+  "expected": "All D01_N01-N11 have unambiguous stage/code rejections.",
+  "observed": {
+    "theorems": [
+      "r01_hash_closure_does_not_imply_semantic_pass"
+    ],
+    "axiom_log_sha256": "3e920738a72dcf742130d2f1201c0adb9f5f0467ea8bdb0fa90c782409b8ab96"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "approval.md",
+      "bytes": 2545,
+      "sha256": "d1f4e0ae92aacef278baf01e81e053bdc9ec001cf655485a65207017d1cbf673",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "reason_schema.tsv",
+      "bytes": 1536,
+      "sha256": "28977a1abe9ae5d2ebfb17f9ce06aaf6bcc54088abeee239aed1b9f9858cd502",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "schema"
+    }
+  ]
+}

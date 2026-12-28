@@ -1,0 +1,31 @@
+node	primary	challenge
+B00	MetroFlow	reproducibility provenance
+B01	test oracle	false positive rejection
+B02	cache integrity	replica consistency
+B03	traffic gridlock	deadlock side exit
+R01	in-toto	supply chain verification
+R02	causal inference	counterfactual witness
+R03	traffic conservation	queue accounting
+R04	snapshot isolation	causal consistency
+R05	spatial projection	temporal alignment
+R06	benchmark design	measurement bias
+R07	Daganzo	spillback gridlock
+R08	Tampere	counterfactual interference
+R09	hypergraph transversal	minimal hitting set
+R10	falsification	test oracle
+C01	evidence verification	reason codes
+C02	counterfactual replay	missing evidence
+C03	queue conservation	vehicle accounting
+C04	deterministic replay	cache invalidation
+C05	frame validation	atomic publication
+C06	benchmark reproducibility	sampling bias
+C07	merge priority	first legal grant
+C08	minimal transversal	exhaustive enumeration
+C09	traffic model validation	reproducible build
+C10	performance regression	censoring
+V01	reproducible build	viewport
+V02	mutation testing	independent replication
+V03	approval evidence	rollback
+P01	provenance	source tree
+P02	artifact identity	release manifest
+P03	reproduction	archival restore

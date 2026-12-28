@@ -1,0 +1,24 @@
+import MetroflowQim.Q17
+
+#print axioms MetroflowQimQ17.r01_hash_closure_does_not_imply_semantic_pass
+#print axioms MetroflowQimQ17.r01_reason_mismatch_rejected
+#print axioms MetroflowQimQ17.r02_empty_trace_precedes_ambiguous_boundary
+#print axioms MetroflowQimQ17.r02_contradiction_rejected
+#print axioms MetroflowQimQ17.r03_per_cell_conservation_sum
+#print axioms MetroflowQimQ17.r03_post_exit_residual_masks_decrement
+#print axioms MetroflowQimQ17.r03_replica_bounds_exclude_0_and_65
+#print axioms MetroflowQimQ17.r03_empty_road_cycle_precedes_dup
+#print axioms MetroflowQimQ17.r04_trip_event_chain
+#print axioms MetroflowQimQ17.r05_anchor_defeats_dual_swap
+#print axioms MetroflowQimQ17.r05_dual_swap_counterexample
+#print axioms MetroflowQimQ17.r06_empty_digests_cannot_certify_parity
+#print axioms MetroflowQimQ17.r07_ph0_implies_p
+#print axioms MetroflowQimQ17.r07_p_not_implies_ph0
+#print axioms MetroflowQimQ17.r07_storage_upper_bound
+#print axioms MetroflowQimQ17.r08_insufficient_space_never_held
+#print axioms MetroflowQimQ17.r08_loser_never_held
+#print axioms MetroflowQimQ17.r08_after_commit_never_held
+#print axioms MetroflowQimQ17.r08_expired_never_held
+#print axioms MetroflowQimQ17.r09_iff_hitting_set
+#print axioms MetroflowQimQ17.r09_deletion_witness_unhit
+#print axioms MetroflowQimQ17.r09_nonmonotone_one_bit_deletion_fails

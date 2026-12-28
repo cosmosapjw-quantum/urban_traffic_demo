@@ -453,6 +453,8 @@ pub(crate) struct QimStepScratch {
     pub(crate) cg_scratch: cycle_guard::CgScratch,
     pub(crate) q16_step_capture: Option<q16_causal::Q16StepCapture>,
     pub(crate) q16_hold_rules: Option<std::sync::Arc<[q16_causal::HoldRule]>>,
+    pub(crate) q16_hold_mode: q16_causal::HoldMode,
+    pub(crate) q16_rule_latched: Vec<bool>,
 }
 
 /// Static configuration of a QIM road run.
@@ -1988,6 +1990,8 @@ impl V1Road {
             ref mut rej_capture,
             ref mut q16_step_capture,
             ref q16_hold_rules,
+            q16_hold_mode,
+            ref mut q16_rule_latched,
             ref dirty_ready,
             ref mut dirty_cross_in,
             ref mut dirty_use_ev,
@@ -2085,16 +2089,34 @@ impl V1Road {
                             continue;
                         }
                         if if anchors { c.queue[p].target <= now } else { ready[i][p] <= cursor } {
-                            if let Some(rules) = q16_hold_rules.as_deref() {
-                                let a0 = c.queue[p];
-                                let dest0 = self.qim_dest(ext, &a0);
-                                if let Some((rule_idx, rule)) = q16_causal::find_hold_rule(rules, a0.id, a0.offset, i, dest0) {
-                                    if now < rule.release_t {
-                                        if let Some(cap) = q16_step_capture.as_mut() {
+                            if q16_hold_mode == q16_causal::HoldMode::LegacyQ16PreCand {
+                                if let Some(rules) = q16_hold_rules.as_deref() {
+                                    let a0 = c.queue[p];
+                                    let dest0 = self.qim_dest(ext, &a0);
+                                    if let Some((rule_idx, rule)) = q16_causal::find_hold_rule(rules, a0.id, a0.offset, i, dest0) {
+                                        if now < rule.release_t {
+                                            if let Some(cap) = q16_step_capture.as_mut() {
+                                                let sp_m = dest0.map_or(f64::NAN, |j| space[j]);
+                                                cap.push_event(
+                                                    now,
+                                                    ni,
+                                                    q16_causal::RawQ16EventKind::HoldHeld {
+                                                        rule_idx,
+                                                        from: i,
+                                                        to: rule.to_cell,
+                                                        atom_id: a0.id,
+                                                        required_m: a0.mass * self.qim_footprint(ext, a0.tag),
+                                                        space_m: sp_m,
+                                                        contested: false,
+                                                    },
+                                                );
+                                            }
+                                            continue;
+                                        } else if let Some(cap) = q16_step_capture.as_mut() {
                                             cap.push_event(
                                                 now,
                                                 ni,
-                                                q16_causal::RawQ16EventKind::HoldHeld {
+                                                q16_causal::RawQ16EventKind::HoldReleased {
                                                     rule_idx,
                                                     from: i,
                                                     to: rule.to_cell,
@@ -2102,18 +2124,6 @@ impl V1Road {
                                                 },
                                             );
                                         }
-                                        continue;
-                                    } else if let Some(cap) = q16_step_capture.as_mut() {
-                                        cap.push_event(
-                                            now,
-                                            ni,
-                                            q16_causal::RawQ16EventKind::HoldReleased {
-                                                rule_idx,
-                                                from: i,
-                                                to: rule.to_cell,
-                                                atom_id: a0.id,
-                                            },
-                                        );
                                     }
                                 }
                             }
@@ -2218,13 +2228,15 @@ impl V1Road {
                                         emitted.push(j);
                                         let ks = &by_dest[&j];
                                         let wt = |key: usize| if key >= n { self.groups[key - n][5] } else { self.groups[key][5] };
-                                        let wsum = sum(ks.iter().map(|&k| wt(el[k].1)));
                                         let mut room = space[j];
                                         let mut done = vec![false; ks.len()];
+                                        let mut withdrawn_by_hold = vec![false; ks.len()];
+                                        let check_lawful_hold = q16_hold_mode == q16_causal::HoldMode::LawfulQ17
+                                            && q16_hold_rules.is_some();
                                         loop {
                                             let mut best: Option<usize> = None;
                                             for (m, &k) in ks.iter().enumerate() {
-                                                if done[m] || room + QIM_SPACE_EPS < el[k].3 {
+                                                if done[m] || withdrawn_by_hold[m] || room + QIM_SPACE_EPS < el[k].3 {
                                                     continue;
                                                 }
                                                 let sh = |key: usize| if key >= n { s.cells[key - n].src_share } else { s.cells[key].share };
@@ -2234,18 +2246,67 @@ impl V1Road {
                                                 };
                                             }
                                             let Some(m) = best else { break };
+                                            let wk = el[ks[m]].1;
+                                            if check_lawful_hold && wk < n {
+                                                let a0 = s.cells[wk].queue[position[wk]];
+                                                if let Some(rules) = q16_hold_rules.as_deref() {
+                                                    if let Some((rule_idx, rule)) = q16_causal::find_hold_rule(rules, a0.id, a0.offset, wk, Some(j)) {
+                                                        if now < rule.release_t {
+                                                            if let Some(cap) = q16_step_capture.as_mut() {
+                                                                cap.push_event(
+                                                                    now,
+                                                                    ni,
+                                                                    q16_causal::RawQ16EventKind::HoldHeld {
+                                                                        rule_idx,
+                                                                        from: wk,
+                                                                        to: rule.to_cell,
+                                                                        atom_id: a0.id,
+                                                                        required_m: el[ks[m]].3,
+                                                                        space_m: room,
+                                                                        contested: true,
+                                                                    },
+                                                                );
+                                                            }
+                                                            withdrawn_by_hold[m] = true;
+                                                            continue;
+                                                        } else if rule_idx < q16_rule_latched.len() && !q16_rule_latched[rule_idx] {
+                                                            q16_rule_latched[rule_idx] = true;
+                                                            if let Some(cap) = q16_step_capture.as_mut() {
+                                                                cap.push_event(
+                                                                    now,
+                                                                    ni,
+                                                                    q16_causal::RawQ16EventKind::HoldReleased {
+                                                                        rule_idx,
+                                                                        from: wk,
+                                                                        to: rule.to_cell,
+                                                                        atom_id: a0.id,
+                                                                    },
+                                                                );
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            let wsum_active = sum(
+                                                ks.iter()
+                                                    .enumerate()
+                                                    .filter(|&(idx, _)| !withdrawn_by_hold[idx])
+                                                    .map(|(_, &k)| wt(el[k].1)),
+                                            );
                                             stats.repeat_blocked = true;
                                             done[m] = true;
                                             room = (room - el[ks[m]].3).max(0.);
-                                            for &k in ks {
+                                            for (idx, &k) in ks.iter().enumerate() {
+                                                if withdrawn_by_hold[idx] {
+                                                    continue;
+                                                }
                                                 let c = el[k].1;
                                                 if c >= n {
-                                                    s.cells[c - n].src_share += wt(c) / wsum;
+                                                    s.cells[c - n].src_share += wt(c) / wsum_active;
                                                 } else {
-                                                    s.cells[c].share += wt(c) / wsum;
+                                                    s.cells[c].share += wt(c) / wsum_active;
                                                 }
                                             }
-                                            let wk = el[ks[m]].1;
                                             if wk >= n {
                                                 s.cells[wk - n].src_share -= 1.;
                                             } else {
@@ -2255,7 +2316,7 @@ impl V1Road {
                                         }
                                         if let Some(rejs) = rej_capture.as_mut() {
                                             for (m, &k) in ks.iter().enumerate() {
-                                                if done[m] {
+                                                if done[m] || withdrawn_by_hold[m] {
                                                     continue;
                                                 }
                                                 let ci = el[k].1;
@@ -2274,7 +2335,7 @@ impl V1Road {
                                         }
                                         if let Some(cap) = q16_step_capture.as_mut() {
                                             for (m, &k) in ks.iter().enumerate() {
-                                                if done[m] {
+                                                if done[m] || withdrawn_by_hold[m] {
                                                     continue;
                                                 }
                                                 let ci = el[k].1;
@@ -2529,6 +2590,44 @@ impl V1Road {
                                     }
                                 }
                                 continue;
+                            }
+                            if q16_hold_mode == q16_causal::HoldMode::LawfulQ17 {
+                                if let Some(rules) = q16_hold_rules.as_deref() {
+                                    if let Some((rule_idx, rule)) = q16_causal::find_hold_rule(rules, a.id, a.offset, i, Some(j)) {
+                                        if now < rule.release_t {
+                                            if let Some(cap) = q16_step_capture.as_mut() {
+                                                cap.push_event(
+                                                    now,
+                                                    ni,
+                                                    q16_causal::RawQ16EventKind::HoldHeld {
+                                                        rule_idx,
+                                                        from: i,
+                                                        to: rule.to_cell,
+                                                        atom_id: a.id,
+                                                        required_m: fp,
+                                                        space_m: space[j],
+                                                        contested: false,
+                                                    },
+                                                );
+                                            }
+                                            continue;
+                                        } else if rule_idx < q16_rule_latched.len() && !q16_rule_latched[rule_idx] {
+                                            q16_rule_latched[rule_idx] = true;
+                                            if let Some(cap) = q16_step_capture.as_mut() {
+                                                cap.push_event(
+                                                    now,
+                                                    ni,
+                                                    q16_causal::RawQ16EventKind::HoldReleased {
+                                                        rule_idx,
+                                                        from: i,
+                                                        to: rule.to_cell,
+                                                        atom_id: a.id,
+                                                    },
+                                                );
+                                            }
+                                        }
+                                    }
+                                }
                             }
                             space[j] = (space[j] - fp).max(0.);
                             if source_event {
@@ -6417,6 +6516,184 @@ fn nodewait_anchor_inert_cut_case(anchors: bool) {
         }
         assert!(strict_total_true > 500, "expected ample true cases: {strict_total_true}");
         assert!(strict_extra_true > 200, "expected strict to eliminate false alarms: {strict_extra_true}");
+    }
+
+    fn q17_merge_road() -> V1Road {
+        let mut groups = vec![
+            vec![100.0, 14.0, 1.1, 1.1, 200.0, 3.0],
+            vec![100.0, 14.0, 1.1, 1.1, 200.0, 3.0],
+            vec![6.0, 14.0, 1.1, 1.1, 6.0, 3.0],
+        ];
+        let mut incoming = vec![vec![0, 1], vec![2]];
+        for i in 3..600 {
+            groups.push(vec![100.0, 14.0, 1.1, 1.1, 200.0, 3.0]);
+            incoming.push(vec![i]);
+        }
+        let classes = vec![vec![10.0, 2.0, 2.0, 4.0, 2.0, 1.0, 5.0, 1.0, 0.2, 0.3, 10.0, 0.0, 5.0]];
+        V1Road::new_shared_routes(
+            "q17-hold-merge".into(),
+            10.0,
+            groups,
+            vec![None; 600],
+            vec![vec![0, 2], vec![1, 2]],
+            vec![(0, 0), (1, 0)],
+            classes,
+            incoming,
+            vec![],
+            100_000,
+            Some(100_000),
+            true,
+        )
+        .unwrap()
+    }
+
+    fn q17_cfg() -> QimConfig {
+        let mut cfg = nodewait_config(true);
+        cfg.clock_events = true;
+        cfg.clock_anchors = true;
+        cfg.fair_merge = true;
+        cfg
+    }
+
+    fn q17_atom(id: u32, tag: u32, target: f64) -> QimAtom {
+        QimAtom { id, tag, offset: 0, mass: 1.0, birth: 0.0, target, enter: 0.0 }
+    }
+
+    #[test]
+    fn q17_lawful_hold_no_hold_on_insufficient_space() {
+        let road = q17_merge_road();
+        let cfg = q17_cfg();
+        let rules = std::sync::Arc::from(vec![q16_causal::HoldRule {
+            vehicle_id: 1, offset: 0, from_cell: 0, to_cell: 2, release_t: 5.0,
+        }]);
+        let run = |mode: q16_causal::HoldMode| -> Vec<q16_causal::RawQ16EventKind> {
+            let mut s = road.qim_blank_config(0.25, &cfg).unwrap();
+            s.cells[2].queue.push_back(q17_atom(99, 0, 999.0)); // occupies 5.0m of 6.0m -> space = 1.0m
+            s.cells[0].queue.push_back(q17_atom(1, 0, 0.0));
+            s.totals[0] = 2.0;
+            s.ledger[0][0] = 2.0;
+            let mut sc = QimStepScratch::default();
+            sc.q16_hold_mode = mode;
+            sc.q16_hold_rules = Some(std::sync::Arc::clone(&rules));
+            sc.q16_rule_latched = vec![false];
+            sc.q16_step_capture = Some(q16_causal::Q16StepCapture::new());
+            road.qim_step_with_scratch(&mut s, 0.25, vec![], &mut sc, &mut |_| {}).unwrap();
+            sc.q16_step_capture.unwrap().events.into_iter().map(|e| e.kind).collect()
+        };
+        let lawful = run(q16_causal::HoldMode::LawfulQ17);
+        assert!(
+            !lawful.iter().any(|k| matches!(k, q16_causal::RawQ16EventKind::HoldHeld { .. })),
+            "LawfulQ17 must NOT hold when space=1.0m < required=5.0m: {lawful:?}"
+        );
+        let legacy = run(q16_causal::HoldMode::LegacyQ16PreCand);
+        assert!(
+            legacy.iter().any(|k| matches!(k, q16_causal::RawQ16EventKind::HoldHeld { space_m, required_m, .. } if *space_m < *required_m)),
+            "LegacyQ16PreCand must reproduce premature hold on insufficient space: {legacy:?}"
+        );
+    }
+
+    #[test]
+    fn q17_lawful_hold_contested_winner_zero_unearned_share_and_fifo() {
+        let road = q17_merge_road();
+        let cfg = q17_cfg();
+        let rules = std::sync::Arc::from(vec![q16_causal::HoldRule {
+            vehicle_id: 0, offset: 0, from_cell: 0, to_cell: 2, release_t: 5.0,
+        }]);
+        let mut s = road.qim_blank_config(0.25, &cfg).unwrap();
+        s.cells[0].queue.push_back(q17_atom(0, 0, 0.0));
+        s.cells[0].queue.push_back(q17_atom(2, 0, 0.0)); // behind 0 on cell 0 (must NOT overtake!)
+        s.cells[1].queue.push_back(q17_atom(1, 1, 0.0));
+        s.totals[0] = 3.0;
+        s.ledger[0][0] = 3.0;
+        let mut sc = QimStepScratch::default();
+        sc.q16_hold_mode = q16_causal::HoldMode::LawfulQ17;
+        sc.q16_hold_rules = Some(rules);
+        sc.q16_rule_latched = vec![false];
+        sc.q16_step_capture = Some(q16_causal::Q16StepCapture::new());
+        let mut moves = Vec::new();
+        road.qim_step_with_scratch(&mut s, 0.25, vec![], &mut sc, &mut |e| moves.push((e.atom.id, e.from, e.to))).unwrap();
+        let evs = sc.q16_step_capture.unwrap().events;
+        assert!(evs.iter().any(|e| matches!(e.kind, q16_causal::RawQ16EventKind::HoldHeld { atom_id: 0, contested: true, space_m, required_m, .. } if space_m >= required_m)), "evs={evs:?}");
+        assert_eq!(s.cells[0].share, 0.0, "held head must receive zero unearned share credit");
+        assert_eq!(s.cells[0].queue.front().map(|a| a.id), Some(0), "FIFO violated: id=0 displaced");
+        assert!(moves.iter().any(|&(id, f, to)| id == 1 && f == 1 && to == Some(2)), "runner-up id=1 must enter cell 2");
+        assert!(!moves.iter().any(|&(id, _, _)| id == 2), "FIFO violated: id=2 overtook held id=0");
+    }
+
+    #[test]
+    fn q17_lawful_hold_observer_on_vs_off_and_empty_mask_parity() {
+        let road = q17_merge_road();
+        let cfg = q17_cfg();
+        let run = |with_obs: bool, with_unmatched_rule: bool| -> String {
+            let mut s = road.qim_blank_config(0.25, &cfg).unwrap();
+            s.cells[0].queue.push_back(q17_atom(0, 0, 0.0));
+            s.cells[1].queue.push_back(q17_atom(1, 1, 0.0));
+            s.totals[0] = 2.0;
+            s.ledger[0][0] = 2.0;
+            let mut sc = QimStepScratch::default();
+            sc.q16_hold_mode = q16_causal::HoldMode::LawfulQ17;
+            if with_unmatched_rule {
+                sc.q16_hold_rules = Some(std::sync::Arc::from(vec![q16_causal::HoldRule {
+                    vehicle_id: 99999, offset: 0, from_cell: 0, to_cell: 2, release_t: 5.0,
+                }]));
+                sc.q16_rule_latched = vec![false];
+            }
+            if with_obs {
+                sc.q16_step_capture = Some(q16_causal::Q16StepCapture::new());
+            }
+            for _ in 0..16 {
+                road.qim_step_with_scratch(&mut s, 0.25, vec![], &mut sc, &mut |_| {}).unwrap();
+            }
+            format!("{s:?}")
+        };
+        let base = run(false, false);
+        assert_eq!(run(true, false), base, "observer ON must be bit-identical to observer OFF");
+        assert_eq!(run(true, true), base, "non-firing rule must be bit-identical to no-hold");
+    }
+
+    #[test]
+    fn q17_lawful_hold_mid_hold_and_post_release_restart_parity() {
+        let road = q17_merge_road();
+        let cfg = q17_cfg();
+        let rules = std::sync::Arc::from(vec![q16_causal::HoldRule {
+            vehicle_id: 0, offset: 0, from_cell: 0, to_cell: 2, release_t: 5.0,
+        }]);
+        let make_sc = || {
+            let mut sc = QimStepScratch::default();
+            sc.q16_hold_mode = q16_causal::HoldMode::LawfulQ17;
+            sc.q16_hold_rules = Some(std::sync::Arc::clone(&rules));
+            sc.q16_rule_latched = vec![false];
+            sc.q16_step_capture = Some(q16_causal::Q16StepCapture::new());
+            sc
+        };
+        let mut s_dir = road.qim_blank_config(0.25, &cfg).unwrap();
+        s_dir.cells[0].queue.push_back(q17_atom(0, 0, 0.0));
+        s_dir.totals[0] = 1.0;
+        s_dir.ledger[0][0] = 1.0;
+        let mut sc_dir = make_sc();
+        let mut s_mid = None;
+        for step in 0..48 {
+            if step == 12 {
+                s_mid = Some(s_dir.clone());
+            }
+            road.qim_step_with_scratch(&mut s_dir, 0.25, vec![], &mut sc_dir, &mut |_| {}).unwrap();
+        }
+        let mut s_res = s_mid.unwrap();
+        let mut sc_res = make_sc();
+        let mut saw_release = false;
+        let mut saw_pass = false;
+        for _ in 12..48 {
+            road.qim_step_with_scratch(&mut s_res, 0.25, vec![], &mut sc_res, &mut |_| {}).unwrap();
+            if let Some(cap) = sc_res.q16_step_capture.as_mut() {
+                for ev in &cap.events {
+                    if matches!(ev.kind, q16_causal::RawQ16EventKind::HoldReleased { atom_id: 0, .. }) { saw_release = true; }
+                    if matches!(ev.kind, q16_causal::RawQ16EventKind::HoldPassed { atom_id: 0, .. }) { saw_pass = true; }
+                }
+                cap.events.clear();
+            }
+        }
+        assert!(saw_release && saw_pass, "resumed run must release and pass after t=5.0");
+        assert_eq!(format!("{s_res:?}"), format!("{s_dir:?}"), "mid-hold restart must match direct run");
     }
 
 }

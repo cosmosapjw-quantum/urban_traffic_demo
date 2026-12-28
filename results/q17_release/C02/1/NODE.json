@@ -1,0 +1,43 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C02",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "독립 Rust 반사실 사건 증서 검증기 및 SOS DP 최소성 검증 [NODE]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C01@1@f7b594336a87593f79f6ce0cd854ecd9a8b40956d6860b30fca6970cb9ae9e63",
+  "inputs": {
+    "module": "crates/metroflow-control/src/q17_causal.rs",
+    "cli": "metroflow-q17-causal",
+    "cases": 17
+  },
+  "method": "Verify all 17 D02 contract tests (2 POS + 15 NEG) on synthetic complete traces; real dual-grid traces will be re-verified after C07/C08.",
+  "expected": "All D02 cases return exact (code, stage, field, rc=2) and Q16 8-bit dropped-130 table triggers MINIMAL_FAMILY_INCOMPLETE.",
+  "observed": {
+    "d02_passed": 17,
+    "d02_pos": 2,
+    "d02_neg": 15,
+    "q16_c08_passed": 2,
+    "real_trace_recheck_pending": "C07_C08",
+    "issue_key": "NODE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "verifier.tsv",
+      "bytes": 634,
+      "sha256": "2083f4b832ebab5db6141bced2f2088876c61d87e6e48c1d280cc4d9a2a9b89f",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "verifier_cases"
+    },
+    {
+      "file": "trace_cases.tsv",
+      "bytes": 548,
+      "sha256": "6fafbb52c62f6ceba9ec5a0f59f9ae7dfb08ea5db5daf2dad2d73e3f9375393d",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "trace_cases"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R01",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "승인 증거의 닫힘과 참조 무결성",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B01@1@b9a7298aedb94328b46c42a73bbf6b4673af7e8a85d2610070f60c00278e296b",
+  "inputs": {
+    "b01": "B01@1"
+  },
+  "method": "Formalize approval closure and structured rejection codes.",
+  "expected": "R01 proofs and schemas verified in Lean 4.36.0.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "approval.md",
+      "bytes": 2545,
+      "sha256": "d1f4e0ae92aacef278baf01e81e053bdc9ec001cf655485a65207017d1cbf673",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "reason_schema.tsv",
+      "bytes": 1536,
+      "sha256": "28977a1abe9ae5d2ebfb17f9ce06aaf6bcc54088abeee239aed1b9f9858cd502",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "schema"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1832,
+      "sha256": "f7126cfb51f3dfd7fdd76657675d2c7f2df03c3953ace78c6822635160d4e779",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

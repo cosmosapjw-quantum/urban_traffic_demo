@@ -1261,6 +1261,21 @@ pub fn verify_cache_entry_with_inputs(
     }
 
     // Recompute simulation summary strictly from verified raw day.json (never trust index.json!).
+    let spec_opt = index
+        .pointer("/key_material/options/spec")
+        .and_then(Value::as_str)
+        .unwrap_or("");
+    let spec_replica = crate::q17_io::parse_spec_replica(spec_opt)
+        .map_err(|e| e.to_string())?;
+    let _ = crate::q17_io::validate_day_receipt_q17(
+        &entry_dir.join("day.json"),
+        until_s,
+        digest_times,
+        spec_replica,
+        None,
+        None,
+    )
+    .map_err(|e| e.to_string())?;
     let recomputed_sim = validate_day_receipt(&entry_dir.join("day.json"), until_s, digest_times)?;
     let stored_sim = index
         .get("summary")
@@ -1303,6 +1318,31 @@ pub fn verify_cache_entry_with_inputs(
         )?;
         summary["rust_spatial"] = sp_sum;
     }
+    if required.contains("temporal.json") {
+        let tp_val = read_json(&entry_dir.join("temporal.json"))?;
+        let day_val = read_json(&entry_dir.join("day.json"))?;
+        let day_sha = file_sha(&entry_dir.join("day.json"))?;
+        if let Some(src_sha) = tp_val.get("source_sha256").and_then(Value::as_str) {
+            require(
+                src_sha == day_sha,
+                &format!("TEMPORAL_SCHEMA temporal.json source_sha256 mismatch: {src_sha} != {day_sha}"),
+            )?;
+        }
+        let spm_times: Vec<f64> = day_val
+            .get("series_per_minute")
+            .and_then(Value::as_array)
+            .map(|arr| {
+                arr.iter()
+                    .filter_map(|row| row.get(0).and_then(Value::as_f64))
+                    .filter(|t| t.is_finite())
+                    .collect()
+            })
+            .unwrap_or_default();
+        let expected_tp_times = if spm_times.is_empty() { digest_times } else { &spm_times };
+        let bins_ok = crate::q17_io::validate_temporal_q17(&tp_val, expected_tp_times)
+            .map_err(|e| e.to_string())?;
+        summary["rust_temporal_bins"] = json!(bins_ok);
+    }
     if required.contains("trip_table.csv") {
         let (man_p, mm_p, tcells) = trip_ctx.ok_or("CACHE-SET trip_table.csv requires manifest/mm context")?;
         let csv_sum = validate_trip_table_csv(
@@ -1313,6 +1353,34 @@ pub fn verify_cache_entry_with_inputs(
             tcells,
             until_s,
         )?;
+        let day_val = read_json(&entry_dir.join("day.json"))?;
+        let trips_created = day_val["vehicles"]["trips_created"]
+            .as_u64()
+            .ok_or("day.json missing vehicles.trips_created")?;
+        let n_cells = day_val["state_digests"][0]["cells"]["mass"]
+            .as_array()
+            .map(Vec::len)
+            .ok_or("day.json missing state_digests[0].cells.mass")?;
+        let admit_offer = spec_opt.contains("admit=offer");
+        let (_, comp_le_until) = crate::q17_io::validate_trip_table_with_completed_q17(
+            &entry_dir.join("trip_table.csv"),
+            trips_created,
+            n_cells,
+            true,
+            admit_offer,
+            None,
+            until_s,
+        )
+        .map_err(|e| e.to_string())?;
+        let _ = crate::q17_io::validate_day_receipt_q17(
+            &entry_dir.join("day.json"),
+            until_s,
+            digest_times,
+            spec_replica,
+            None,
+            Some(comp_le_until),
+        )
+        .map_err(|e| e.to_string())?;
         summary["rust_trip_table"] = csv_sum;
     }
     if required.contains("view.html") {
@@ -1379,25 +1447,60 @@ fn copy_file_atomic(src: &Path, dst: &Path) -> Result<()> {
     Ok(())
 }
 
-/// CLI: `metroflow qim-ledger DAY_JSON --until SECONDS [--digest-times CSV]`
+/// CLI: `metroflow qim-ledger DAY_JSON --until SECONDS [--digest-times CSV] [--replica R] [--expected-completed N]`
 pub fn qim_ledger_command(args: &[String]) -> Result<Value> {
     require(
         args.len() >= 3 && args[1] == "--until",
-        "usage: metroflow qim-ledger DAY_JSON --until SECONDS [--digest-times CSV]",
+        "usage: metroflow qim-ledger DAY_JSON --until SECONDS [--digest-times CSV] [--replica R] [--expected-completed N]",
     )?;
     let day_path = Path::new(&args[0]);
     let until_s: f64 = args[2]
         .parse()
         .map_err(|_| format!("invalid --until: {}", args[2]))?;
     let mut digest_csv = "";
-    if args.len() > 3 {
-        require(
-            args.len() == 5 && args[3] == "--digest-times",
-            "usage: metroflow qim-ledger DAY_JSON --until SECONDS [--digest-times CSV]",
-        )?;
-        digest_csv = &args[4];
+    let mut replica_opt: Option<u64> = None;
+    let mut exp_comp_opt: Option<u64> = None;
+    let mut i = 3usize;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--digest-times" if i + 1 < args.len() => {
+                digest_csv = &args[i + 1];
+                i += 2;
+            }
+            "--replica" if i + 1 < args.len() => {
+                replica_opt = Some(
+                    args[i + 1]
+                        .parse()
+                        .map_err(|_| format!("invalid --replica: {}", args[i + 1]))?,
+                );
+                i += 2;
+            }
+            "--expected-completed" if i + 1 < args.len() => {
+                exp_comp_opt = Some(
+                    args[i + 1]
+                        .parse()
+                        .map_err(|_| format!("invalid --expected-completed: {}", args[i + 1]))?,
+                );
+                i += 2;
+            }
+            _ => {
+                return Err("usage: metroflow qim-ledger DAY_JSON --until SECONDS [--digest-times CSV] [--replica R] [--expected-completed N]".into());
+            }
+        }
     }
     let dt = parse_digest_times(digest_csv, until_s)?;
+    let _ = crate::q17_io::validate_day_receipt_q17(
+        day_path,
+        until_s,
+        &dt,
+        replica_opt,
+        None,
+        exp_comp_opt,
+    )
+    .map_err(|e| {
+        eprintln!("{}", e.to_compact_json_line());
+        e.to_string()
+    })?;
     validate_day_receipt(day_path, until_s, &dt)
 }
 
@@ -1566,6 +1669,13 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         Some(p) => Some(file_sha(p)?),
         None => None,
     };
+    let mut pre_snap_inputs: Vec<(&str, &Path)> = vec![
+        ("manifest", manifest_p.as_path()),
+        ("mm", mm_p.as_path()),
+    ];
+    if let Some(cp) = &city_p {
+        pre_snap_inputs.push(("city", cp.as_path()));
+    }
     let mut key_material = json!({
         "cargo_lock_sha256": cargo_lock_sha,
         "city_sha256": city_sha,
@@ -1769,10 +1879,14 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
     // `--pending-html` or `--html-file` cannot produce `view.html` and must NEVER publish an
     // incomplete cache entry.
     if render_html && !pending_html {
-        return Err(
-            "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)"
-                .into(),
+        let err = crate::q17_error::q17_err(
+            "HTML_PENDING_REQUIRED",
+            "html_publish",
+            "view.html",
+            "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)",
         );
+        eprintln!("{}", err.to_compact_json_line());
+        return Err(err.to_string());
     }
 
     if isolated && entry_dir.exists() {
@@ -1800,6 +1914,9 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
 
     let stage_guard = StageGuard(make_temp_stage(&staging_root, &cache_key[..12])?);
     let stage = &stage_guard.0;
+    let snap_guard = StageGuard(make_temp_stage(&staging_root, &format!("snap-{}", &cache_key[..12]))?);
+    let input_snap = crate::q17_io::create_input_snapshot_q17(&pre_snap_inputs, &snap_guard.0)
+        .map_err(|e| e.to_string())?;
     let day_path = stage.join("day.json");
     let mut produced: Vec<(&str, PathBuf)> = Vec::new();
 
@@ -1888,6 +2005,16 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         )?;
     }
 
+    let spec_replica = crate::q17_io::parse_spec_replica(&spec).map_err(|e| e.to_string())?;
+    let _ = crate::q17_io::validate_day_receipt_q17(
+        &day_path,
+        until,
+        &digest_times,
+        spec_replica,
+        None,
+        None,
+    )
+    .map_err(|e| e.to_string())?;
     let sim_summary = validate_day_receipt(&day_path, until, &digest_times)?;
     let day_sha = file_sha(&day_path)?;
     produced.push(("day.json", day_path.clone()));
@@ -1901,6 +2028,34 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
             &trip_cells_vec,
             until,
         )?;
+        let day_val = read_json(&day_path)?;
+        let trips_created = day_val["vehicles"]["trips_created"]
+            .as_u64()
+            .ok_or("day.json missing vehicles.trips_created")?;
+        let n_cells = day_val["state_digests"][0]["cells"]["mass"]
+            .as_array()
+            .map(Vec::len)
+            .ok_or("day.json missing state_digests[0].cells.mass")?;
+        let admit_offer = spec.contains("admit=offer");
+        let (_, comp_le_until) = crate::q17_io::validate_trip_table_with_completed_q17(
+            &stage.join("trip_table.csv"),
+            trips_created,
+            n_cells,
+            true,
+            admit_offer,
+            None,
+            until,
+        )
+        .map_err(|e| e.to_string())?;
+        let _ = crate::q17_io::validate_day_receipt_q17(
+            &day_path,
+            until,
+            &digest_times,
+            spec_replica,
+            None,
+            Some(comp_le_until),
+        )
+        .map_err(|e| e.to_string())?;
         summary["rust_trip_table"] = csv_sum;
     }
 
@@ -1951,8 +2106,34 @@ pub fn qim_exec_replay_command(bin_dir: &Path, args: &[String]) -> Result<Value>
         )?;
         let tp_path = stage.join("temporal.json");
         fs::write(&tp_path, &tp_out.stdout).map_err(|e| e.to_string())?;
+        let tp_val = read_json(&tp_path)?;
+        let day_val = read_json(&day_path)?;
+        if let Some(src_sha) = tp_val.get("source_sha256").and_then(Value::as_str) {
+            require(
+                src_sha == day_sha,
+                &format!("TEMPORAL_SCHEMA temporal.json source_sha256 mismatch: {src_sha} != {day_sha}"),
+            )?;
+        }
+        let spm_times: Vec<f64> = day_val
+            .get("series_per_minute")
+            .and_then(Value::as_array)
+            .map(|arr| {
+                arr.iter()
+                    .filter_map(|row| row.get(0).and_then(Value::as_f64))
+                    .filter(|t| t.is_finite())
+                    .collect()
+            })
+            .unwrap_or_default();
+        let expected_tp_times = if spm_times.is_empty() { &digest_times } else { &spm_times };
+        let bins_ok = crate::q17_io::validate_temporal_q17(&tp_val, expected_tp_times)
+            .map_err(|e| e.to_string())?;
+        summary["rust_temporal_bins"] = json!(bins_ok);
         produced.push(("temporal.json", tp_path));
     }
+
+    // Post-run TOCTOU check (`D05_N07`): reject sealing if any source input changed mid-run!
+    crate::q17_io::verify_inputs_unchanged_q17(&input_snap)
+        .map_err(|e| e.to_string())?;
 
     let is_pending_html = render_html && pending_html;
     let publish_dir = if is_pending_html { &pending_dir } else { &entry_dir };

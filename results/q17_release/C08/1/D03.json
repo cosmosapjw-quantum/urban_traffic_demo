@@ -1,0 +1,81 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C08",
+  "attempt": 1,
+  "issue": "D03",
+  "scope": "C08 전수 512개 분기의 LawfulQ17 공간·경합 합법성 확인 [D03]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C07@1@7b7ce1b93cc24d77385e3e1dac6c325cadaed19a2cb4cec6c287cd5a9258d07c",
+  "inputs": {
+    "c07_coarse_prefix_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+    "c07_fine_prefix_sha256": "c8896c0c6965d9b7b74a43d6886c71119674bfd265687a59dac2918072f1eac6",
+    "rc_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a"
+  },
+  "method": "Assert every fired hold across all 256 coarse + 256 fine Phase A traces has non-None min_hold_space_m + 1e-9 >= required_m, first_hold_s < release_t_s, and (fired_mask & ~mask) == 0; record unfired opportunities explicitly.",
+  "expected": "0 illegal holds below required_m, 0 expired holds, 0 unselected firings; honest fired_mask attribution including m=130 fired_mask=2.",
+  "observed": {
+    "illegal_holds_count": 0,
+    "expired_holds_count": 0,
+    "unselected_firings_count": 0,
+    "coarse_unfired_opportunity_branches": 220,
+    "fine_unfired_opportunity_branches": 220,
+    "m130_fired_mask_coarse": 2,
+    "m130_fired_mask_fine": 2,
+    "m130_26923_reason": "blocked behind 26702 in FIFO cell 149 until after release 40205.918s",
+    "m160_fired_mask_coarse": 160,
+    "m160_fired_mask_fine": 160,
+    "executable_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "branches.tsv",
+      "bytes": 68654,
+      "sha256": "e5afc157ebac64dadba0d6b09257afc081a2c5b72794d0ac4a947e0b6f3f6aa7",
+      "producer_attempt": 1
+    },
+    {
+      "file": "minima.tsv",
+      "bytes": 722,
+      "sha256": "f7d2edbf592f793b78773f7dd3fc5b0c55412186de97674776d03ab060a1a70c",
+      "producer_attempt": 1
+    },
+    {
+      "file": "bounds.tsv",
+      "bytes": 606,
+      "sha256": "0d81e01f634b3a259b3939acc533a64f25bd37c36d338cda0c98fa6792ac4e97",
+      "producer_attempt": 1
+    },
+    {
+      "file": "replay_index.tsv",
+      "bytes": 4462,
+      "sha256": "1ea3ee6a606450764bf727017eca6b5bcdd2118a5dff9b93236cdb3f1d28c415",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_branches.tsv",
+      "bytes": 32902,
+      "sha256": "0d9b09912431d90428a628d58eca63cd8c84003dd9cfe5bc770ca151a4a625ec",
+      "producer_attempt": 1
+    },
+    {
+      "file": "coarse_minimum.json",
+      "bytes": 1446,
+      "sha256": "d2c8aaca6d1ff1f5b13bfe85725714dd7f830b4b67b61b751375108f2c38150c",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_branches.tsv",
+      "bytes": 32902,
+      "sha256": "80f7de358791a782b087f4322c672e6c61f0e259e10758952bd64e53a3a9176a",
+      "producer_attempt": 1
+    },
+    {
+      "file": "fine_minimum.json",
+      "bytes": 1446,
+      "sha256": "08fe46dfaa8bb990cf9dad555c2cbb59377f495f1011a316733b705eb7e76a6d",
+      "producer_attempt": 1
+    }
+  ]
+}

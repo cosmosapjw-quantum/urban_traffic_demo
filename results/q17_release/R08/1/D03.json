@@ -1,0 +1,41 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R08",
+  "attempt": 1,
+  "issue": "D03",
+  "scope": "최초 합법 승인 직전 보류 의미론",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R07@1@eb6228297f7ae894df1294752906ee8fe5e5ee1fc57cf3fc2669a8f489678282",
+  "inputs": {
+    "r07": "R07@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "Read-only contention winner selection before any state/share/debt write across both contested and uncontested paths.",
+  "expected": "Covers all D03_P01-P03 and D03_N01-N07.",
+  "observed": {
+    "theorems": [
+      "r08_insufficient_space_never_held",
+      "r08_loser_never_held",
+      "r08_after_commit_never_held"
+    ]
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "intervention.md",
+      "bytes": 2840,
+      "sha256": "db5572d7bfe37909414d34d694f6586d3324cccf326d94e0cf0ef0ab0d8a5022",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "event_order.tsv",
+      "bytes": 648,
+      "sha256": "20765d1cb3d78e75b16cf979faac53e9788a932e13d049b7720621b868f7e816",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "event_order"
+    }
+  ]
+}

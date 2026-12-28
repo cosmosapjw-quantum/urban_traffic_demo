@@ -1,0 +1,141 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C10",
+  "attempt": 5,
+  "issue": "D07",
+  "scope": "C10/5 후보 재봉인(q17_v02_regressions 비-git 수정 반영, 3aafd829 불변) [D07]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C09@5@67842f1e1c2b3ada3dfe651f8fda8f7fc26947e9af9b9aee0dd8987ddf41a088",
+  "inputs": {
+    "baseline_a_sha256": "569999c56e95bcd405435b5900fc6e76f372a413f73b9d71b9d3e8ad45312acd",
+    "candidate_b_p_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "candidate_sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2"
+  },
+  "method": "Carry C10/4 perf data (0 binary changes), re-run q17-perf reaggregate, rebuild non-circular candidate.sha256 including updated q17_v02_regressions.rs, set PLAN.json CANDIDATE_READY.",
+  "expected": "Gate passes rc=0, --require-approved exits 2, plan validate-repo passes rc=0.",
+  "observed": {
+    "candidate_entries": 302,
+    "candidate_sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "coarse": {
+      "B_over_A": 1.0068677705533289,
+      "P_over_A": 0.9374883599972359,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 330.307411901,
+      "median_wall_s_B": 332.575887418,
+      "median_wall_s_P": 309.659353878,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "fine": {
+      "B_over_A": 1.0458623166327408,
+      "P_over_A": 0.9297421022976109,
+      "a_eq_b_state_parity": true,
+      "discarded_count": 0,
+      "median_wall_s_A": 381.389820494,
+      "median_wall_s_B": 398.881241202,
+      "median_wall_s_P": 354.594173501,
+      "ok": true,
+      "python_used": false,
+      "schema": "metroflow.q17.perf_summary.v1",
+      "slots_accepted": [
+        "0A",
+        "1B",
+        "2B",
+        "3A",
+        "4A",
+        "5B",
+        "6P"
+      ],
+      "total_attempts": 7
+    },
+    "replay_bench": {
+      "active_26400s": {
+        "cache_hit_verify_s": 0.041112266,
+        "fresh_populate_s": 30.384278146,
+        "isolated_fresh_s": 38.284145935,
+        "until_s": 26400.0
+      },
+      "idle_120s": {
+        "cache_hit_verify_s": 0.130788829,
+        "fresh_populate_s": 5.987515575,
+        "isolated_fresh_s": 5.41193245,
+        "until_s": 120.0
+      }
+    },
+    "rc_install_byte_identical": true,
+    "python_used": false
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "profile.json",
+      "bytes": 34062,
+      "sha256": "1418805f63bd7791e3203fa850bfcfe5aedd740c600390cf5f0d24def6adedd1",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "perf_profile"
+    },
+    {
+      "file": "attempts.jsonl",
+      "bytes": 10744,
+      "sha256": "4b27512244e4d8b1a1abf95d2a00c5b945c63f2f2e2a6e38f5d00e67700b89db",
+      "producer_attempt": 1,
+      "verifier_attempt": 5,
+      "logical_type": "perf_attempts"
+    },
+    {
+      "file": "coarse_attempts.jsonl",
+      "bytes": 5378,
+      "sha256": "10a444e3105fdebbf7e4c5a6dbf6ec9e9cf9319ef01a6f4cf3e2b6345eb00f72",
+      "producer_attempt": 1,
+      "verifier_attempt": 5,
+      "logical_type": "perf_attempts_coarse"
+    },
+    {
+      "file": "fine_attempts.jsonl",
+      "bytes": 5366,
+      "sha256": "a780e22d41da3db7660907e540e35c64f1d05bb1601847560ba357ace21d0626",
+      "producer_attempt": 1,
+      "verifier_attempt": 5,
+      "logical_type": "perf_attempts_fine"
+    },
+    {
+      "file": "candidate.tsv",
+      "bytes": 887,
+      "sha256": "f3242ed7c266d9dbaf9fee6066a84f240566c5145ef679aa7b523bee43be7d30",
+      "producer_attempt": 5,
+      "verifier_attempt": 5,
+      "logical_type": "candidate_summary"
+    },
+    {
+      "file": "package_tree.tsv",
+      "bytes": 3258,
+      "sha256": "296eabd4e8749583c0c564415951d4ac415483a42b188dcce42dec348f71cbd6",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "package_tree"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1387,
+      "sha256": "f5adb540e7d487b0f97bd0a05ef5582a48bfeb6fd578f9aee00b7d359614b811",
+      "producer_attempt": 5,
+      "verifier_attempt": 5,
+      "logical_type": "context"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R05",
+  "attempt": 2,
+  "issue": "NODE",
+  "scope": "R05 spatial/temporal projection & atomic publish FSM (rev 2)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "R03@3@7dfcbc5838242ce7a214abe1cb7fee78c2e38f859eb612ebd200a93ee602c42b,R04@2@d0598953139dea76ee09ee3131550339576c38a1c6bd0eaa6c7eb616dd5933c3",
+  "inputs": [
+    "results/q17_release/R03/3/units.md",
+    "results/q17_release/R04/2/identity.md"
+  ],
+  "method": "Anchor bijection + crash-point FSM",
+  "expected": "All 8 D04 cases ordered with M31 and fsync-rename crash safety",
+  "observed": "Precedence frozen in projection.md and publish_states.tsv",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "projection.md",
+      "bytes": 2150,
+      "sha256": "d47658fb9aacc8c492d520965aed6f82f84f6cfad0098d5ed000ed28cc3edff0",
+      "producer_attempt": "R05/2",
+      "verifier_attempt": "R05/2",
+      "logical_type": "theory"
+    },
+    {
+      "file": "publish_states.tsv",
+      "bytes": 314,
+      "sha256": "98b30b79cfd79c2ac65249ab86fda26de4ae63ce5bd6707349805702f3a6e03f",
+      "producer_attempt": "R05/2",
+      "verifier_attempt": "R05/2",
+      "logical_type": "schema"
+    }
+  ]
+}

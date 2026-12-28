@@ -1,0 +1,8 @@
+suite	passed	failed	ignored	status	detail
+cargo_workspace_debug	1533	0	22	PASS	locked_no_fail_fast_cleanroom
+cargo_workspace_release	1533	0	22	PASS	locked_no_fail_fast_cleanroom
+atlas_fabric_prod_release	13	0	0	PASS	native_cli
+lean_check_axioms_7_modules	83	0	0	PASS	standard_axioms_only_q17_theorems=16
+python_frontend_unittest	42	0	3	PASS	45_ran_3_skipped_cleanroom_metroflow
+cleanroom_rc_rebuild	30	0	0	PASS	byte_exact_installed_sha256=559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7
+build_path_leak_scan	15	0	0	PASS	NO_BUILD_PATH_LEAKS

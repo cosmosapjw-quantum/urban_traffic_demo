@@ -1,0 +1,50 @@
+{
+  "node": "V01",
+  "attempt": 2,
+  "source_snapshot": {
+    "foundry_snapshot": "29eedbe91cb204db0b0d181e0d902729ea9e3b70550b5bd2b371cfed4fe28c85",
+    "ledger_head": "bcfdfc54760c51eeb400b8b3aabee5b2455e666cbdd5ec9c2d2ef4ffe2d0e666",
+    "ledger_revision": 301,
+    "project_id": "p32",
+    "science_run": "b929267b6c48c0d015cd444be58a9099456abc1bc1373cb775c1b0fd49ea69ab",
+    "record_sha256": "40037202bf08a3bacc8dfb5bf61cf5f530dc781d7e90a423940a998b4296741b",
+    "transport_sha256": "a0f664570842b9787b23a4b5aca5f27535fcc27f4de45d9360ac0d8282343695"
+  },
+  "freshness": {
+    "stale": false,
+    "science_health_stale": false,
+    "source_verified": true,
+    "release": "HOLD"
+  },
+  "scope": "metadata_and_bm25_literature_survey_only_not_product_proof",
+  "wiki_queries": [
+    {
+      "op": "wiki_search",
+      "query": "reproducible build",
+      "mode": "bm25",
+      "count": 8,
+      "file": "wiki-3.json"
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "reproducible build",
+      "mode": "bm25",
+      "active_chars": 7254,
+      "file": "wiki-4.json"
+    },
+    {
+      "op": "wiki_search",
+      "query": "viewport",
+      "mode": "bm25",
+      "count": 0,
+      "file": "wiki-5.json"
+    },
+    {
+      "op": "wiki_context_pack",
+      "query": "viewport",
+      "mode": "bm25",
+      "active_chars": 0,
+      "file": "wiki-6.json"
+    }
+  ]
+}

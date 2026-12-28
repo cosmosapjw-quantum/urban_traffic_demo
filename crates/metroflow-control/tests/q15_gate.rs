@@ -60,7 +60,7 @@ fn q15_plan_preserves_v153_and_blocks_q14_misuse() {
             assert!(q15_gate::validate_plan(&root, &p, true).is_err());
         }
     } else {
-        assert_eq!(p["version"], "1.5.5");
+        assert!(matches!(p["version"].as_str(), Some("1.5.5" | "1.5.6")));
         let out = std::process::Command::new(env!("CARGO_BIN_EXE_metroflow-q15-release-gate"))
             .args(["--root"])
             .arg(&root)

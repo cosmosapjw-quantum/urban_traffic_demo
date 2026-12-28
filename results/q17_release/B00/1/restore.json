@@ -1,0 +1,30 @@
+{
+  "schema": "metroflow.q17.b00_q16_restore.v1",
+  "managed_hdd_scope": "managed_hdd://q16_v155_final_recovery",
+  "copied_from_extdrive": true,
+  "originals_preserved": true,
+  "nested_zips": 0,
+  "bundle": {
+    "file": "metroflow_q16.bundle",
+    "sha256": "443e2714c0192ebf796cc52a86b987cdb3fafa62623187279dcd168e8b227325",
+    "expected_sha256": "443e2714c0192ebf796cc52a86b987cdb3fafa62623187279dcd168e8b227325",
+    "bundle_verify": "OK",
+    "fsck_full": "OK (dangling archival commits only)",
+    "post_commit": "3d895b500c0ee739732936fe2c372d1e5de26567",
+    "tag_v155_object": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7",
+    "tag_v155_peeled": "c5c0d05700439e42a7357c37483432f77e813c29"
+  },
+  "latest_zip": {
+    "file": "latest.zip",
+    "sha256": "4aecfa7dbf423f4c07ca5acbee0244ac1b141a798becbcc96851c8f7b54f9720",
+    "expected_sha256": "4aecfa7dbf423f4c07ca5acbee0244ac1b141a798becbcc96851c8f7b54f9720",
+    "testzip": "OK",
+    "members": 14489,
+    "symlinks": 6,
+    "nested_zips": 0
+  },
+  "final_ack": {
+    "file": "FINAL_ACK.json",
+    "sha256": "07a6f4225c6fa908774a25fd4230e547b372eb1d5e4412baafd35658c59f4da6"
+  }
+}

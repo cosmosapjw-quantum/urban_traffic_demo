@@ -1,0 +1,42 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R02",
+  "attempt": 1,
+  "issue": "D02",
+  "scope": "반사실 증서 완전성 및 판정 순서",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R01@1@b84a1fb3fc521ad6bbb763e5c24f9823b04281e76f4b81dce776353a8fc5ac2c,B03@1@34d0d6b29498c499eb542e22a6d8b28dc35aa5887942a4dcb11499a6e15fa335",
+  "inputs": {
+    "r01": "R01@1",
+    "b03": "B03@1",
+    "q17_lean_sha256": "412896045556ee0fd201df971088b4940107250b1360ecc5a0166026a7ca9068"
+  },
+  "method": "Independent minimal-input verifier contract covering all 15 D02 negative cases.",
+  "expected": "No producer conclusion field trusted without raw reconstruction.",
+  "observed": {
+    "obligations": 15,
+    "theorems": [
+      "r02_empty_trace_precedes_ambiguous_boundary",
+      "r02_contradiction_rejected"
+    ]
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "certificate.md",
+      "bytes": 2431,
+      "sha256": "5df00707921ffb87ece9bef7cd5298275472668cf8807b33079ed6923dbc00c0",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "obligations.tsv",
+      "bytes": 942,
+      "sha256": "7835b6d4b18823b7a204beea3ea73734176663eaa8f6e98817de697fe7a66286",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "obligations"
+    }
+  ]
+}

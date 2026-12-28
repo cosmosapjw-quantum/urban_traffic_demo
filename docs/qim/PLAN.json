@@ -99,6 +99,11 @@
   "q16_evidence_sha256": "8f76ec3d0d8e34bee13eb0e865c32e09c2a6a81ba3e10da2a47023244a3f9999",
   "q16_prior_plan": "artifacts/q16_release/PLAN_1_5_4.json",
   "q16_prior_plan_sha256": "a2e37db2cba753c408517027639b0e2511ea6691a5ee5b67d8681928f3cf685c",
+  "q17_approval_sha256": "6a081c76763bd40765663771b1afe22c6159ba55a22ac921a242a226b417b2e7",
+  "q17_evidence": "artifacts/q17_release/candidate.sha256",
+  "q17_evidence_sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+  "q17_prior_plan": "artifacts/q17_release/PLAN_1_5_5.json",
+  "q17_prior_plan_sha256": "20daaa924e22e012dcb90421061a52bddbe1d0bdb0c6acd7ffa5a9ad7bef29b7",
   "refinement": {
     "case_horizon_overrides": {
       "coastal_weekend_s41": {
@@ -156,6 +161,6 @@
   "step_s": 5,
   "theory_commit": "d36adbb73663fe1073a7dbc74996563fa4dcb839",
   "threads": 1,
-  "version": "1.5.5",
+  "version": "1.5.6",
   "wall_s": 7200
 }

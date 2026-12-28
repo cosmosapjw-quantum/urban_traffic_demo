@@ -1859,13 +1859,21 @@ impl<'a> QimEngine<'a> {
     fn attach_q16_causal(&mut self) -> CoreResult<()> {
         use crate::v1_road::v1_qim_road::q16_causal;
         let rules = q16_causal::parse_hold_rules_env()?;
-        let obs = q16_causal::Q16CycleObserver::from_env(rules.as_deref())?;
+        let hold_mode = q16_causal::parse_hold_mode_env()?;
+        let obs = q16_causal::Q16CycleObserver::from_env(rules.as_deref(), hold_mode)?;
         if self.ablate_c08 && (rules.is_some() || obs.is_some()) {
             return Err(bad("Q16 causal observer/hold rules cannot run under METROFLOW_QIM_ABLATE_C08"));
         }
+        self.step_scratch.q16_hold_mode = hold_mode;
+        self.preview_scratch.q16_hold_mode = hold_mode;
         if let Some(ref r) = rules {
             self.step_scratch.q16_hold_rules = Some(Arc::clone(r));
             self.preview_scratch.q16_hold_rules = Some(Arc::clone(r));
+            self.step_scratch.q16_rule_latched = vec![false; r.len()];
+            self.preview_scratch.q16_rule_latched = vec![false; r.len()];
+        } else {
+            self.step_scratch.q16_rule_latched.clear();
+            self.preview_scratch.q16_rule_latched.clear();
         }
         if obs.is_some() {
             self.step_scratch.q16_step_capture = Some(q16_causal::Q16StepCapture::new());

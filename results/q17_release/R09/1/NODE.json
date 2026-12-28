@@ -1,0 +1,46 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R09",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "포함 극소 충분 원인과 예방 개입의 완전성",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R08@1@f8401ff017caef81ff3942c5bf9f0cbec9859868ecfdc89d2364a4edbe97afbc,R02@1@ec460406b34ecd91877f68a2ae462e80448f3fe27317b3a2b9a4f7350996881f,R06@1@0dbfa5c24a8f6215a65b21922c0df4b4baf1fa072697448dca8a1860384df182",
+  "inputs": {
+    "r08": "R08@1",
+    "r02": "R02@1",
+    "r06": "R06@1"
+  },
+  "method": "Prove hitting-set duality and non-monotone SOS DP completeness.",
+  "expected": "Verified in Lean 4.36.0 and aligned with minima.rs 2,187-table exhaustive unit test.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "duality.md",
+      "bytes": 1671,
+      "sha256": "723a10e6f2b8e9cfdc4703e6a7b634fdf32d0e6f9f61bce1381b50fed00025b4",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "witnesses.tsv",
+      "bytes": 399,
+      "sha256": "2fc1011c0ae0e8b76c07b25cf362ea73aa92ad13ca79e8900530a9e97f86ffd6",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "witness_spec"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1850,
+      "sha256": "4ca41fabfe4c82261026f68c89e76c107bc7369b0ef2e939875c568b5b7cd4c1",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

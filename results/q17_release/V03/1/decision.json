@@ -1,0 +1,45 @@
+{
+  "schema": "metroflow.q17.v03.decision.v1",
+  "version": "1.5.6",
+  "status": "APPROVED",
+  "candidate_sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+  "candidate_entry_count": 302,
+  "approval_sha256": "6a081c76763bd40765663771b1afe22c6159ba55a22ac921a242a226b417b2e7",
+  "plan_sha256": "f3aac3dd61a59f35317bb99bfd9161a9b3cf8f6b488e402d339235c69f3f53f6",
+  "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+  "installed_entry_count": 30,
+  "rollback_version": "1.5.5",
+  "rollback_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+  "active_attempts": {
+    "C10": {
+      "attempt": 5,
+      "report_sha256": "e25777373730920171e0d157e51b4ae0f783409fe6beba33aa752bba838b4574"
+    },
+    "V01": {
+      "attempt": 4,
+      "report_sha256": "1a7ae86e44a552b42b83bc1dbdbdb0d3f77476aa6efccc747a5ae0c24683c29d"
+    },
+    "V02": {
+      "attempt": 2,
+      "report_sha256": "b3002f949956d522ceb018ded0565328791665d7ea945b098ec27c4e6d3ce01a"
+    }
+  },
+  "v02_standalone_mutations": "134/134 PASS",
+  "v02_independent_recomputations": "10/10 PASS",
+  "v02_subagent_verdict": "PASS (initial: 0B/0M/8m/8n; delta: 0B/0M/1m/6n)",
+  "non_promoted_opt_in_features": [
+    "bus_detour",
+    "route_spillback=causal_upstream"
+  ],
+  "disclosed_minor_limitations": [
+    "V02 delta MINOR: verify_installed_manifest unpacked-dir per-file rehash gated on bin/metroflow.exists()",
+    "Q16 MINOR #1: mm static row re-derivation in qim_exec_replay.rs:878",
+    "Q16 MINOR #3: legacy R06/1 doc note vs q16_perf.rs .env_remove",
+    "Q16 MINOR #5: legacy metroflow-q10-product-integration.rs:450 non-strict JSON",
+    "Q16 MINOR #6: 2-phase HTML post-rename rollback future enhancement",
+    "Q16 MINOR #7 (partial): direct TripRestart serde_json::from_str caller path"
+  ],
+  "j01_m130_attribution": "table_only (fired_mask=2; state-identical to m=2 at 40500s on both grids)",
+  "polluted_rejections_verified": 5,
+  "post_commit_live_ci_and_gate_recheck_required_before_push": true
+}

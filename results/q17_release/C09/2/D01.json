@@ -1,0 +1,96 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C09",
+  "attempt": 2,
+  "issue": "D01",
+  "scope": "C09/2 갱신된 control 실행기(559810f7...) 재검증 및 설치표 갱신 [D01]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@2@699f7909c12a3e1e7bb4de048501b6d857faa1692b7b8801269d95a0edd1a928,C05@1@f9a0160d2c4f390271621dc3c9d2cd563612795303ba3625a625b5fb4ad7477b,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936,C08@2@18cf90200f00187ec11efd462755089801e7532309545004f1ff5cb3fe93b314",
+  "inputs": {
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "metroflow_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "metroflow_bin_sha256": "5fc4400adff99fef6912b4eabd70d41679c587572d4c89fd9545b19bfcb2dcaf"
+  },
+  "method": "Attest all 4 metroflow-rust binaries, example/*, and frontend/* byte-identical; update installed.tsv to 559810f7...; re-run updated metroflow CLI on 96-frame default/combined ledgers, Q09 120s/26400s replay+CSV, and city120 2-phase HTML+A03 rejection; 89/89 q17_contracts passed.",
+  "expected": "All RELEASE_KO gates pass with updated control binaries and byte-identical simulation binaries.",
+  "observed": {
+    "installed_entries": 30,
+    "installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+    "cli_tar_zst_sha256": "7f628868f537fee48d2c1a55ac2e6a62741580a99dfd20249d2d3b2995528719",
+    "frontend_tar_zst_sha256": "b4409465c409845b3acc39a4903a456bc22e9e74694dd66f0de89280227d86e8",
+    "metroflow_rust_4_byte_identical": true,
+    "metroflow_bin_sha256": "5fc4400adff99fef6912b4eabd70d41679c587572d4c89fd9545b19bfcb2dcaf",
+    "q09_26400_csv_sha256": "5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d",
+    "q09_26400_csv_rows": 30297,
+    "q09_26400_ledger_ok": true,
+    "city120_two_phase_html_sha256": "57defdbbefe0d74d504e45f68543ffbf63b71d7509d8206c970e4629fc291e1e",
+    "a03_direct_rc": 2
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "installed.tsv",
+      "bytes": 3258,
+      "sha256": "7bbf303d9a2190ff7911c2f64fb74df4eeb6a7e564bd939119c77b7c56817bfc",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "installed_manifest"
+    },
+    {
+      "file": "city.tsv",
+      "bytes": 3924,
+      "sha256": "a04faff2052564f07d3fd9085687c86ca994bbba06ad573fdd2c0eacddf6b64e",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "city_suite"
+    },
+    {
+      "file": "service.tsv",
+      "bytes": 2921,
+      "sha256": "71b9b889a2544cf76230c667869a0a52264d710ca611d2eb3afce55792f251a5",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "service_suite"
+    },
+    {
+      "file": "policy.tsv",
+      "bytes": 3029,
+      "sha256": "13c4b52af3408881146783167259e9755397219e550bf9bc1384d9acfb4d37be",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "policy_suite"
+    },
+    {
+      "file": "causal_rc.tsv",
+      "bytes": 2855,
+      "sha256": "5e319f7264b53a000cac4b03714ab7aea8a8e353585b22fcc1d6ac6d927c51d7",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "causal_rc"
+    },
+    {
+      "file": "integrated.json",
+      "bytes": 7787,
+      "sha256": "497eae8fe1d8033eef7173775303c2ef10e09a551840328e6981e4f474717eff",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "integrated_summary"
+    },
+    {
+      "file": "contracts_89.tsv",
+      "bytes": 5927,
+      "sha256": "5a5f0deddf284708003d4afb90016608bf24ae00b553149a5089c73d1d372962",
+      "producer_attempt": 1,
+      "verifier_attempt": 2,
+      "logical_type": "contracts_table"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1380,
+      "sha256": "c189d8962a588bd1fdbc8b29f478b5a872f50e09781dc545dbad21fe2ad86631",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}

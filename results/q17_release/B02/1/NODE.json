@@ -1,0 +1,56 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B02",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "프레임·이동표·차량 원장·계측 반례 동결",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "baseline_node": "B00@1"
+  },
+  "method": "Freeze D04-D07 minimal reproductions and r=1,2,64 atom-vs-vehicle controls plus Q16 16 CPU attempts.",
+  "expected": "All D04-D07 false acceptances and replica unit relationships reproduced.",
+  "observed": {
+    "d04": "REPRODUCED",
+    "d05": "REPRODUCED",
+    "d06": "REPRODUCED",
+    "d07": "REPRODUCED",
+    "q16_cpu_attempts": 16
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "fixtures.tsv",
+      "bytes": 865,
+      "sha256": "2a0a7c0c3549e5ff8a7fa5593bc585d70618cceb224d8c0b29717ef1a1513375",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "fixtures"
+    },
+    {
+      "file": "actual.tsv",
+      "bytes": 1828,
+      "sha256": "8e3a313a32d93395d9264a402d3d7cad5827f78e693c45906a41c5510d16cc72",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "actual_outcomes"
+    },
+    {
+      "file": "costs.tsv",
+      "bytes": 428,
+      "sha256": "77032c39d71bc247186c29d150a2a3888c009533c42cdbb219957832e38d9a63",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "costs"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1825,
+      "sha256": "22199694958ddc49e3c5e825316b4576c020d5a5c228dced61c7f8a360130e6e",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

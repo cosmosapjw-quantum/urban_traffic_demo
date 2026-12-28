@@ -1,0 +1,7 @@
+# C07 3 PASS
+
+Carried verified C07/2 lawful-hold traces & paired_mask_34 under C03/3->C04/2 parents; all 30 RC entries byte-identical (559810f7..., metroflow-qim-run=01d60b56...).
+
+Q17-PARENTS C02@2@699f7909c12a3e1e7bb4de048501b6d857faa1692b7b8801269d95a0edd1a928,C03@3@c281a924f5a6dc60b45fe9f86ae543a93e50dc0548addcb3d892122ed4f0682a,C04@2@3820bc41144ba876303cf6f9b7e344de3383380f2540e6a630e94f2ac67fae91,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936
+Q17-AUDIT 1fb92fd26473d1b86df6ba00f9a438c0f267fced83dc91f99aabba5f9edd050b
+Q17-FILES 5ff4ec21ed2f22bc2485925a935fac7f6a09113779853795a64d19448edf6a0d

@@ -1,0 +1,65 @@
+{
+  "schema": "metroflow.q17.minimum.v1",
+  "grid": "coarse",
+  "step_s": 1.25,
+  "prefix_t_s": 40191.25,
+  "release_t_s": 40205.91841669115,
+  "prefix_state_sha256": "f80d1e2c7254fb4261fe92ed24c522301d112f8e01a07e11038824613c62974f",
+  "executable_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+  "manifest_sha256": "b21d287fe78002b67452db6aaf293596487c731c1dcafeec176150b4d831276b",
+  "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+  "unexplored_count": 0,
+  "f_count": 96,
+  "preventing_count": 96,
+  "min_breaking_masks": [
+    34,
+    160
+  ],
+  "inclusion_minimal_breaking_masks": [
+    34,
+    160
+  ],
+  "min_preventing_masks": [
+    34,
+    160
+  ],
+  "inclusion_minimal_preventing_masks": [
+    34,
+    160
+  ],
+  "min_sufficient_masks": [
+    32
+  ],
+  "inclusion_minimal_sufficient_masks": [
+    32,
+    130
+  ],
+  "sufficient_witnesses": [
+    {
+      "mask": 32,
+      "witnesses": [
+        {
+          "element_idx": 5,
+          "counterexample_mask": 34
+        }
+      ]
+    },
+    {
+      "mask": 130,
+      "witnesses": [
+        {
+          "element_idx": 1,
+          "counterexample_mask": 34
+        },
+        {
+          "element_idx": 7,
+          "counterexample_mask": 160
+        }
+      ]
+    }
+  ],
+  "lower_bound_checked_candidates": 1,
+  "phase_a_wall_s": 1359.633285805001,
+  "phase_b_wall_s": 3172.7238620760036,
+  "max_rss_bytes": 1765027840
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "metroflow.q17.b00_baseline.v1",
+  "base_commit": "c5c0d05700439e42a7357c37483432f77e813c29",
+  "base_tree": "74f35523589012d710d330162fad74089e04a408",
+  "v155_tag_object": "93dbb76c683a7b4d6ba7172512fb6cdddfc064c7",
+  "prior_post_commit": "3d895b500c0ee739732936fe2c372d1e5de26567",
+  "plan_pin_commit": "4bca49c7247396228f7693674ccfc803faa2ddbf",
+  "dag_sha256": "96ebf68d242984e59a359ac6c7c4618f09d2ae2171f6d444a0dd12332baf43c1",
+  "development_branch": "research/metroflow-q17-v156",
+  "publication_branch": "research/metroflow-q17-publication-evidence",
+  "toolchains": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "lean": "4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+    "python": "3.12.3",
+    "git": "2.43.0"
+  },
+  "storage": {
+    "nvme_available_bytes_approx": 230315929600,
+    "nvme_reserve_floor_bytes": 200000000000,
+    "managed_hdd_ext4_available_bytes_approx": 734924361728,
+    "extdrive_note": "ntfs-3g fuseblk returned spurious ENOSPC during dense parallel small-file writes; heavy scratch relocated to managed ext4 HDD logical scope ext://q17_work."
+  },
+  "rein_init": {
+    "project": "metroflow_q17_v156",
+    "rev": 1,
+    "head": "ec529d5acdfc124276bd1a6972cc92b51528659ed3a0bee0640e95c3fa2601b4",
+    "ready": [
+      "B00"
+    ],
+    "outputs": 30
+  },
+  "verify_sh": "PASS (check 13/13, minima 4/4, foundry 2/2, Q16 coarse==fine)"
+}

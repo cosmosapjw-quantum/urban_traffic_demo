@@ -1,0 +1,7 @@
+# R01 3 PASS
+
+R10 감사 B3/M1/M3를 반영해 `reason_schema.tsv`를 70/70 전체 코드로 완성하고 `MUTATION_DUPLICATE` 선행·내외부 `rc` 분리·`D08_N09` 실측 정본화를 완료했다. `Q17.lean` SHA `32122322...` 공리 검증(표준 공리만) 완료.
+
+Q17-PARENTS B01@1@b9a7298aedb94328b46c42a73bbf6b4673af7e8a85d2610070f60c00278e296b
+Q17-AUDIT 0f638a66591eb93f1c67f1c1e71216c8b11e2ba15bb6fe9e5768843136ce3d08
+Q17-FILES e663da86496dae15244543fb9f398b28481c9d69dee9a2b00b98670fb6c38f84

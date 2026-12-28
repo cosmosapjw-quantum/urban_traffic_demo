@@ -1,0 +1,65 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C09",
+  "attempt": 1,
+  "issue": "D08",
+  "scope": "D08 사유·단계·필드 정밀 거부 메타 감사 계약 검증 [D08]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@1@f45de8c0d01f65a3fd599383dcf17e13bd963ca038b223d1702bf367d6eb25ea,C05@1@f9a0160d2c4f390271621dc3c9d2cd563612795303ba3625a625b5fb4ad7477b,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936,C08@1@fe1340ec78d554322a4c0edf16ec8861c0d6c7524f74c984eb02411a41749d6d",
+  "inputs": {
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a",
+    "metroflow_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "cargo_lock_sha256": "fb86f63e28c9d1f996b84b52447008f2e70ce760fc11e71cfe50c687a48a8813"
+  },
+  "method": "Run frozen 30-entry rc_install (7048b41e27259198) across RELEASE_KO C09 suites (causal sensitivity, 3-city 100k x3+restart, CFL 16, service 12+drain, policy 11+route 6, integrated 96-frame 1t/8t/43200s restart, LUTI, morphology, Q09 120/26400s replay+2-phase HTML, 89 q17_contracts).",
+  "expected": "All RELEASE_KO acceptance gates met, zero regression vs Q15/Q16, identical executable SHA across C07/C08/C09.",
+  "observed": {
+    "contracts_passed": 11,
+    "all_89_contracts_ok": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "installed.tsv",
+      "bytes": 3258,
+      "sha256": "778ab307895e8483f87e86d24c6ce1aaaaf71df0aba73e7fa6ec5a730018c4f2",
+      "producer_attempt": 1
+    },
+    {
+      "file": "city.tsv",
+      "bytes": 3924,
+      "sha256": "a04faff2052564f07d3fd9085687c86ca994bbba06ad573fdd2c0eacddf6b64e",
+      "producer_attempt": 1
+    },
+    {
+      "file": "service.tsv",
+      "bytes": 2921,
+      "sha256": "71b9b889a2544cf76230c667869a0a52264d710ca611d2eb3afce55792f251a5",
+      "producer_attempt": 1
+    },
+    {
+      "file": "policy.tsv",
+      "bytes": 3029,
+      "sha256": "13c4b52af3408881146783167259e9755397219e550bf9bc1384d9acfb4d37be",
+      "producer_attempt": 1
+    },
+    {
+      "file": "causal_rc.tsv",
+      "bytes": 2855,
+      "sha256": "5e319f7264b53a000cac4b03714ab7aea8a8e353585b22fcc1d6ac6d927c51d7",
+      "producer_attempt": 1
+    },
+    {
+      "file": "integrated.json",
+      "bytes": 6233,
+      "sha256": "cc79664c360867904fd8bb480e29b17bbb496786b300700f3a00193818d2ad76",
+      "producer_attempt": 1
+    },
+    {
+      "file": "contracts_89.tsv",
+      "bytes": 5927,
+      "sha256": "5a5f0deddf284708003d4afb90016608bf24ae00b553149a5089c73d1d372962",
+      "producer_attempt": 1
+    }
+  ]
+}

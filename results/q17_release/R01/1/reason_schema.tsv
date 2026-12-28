@@ -1,0 +1,20 @@
+code	stage	field	rc	meaning
+OK	any	-	0	positive control passed
+EVIDENCE_HASH	gate_hash	artifact_sha256	2	referenced byte hash differs without reseal
+MUTATION_FAILED	gate_semantic	mutations.verdict	2	FAIL row present in mutations.tsv
+MUTATION_MISSING	gate_semantic	mutations.id	2	required mutation row missing
+MUTATION_DUPLICATE	gate_semantic	mutations.id	2	duplicate mutation ID (checked before missing)
+EVIDENCE_MISSING	gate_closure	artifacts.file	2	referenced artifact missing on disk
+EVIDENCE_PATH	gate_closure	artifacts.path	2	symlink or path escape
+CANDIDATE_MISMATCH	gate_bind	approval.candidate	2	receipt belongs to another candidate
+INSTALL_MANIFEST_MISMATCH	gate_bind	installed.sha256	2	installed manifest differs from release
+CANDIDATE_HASH	gate_hash	candidate.sha256	2	candidate file bytes altered
+EVIDENCE_ROOT	gate_root	evidence_root_sha256	2	internal reseal mismatches pinned external root
+COMPLETED_GT_EXITED	ledger_mode	vehicles.completed	2	completed[k] > ledger[k][1]
+CENSUS_MISSING	ledger_census	state_digests.stuck_census	2	missing stuck_census
+DIGEST_TIMES	ledger_time	digest_times_s	2	requested observation times mismatch
+REASON_MISMATCH	audit_meta	observed_reason	2	wrong failure code or stage cited as pass
+EXPECTATION_EMPTY	audit_meta	expect	2	blank expected reason on negative test
+ABNORMAL_TERMINATION	audit_meta	rc	2	panic/signal counted as expected reject
+NO_TEST_EXECUTED	audit_meta	count	2	zero executed tests counted as pass
+POSITIVE_CONTROL_FAILED	audit_meta	pos_control	2	paired positive control failed

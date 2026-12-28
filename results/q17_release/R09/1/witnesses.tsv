@@ -1,0 +1,4 @@
+family	condition	minimality_check	member_witness	size_min_check	complexity
+breaking_F	Y(D)==0	h_F(D)==D	D_xor_bit_not_in_F	min_popcount_over_inclusion_min	O(n*2^n)
+prevention_E	E_subset_F_full_drain	h_E(D)==D	D_xor_bit_not_in_E	min_popcount_over_inclusion_min	O(n*2^n)
+sufficient_K	forall_D_in_F_K_cap_D_ne_0	h_F(U_minus_K)==NONE	h_F((U_minus_K)_or_k)_in_F	min_popcount_plus_lb_all_smaller	O(n*2^n)

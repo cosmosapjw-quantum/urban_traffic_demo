@@ -1,0 +1,4 @@
+family	criterion	member_witness_format	completeness_note
+breaking	h_F(D)==D	D_xor_bit_not_in_F	necessary_only_format_certified_by_full_SOS_DP_h_F(D)==D
+prevention	h_E(D)==D	D_xor_bit_not_in_E	necessary_only_format_certified_by_full_SOS_DP_h_E(D)==D
+sufficient	h_F(U_minus_K)==INF_and_all_h_F_lt_INF	D_in_F_with_K_inter_D_eq_k	necessary_and_sufficient_without_monotonicity

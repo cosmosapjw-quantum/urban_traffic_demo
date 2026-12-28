@@ -1,0 +1,44 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R04",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "입력 신원과 개별 여정의 복원 가능성",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R03@1@855c412fe67dcc656e0412d408d246a22ddbd3e37c23e109d79fbefefa13470b",
+  "inputs": {
+    "r03": "R03@1"
+  },
+  "method": "Formalize snapshot isolation and trip CSV invariants.",
+  "expected": "Zero reliance on unverified index metadata.",
+  "observed": {
+    "status": "PROVED_WITH_SCOPE"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "identity.md",
+      "bytes": 1705,
+      "sha256": "451f6b509825abefe40a7b64092aa8c6f7817fe2c7854c53f109786bb70a3488",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "theory"
+    },
+    {
+      "file": "trip_rules.tsv",
+      "bytes": 584,
+      "sha256": "5fc2bce142aa2735a0a6d45472bf925a01140eb1d44a885c4da6c66451146754",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "rules"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1840,
+      "sha256": "bff2769ae6334127c44413c36032e532d321238d68c623bfc584c9bf35fcc235",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

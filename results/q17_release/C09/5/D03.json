@@ -1,0 +1,97 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C09",
+  "attempt": 5,
+  "issue": "D03",
+  "scope": "C09/5 비-git 테스트 스테이징 수정 반영 [D03]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C02@4@f9e627775f2ea7e00afa069e0d77311fee8fba15e455451650d5e1f39af97f9d,C05@4@c114b9c090255e29b6ce880cd045685a305fc962ec6eb2ac3eb9cdf561f87373,C06@1@ee961dc31be99dce3528f853ae590c9abbc693fc22c0f006e77442de7d2a9936,C08@5@7fe035ea1ec1823a29e485b6045d5c3319bf67b62aa2b6de193d210ae71c882e",
+  "inputs": {
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "test_fix": "crates/metroflow-control/tests/q17_v02_regressions.rs"
+  },
+  "method": "Spot-verified PATH=/nonexistent metroflow qim-ledger on 96-frame default_product (residual=0, gridlock=0) under C08/5 parent; RC byte-identical (3aafd829...).",
+  "expected": "All 30 RC entries byte-identical (3aafd829...); .git-less cleanroom test & verifiers pass.",
+  "observed": {
+    "installed_entries": 30,
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "cli_tar_zst_sha256": "7a10223a9770ef5cbddb247504a3a1f3d8d5578aee81064f6ab99939870d9575",
+    "frontend_tar_zst_sha256": "37b3626648216be3cc080717b8eebcf02cecef60be9af14cba036dcfc7c11a96",
+    "metroflow_rust_4_byte_identical": true,
+    "metroflow_bin_sha256": "f99d3d13d8f88c6b05d05f2caf43b3e9718214deeae02ab7829e14550bc43549",
+    "q09_26400_csv_sha256": "5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d",
+    "q09_26400_csv_rows": 30297,
+    "q09_26400_ledger_ok": true,
+    "city120_two_phase_html_sha256": "41f4945c51e36b564672f5eb6cb93a1367bc94abc04bb5835592d4c8e6714753",
+    "m31_err_code": "HTML_PENDING_REQUIRED",
+    "default_product_ledger_ok": true,
+    "rc_install_byte_identical": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "installed.tsv",
+      "bytes": 3258,
+      "sha256": "296eabd4e8749583c0c564415951d4ac415483a42b188dcce42dec348f71cbd6",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "city.tsv",
+      "bytes": 3924,
+      "sha256": "a04faff2052564f07d3fd9085687c86ca994bbba06ad573fdd2c0eacddf6b64e",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "service.tsv",
+      "bytes": 2921,
+      "sha256": "71b9b889a2544cf76230c667869a0a52264d710ca611d2eb3afce55792f251a5",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "policy.tsv",
+      "bytes": 3029,
+      "sha256": "13c4b52af3408881146783167259e9755397219e550bf9bc1384d9acfb4d37be",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "causal_rc.tsv",
+      "bytes": 2855,
+      "sha256": "5e319f7264b53a000cac4b03714ab7aea8a8e353585b22fcc1d6ac6d927c51d7",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "integrated.json",
+      "bytes": 9628,
+      "sha256": "1bce32ed2f4b62487446b33d5e40dd4d8baf4626ec3c97cec5a3b1e666414f91",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "contracts_89.tsv",
+      "bytes": 5927,
+      "sha256": "5a5f0deddf284708003d4afb90016608bf24ae00b553149a5089c73d1d372962",
+      "producer_attempt": 4,
+      "verifier_attempt": 5,
+      "logical_type": "carried_verified"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1380,
+      "sha256": "541ac21a5f2c1144a90b058b9e5e6cb75a7889706b42f25ea1692e70df030845",
+      "producer_attempt": 5,
+      "verifier_attempt": 5,
+      "logical_type": "context"
+    }
+  ]
+}

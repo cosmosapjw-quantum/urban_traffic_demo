@@ -1,0 +1,57 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B00",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "권위·복구본·연구 연동과 재개 지점 확인",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "-",
+  "inputs": {
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf",
+    "base_v155": "c5c0d05700439e42a7357c37483432f77e813c29"
+  },
+  "method": "Preflight git/worktree/tag verification, verify.sh, Q16 recovery copy onto managed ext4 HDD with isolated bundle/zip restore, REIN 2.5.0 start_v2, cosmo-lab p32 and cosmo-wiki BM25 transport.",
+  "expected": "All pins match, no competing Q17 execution, Q16 recovery verified on managed HDD, REIN rev=1 ready=[B00].",
+  "observed": {
+    "q16_bundle_ok": true,
+    "q16_zip_ok": true,
+    "rein_rev": 1,
+    "foundry_p32_stale": false,
+    "verify_sh_ok": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "baseline.json",
+      "bytes": 1453,
+      "sha256": "b5a1d37eabc52257dd64217b616eca7480ab670d5ae8e183c8d358ee644afbb4",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "baseline"
+    },
+    {
+      "file": "inputs.tsv",
+      "bytes": 2173,
+      "sha256": "39990076210c196a40c63dbc0e56d4901f724d7927037c40e8986e6ddeb0a09c",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "input_inventory"
+    },
+    {
+      "file": "restore.json",
+      "bytes": 1143,
+      "sha256": "9eaa0d790577ece30f0fe3d98248c9eadef61caacc563fa9937fea6bfd184942",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "restore_receipt"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1827,
+      "sha256": "55029f96cf698cff6da357e3511e3c37872bc4ca4e976a143ef086d304102c3e",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

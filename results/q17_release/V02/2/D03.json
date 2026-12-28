@@ -1,0 +1,76 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "V02",
+  "attempt": 2,
+  "issue": "D03",
+  "scope": "V02/2 독립 반증·전수 변이(134/134)·델타 적대 감사 [D03]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "V01@4@1a7ae86e44a552b42b83bc1dbdbdb0d3f77476aa6efccc747a5ae0c24683c29d",
+  "inputs": {
+    "head_commit": "f48bd1eef1cf451a8b33aade27993f75ede2fd57",
+    "candidate_sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43"
+  },
+  "method": "Standalone single-file Rust oracle (-O -D warnings, zero shared crate code) executing 134 rows (89 CASE + 36 live M01..M36 + 9 live V02_N01..V02_N09) + 10 independent recomputations + blinded read-only research subagent delta audit (939a093a..f48bd1ee).",
+  "expected": "134/134 PASS, 10/10 independent PASS, 0 BLOCKER, 0 MAJOR.",
+  "observed": {
+    "mutations_total": 134,
+    "mutations_pass": 134,
+    "mutations_fail": 0,
+    "preregister_keys_covered": 125,
+    "live_m_series_cli": 36,
+    "live_v02_n_cli": 9,
+    "indep_checks_pass": "10/10",
+    "subagent_verdict": "PASS",
+    "subagent_blocker": 0,
+    "subagent_major": 0,
+    "subagent_minor": 1,
+    "subagent_nit": 6,
+    "candidate_sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+    "installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+    "verify_mutations_cli_ok": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "mutations.tsv",
+      "bytes": 13955,
+      "sha256": "b485edc9b5eaaecc2c49ef3c080cf052c79dde8a0c287541549f65ca639a9be6",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "mutation_matrix"
+    },
+    {
+      "file": "independent.tsv",
+      "bytes": 842,
+      "sha256": "d1eb476f6e39f19e0ac78cce1643b93ed0691a0444e0cd139e157ed64aa41078",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "independent_checks"
+    },
+    {
+      "file": "controls.tsv",
+      "bytes": 1196,
+      "sha256": "01c159eeb36d09313d330926556284c73ec055bf189e2ca207641f96c2e98345",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "legacy_controls"
+    },
+    {
+      "file": "review.md",
+      "bytes": 3710,
+      "sha256": "7086917b933d4f9f2b59538e90155d836902b8ce8f26a07e7970290a0cea779f",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "adversarial_delta_review"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1406,
+      "sha256": "042c24f556ef4e1e9c0b20e9db4fa10617c44fe5f4acfc9556686e702c596133",
+      "producer_attempt": 2,
+      "verifier_attempt": 2,
+      "logical_type": "context"
+    }
+  ]
+}

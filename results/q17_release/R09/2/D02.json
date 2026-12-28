@@ -1,0 +1,41 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R09",
+  "attempt": 2,
+  "issue": "D02",
+  "scope": "R09 non-monotone hitting-set duality (rev 2)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "R08@2@61ed7dfaec1e3bbdd6aaa710b189c06cd4c0969fa215c53140070622f07633cc,R02@2@280d7fc497069b70f1674f26a25336d12d61921b696744ba36915eba18a786ee,R06@3@ec01fc9d6cc789b369754836a9a9860be3c90723ad1ef1c3ee3fcf3197500651",
+  "inputs": [
+    "results/q17_release/R02/2/certificate.md",
+    "results/q17_release/R06/3/cost.md",
+    "results/q17_release/R08/2/intervention.md"
+  ],
+  "method": "Exact SOS DP duality + F={1,7} Lean theorem",
+  "expected": "Valid F={1,7} counterexample, scenario-scoped drain, actual-entry attribution, |U|>20 HOLD",
+  "observed": "Aligned verbatim with minima.rs:219 and Q17.lean r09_nonmonotone_one_bit_deletion_fails",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "duality.md",
+      "bytes": 2105,
+      "sha256": "53dbc362171ef2037ff8fd64f3dc7e5a93f0c645d49805be5445729a9f59466b",
+      "producer_attempt": "R09/2",
+      "verifier_attempt": "R09/2",
+      "logical_type": "theory"
+    },
+    {
+      "file": "witnesses.tsv",
+      "bytes": 372,
+      "sha256": "723e5c00c84bd169e0a98951c86af011f349866e21e7316eec91f143fb8d8e0f",
+      "producer_attempt": "R09/2",
+      "verifier_attempt": "R09/2",
+      "logical_type": "schema"
+    }
+  ]
+}

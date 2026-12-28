@@ -1,0 +1,40 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "R04",
+  "attempt": 2,
+  "issue": "D05",
+  "scope": "R04 input snapshot isolation & tri-state trip rules (rev 2)",
+  "source": {
+    "branch": "research/metroflow-q17-v156",
+    "q17_lean_sha256": "32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a",
+    "q17_check_axioms_sha256": "9f4c7b996303d15d68ebce2b37c6489156aeee741ebc7d6a7aa70334e31667ed",
+    "plan_pin": "4bca49c7247396228f7693674ccfc803faa2ddbf"
+  },
+  "parents": "R03@3@7dfcbc5838242ce7a214abe1cb7fee78c2e38f859eb612ebd200a93ee602c42b",
+  "inputs": [
+    "results/q17_release/R03/3/units.md",
+    "crates/metroflow-rust/src/v1_qim_route.rs"
+  ],
+  "method": "Closed tri-state rule specification",
+  "expected": "Disjoint legal/illegal states for entered, offered, exit, complete, and static cols",
+  "observed": "Matched v1_qim_route.rs:669,1441 and v1_qim_engine.rs:1907,2482",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "identity.md",
+      "bytes": 1996,
+      "sha256": "dac125e73c4c5765b57262ff9cd319d0d8f4b5d2dc03a339de0a4a3aa81472cb",
+      "producer_attempt": "R04/2",
+      "verifier_attempt": "R04/2",
+      "logical_type": "theory"
+    },
+    {
+      "file": "trip_rules.tsv",
+      "bytes": 626,
+      "sha256": "9d941d3d723f5d8910f926c8f0ca33e99e7e6c56ade222f7c3a803dd53496d14",
+      "producer_attempt": "R04/2",
+      "verifier_attempt": "R04/2",
+      "logical_type": "schema"
+    }
+  ]
+}

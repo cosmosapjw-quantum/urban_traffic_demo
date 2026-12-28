@@ -1,0 +1,71 @@
+code	stage	field	rc	meaning
+ABNORMAL_TERMINATION	audit_meta	rc	2	panic/signal counted as expected reject
+BOUNDARY_UNRESOLVED	causal_trace	trace.boundary_ambiguous_count	2	boundary_ambiguous_count > 0
+CANDIDATE_HASH	gate_hash	candidate.sha256	2	candidate listed file bytes altered
+CANDIDATE_MISMATCH	gate_bind	approval.candidate	2	receipt belongs to a different candidate SHA
+CENSUS_MISSING	ledger_census	state_digests.stuck_census	2	missing or empty stuck_census
+COMPLETED_GT_EXITED	ledger_mode	vehicles.completed	2	completed[k] > ledger[k][1]
+COMPLETION_MISMATCH	ledger_cross	vehicles.completed	2	completed count disagrees with independent trip events/CSV
+CYCLE_EDGE_INVALID	ledger_cycle	stuck_census.cycles	2	cycle vertex OOB, duplicate, empty cell, or illegal turn edge
+CYCLE_HEAD_MISMATCH	ledger_cycle	stuck_census.heads	2	cycle cell head destination disagrees with cycle next cell
+CYCLE_ON_EMPTY_ROAD	ledger_cycle	stuck_census.cycles	2	non-empty cycles on empty road (checked before vertex/turn checks)
+DECISIONS_MISSING	causal_domain	domain.decisions	2	decisions field missing or empty in domain.json
+DECISION_IDENTITY	causal_domain	decisions.vehicle_id	2	decision vehicle ID disagrees with factual entry record
+DIGEST_TIMES	ledger_time	digest_times_s	2	requested observation times mismatch
+DRAIN_EVIDENCE_MISSING	causal_branch	branches.drain_fields	2	Y=0 row claims prevention_proved=1 without 86400/108000 drain fields
+ENTERED_NEGATIVE	trip_csv	trip.entered	2	entered timestamp < 0
+EVENT_ORDER	causal_trace	snapshot.phase	2	timestamp regression, t_bits mismatch, or maturation/merge phase inversion
+EVIDENCE_HASH	gate_hash	artifact_sha256	2	un-resealed referenced byte hash differs
+EVIDENCE_MISSING	gate_closure	artifacts.file	2	referenced artifact missing on disk
+EVIDENCE_PATH	gate_closure	artifacts.path	2	symlink or path escape in artifact graph
+EVIDENCE_ROOT	gate_root	evidence_root_sha256	2	internal reseal mismatches externally pinned root
+EXPECTATION_EMPTY	audit_meta	expect	2	blank expected code on negative mutation/test
+FIFO_OVERTAKE	hold_fifo	queue.order	2	trailing vehicle overtook held head in same FIFO queue
+FIRED_NOT_SELECTED	causal_branch	branches.fired_mask	2	fired_mask contains bit outside selected mask
+FRAME_COVERAGE	spatial_coverage	frames.len	2	missing spatial frame or unobserved digest time
+FRAME_STATE_MISMATCH	spatial_hash	frames.state_sha256	2	display frame hash differs from raw state_digests hash
+HEADS_MISSING	causal_domain	factual_40500_blocked_heads	2	12 edge-keyed factual blocked heads missing or incomplete
+HOLD_AFTER_COMMIT	hold_precondition	hold.commit_state	2	hold emitted after reservation/debt/space commit write
+HOLD_EXPIRED	hold_release	hold.release_t_s	2	hold retained at or after first now >= release_t_s
+HOLD_INELIGIBLE	hold_precondition	hold.space_m	2	hold emitted when physical space+eps < required footprint
+HOLD_NOT_WINNER	hold_precondition	hold.winner	2	hold emitted on contention loser instead of read-only winner
+HOLD_WRONG_OCCURRENCE	hold_precondition	hold.offset	2	hold applied to wrong route offset or occurrence
+INPUT_CHANGED	input_snapshot	input.sha256	2	input bytes modified between pre-run snapshot and post-run seal
+INSTALL_MANIFEST_MISMATCH	gate_bind	installed.sha256	2	external installed.sha256 differs from release
+INTERMEDIATE_LEDGER	ledger_mode	state_digests.ledger	2	non-terminal digest ledger invalid, non-monotonic, or mismatched
+LEG_MISMATCH	trip_csv	trip.leg	2	static column (mode/leg/orig_tag/first_cell/last_cell/release) disagrees with manifest+mm
+MINIMAL_FAMILY_INCOMPLETE	causal_minima	minimum.families	2	missing inclusion-minimal or tied cardinality-minimum solution
+MUTATION_DUPLICATE	gate_semantic	mutations.id	2	duplicate mutation ID (checked before MUTATION_MISSING)
+MUTATION_FAILED	gate_semantic	mutations.verdict	2	FAIL row present in mutations.tsv
+MUTATION_MISSING	gate_semantic	mutations.id	2	required mutation ID missing (checked after MUTATION_DUPLICATE)
+NO_TEST_EXECUTED	audit_meta	count	2	zero executed tests counted as pass
+OBSERVATION_ANCHOR_MISMATCH	spatial_anchor	anchor.sha256	2	jointly swapped raw and display hashes differ from external anchor
+OBSERVATION_ANCHOR_MISSING	spatial_anchor	anchor	2	required external observation anchor missing or incomplete
+OK	any	-	0	positive control passed
+PERF_ARM_MISSING	perf_coverage	summary.arms	2	required arm A or B (or schedule slot) missing
+PERF_ATTEMPT_LOSS	perf_history	summary.discarded	2	raw attempts.jsonl row dropped from summary
+PERF_BINARY_BINDING	perf_bind	attempts.binary_sha256	2	binary_sha256 disagrees with lane bin_a_sha256 / bin_b_sha256
+PERF_BINARY_FORMAT	perf_schema	attempts.binary_sha256	2	binary_sha256 not lowercase 64-hex
+PERF_IDLE_DECISION	perf_rejudge	attempts.accepted	2	stored accepted flag contradicts pure-Rust re-judgement
+PERF_OBSERVATION_COUNT	perf_schema	attempts.state_digests_sha	2	accepted A/B attempt missing expected 4 (time, sha) observations
+PERF_PARITY_MISMATCH	perf_parity	summary.a_eq_b_state_parity	2	state digest mismatch claimed as parity=true
+PERF_SLOT_ARM	perf_schema	attempts.slot_arm	2	slot suffix arm disagrees with declared arm
+POSITIVE_CONTROL_FAILED	audit_meta	pos_control	2	paired positive control failed
+PREDICATE_CONTRADICTION	causal_branch	branches.Y_PH0_prev	2	contradiction Y=0 & P_H0=1 or Y=1 & prevention_proved=1
+PREFIX_DIVERGENCE	hold_prefix	prefix.order	2	pre-intervention state or contention order diverged from direct run
+REASON_MISMATCH	audit_meta	observed_reason	2	wrong failure code, stage, field, or rc cited as expected reject
+RELEASE_BEFORE_PREFIX	causal_domain	release_t_s	2	release_t_s <= prefix_t_s
+REPLICA_BINDING	ledger_replica	replica_scale	2	receipt replica_scale mismatches integerization or run_spec
+REPLICA_RANGE	ledger_replica	replica_scale	2	replica_scale outside [1, 64]
+RING_INCOMPLETE	causal_trace	snapshot.edges	2	snapshot missing any of 12 ordered edges incl. 113->589
+STATE_SHA_INVALID	causal_branch	branches.state_40500_sha256	2	missing or non-64-lowercase-hex state digest
+TEMPORAL_COVERAGE	temporal_coverage	temporal.bins	2	temporal.json missing requested observation bin/horizon
+TEMPORAL_SCHEMA	temporal_schema	temporal.json	2	temporal.json missing required schema/bins/sample fields
+TOTALS_DIMENSION	ledger_totals	state_digests.totals	2	totals length != 7
+TOTALS_VALUE	ledger_totals	state_digests.totals	2	totals[0..2] mismatch ledger sums or totals[2..7] non-finite
+TRACE_EMPTY	causal_trace	trace.snapshots	2	empty snapshots array (checked before BOUNDARY_UNRESOLVED)
+TRACE_END_MISSING	causal_trace	trace.final_snapshot	2	terminal observation snapshot missing
+TRIP_EVENT_MISMATCH	trip_csv	trip.entered	2	finite timestamp disagrees with raw simulation event
+TRIP_EVENT_MISSING	trip_csv	trip.entered	2	supported observed vehicle has NaN entered
+TRIP_EVENT_ORDER	trip_csv	trip.timestamps	2	timestamp chain violation (e.g. entered > exit or offered < release)
+TRIP_ROW_COUNT	trip_csv	trip.rows	2	row count mismatches manifest/trips_created (incl. header-only)

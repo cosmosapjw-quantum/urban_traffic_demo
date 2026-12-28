@@ -1,0 +1,46 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C04",
+  "attempt": 1,
+  "issue": "D06",
+  "scope": "입력 스냅샷 고정(TOCTOU) 및 이동표 30,297행 삼중 상태 검증 [D06]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "C03@1@14f93ddbe64e48cca66259f3e6cc6856560821055f9103dedbaf6d4ea6fa4556",
+  "inputs": {
+    "q09_rows": 30297,
+    "q09_complete_le_26400": 1671,
+    "q09_exit_total": 1780,
+    "csv_sha16": "f3852f1f646358c8"
+  },
+  "method": "Run live Q09 26,400 s fresh/hit/re-export and cloned resealed mutations with path updates, plus all 9 D05 contract tests and Q16 C04 tests.",
+  "expected": "Fresh/hit CSV bytes match identically, entered=-1 and exited-NaN fail with exact codes, and standalone leg-tamper boundary without expected_static is honestly recorded.",
+  "observed": {
+    "d05_contracts_passed": 9,
+    "q16_c04_passed": 3,
+    "live_csv_rows": 30297,
+    "live_hit_byte_identical": true,
+    "live_neg_entered_rc": 2,
+    "live_nan_exited_rc": 2,
+    "live_leg9_without_static_anchor_rc": 0,
+    "issue_key": "D06"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "roundtrip.tsv",
+      "bytes": 497,
+      "sha256": "01c3019585509cfdde06479262f7c502ee93ffd07d57e3269fc8e2ed326553be",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "roundtrip_checks"
+    },
+    {
+      "file": "csv.tsv",
+      "bytes": 284,
+      "sha256": "edfd49fa9bd77ee99971342d23163bce387256b3668a6ece017371916ea1e5c9",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "csv_cases"
+    }
+  ]
+}

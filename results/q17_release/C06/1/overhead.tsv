@@ -1,0 +1,3 @@
+lane	total_attempts	accepted	discarded	median_A_s	median_B_s	median_P_s	B_over_A	P_over_A	a_eq_b	python_used
+coarse	7	7	0	372.43957124	359.593229191	332.139917373	0.9655075801794384	0.8917954562861664	true	false
+fine	9	7	2	413.091475588	411.416452038	362.073689588	0.9959451510162107	0.8764976064263234	true	false

@@ -1,0 +1,8 @@
+case	kind	reused	rows	rc	observed
+q09_26400_fresh	POS	false	30297	0	CSV_CREATED_AND_VALIDATED
+q09_26400_hit_reexport	POS	true	30297	0	BYTE_IDENTICAL_SHA16_f3852f1f646358c8
+d05_neg_entered_live	NEG	-	30297	2	ENTERED_NEGATIVE_row45
+d05_nan_exited_live	NEG	-	30297	2	TRIP_EVENT_MISSING_row45
+d05_leg_9_no_static_anchor	BOUNDARY	-	30297	0	REQUIRES_EXPECTED_STATIC_MAP
+d05_leg_9_with_static_anchor	NEG	-	-	2	LEG_MISMATCH_IN_Q17_CONTRACTS
+d05_n07_toctou_barrier	NEG	-	-	2	INPUT_CHANGED_IN_Q17_CONTRACTS

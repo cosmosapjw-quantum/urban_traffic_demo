@@ -1,0 +1,9 @@
+case	kind	expect_code	rc	observed
+city120_fresh_no_html	POS	OK	0	PASS_reused_false_bins2
+city120_hit_no_html	POS	OK	0	PASS_reused_true_bins2
+d04_empty_temporal_live	NEG	TEMPORAL_SCHEMA	2	REJECTED_EXACT
+d04_drop_bin_live	NEG	TEMPORAL_COVERAGE	2	REJECTED_EXACT
+d04_dual_swap_zero_live	NEG	TEMPORAL_SCHEMA_SOURCE_SHA	2	REJECTED_BEFORE_REUSE
+M31_render_html_no_city	NEG	PREFLIGHT_NO_CITY	2	REJECTED_0_HTML_FILES
+A03_direct_miss_no_pending	NEG	A03_TWO_PHASE_REQUIRED	2	REJECTED
+D04_P01..N06_contracts	ALL	EXACT	0_or_2	8_OF_8_PASS

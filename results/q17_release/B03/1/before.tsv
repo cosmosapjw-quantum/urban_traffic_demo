@@ -1,0 +1,13 @@
+issue	case	coarse_or_val	fine_or_detail	status	note
+D02	coarse_and_fine_N01_vid_27132_to_99999	0	0	FALSE_ACCEPT	domain identity not cross-checked against factual trace
+D02	coarse_and_fine_N02_release_40190_lt_prefix	0	0	FALSE_ACCEPT	release_t vs prefix_t unchecked
+D02	coarse_and_fine_N03_delete_blocked_heads	0	0	FALSE_ACCEPT	missing factual_40500_blocked_heads silently skipped
+D02	coarse_and_fine_N04_m34_fired_128	0	0	FALSE_ACCEPT	fired_mask not bounded by selected mask
+D02	coarse_and_fine_N05_m34_Y0_PH0_1	0	0	FALSE_ACCEPT	contradictory Y=0 and P_H0=1 accepted
+D02	coarse_and_fine_N06_m34_empty_state_sha	0	0	FALSE_ACCEPT	empty state_40500_sha256 accepted
+D02	coarse_and_fine_N09_empty_snaps_ambig1	0	0	FALSE_ACCEPT	empty snapshots and boundary_ambiguous_count=1 accepted
+D02	coarse_and_fine_N11_delete_decisions	1	1	REJECTED_CONTROL	domain.json missing decisions
+D03	coarse_26702_factual_reject_40191_25	reason_2	space_4.592083455756747m_lt_5m	ACTUAL_ENTRY_40194.94055087716	rejected at 40191.25/40191.304/40191.376
+D03	coarse_26702_q16_m34_first_hold	40191.25	hold_checks_390	PREMATURE_HOLD	held before contention despite space<5m
+D03	fine_26702_q16_m34_first_hold	40191.25	hold_checks_426	PREMATURE_HOLD	held before contention despite space<5m
+J01	foundry_p32_ring_8_and_7	255/256_and_127/128	four_cells_11_of_64	SYNTHETIC_CONTROL_ONLY	inclusion_minimal=[abce,abcf,abd], minimum=abd

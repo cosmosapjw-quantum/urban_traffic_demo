@@ -1,0 +1,46 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "B01",
+  "attempt": 1,
+  "issue": "NODE",
+  "scope": "잘못된 승인과 거부 사유의 재현",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "B00@1@49b54c50e65463f37b0c01b07dc1050817e1ade64bc37e4d9f5e2d813cea488d",
+  "inputs": {
+    "baseline_node": "B00@1"
+  },
+  "method": "Reproduce D01 and D08 against isolated v1.5.5 binaries and archive.",
+  "expected": "Confirm both D01 false approvals and D08 reason-shadowing/empty expectations while distinguishing working candidate byte checks.",
+  "observed": {
+    "d01_reproduced": true,
+    "d08_reproduced": true,
+    "c08_byte_tamper_rejected": true
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "gate_baseline.tsv",
+      "bytes": 762,
+      "sha256": "26088479b8d59bf760a3d353e9c78659b2e9443728ff30f8efcd9a9a7a8d2685",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "gate_matrix"
+    },
+    {
+      "file": "reason_paths.tsv",
+      "bytes": 1359,
+      "sha256": "e5d0564410b86a9c7e623d462b869b34ecedf30bcf1a35dbae2847b7f9a5077c",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "reason_trace"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1827,
+      "sha256": "49ac06fc4646b199649193397004fbd85f2d2c0e7ecdb0d23c3f66140340ba44",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "foundry_context"
+    }
+  ]
+}

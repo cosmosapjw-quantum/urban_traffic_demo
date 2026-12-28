@@ -1,0 +1,6 @@
+case	mechanism	p_b	p_h0	trapped	lesson
+p32_open_exit	side_exit_open	false	false	false	cycle_alone_insufficient_8cell_255of256
+reservation_release	R_drops_to_0_with_B_ge_req	false	false	false	A_lt_req_does_not_prove_trap
+hole_maturation_escape	H_drops_to_0_with_B_ge_req	false	false	false	mature_wave_can_free_head
+q16_40199_773	P_first_true_H_gt_0	true	false	true_sufficient	P_implies_trap_without_waiting_for_P0
+q16_40201_901	P0_first_true_H_eq_0	true	true	true_sufficient	P0_strictly_stronger_than_P

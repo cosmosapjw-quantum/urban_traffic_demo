@@ -1,0 +1,23 @@
+theorem_or_claim	layer	proved_scope	not_proved_in_lean_covered_by	q17_lean_sha256
+r01_hash_closure_does_not_imply_semantic_pass	Lean+Rust	Bool conjunction hashOk && false = false	DAG induction/symlink/r_ext in C01 q17_gate.rs	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r01_reason_mismatch_rejected	Lean+Rust	RejectVerdict inequality on code/stage/field/rc/sideEffect	File parsing and MUTATION_DUPLICATE order in C01	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r02_empty_trace_precedes_ambiguous_boundary	Lean+Rust	verifyTraceCode true ambig = 1	Remaining 13 D02 rules in C02 q17_causal.rs	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r02_contradiction_rejected	Lean+Rust	Given ph0->y, rejects (y=false && ph0=true)	Physical derivation of ph0->y and Y=1&&prev=1 in C02	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r03_per_cell_conservation_sum	Lean+Rust	List induction sum(e)=sum(x)+sum(m)	u128 overflow and JSON parsing in C03	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r03_post_exit_residual_masks_decrement	Lean+Rust	Nat counterexample post_exit masks -1 completed	Cross-artifact trip_table comparison in C03/C04	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r03_replica_bounds_exclude_0_and_65	Lean+Rust	1<=r<=64 excludes 0 and 65	Full freight/int_out/storage/realization semantics in C03	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r03_empty_road_cycle_precedes_dup	Lean+Rust	cycleRejectCode true hasDup = 1	Turn/head verification in C03	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r04_trip_event_chain	Lean+Rust	Nat monotonic chain rel<=off<=ent<=ex<=comp	Tri-state NaN/Inf/-0.0/negative entered in C04	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r05_anchor_defeats_dual_swap	Lean+Rust	Equality transitivity dispHash=rawHash=anchor	Anchor length/time bijection and dense==delta in C05	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r05_dual_swap_counterexample	Lean+Rust	fake=fake && fake!=anchor	Two-phase fsync-rename crash recovery in C05	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r06_empty_digests_cannot_certify_parity	Lean+Rust	parityCertified 0 eqFlag = false	Exact 4 timestamps, intra-arm parity, total_ticks>0 in C06	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r07_ph0_implies_p	Lean+Rust	p && h=0 implies p	Physical B-bound absorption across events in C02/C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r07_p_not_implies_ph0	Lean+Rust	Concrete witness <true, 1> has P=true and P_H0=false	Full f64 edge predicate check in C02/C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r07_storage_upper_bound	Lean+Rust	Nat (s-o)+eps<req implies (s-o-r-h)+eps<req	f64 IEEE-754 eps_num=1e-11 and .max(0.) in C02/C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r08_insufficient_space_never_held	Lean+Rust	lawfulHold false w c a = false	Actual v1_qim_road.rs hold path in C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r08_loser_never_held	Lean+Rust	lawfulHold sp false c a = false	Read-only fair-share wsum recompute in C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r08_after_commit_never_held	Lean+Rust	lawfulHold sp w false a = false	Pre-write placement before space/debt/pos mutation in C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r08_expired_never_held	Lean+Rust	lawfulHold sp w c false = false	Intra-slab future release_t in C07	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r09_iff_hitting_set	Lean+Rust	∀d∈F, K&d≠0 ↔ ¬∃d∈F, K&d=0	Bridge to ∀D⊆U\K Y(D)=1 and SOS DP correctness in C02/minima.rs	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r09_deletion_witness_unhit	Lean+Rust	(K&d=kBit ∧ K&kBit=kBit) -> (K^kBit)&d=0	Singleton check and actual-entry attribution in C02/C08	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a
+r09_nonmonotone_one_bit_deletion_fails	Lean+Rust	F=[1,7]: 1⊂7 yet 6,5,3 ∉ F	Full 2^|U| SOS DP h_G(D)==D in C02/C08/minima.rs	32122322bb0a69454cd817e0dfeccc368676440676fb2ebdc1e78f2919d6ca5a

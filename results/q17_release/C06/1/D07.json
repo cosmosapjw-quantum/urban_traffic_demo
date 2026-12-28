@@ -1,0 +1,43 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "C06",
+  "attempt": 1,
+  "issue": "D07",
+  "scope": "순수 Rust 성능 재집계기(다중 lane) 및 D07 전수 검증 [D07]",
+  "source": "docs/qim/q17_release_20261228/PLAN_PIN_4bca49c7",
+  "parents": "R10@1@1362f459c292e82db394d3d6f407638cbb620ef2b7aa7a961721c8f558ff8a69",
+  "inputs": {
+    "q16_profile": "results/q16_release/C10/4/profile.json",
+    "env_path": "/nonexistent"
+  },
+  "method": "Run metroflow-q17-perf reaggregate directly on multi-lane Q16 C10/4 profile.json with env -i PATH=/nonexistent, plus q17_contracts d07_* and q16_c06_rust_profiler.",
+  "expected": "Reproduces 16 total attempts (14 accepted, 2 discarded), exact medians/ratios, a_eq_b_state_parity=true, python_used=false, and rejects all D07 negatives.",
+  "observed": {
+    "d07_contracts_passed": 10,
+    "q16_c06_passed": 3,
+    "total_attempts": 16,
+    "accepted": 14,
+    "discarded": 2,
+    "python_used": false,
+    "issue_key": "D07"
+  },
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "perf_cases.tsv",
+      "bytes": 380,
+      "sha256": "7e2d40a7f1706ef143ab06d325c07cf65e3efa003d15541240d3408a8f050fb5",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "perf_cases"
+    },
+    {
+      "file": "overhead.tsv",
+      "bytes": 314,
+      "sha256": "796b1dbc3665b791cf52f3d2ea3a373114e522999550e44f412df458855dc2dc",
+      "producer_attempt": 1,
+      "verifier_attempt": 1,
+      "logical_type": "q16_reaggregation"
+    }
+  ]
+}
