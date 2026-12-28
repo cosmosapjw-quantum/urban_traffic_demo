@@ -1,0 +1,227 @@
+{
+  "schema": "metroflow.q17.c09.integrated.v1",
+  "provenance": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "llvm": "23.1.5",
+    "target": "x86_64-unknown-linux-gnu",
+    "cargo_lock_sha256": "fb86f63e28c9d1f996b84b52447008f2e70ce760fc11e71cfe50c687a48a8813",
+    "dynamic_deps": [
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "installed_entries": 30,
+    "installed_sha256": "7048b41e27259198fefbd8dd0e06b6526e6c9b0862635258acdf24d55f12000a",
+    "metroflow_qim_run_sha256": "01d60b56a803b8ca3debabc5fa83f8b42d4572846340ef47d10a91daf71a06dc",
+    "cli_tar_zst_sha256": "9652bc4d029dd36ec8ddb4d2e16f07086e5c9abcaf0906b34f639e5302cdcfbc",
+    "python_frontend_tar_zst_sha256": "62af82a69685b980c4fd77488f92e69660f927d4e8710e289ba7a10714646b3b",
+    "c07_c08_c09_binary_identity_exact": true
+  },
+  "integrated_96_frame": {
+    "default_86400_sha256": "d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd",
+    "combined_t1_86400_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+    "combined_1t_eq_8t_96_frames": true,
+    "combined_restart_43200_eq_t1_96_frames": true,
+    "frontend": {
+      "default_product": {
+        "frames": 96,
+        "last_time_s": 86400.0,
+        "spatial_sha256": "10bbe88f0a78c1855d9d03e54ccd5cf718375f0cd64aa5ac786a57f39bc4c15d",
+        "temporal_sha256": "4fc93ec14ecfe5e2906cedbb7a699d5746fe3f147c5b5e5ff9a54d55774159c0",
+        "temporal_bins": 4,
+        "html_sha256": "0a9a2723d3e1288a58666c300fcec1ca3af4b7305c13f852a3af1f81f17ea78b",
+        "html_bytes": 4623538,
+        "qim_ledger_pathless_ok": true,
+        "anchor_1to1_match": true
+      },
+      "combined_t1": {
+        "frames": 96,
+        "last_time_s": 86400.0,
+        "spatial_sha256": "32a8194a2e0fab10564831a4f2286623731419c12e8513a9d82780c9bf950e1d",
+        "temporal_sha256": "5f4e6377b685c63ee199b789875180c45f98c52eb78c046f57eb795148f80acc",
+        "temporal_bins": 4,
+        "html_sha256": "454583aedeab086c10e2ef48393797c5da217722a42850a7744207502870f366",
+        "html_bytes": 4688657,
+        "qim_ledger_pathless_ok": true,
+        "anchor_1to1_match": true
+      }
+    },
+    "river_luti_86400_sha256": "f339dc48ffacdaaa5b21ba3243ae86badd163fcbfa900bbb12118dfffbb42328",
+    "luti_built_sites": 3,
+    "luti_status": "APPLIED",
+    "luti_summary_sha256": "c67315b4ed92cb562287403ddb7deade670e42dfe11ee26d2bc58eb89dbf0789"
+  },
+  "replay_and_8_mm": {
+    "q09_120_fresh_hit_restart_ok": true,
+    "q09_26400_fresh_hit_iso_restart_ok": true,
+    "q09_26400_csv_rows": 30297,
+    "q09_26400_csv_sha256": "5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d",
+    "q09_26400_ledger": {
+      "cycle_guard_holds": 0,
+      "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+      "digest_times_s": [
+        25200.0,
+        26400.0
+      ],
+      "last_state_sha256": "d36c7f35844fdee9ae280e028a971b38d48e030b69705fd57b30fb652814639e",
+      "last_time_s": 26400.0,
+      "physical_gridlock_cycles": 0,
+      "replica_scale": 1,
+      "vehicle_conservation_residual": 0,
+      "vehicles_completed": 1671,
+      "vehicles_exited": 1780,
+      "vehicles_offered": 3507,
+      "vehicles_on_road_end": 1663,
+      "vehicles_pending_end": 64,
+      "vehicles_post_exit": 109
+    },
+    "c120_two_phase_html_and_hit_ok": true,
+    "c120_view_html_sha256": "f418ec74815299b3900507b31a10b55b02ed62af559a630eff08e902d54d51b8",
+    "a03_direct_html_rejected_rc": 2,
+    "prior_8_mm_seals_count": 8,
+    "prior_8_mm_seals": {
+      "combined_t1": {
+        "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+        "seal_sha256": "6533881da98b94c3b16c720564bc53ed9c4d57330140d45509f31c555d108033"
+      },
+      "combined_t8": {
+        "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+        "seal_sha256": "fca9b7eb6a60396c540b7bb47d6fea11e0d300490eb21a28090df91cc02d7fba"
+      },
+      "default_product": {
+        "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+        "seal_sha256": "7a028d60772eb8b4465bb49ba6c6703f181763b66782761cdcf818fe821c0f33"
+      },
+      "individual_cfl_dyadic": {
+        "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+        "seal_sha256": "d05c604dcc5497f541ff16d4dbe58e416618bda5babfc2df4d668823196bd237"
+      },
+      "individual_route_spillback": {
+        "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+        "seal_sha256": "ef388e87896aa9cbe3869042ab693963d4742e72b6a5974862dd63156dea5693"
+      },
+      "individual_transit_row": {
+        "mm_sha256": "964d25e2eb173670af8becdb8ded9da6c70c05df8eebcdc28cd9089c990217f7",
+        "seal_sha256": "1a1860b5c992fea7d5dcaf73553c020dcfd3657786c9c099a37a516809d8b942"
+      },
+      "river_luti_combined": {
+        "mm_sha256": "98f96a36afa915c39d2f877af4f31c7ac3aaed506454d12067dd7c0354bbad80",
+        "seal_sha256": "21a03ce5781b8a0384d4d496b0276ec03add53b8e29c2d2bed91e05b8fb794be"
+      },
+      "smoke_trow_off_3600s": {
+        "mm_sha256": "089424e4f66ab3e85a1d237666cce7b269513d426e3f65902b7e500c477e07ff",
+        "seal_sha256": "fb9bf08a8b7678854bcd3d6865c40cbd4cadeae89a73679b8ecab0c8cf28a2a2"
+      }
+    }
+  },
+  "morphology": {
+    "morph_bin_sha256": "075b4826e9c9d16c6c0eac8c3d023eb64d8d15db8e568a4a6e035170215b4e0e",
+    "styles_ok": true,
+    "loto_leakage_audit": {
+      "all_sha256": "14f7a88150eb005d9b24606a65d07aa37109fd8a34e78a789ab2875bcf33ae63",
+      "excl_friedrichshafen_sha256": "6c4017c0be6c161637724b0ee0dc0cbc36ad5b29403fb36b38e30880cf105341",
+      "leakage_sensitive": true
+    },
+    "flagship_audit_sha256": "722ee103537ca2e6271f904c87816d9975b4586af20f13de266b579534d827bf"
+  },
+  "opt_in_features_kept_non_default": [
+    "bus_detour",
+    "route_spillback=causal_upstream"
+  ],
+  "policy_1t_vs_8t_parity": true,
+  "service_p95_max_wait_vs_q15_q16": {
+    "coarse_mixed_closure_d2d_p95_s": 17032.804115,
+    "coarse_mixed_closure_max_wait_s": 21347.412932,
+    "fine_mixed_closure_d2d_p95_s": 17023.017332,
+    "fine_mixed_closure_max_wait_s": 21344.912932,
+    "no_regression_vs_q15_q16": true
+  },
+  "reverify_v2_metroflow_sha256": "5fc4400adff99fef6912b4eabd70d41679c587572d4c89fd9545b19bfcb2dcaf",
+  "reverify_v2_installed_sha256": "559810f77c1db3d768edd2d13b5ee68c7dd068a427214c5c8d0f9af421b13cd7",
+  "reverify_v2_ledgers": {
+    "default_product": {
+      "last_state_sha256": "d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd",
+      "vehicles_offered": 71916,
+      "vehicles_completed": 71910,
+      "residual": 0
+    },
+    "combined_t1": {
+      "last_state_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+      "vehicles_offered": 71916,
+      "vehicles_completed": 71910,
+      "residual": 0
+    }
+  },
+  "reverify_v2_q09_26400_csv_sha256": "5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d",
+  "reverify_v2_q09_26400_csv_rows": 30297,
+  "reverify_v2_q09_26400_ledger": {
+    "cycle_guard_holds": 0,
+    "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+    "digest_times_s": [
+      10000.0,
+      25200.0,
+      26400.0
+    ],
+    "last_state_sha256": "d36c7f35844fdee9ae280e028a971b38d48e030b69705fd57b30fb652814639e",
+    "last_time_s": 26400.0,
+    "physical_gridlock_cycles": 0,
+    "replica_scale": 1,
+    "vehicle_conservation_residual": 0,
+    "vehicles_completed": 1671,
+    "vehicles_exited": 1780,
+    "vehicles_offered": 3507,
+    "vehicles_on_road_end": 1663,
+    "vehicles_pending_end": 64,
+    "vehicles_post_exit": 109
+  },
+  "reverify_v2_city120_html_sha256": "57defdbbefe0d74d504e45f68543ffbf63b71d7509d8206c970e4629fc291e1e",
+  "reverify_v2_a03_direct_rc": 2,
+  "reverify_v4_metroflow_sha256": "f99d3d13d8f88c6b05d05f2caf43b3e9718214deeae02ab7829e14550bc43549",
+  "reverify_v4_installed_sha256": "3aafd829226c7269b1d6f5270a2ae4dfa96dcedf9f70829dff83f6c533db6b43",
+  "reverify_v4_ledgers": {
+    "default_product": {
+      "last_state_sha256": "d39ace7f6ea80fd25773f147ef78aa8afe5cec091e1d63f3858fff692efabefd",
+      "vehicles_offered": 71916,
+      "vehicles_completed": 71910,
+      "residual": 0
+    },
+    "combined_t1": {
+      "last_state_sha256": "feac135a08ff1002a58c8a447b665e165c9c5c7af8971549a199effbe92ce953",
+      "vehicles_offered": 71916,
+      "vehicles_completed": 71910,
+      "residual": 0
+    }
+  },
+  "reverify_v4_q09_26400_csv_sha256": "5508d7860b6b1b8bd57a03908428930f19e5dfae6d0f17b83511b82ebd312a6d",
+  "reverify_v4_q09_26400_csv_rows": 30297,
+  "reverify_v4_q09_26400_ledger": {
+    "cycle_guard_holds": 0,
+    "cycle_guard_policy": "causal-scc-pigeonhole-v1",
+    "digest_times_s": [
+      10000.0,
+      25200.0,
+      26400.0
+    ],
+    "last_state_sha256": "d36c7f35844fdee9ae280e028a971b38d48e030b69705fd57b30fb652814639e",
+    "last_time_s": 26400.0,
+    "physical_gridlock_cycles": 0,
+    "replica_scale": 1,
+    "vehicle_conservation_residual": 0,
+    "vehicles_completed": 1671,
+    "vehicles_exited": 1780,
+    "vehicles_offered": 3507,
+    "vehicles_on_road_end": 1663,
+    "vehicles_pending_end": 64,
+    "vehicles_post_exit": 109
+  },
+  "reverify_v4_city120_html_sha256": "41f4945c51e36b564672f5eb6cb93a1367bc94abc04bb5835592d4c8e6714753",
+  "reverify_v4_m31_err": {
+    "code": "HTML_PENDING_REQUIRED",
+    "field": "view.html",
+    "message": "A03 HTML direct CLI cache miss: --render-html requires two-phase --pending-html followed by --html-file (refusing to publish entry without view.html)",
+    "ok": false,
+    "rc": 2,
+    "stage": "html_publish"
+  }
+}
