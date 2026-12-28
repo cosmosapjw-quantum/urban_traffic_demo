@@ -1,0 +1,7 @@
+surface	run_id	job_name	status	conclusion	started_at	completed_at	url
+pull_request	52270043127	rust workspace tests	COMPLETED	SUCCESS	2026-12-28T09:51:50Z	2026-12-28T10:01:03Z	https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52270043127/job/161644483615
+pull_request	52270043127	python frontend tests	COMPLETED	SUCCESS	2026-12-28T09:51:50Z	2026-12-28T09:53:19Z	https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52270043127/job/161644483087
+pull_request	52270043127	ci gate	COMPLETED	SUCCESS	2026-12-28T10:01:06Z	2026-12-28T10:01:08Z	https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52270043127/job/161649380281
+main_push	52271593429	python frontend tests	completed	success	2026-12-28T10:01:39Z	2026-12-28T10:03:23Z	https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52271593429/job/161649682499
+main_push	52271593429	rust workspace tests	completed	success	2026-12-28T10:01:40Z	2026-12-28T10:10:56Z	https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52271593429/job/161649683280
+main_push	52271593429	ci gate	completed	success	2026-12-28T10:11:00Z	2026-12-28T10:11:04Z	https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52271593429/job/161654729809

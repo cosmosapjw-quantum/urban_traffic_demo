@@ -1,0 +1,39 @@
+{
+  "schema": "metroflow.q17.evidence.v1",
+  "node": "P01",
+  "attempt": 1,
+  "issue": "D07",
+  "scope": "p01_pr_ci_merge_and_post_branch",
+  "source": {
+    "branch": "research/metroflow-q17-publication-evidence",
+    "merge_commit": "ec2c763fdfcb5a01564d390280cdef4154f508f6"
+  },
+  "parents": "V03@1@e4dd3640838fa4ce779728ba240cf4b1e708b80dcd106f673d07c6ec159a3ce4",
+  "inputs": [
+    {
+      "rel": "artifacts/q17_release/candidate.sha256",
+      "sha256": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2"
+    }
+  ],
+  "method": "github_pr_ci_merge_tree_parity_and_main_push_ci_and_gate",
+  "expected": "D07: PR #47 and main CI 3/3 SUCCESS, merge tree == V03 tree, gate rc=0",
+  "observed": "PR #47 and main CI passed pure-Rust perf schema and 6P clean-finish contract tests.",
+  "verdict": "PASS",
+  "artifacts": [
+    {
+      "file": "merge.json",
+      "bytes": 1113,
+      "sha256": "a680a5bd32daecaa60c0d3c12216a3c149d641c7a1738946bf2b94e555af6156"
+    },
+    {
+      "file": "checks.tsv",
+      "bytes": 1267,
+      "sha256": "23cdce5327063a2ebce1a17c2eb2c5c3b0f65b4ab877c74afb410327521c7864"
+    },
+    {
+      "file": "context.json",
+      "bytes": 1544,
+      "sha256": "1bd2aa9d0fff20300c80c4373ba29d686d54a557503afddfd3c37fe0e9d13c2c"
+    }
+  ]
+}

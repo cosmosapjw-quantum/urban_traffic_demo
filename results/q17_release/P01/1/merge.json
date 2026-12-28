@@ -1,0 +1,29 @@
+{
+  "schema": "metroflow.q17.p01.merge.v1",
+  "pr_number": 47,
+  "pr_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/pull/47",
+  "base_branch": "main",
+  "head_branch": "research/metroflow-q17-v156",
+  "head_sha": "b17040b410482d3b2a7eeebd99e9c53ebf41f4e5",
+  "head_tree": "45e14f555be96deafdc0a55f57e060de7ebf8978",
+  "merge_commit": "ec2c763fdfcb5a01564d390280cdef4154f508f6",
+  "merge_tree": "45e14f555be96deafdc0a55f57e060de7ebf8978",
+  "tree_identical": true,
+  "merge_method": "merge",
+  "admin_override": false,
+  "force_push": false,
+  "merged_at": "2026-12-28T10:01:30Z",
+  "pr_ci_run_id": 52270043127,
+  "main_ci_run_id": 52271593429,
+  "main_ci_url": "https://github.com/cosmosapjw-quantum/urban_traffic_demo/actions/runs/52271593429",
+  "main_ci_conclusion": "success",
+  "publication_branch": "research/metroflow-q17-publication-evidence",
+  "merge_sha_release_gate": {
+    "candidate": "4aa5ed095ef425254ffe8810b5d2cf3c0571508ad2ae3af0421ddf75ac8dede2",
+    "candidate_items": 302,
+    "ok": true,
+    "release_accepted": true,
+    "status": "APPROVED",
+    "version": "1.5.6"
+  }
+}
