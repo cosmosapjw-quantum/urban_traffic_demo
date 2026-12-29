@@ -64,6 +64,40 @@ fn quota(root: &str, dir: &str, q: usize, school: usize) {
     save(&format!("{dir}/manifest.json"), &man);
     save(&format!("{dir}/mm.json"), &mm);
 }
+// Bind each primary and perturbed run to its transit timetable as well as its road network.
+fn check_multimodal(mut mm: V, network: &V, spec: &str) {
+    let claimed = mm["identity"].clone();
+    let id = claimed.as_str().expect("missing multimodal identity");
+    new_id(&mut mm);
+    assert_eq!(mm["identity"], claimed, "multimodal input changed");
+    assert_eq!(
+        s(&mm["manifest_static_identity"]),
+        s(network),
+        "different network"
+    );
+    let attached: Vec<_> = spec
+        .split(';')
+        .filter_map(|p| p.strip_prefix("mm="))
+        .collect();
+    assert_eq!(attached, [id], "run does not identify this timetable");
+}
+#[test]
+fn reject_mismatched_multimodal_inputs() {
+    let mut mm = json!({"manifest_static_identity":"n","capacity":60});
+    new_id(&mut mm);
+    let spec = format!("routing=dynamic;mm={}", s(&mm["identity"]));
+    check_multimodal(mm.clone(), &json!("n"), &spec);
+    for bad in [String::new(), "mm=other".into(), format!("{spec};{spec}")] {
+        assert!(
+            std::panic::catch_unwind(|| check_multimodal(mm.clone(), &json!("n"), &bad)).is_err()
+        );
+    }
+    assert!(
+        std::panic::catch_unwind(|| check_multimodal(mm.clone(), &json!("other"), &spec)).is_err()
+    );
+    mm["capacity"] = json!(61);
+    assert!(std::panic::catch_unwind(|| check_multimodal(mm, &json!("n"), &spec)).is_err());
+}
 fn summary(dir: &str, man: &str, root: &str, q: usize, ai: usize) -> V {
     let path = format!("{dir}/run.json");
     let report = read(&path);
@@ -77,6 +111,14 @@ fn summary(dir: &str, man: &str, root: &str, q: usize, ai: usize) -> V {
     assert_eq!(v(&report["step_s"]), 5);
     assert!(report["route_choice"]["active"].as_bool().unwrap());
     let spec = s(&report["run_spec"]);
+    let prefix = man
+        .strip_suffix("manifest.json")
+        .expect("manifest filename");
+    check_multimodal(
+        read(&format!("{prefix}mm.json")),
+        &read(man)["static"]["identity"],
+        spec,
+    );
     for tok in [
         "routing=dynamic",
         "adaptive=finite",

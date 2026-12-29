@@ -18,9 +18,14 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-import desktop as atlas
-from desktop import (CITIES, W, H, INK, MUT, LIGHT, BG, WHITE, BLUE, TEAL,
-                     RED, GOLD, CYAN, COLORS, Pair, label, rr, tick, veh)
+if __package__:
+    from . import desktop as atlas
+else:
+    import desktop as atlas
+CITIES, W, H, Pair = atlas.CITIES, atlas.W, atlas.H, atlas.Pair
+INK, MUT, LIGHT, BG, WHITE = atlas.INK, atlas.MUT, atlas.LIGHT, atlas.BG, atlas.WHITE
+BLUE, TEAL, RED, GOLD, CYAN = atlas.BLUE, atlas.TEAL, atlas.RED, atlas.GOLD, atlas.CYAN
+COLORS, label, rr, tick, veh = atlas.COLORS, atlas.label, atlas.rr, atlas.tick, atlas.veh
 
 ROOT = Path(__file__).resolve().parent
 FIG = "#6654a6"
@@ -179,8 +184,7 @@ class Study(Pair):
         self.periods = None
         self.week = None
         self.alternate = False
-        atlas.ROOT = self.root
-        super().__init__(idx)
+        super().__init__(idx, root=self.root)
         self.fixed_arms = self.arms
         self.fixed_changes = self.changes
         self.fixed_summary = []
@@ -525,7 +529,8 @@ def record(p, path):
         for name, im, repeat in slideshow(p):
             raw = im.tobytes()
             if not log or log[-1][0] != name:
-                log.append([name, p.week, cursor*2, cursor/12])
+                week = 0 if name == "river_passengers" else p.week
+                log.append([name, week, cursor*2, cursor/12])
             for _ in range(repeat):
                 proc.stdin.write(raw)
             cursor += repeat
@@ -558,18 +563,23 @@ def audit(p):
             p.trends(False, demand=True)
             p.trends(True)
     p.comparison()
+    if p.idx == 0 and p.passenger_control().size != (W, H):
+        raise ValueError("river comparison size mismatch")
     print("display audit OK", p.key, "0..", p.last, p.meta["status"])
 
 
 class Viewer(atlas.Viewer):
     """Keyboard and mouse control of the same surfaces used for recording."""
-    def __init__(self, p, check=False):
+    def __init__(self, p, check=False, *, page="map", sample=None):
         import tkinter as tk
         from tkinter import ttk
         from PIL import ImageTk
 
         self.tk, self.ImageTk = tk, ImageTk
-        self.win = r = tk.Tk()
+        try:
+            self.win = r = tk.Tk()
+        except tk.TclError as exc:
+            raise OSError("Tk display unavailable. For a headless render use --png FILE.") from exc
         r.title("MetroFlow  |  경로 선택과 수요 적응")
         r.geometry(f"{min(1600,r.winfo_screenwidth()-50)}x{min(1000,r.winfo_screenheight()-72)}")
         r.minsize(945, 635)
@@ -639,7 +649,12 @@ class Viewer(atlas.Viewer):
         r.bind("<Prior>", lambda e: self.select(max(-1, self.p.week-1)))
         r.bind("<Next>", lambda e: self.select(min(self.p.last, self.p.week+1)))
         r.bind("<Escape>", lambda e: self.reset())
-        self.peak()
+        if sample is None:
+            self.peak()
+        else:
+            self.goto(sample-1)
+        if page != "map":
+            self.view(page)
         if check:
             self.failed = None
             def on_error(etype, error, tb):
@@ -793,7 +808,7 @@ class Viewer(atlas.Viewer):
         self.win.destroy()
 
 
-def main():
+def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument("--root", type=Path, default=ROOT, help="directory with maps and all three city folders")
     a.add_argument("--city", type=int, choices=range(3), default=0)
@@ -806,8 +821,12 @@ def main():
     actions.add_argument("--png", type=Path)
     actions.add_argument("--audit", action="store_true")
     actions.add_argument("--check", action="store_true")
-    cmd = a.parse_args()
+    cmd = a.parse_args(argv)
     p = Study(cmd.city, root=cmd.root)
+    if cmd.week is not None and not -1 <= cmd.week <= p.last:
+        a.error(f"choose --week between -1 and {p.last} for this city")
+    if cmd.week == -1 and cmd.page in ("traffic", "travel", "demand"):
+        a.error("Choose a nonnegative week for the trend page")
     p.select(p.last if cmd.week is None else cmd.week)
     p.bus = cmd.bus
     if cmd.record:
@@ -820,15 +839,13 @@ def main():
         elif cmd.page == "compare":
             im = p.comparison()
         else:
-            if p.week < 0:
-                a.error("Choose a nonnegative week for the trend page")
             im = p.trends(cmd.page == "travel", demand=cmd.page == "demand")
         cmd.png.parent.mkdir(parents=True, exist_ok=True)
         im.save(cmd.png)
     elif cmd.audit:
         audit(p)
     else:
-        Viewer(p, cmd.check)
+        Viewer(p, cmd.check, page=cmd.page, sample=cmd.sample)
 
 
 if __name__ == "__main__":

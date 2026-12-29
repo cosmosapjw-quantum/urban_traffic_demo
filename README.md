@@ -1,9 +1,29 @@
 # Metroflow Urban Traffic Research Simulator
 
+## 세 도시의 우회로 개통 전후를 비교하는 데스크톱
+
+저장소 루트에서 다음 명령으로 설치한다. Python 3.12 이상, Tk와 한글 글꼴이 필요하다. Linux에서는 Noto Sans CJK와 DejaVu Sans를 사용한다. 다른 경로의 글꼴은 [화면 안내](experiments/dynamic_traffic/DYNAMIC_GUI_KO.md)를 참조한다.
+
+```sh
+python3 -m pip install './frontend[studio]'
+metroflow-ui
+# 0 하천형, 1 해안형, 2 계곡형. 288은 24시까지의 마지막 5분 관측이다.
+metroflow-studio --city 0 --week 0 --sample 288 --bus
+metroflow-ui --studio --page river --png river.png
+```
+
+Rust가 계산한 주별 외출 의향, 실제 요청 수, 도로별 통과량과 승객의 대기시간을 Python 창에서 비교한다. 재생에 필요한 세 도시의 관측 자료는 설치 파일에 들어 있다. 실시간 수치 계산은 하지 않는다. 세 도시 모두 이번 초기조건에서는 정수 통행 수요가 첫 주부터 같았다. 탑승·환승 대기와 차량의 구간 진입 속력을 분리한 하천형 대조는 **하천형 원인** 버튼으로 연다.
+
+[계산 및 재현](experiments/dynamic_traffic/README_KO.md) · [한국어 연구보고서](experiments/dynamic_traffic/report/MetroFlow_Dynamic_20261229_KO.pdf) · [영상](experiments/dynamic_traffic/videos)
+
+기존 `metroflow-ui day.json`과 명시적인 HTML 내보내기는 그대로 사용할 수 있다. 녹화에는 libx264를 제공하는 FFmpeg가 필요하다.
+
+---
+
 Metroflow는 결정론적 합성 도시, mesoscopic link/node flow, 동적 경로 탐색,
 active agents, replay 및 지연 도시발전 연구용 프로토타입이다.
 
-**MetroFlow QIM-KW v1.5.2 · Rust 계산 엔진과 Python 화면**
+**기존 QIM-KW v1.5.2 실행 기록**
 [과학 정본](docs/qim/RESEARCH_SSOT_KO.md)과 [실행 계획](docs/qim/PLAN.json)을 따른다. `metroflow plan validate --root .`로 계획을 확인하고 `metroflow-q13-release-gate --root .`로 통행별 경로·후회값과 통합 결과를 다시 검산한다. `--require-approved`는 이미 기록된 승인만 확인한다. 실제 발행 여부는 [GitHub 릴리스](https://github.com/cosmosapjw-quantum/urban_traffic_demo/releases)에서 확인한다.
 v1.5.1에는 76.5초인 합법 경로를 제외하고 130.5초를 최적이라고 인증한 결함이 있다. 기존 결과를 해석할 때 [수정 내역](results/q13_route_certification/C06/1/README.md)과 [이전 계획](artifacts/q13_route_certification/PLAN_1_5_1.json)을 함께 참조한다.
 원본 exact V03은 역사적 참조 모형으로 보존하며, 25,760 s의 미완주 기록과 이전 수용 계약은

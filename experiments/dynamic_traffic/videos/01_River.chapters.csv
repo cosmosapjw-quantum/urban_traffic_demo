@@ -34,5 +34,5 @@ travel_14,14,1392,58.0
 last_day,14,1416,59.0
 last_transit,14,2040,85.0
 comparison,14,2160,90.0
-river_passengers,14,2352,98.0
+river_passengers,0,2352,98.0
 end,14,2688,112.0

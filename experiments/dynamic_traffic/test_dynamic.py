@@ -5,7 +5,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from dynamic import ROWS, Study, read_epochs
+if __package__:
+    from .dynamic import ROWS, Study, read_epochs
+else:
+    from dynamic import ROWS, Study, read_epochs
 
 
 def mock_day(label, demand, full):

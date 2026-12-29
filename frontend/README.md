@@ -1,5 +1,15 @@
 # MetroFlow Python frontend: Q04 receipts and native commands
 
+## Native desktop viewer
+
+From the repository root, install with `python3 -m pip install './frontend[studio]'` and run
+`metroflow-ui` or `metroflow-studio`. The full checkout bundles the three city replays
+with both wheels. Tk, Noto Sans CJK and DejaVu Sans are system requirements for the window.
+Use `metroflow-ui --studio --help` for replay options or `metroflow-studio --page river --png river.png`
+for the passenger attribution screen without a display. The installed frontend and the source
+command `python3 -m experiments.dynamic_traffic.dynamic` use the same Rust observations.
+The plain JSON commands below require neither Tk nor Pillow.
+
 The installed package forwards commands to Rust and displays Rust JSON receipts.
 It imports no scientific Python implementation and has no calculation fallback.
 The Q04 response, allocation, physical runs and acceptance predicates execute in

@@ -13,9 +13,7 @@ cargo build --release --locked --bins --manifest-path "$e/Cargo.toml"
 tool="$CARGO_TARGET_DIR/release/weeks"
 if [[ "$mode" = evidence ]];then
   (cd "$t";tar -xJf "$e/results/runs.tar.xz";sha256sum -c "$e/results/run_files.sha256")
-  if [[ -f "$e/results/speed.tar.xz" ]];then
-     (cd "$t";tar -xJf "$e/results/speed.tar.xz";sha256sum -c "$e/results/speed.sha256")
-  fi
+  (cd "$t";tar -xJf "$e/results/speed.tar.xz";sha256sum -c "$e/results/speed.sha256")
 else
   runner=${2:-}
   if [[ -z $runner ]]; then
@@ -61,6 +59,11 @@ for k in river_weekday_s17 coastal_weekend_s41 valley_weekday_s7;do
     runarm "$k" "B$q" "$wd/B$q" "$wd/B$q/"
   fi
   "$tool" "$e/$k" "$wd" "$out" probe "$q"
+  if [[ $mode = evidence ]];then
+    # A new execution may have different wall times and run hashes.
+    gzip -cd "$e/$k/dynamic.json.gz" | cmp - "$out/dynamic.json"
+    cmp "$out/probe_$q.json" "$e/$k/probe_$q.json"
+  fi
   cmp "$out/weekly.csv" "$e/$k/weekly.csv"
   cmp "$out/certificate.json" "$e/$k/certificate.json"
   for r in A0 B0 "B$q";do cmp "$wd/$r/rows.csv" "$e/results/primary/$k/$r/rows.csv";done

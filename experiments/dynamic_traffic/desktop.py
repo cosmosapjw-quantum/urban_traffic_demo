@@ -59,19 +59,19 @@ def road_shape(path):
     return path[0],0
 
 class Pair:
-    def __init__(self,idx):
+    def __init__(self,idx,*,root=ROOT):
         self.idx=idx
         self.key,geo,self.name,self.day,self.title=CITIES[idx]
-        self.base=ROOT/self.key/"view"
+        self.base=root/self.key/"view"
         with gzip.open(self.base/"replay.json.gz","rt") as g:self.data=json.load(g)
-        with lzma.open(ROOT/"maps"/f"primary_{geo}.json.xz","rt") as g:self.map=json.load(g)
+        with lzma.open(root/"maps"/f"primary_{geo}.json.xz","rt") as g:self.map=json.load(g)
         with open(self.base/"changes.csv") as g:self.changes=list(csv.DictReader(g))
         self.bus=False
-        with open(ROOT/self.key/"source"/"mm.json") as fp:self.mm=json.load(fp)
+        with open(root/self.key/"source"/"mm.json") as fp:self.mm=json.load(fp)
         self.service=self.mm["service"]
         self.passengers=[]
         for arm in ("base","alt"):
-            with open(ROOT/self.key/(arm+".controls.json")) as fp:self.passengers.append(json.load(fp)["multimodal"]["by_mode"]["transit"])
+            with open(root/self.key/(arm+".controls.json")) as fp:self.passengers.append(json.load(fp)["multimodal"]["by_mode"]["transit"])
         self.arms=self.data["arms"]
         self.d=self.data["design"]; self.b=self.d["b"]; self.k=self.d["new"]
         self.nodes=self.data["nodes"];self.links=self.data["links"]

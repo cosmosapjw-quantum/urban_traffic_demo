@@ -12,9 +12,6 @@ fn main() {
     let mut s=String::from("condition,arm,completed,transit_mean_s,delta_mean_B_minus_A_s,departure_switches,enroute_switches,refreshes,mean_wait_s,road_vehicle_h\n");
     let mut check = vec![];
     for mode in ["fixed", "active", "suppressed", "legacy_speed"] {
-        if mode == "legacy_speed" && !std::path::Path::new(&format!("{work}/slower")).exists() {
-            continue;
-        }
         let mut pre = 0.;
         for (i, arm) in ["A", "B"].iter().enumerate() {
             let b = &old["arms"][i];

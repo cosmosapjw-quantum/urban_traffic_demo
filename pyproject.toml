@@ -9,8 +9,10 @@ dependencies = []
 [project.scripts]
 metroflow-v1 = "metroflow_frontend.dispatch:main"
 metroflow-ui = "metroflow_frontend.__main__:main"
+metroflow-studio = "metroflow_frontend.studio:main"
 
 [project.optional-dependencies]
+studio = ["Pillow>=10"]
 jax = [
   "jax[cuda13]",
   "optax",
@@ -74,3 +76,6 @@ select = ["E4", "E7", "E9", "F"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.setuptools.cmdclass]
+build_py = "metroflow_frontend._studio_build.BuildStudio"
