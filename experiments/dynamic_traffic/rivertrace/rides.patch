@@ -1,0 +1,97 @@
+--- a/crates/metroflow-rust/src/v1_qim_mm.rs
++++ b/crates/metroflow-rust/src/v1_qim_mm.rs
+@@ -736,7 +736,20 @@
+     }
+ }
+
++// Post-commit observations. No writes to physics, queue order or checkpoint.
++#[derive(Default, serde::Serialize)]
++struct PassengerTrace {
++    /// (trip, ride ordinal, run, position, alight position, ready, board, cumulative denials)
++    rides: Vec<(u32,u8,u32,u16,u16,f64,f64,u16)>,
++    /// (run, position, line, node, scheduled time, open, alight count, load before boarding)
++    arrivals: Vec<(u32,u16,u32,u32,f64,f64,usize,usize)>,
++    /// (run, position, closing time, departing load)
++    departures: Vec<(u32,u16,f64,usize)>,
++    /// (trip, ride ordinal, run, position, denial time)
++    refusals: Vec<(u32,u8,u32,u16,f64)>,
++}
+ pub(crate) struct MmState {
++    passenger_trace: Option<PassengerTrace>,
+     pub net: MmNet,
+     /// Per calendar leg: (mode, origin door, destination door, origin law, destination law);
+     /// mode u8::MAX when the leg is not multimodal. Doors u32::MAX when the block has none.
+@@ -950,6 +963,7 @@
+             leg_doors,
+             leg_purpose,
+             purposes,
++            passenger_trace: (track_causes && self.cfg.live_transfers && std::env::var_os("METROFLOW_QIM_RIDES").is_some()).then(PassengerTrace::default),
+             cause_obs,
+         }));
+         Ok(())
+@@ -1220,6 +1234,10 @@
+                     true
+                 }
+             });
++            if let Some(trace) = &mut mm.passenger_trace {
++                let node = mm.net.stop_nodes[mm.net.lines[li as usize].stops[pos as usize] as usize];
++                trace.arrivals.push((run,pos,li,node,sched,te,alighted.len(),rs.onboard.len()));
++            }
+             let mut boarded = Vec::new();
+             if !last && !live {
+                 if let Some(q) = mm.queues.get_mut(&(li, pos)) {
+@@ -2712,6 +2730,19 @@
+                 mm.requested[MODE_TRANSIT as usize]
+             )));
+         }
++        if let Some(path) = std::env::var_os("METROFLOW_QIM_RIDES") {
++            let tr = mm.passenger_trace.as_ref().ok_or_else(|| bad("live transfers required for ride observations"))?;
++            let dest = std::path::Path::new(&path);
++            if !dest.is_absolute() || std::env::var_os("METROFLOW_QIM_TRIP_CAUSES").as_ref() == Some(&path) {
++                return Err(bad("ride observations require a separate absolute path"));
++            }
++            let bytes = serde_json::to_vec(&serde_json::json!({
++                "schema":"metroflow_paired_rides_v1","binding":binding,"trace":tr,
++                "lines":mm.net.lines.iter().map(|l| (&l.id,l.capacity)).collect::<Vec<_>>()
++            })).map_err(|e| bad(e.to_string()))?;
++            let mut f = std::fs::File::options().write(true).create_new(true).open(dest).map_err(|e| bad(e.to_string()))?;
++            std::io::Write::write_all(&mut f,&bytes).map_err(|e| bad(e.to_string()))?;
++        }
+         Ok(serde_json::json!({
+             "schema": "metroflow_qim_trip_causes_v1",
+             "binding": binding,
+--- a/crates/metroflow-rust/src/v1_qim_live_transfer.rs
++++ b/crates/metroflow-rust/src/v1_qim_live_transfer.rs
+@@ -88,6 +88,12 @@
+             Some(q) => board_ready(&mut mm.trips, q, rs, run, line.capacity as usize, te),
+             None => (0, 0),
+         };
++        if let Some(trace) = &mut mm.passenger_trace {
++            for &(id, target) in &rs.onboard[rs.onboard.len()-n..] {
++                let tr = &mm.trips[id as usize];
++                trace.rides.push((id,tr.k,run,pos,target,tr.stop_t,te,tr.denied));
++            }
++        }
+         mm.counters[0] += n as u64;
+         mm.live_stats.boardings_ready_after_open += late;
+         let additional = if n == 0 {
+@@ -110,6 +116,9 @@
+                 if tr.stop_t > te {
+                     break;
+                 }
++                if let Some(trace) = &mut mm.passenger_trace {
++                    trace.refusals.push((id,tr.k,run,pos,te));
++                }
+                 tr.denied += 1;
+                 mm.counters[2] += 1;
+                 if tr.denied == 1 {
+@@ -123,6 +132,9 @@
+                 }
+             }
+         }
++        if let Some(trace) = &mut mm.passenger_trace {
++            trace.departures.push((run,pos,te,rs.onboard.len()));
++        }
+         rs.pass_m += rs.onboard.len() as f64 * line.leg_m[pos as usize];
+         rs.next = pos + 1;
+         rs.open_at = NAN;
