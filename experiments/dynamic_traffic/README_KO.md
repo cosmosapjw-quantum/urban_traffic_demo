@@ -4,7 +4,7 @@
 
 ## 바로 열기
 
-저장소 루트에서 `python3 -m pip install "./frontend[studio]"`를 실행하면 `metroflow-ui` 또는 `metroflow-studio`로 세 도시를 열 수 있다. `metroflow-ui --studio --help`에 화면·녹화 옵션이 있다. 일반 JSON 파일을 인수로 주는 기존 명령은 그대로 유지된다.
+저장소 루트에서 `python3 -m pip install ".[studio]"`를 실행하면 `metroflow-ui` 또는 `metroflow-studio`로 세 도시를 열 수 있다. `metroflow-ui --studio --help`에 화면·녹화 옵션이 있다. 일반 JSON 파일을 인수로 주는 기존 명령은 그대로 유지된다.
 
 이 파일이 있는 폴더에서 실행한다. Python 3.10 이상, Tk, Pillow 10 이상, Noto Sans CJK 및 DejaVu가 필요하다. 실행 시 네트워크나 별도 서버가 필요 없다.
 

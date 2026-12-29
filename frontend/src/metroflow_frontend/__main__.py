@@ -10,11 +10,7 @@ from .stream_view import display_stream
 
 
 def main(argv=None):
-    argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] == "--studio":
-        from .studio import main as studio_main
-        return studio_main(argv[1:])
-    parser = argparse.ArgumentParser(prog="metroflow-ui", epilog="Run metroflow-ui without arguments for the desktop viewer. Use metroflow-ui --studio --help for viewer options.")
+    parser = argparse.ArgumentParser(prog="metroflow-ui")
     parser.add_argument("receipt")
     parser.add_argument("--sha256")
     parser.add_argument("--compare", help="Second native spatial projection for a shared recorded timeline")

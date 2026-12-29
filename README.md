@@ -5,7 +5,7 @@
 저장소 루트에서 다음 명령으로 설치한다. Python 3.12 이상, Tk와 한글 글꼴이 필요하다. Linux에서는 Noto Sans CJK와 DejaVu Sans를 사용한다. 다른 경로의 글꼴은 [화면 안내](experiments/dynamic_traffic/DYNAMIC_GUI_KO.md)를 참조한다.
 
 ```sh
-python3 -m pip install './frontend[studio]'
+python3 -m pip install '.[studio]'
 metroflow-ui
 # 0 하천형, 1 해안형, 2 계곡형. 288은 24시까지의 마지막 5분 관측이다.
 metroflow-studio --city 0 --week 0 --sample 288 --bus
@@ -16,7 +16,7 @@ Rust가 계산한 주별 외출 의향, 실제 요청 수, 도로별 통과량�
 
 [계산 및 재현](experiments/dynamic_traffic/README_KO.md) · [한국어 연구보고서](experiments/dynamic_traffic/report/MetroFlow_Dynamic_20261229_KO.pdf) · [영상](experiments/dynamic_traffic/videos)
 
-기존 `metroflow-ui day.json`과 명시적인 HTML 내보내기는 그대로 사용할 수 있다. 녹화에는 libx264를 제공하는 FFmpeg가 필요하다.
+전체 데스크톱은 저장소 루트에서 설치한다. `./frontend`만 설치하면 기존 영수증 조회기만 제공된다. 기존 `metroflow-ui day.json`과 명시적인 HTML 내보내기는 그대로 사용할 수 있다. 녹화에는 libx264를 제공하는 FFmpeg가 필요하다.
 
 ---
 
@@ -46,7 +46,7 @@ metroflow plan validate --root .
 # Repeat scoped active-model acceptance on a fresh directory:
 # metroflow qim-acceptance --root . --out NEW_OUTPUT
 metroflow run --manifest valley.json --mm mm.json --until 86400 --out day.json --digest-times 28800,43200,86400
-python -m pip install ./frontend
+python -m pip install ".[studio]"
 metroflow-ui day.json
 ```
 
