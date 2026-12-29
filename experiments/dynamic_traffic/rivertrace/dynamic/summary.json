@@ -1,0 +1,382 @@
+{
+  "board": [
+    43824,
+    43824
+  ],
+  "categories": {
+    "first_lost_capacity": {
+      "decrease_s": 0.0,
+      "delta": {
+        "access": 0.0,
+        "denied": 1,
+        "dwell": 157.5,
+        "first": 835.8457761050558,
+        "release": 0.0,
+        "road": 5.713913921226776,
+        "total": 861.618606918335,
+        "transfer": -137.44108310794763
+      },
+      "denied_a": 1,
+      "denied_b": 3,
+      "increase_s": 861.618606918335,
+      "longer": 2,
+      "n": 3,
+      "shorter": 0
+    },
+    "first_lost_connection": {
+      "decrease_s": 3.0,
+      "delta": {
+        "access": 0.0,
+        "denied": -4,
+        "dwell": -153.0,
+        "first": 3930.7362247107376,
+        "release": 0.0,
+        "road": -5.40905905847103,
+        "total": 2939.1708584471016,
+        "transfer": -833.1563072051649
+      },
+      "denied_a": 5,
+      "denied_b": 5,
+      "increase_s": 2942.1708584471016,
+      "longer": 10,
+      "n": 13,
+      "shorter": 2
+    },
+    "first_won_capacity": {
+      "decrease_s": 817.668760427623,
+      "delta": {
+        "access": 0.0,
+        "denied": -3,
+        "dwell": 80.99999999999636,
+        "first": -864.9939846919078,
+        "release": 0.0,
+        "road": 5.973310759331071,
+        "total": -817.668760427623,
+        "transfer": -39.64808649504266
+      },
+      "denied_a": 3,
+      "denied_b": 2,
+      "increase_s": 0.0,
+      "longer": 0,
+      "n": 3,
+      "shorter": 3
+    },
+    "first_won_connection": {
+      "decrease_s": 2767.5123411699387,
+      "delta": {
+        "access": -1.0913936421275139e-11,
+        "denied": 0,
+        "dwell": -120.5,
+        "first": -2191.5525766673927,
+        "release": 0.0,
+        "road": 6.337555204274395,
+        "total": -2767.5123411699387,
+        "transfer": -461.7973197068095
+      },
+      "denied_a": 2,
+      "denied_b": 2,
+      "increase_s": 0.0,
+      "longer": 0,
+      "n": 8,
+      "shorter": 8
+    },
+    "same_runs": {
+      "decrease_s": 8929.25892224739,
+      "delta": {
+        "access": -2.3283064365386963e-10,
+        "denied": -10,
+        "dwell": 634.4999999997781,
+        "first": -1247.462443067172,
+        "release": 0.0,
+        "road": -791.2813154328796,
+        "total": -1307.4374854095695,
+        "transfer": 96.80627309093688
+      },
+      "denied_a": 6442,
+      "denied_b": 6441,
+      "increase_s": 7621.821436837821,
+      "longer": 2632,
+      "n": 24074,
+      "shorter": 3143
+    },
+    "transfer_lost_capacity": {
+      "decrease_s": 0.0,
+      "delta": {
+        "access": -3.637978807091713e-12,
+        "denied": 14,
+        "dwell": -129.99999999999636,
+        "first": 11.850340651537408,
+        "release": 0.0,
+        "road": 7.196665145263978,
+        "total": 5136.557654490967,
+        "transfer": 5247.510648694166
+      },
+      "denied_a": 8,
+      "denied_b": 13,
+      "increase_s": 5136.557654490967,
+      "longer": 13,
+      "n": 13,
+      "shorter": 0
+    },
+    "transfer_lost_connection": {
+      "decrease_s": 0.0,
+      "delta": {
+        "access": 0.0,
+        "denied": 0,
+        "dwell": 183.5,
+        "first": 23.234343068485032,
+        "release": 0.0,
+        "road": 1.3539999378554057,
+        "total": 3420.0652981918465,
+        "transfer": 3211.976955185506
+      },
+      "denied_a": 0,
+      "denied_b": 0,
+      "increase_s": 3420.0652981918465,
+      "longer": 10,
+      "n": 10,
+      "shorter": 0
+    },
+    "transfer_won_capacity": {
+      "decrease_s": 4807.917846295408,
+      "delta": {
+        "access": 0.0,
+        "denied": -12,
+        "dwell": 105.5,
+        "first": -18.09915924993402,
+        "release": 0.0,
+        "road": -2.9619013961055316,
+        "total": -4807.917846295408,
+        "transfer": -4892.356785649368
+      },
+      "denied_a": 16,
+      "denied_b": 14,
+      "increase_s": 0.0,
+      "longer": 0,
+      "n": 16,
+      "shorter": 13
+    },
+    "transfer_won_connection": {
+      "decrease_s": 2894.2515992100925,
+      "delta": {
+        "access": 3.637978807091713e-12,
+        "denied": 0,
+        "dwell": -415.5,
+        "first": -22.750629217291134,
+        "release": 0.0,
+        "road": -25.66388269477102,
+        "total": -2894.2515992100925,
+        "transfer": -2430.337087298034
+      },
+      "denied_a": 2,
+      "denied_b": 2,
+      "increase_s": 0.0,
+      "longer": 0,
+      "n": 10,
+      "shorter": 10
+    }
+  },
+  "denial": {
+    "0->0": {
+      "decrease_s": 9578.662902019143,
+      "delta": {
+        "access": -2.546585164964199e-10,
+        "denied": 0,
+        "dwell": -11.000000000065484,
+        "first": -546.9996918256002,
+        "release": 0.0,
+        "road": -193.1378653604952,
+        "total": 481.6243608082732,
+        "transfer": 1232.7619179946887
+      },
+      "denied_a": 0,
+      "denied_b": 0,
+      "increase_s": 10060.287262827416,
+      "longer": 1752,
+      "n": 17663,
+      "shorter": 2198
+    },
+    "0->1": {
+      "decrease_s": 0.6904227096456452,
+      "delta": {
+        "access": -3.637978807091713e-12,
+        "denied": 8,
+        "dwell": 44.00000000000364,
+        "first": 589.2877342404026,
+        "release": 0.0,
+        "road": 3.574923067513737,
+        "total": 2021.0038098286677,
+        "transfer": 1384.1411525207513
+      },
+      "denied_a": 0,
+      "denied_b": 8,
+      "increase_s": 2021.6942325383134,
+      "longer": 7,
+      "n": 8,
+      "shorter": 1
+    },
+    "1->0": {
+      "decrease_s": 737.823117425236,
+      "delta": {
+        "access": 0.0,
+        "denied": -5,
+        "dwell": 35.49999999999636,
+        "first": -190.87005065724588,
+        "release": 0.0,
+        "road": 3.6436486583625083,
+        "total": -737.823117425236,
+        "transfer": -586.096715426349
+      },
+      "denied_a": 5,
+      "denied_b": 0,
+      "increase_s": 0.0,
+      "longer": 0,
+      "n": 5,
+      "shorter": 3
+    },
+    "1->1": {
+      "decrease_s": 9902.433027196428,
+      "delta": {
+        "access": 1.4551915228366852e-11,
+        "denied": -17,
+        "dwell": 274.49999999984357,
+        "first": 605.3898998845616,
+        "release": 0.0,
+        "road": -612.8214199796566,
+        "total": -2002.1806676760862,
+        "transfer": -2269.2491475808492
+      },
+      "denied_a": 6474,
+      "denied_b": 6474,
+      "increase_s": 7900.252359520342,
+      "longer": 908,
+      "n": 6474,
+      "shorter": 977
+    }
+  },
+  "direction": {
+    "out": {
+      "decrease_s": 17623.416117043733,
+      "delta": {
+        "access": -1.6370904631912708e-10,
+        "denied": -12,
+        "dwell": 351.4999999997781,
+        "first": 343.409137253675,
+        "release": 0.0,
+        "road": -1272.521206532485,
+        "total": -227.6145862902158,
+        "transfer": 349.99748298897975
+      },
+      "denied_a": 3904,
+      "denied_b": 3908,
+      "increase_s": 17395.801530753517,
+      "longer": 1813,
+      "n": 12075,
+      "shorter": 2206
+    },
+    "ret": {
+      "decrease_s": 2596.19335230672,
+      "delta": {
+        "access": -8.003553375601768e-11,
+        "denied": -2,
+        "dwell": -8.5,
+        "first": 113.3987543884432,
+        "release": 0.0,
+        "road": 473.78049291820935,
+        "total": -9.761028174165403,
+        "transfer": -588.4402754807379
+      },
+      "denied_a": 2575,
+      "denied_b": 2574,
+      "increase_s": 2586.4323241325546,
+      "longer": 854,
+      "n": 12075,
+      "shorter": 973
+    }
+  },
+  "max_decrease": [
+    -670.6155629175628,
+    "out:1405994:0",
+    "transfer_won_capacity"
+  ],
+  "max_increase": [
+    1209.65154282796,
+    "out:1689566:0",
+    "transfer_lost_capacity"
+  ],
+  "paired": {
+    "component_person_h": {
+      "access": -6.770682779865132e-14,
+      "dwell": 0.09527777777771614,
+      "first": 0.1268910810116995,
+      "road": -0.22187242044840988,
+      "total": -0.06593767068455034,
+      "transfer": -0.06623410902548837
+    },
+    "decrease_s": 20219.609469350453,
+    "delta": {
+      "access": -2.4374458007514477e-10,
+      "denied": -14,
+      "dwell": 342.9999999997781,
+      "first": 456.8078916421182,
+      "release": 0.0,
+      "road": -798.7407136142756,
+      "total": -237.37561446438121,
+      "transfer": -238.44279249175815
+    },
+    "denied_a": 6479,
+    "denied_b": 6482,
+    "increase_s": 19982.23385488607,
+    "longer": 2667,
+    "mean_components_s": {
+      "access": -1.0092943274333116e-14,
+      "dwell": 0.01420289855071545,
+      "first": 0.01891544064770676,
+      "road": -0.0330741496320611,
+      "transfer": -0.00987340755659454
+    },
+    "mean_delta_s": -0.009829217990243529,
+    "n": 24150,
+    "shorter": 3179
+  },
+  "reference_marks": [
+    288,
+    288
+  ],
+  "release_time_changes": 0,
+  "requested": 30022,
+  "return_slot_changes": 0,
+  "totals_A": {
+    "access": 23598444.923706394,
+    "denied": 20354,
+    "dwell": 6588376.0,
+    "first": 6052996.695176509,
+    "release": 1101357980.7762418,
+    "road": 8622354.142642688,
+    "total": 53724641.56164554,
+    "transfer": 8862469.800119776
+  },
+  "totals_B": {
+    "access": 23598444.9237064,
+    "denied": 20340,
+    "dwell": 6588719.0,
+    "first": 6053453.503068143,
+    "release": 1101357980.7762403,
+    "road": 8621555.401929062,
+    "total": 53724404.186031036,
+    "transfer": 8862231.35732727
+  },
+  "visits": {
+    "changed_board": 74,
+    "changed_dwell": 168,
+    "changed_load": 244,
+    "first": [
+      25829.730061736107,
+      10,
+      6
+    ],
+    "max_arrival_change": 70.1537179570114,
+    "n": 17820,
+    "shifted_open": 1649
+  }
+}

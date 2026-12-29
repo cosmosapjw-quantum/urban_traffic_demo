@@ -1,0 +1,572 @@
+{
+  "first_lost_capacity@art-01-b": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 1,
+      "dwell": 157.5,
+      "first": 835.8457761050558,
+      "release": 0.0,
+      "road": 5.713913921226776,
+      "total": 861.618606918335,
+      "transfer": -137.44108310794763
+    },
+    "denied_a": 1,
+    "denied_b": 3,
+    "increase_s": 861.618606918335,
+    "longer": 2,
+    "n": 3,
+    "shorter": 0
+  },
+  "first_lost_connection@art-01-f": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": -103.0,
+      "first": 596.7398977757184,
+      "release": 0.0,
+      "road": -2.4038076417928096,
+      "total": 567.0806697652224,
+      "transfer": 75.7445796312968
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 567.0806697652224,
+    "longer": 2,
+    "n": 2,
+    "shorter": 0
+  },
+  "first_lost_connection@art-02-f": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": -3.637978807091713e-12,
+      "denied": -2,
+      "dwell": -102.0,
+      "first": 1735.6868091752258,
+      "release": 0.0,
+      "road": -0.8515334596522735,
+      "total": 1207.243906638898,
+      "transfer": -425.591369076672
+    },
+    "denied_a": 2,
+    "denied_b": 2,
+    "increase_s": 1207.243906638898,
+    "longer": 4,
+    "n": 5,
+    "shorter": 0
+  },
+  "first_lost_connection@art-04-b": {
+    "decrease_s": 1.5,
+    "delta": {
+      "access": 3.637978807091713e-12,
+      "denied": -1,
+      "dwell": 39.0,
+      "first": 1089.8095177598007,
+      "release": 0.0,
+      "road": -2.153717957018671,
+      "total": 874.8462820429813,
+      "transfer": -251.8095177598043
+    },
+    "denied_a": 1,
+    "denied_b": 1,
+    "increase_s": 876.3462820429813,
+    "longer": 3,
+    "n": 4,
+    "shorter": 1
+  },
+  "first_lost_connection@art-04-f": {
+    "decrease_s": 1.5,
+    "delta": {
+      "access": 0.0,
+      "denied": -1,
+      "dwell": 13.0,
+      "first": 508.4999999999927,
+      "release": 0.0,
+      "road": -7.275957614183426e-12,
+      "total": 290.0,
+      "transfer": -231.49999999998545
+    },
+    "denied_a": 2,
+    "denied_b": 2,
+    "increase_s": 291.5,
+    "longer": 1,
+    "n": 2,
+    "shorter": 1
+  },
+  "first_won_capacity@art-01-b": {
+    "decrease_s": 630.4091032289944,
+    "delta": {
+      "access": 0.0,
+      "denied": -2,
+      "dwell": 77.0,
+      "first": -669.9939846919115,
+      "release": 0.0,
+      "road": 2.2329679579597723,
+      "total": -630.4091032289944,
+      "transfer": -39.64808649504266
+    },
+    "denied_a": 2,
+    "denied_b": 2,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 2,
+    "shorter": 2
+  },
+  "first_won_capacity@art-04-b": {
+    "decrease_s": 187.2596571986287,
+    "delta": {
+      "access": 0.0,
+      "denied": -1,
+      "dwell": 3.999999999996362,
+      "first": -194.99999999999636,
+      "release": 0.0,
+      "road": 3.7403428013712983,
+      "total": -187.2596571986287,
+      "transfer": 0.0
+    },
+    "denied_a": 1,
+    "denied_b": 0,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 1,
+    "shorter": 1
+  },
+  "first_won_connection@art-02-f": {
+    "decrease_s": 822.8329835204677,
+    "delta": {
+      "access": -3.637978807091713e-12,
+      "denied": 0,
+      "dwell": -91.5,
+      "first": -731.8255949892264,
+      "release": 0.0,
+      "road": 0.49261146876233397,
+      "total": -822.8329835204677,
+      "transfer": 0.0
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 2,
+    "shorter": 2
+  },
+  "first_won_connection@art-04-b": {
+    "decrease_s": 1649.179357649471,
+    "delta": {
+      "access": -7.275957614183426e-12,
+      "denied": 0,
+      "dwell": -37.5,
+      "first": -1227.2269816781663,
+      "release": 0.0,
+      "road": 6.375959145854722,
+      "total": -1649.179357649471,
+      "transfer": -390.82833511715216
+    },
+    "denied_a": 1,
+    "denied_b": 1,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 5,
+    "shorter": 5
+  },
+  "first_won_connection@art-04-f": {
+    "decrease_s": 295.5,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": 8.5,
+      "first": -232.5,
+      "release": 0.0,
+      "road": -0.5310154103426612,
+      "total": -295.5,
+      "transfer": -70.96898458965734
+    },
+    "denied_a": 1,
+    "denied_b": 1,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 1,
+    "shorter": 1
+  },
+  "same_runs@art-01-b": {
+    "decrease_s": 1043.2651940138057,
+    "delta": {
+      "access": -3.637978807091713e-12,
+      "denied": 0,
+      "dwell": 336.99999999990905,
+      "first": -31.294847470700915,
+      "release": 0.0,
+      "road": 376.7694330250597,
+      "total": 404.7758102945445,
+      "transfer": -277.6987752597197
+    },
+    "denied_a": 423,
+    "denied_b": 423,
+    "increase_s": 1448.0410043083502,
+    "longer": 348,
+    "n": 2801,
+    "shorter": 352
+  },
+  "same_runs@art-01-f": {
+    "decrease_s": 1025.7612988433975,
+    "delta": {
+      "access": -1.8189894035458565e-11,
+      "denied": -1,
+      "dwell": -106.0000000000473,
+      "first": -170.07772683896474,
+      "release": 0.0,
+      "road": -120.63724632474987,
+      "total": -95.53050700895255,
+      "transfer": 301.18446615482753
+    },
+    "denied_a": 886,
+    "denied_b": 886,
+    "increase_s": 930.230791834445,
+    "longer": 396,
+    "n": 2695,
+    "shorter": 341
+  },
+  "same_runs@art-02-b": {
+    "decrease_s": 1938.6711303826414,
+    "delta": {
+      "access": -5.4569682106375694e-11,
+      "denied": 0,
+      "dwell": -493.9999999999709,
+      "first": -384.56759982657604,
+      "release": 0.0,
+      "road": -352.6072209815575,
+      "total": -1101.1844547837718,
+      "transfer": 129.99036602438719
+    },
+    "denied_a": 1053,
+    "denied_b": 1053,
+    "increase_s": 837.4866755988696,
+    "longer": 510,
+    "n": 5630,
+    "shorter": 694
+  },
+  "same_runs@art-02-f": {
+    "decrease_s": 2759.6840648269135,
+    "delta": {
+      "access": -5.820766091346741e-11,
+      "denied": -4,
+      "dwell": 489.4999999999782,
+      "first": -863.0702226882095,
+      "release": 0.0,
+      "road": -431.1851901803857,
+      "total": -583.507268340989,
+      "transfer": 221.24814452768624
+    },
+    "denied_a": 1643,
+    "denied_b": 1642,
+    "increase_s": 2176.1767964859246,
+    "longer": 705,
+    "n": 6908,
+    "shorter": 931
+  },
+  "same_runs@art-03-b": {
+    "decrease_s": 57.11967600207208,
+    "delta": {
+      "access": -1.4551915228366852e-11,
+      "denied": 0,
+      "dwell": 26.0,
+      "first": -1.3769628772788565,
+      "release": 0.0,
+      "road": -23.439139479967707,
+      "total": 18.702220758052135,
+      "transfer": 17.51832311531325
+    },
+    "denied_a": 105,
+    "denied_b": 105,
+    "increase_s": 75.82189676012422,
+    "longer": 22,
+    "n": 395,
+    "shorter": 36
+  },
+  "same_runs@art-03-f": {
+    "decrease_s": 630.0565414442717,
+    "delta": {
+      "access": 7.275957614183426e-12,
+      "denied": 0,
+      "dwell": 147.49999999999636,
+      "first": 0.0,
+      "release": 0.0,
+      "road": -263.59277874931286,
+      "total": -241.92708980965472,
+      "transfer": -125.8343110603455
+    },
+    "denied_a": 832,
+    "denied_b": 832,
+    "increase_s": 388.129451634617,
+    "longer": 173,
+    "n": 1608,
+    "shorter": 247
+  },
+  "same_runs@art-04-b": {
+    "decrease_s": 768.0758349154312,
+    "delta": {
+      "access": -3.2741809263825417e-11,
+      "denied": 0,
+      "dwell": 107.99999999996726,
+      "first": 271.3340844704908,
+      "release": 0.0,
+      "road": -4.4024873634152755,
+      "total": 69.1420587356115,
+      "transfer": -305.7895383713985
+    },
+    "denied_a": 305,
+    "denied_b": 305,
+    "increase_s": 837.2178936510427,
+    "longer": 176,
+    "n": 1379,
+    "shorter": 227
+  },
+  "same_runs@art-04-f": {
+    "decrease_s": 706.6251818188575,
+    "delta": {
+      "access": -5.820766091346741e-11,
+      "denied": -5,
+      "dwell": 126.49999999994543,
+      "first": -68.40916783593275,
+      "release": 0.0,
+      "road": 27.813314621449535,
+      "total": 222.0917447455904,
+      "transfer": 136.1875979601864
+    },
+    "denied_a": 1195,
+    "denied_b": 1195,
+    "increase_s": 928.7169265644479,
+    "longer": 302,
+    "n": 2658,
+    "shorter": 315
+  },
+  "transfer_lost_capacity@art-01-b": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": -3.637978807091713e-12,
+      "denied": 8,
+      "dwell": -58.49999999999636,
+      "first": 11.850340651537408,
+      "release": 0.0,
+      "road": -1.2869499358457688,
+      "total": 2640.4498824544753,
+      "transfer": 2688.3864917387837
+    },
+    "denied_a": 3,
+    "denied_b": 7,
+    "increase_s": 2640.4498824544753,
+    "longer": 7,
+    "n": 7,
+    "shorter": 0
+  },
+  "transfer_lost_capacity@art-01-f": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 5,
+      "dwell": -66.5,
+      "first": 0.0,
+      "release": 0.0,
+      "road": 7.134436514410481,
+      "total": 2193.8592865885366,
+      "transfer": 2253.224850074126
+    },
+    "denied_a": 5,
+    "denied_b": 5,
+    "increase_s": 2193.8592865885366,
+    "longer": 5,
+    "n": 5,
+    "shorter": 0
+  },
+  "transfer_lost_capacity@art-02-b": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 1,
+      "dwell": -5.0,
+      "first": 0.0,
+      "release": 0.0,
+      "road": 1.3491785666992655,
+      "total": 302.2484854479553,
+      "transfer": 305.89930688125605
+    },
+    "denied_a": 0,
+    "denied_b": 1,
+    "increase_s": 302.2484854479553,
+    "longer": 1,
+    "n": 1,
+    "shorter": 0
+  },
+  "transfer_lost_connection@art-01-b": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": 155.5,
+      "first": 16.087766384014685,
+      "release": 0.0,
+      "road": -0.013913358729041647,
+      "total": 1919.6922863519794,
+      "transfer": 1748.1184333266938
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 1919.6922863519794,
+    "longer": 6,
+    "n": 6,
+    "shorter": 0
+  },
+  "transfer_lost_connection@art-02-b": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": 14.5,
+      "first": 0.0,
+      "release": 0.0,
+      "road": 0.0,
+      "total": 590.0,
+      "transfer": 575.5
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 590.0,
+    "longer": 1,
+    "n": 1,
+    "shorter": 0
+  },
+  "transfer_lost_connection@art-04-b": {
+    "decrease_s": 0.0,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": 13.5,
+      "first": 7.146576684470347,
+      "release": 0.0,
+      "road": 1.3679132965844474,
+      "total": 910.3730118398671,
+      "transfer": 888.3585218588123
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 910.3730118398671,
+    "longer": 3,
+    "n": 3,
+    "shorter": 0
+  },
+  "transfer_won_capacity@art-01-b": {
+    "decrease_s": 2381.493281716961,
+    "delta": {
+      "access": 0.0,
+      "denied": -5,
+      "dwell": -7.5,
+      "first": -0.09915924992674263,
+      "release": 0.0,
+      "road": 0.5318496245890856,
+      "total": -2381.493281716961,
+      "transfer": -2374.4259720916234
+    },
+    "denied_a": 9,
+    "denied_b": 8,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 9,
+    "shorter": 7
+  },
+  "transfer_won_capacity@art-01-f": {
+    "decrease_s": 2114.1760791304914,
+    "delta": {
+      "access": 0.0,
+      "denied": -5,
+      "dwell": 18.0,
+      "first": -18.000000000007276,
+      "release": 0.0,
+      "road": -2.1445724539953517,
+      "total": -2114.1760791304914,
+      "transfer": -2112.031506676489
+    },
+    "denied_a": 5,
+    "denied_b": 5,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 5,
+    "shorter": 5
+  },
+  "transfer_won_capacity@art-02-b": {
+    "decrease_s": 312.2484854479553,
+    "delta": {
+      "access": 0.0,
+      "denied": -2,
+      "dwell": 95.0,
+      "first": 0.0,
+      "release": 0.0,
+      "road": -1.3491785666992655,
+      "total": -312.2484854479553,
+      "transfer": -405.89930688125605
+    },
+    "denied_a": 2,
+    "denied_b": 1,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 2,
+    "shorter": 1
+  },
+  "transfer_won_connection@art-02-b": {
+    "decrease_s": 287.5,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": 3.5,
+      "first": -34.37409471612773,
+      "release": 0.0,
+      "road": 0.0,
+      "total": -287.5,
+      "transfer": -256.62590528387227
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 1,
+    "shorter": 1
+  },
+  "transfer_won_connection@art-03-b": {
+    "decrease_s": 277.5,
+    "delta": {
+      "access": 0.0,
+      "denied": 0,
+      "dwell": -25.0,
+      "first": 19.885079478481202,
+      "release": 0.0,
+      "road": 0.0,
+      "total": -277.5,
+      "transfer": -272.3850794784812
+    },
+    "denied_a": 0,
+    "denied_b": 0,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 1,
+    "shorter": 1
+  },
+  "transfer_won_connection@art-04-b": {
+    "decrease_s": 2329.2515992100925,
+    "delta": {
+      "access": 3.637978807091713e-12,
+      "denied": 0,
+      "dwell": -394.0,
+      "first": -8.261613979644608,
+      "release": 0.0,
+      "road": -25.66388269477102,
+      "total": -2329.2515992100925,
+      "transfer": -1901.3261025356805
+    },
+    "denied_a": 2,
+    "denied_b": 2,
+    "increase_s": 0.0,
+    "longer": 0,
+    "n": 8,
+    "shorter": 8
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "metro-river-attribution"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "river-attribution"
+path = "attribution.rs"
+
+[dependencies]
+serde = { version="1", features=["derive"] }
+serde_json = { version="1", features=["float_roundtrip"] }
+
+[profile.dev]
+debug=0
+
+[workspace]

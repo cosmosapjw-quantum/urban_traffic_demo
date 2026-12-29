@@ -1,0 +1,11 @@
+--- a/crates/metroflow-rust/src/v1_qim_road.rs
++++ b/crates/metroflow-rust/src/v1_qim_road.rs
+@@ -2694,7 +2694,7 @@
+                             let [_, free_time, free_speed] = marks.remove(&a.id)
+                                 .ok_or_else(|| val("missing active adaptive passage mark"))?;
+                             s.adaptive_passages.insert(a.id, free_time);
+-                            Some(self.qim_boundary_speed(k, free_speed, cross-(a.enter+free_time)))
++                            None::<f64>
+                         } else { None };
+                         emit(QimEvent { atom: a, from: i as u32, to: j.map(|x| x as u32), start: cross, end: cross });
+                         if let Some(j) = j {
